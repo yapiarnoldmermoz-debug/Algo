@@ -1,0 +1,32 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ma bibliothèque</title>
+<style>*{box-sizing:border-box}body{font:16px/1.5 system-ui;max-width:760px;margin:auto;padding:12px;background:#eef0f7;color:#17192b}h1{color:#312e81}input,select,button,a.b{font:inherit;padding:9px;border:1px solid #c7c9d9;border-radius:9px;background:#fff;color:#17192b;text-decoration:none}input,select{width:100%;margin:4px 0}.c{background:#fff;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}#v canvas,#v img{width:100%;background:#fff;margin:6px 0;display:block}</style></head><body>
+<div id="h"><a class="b" href="devoirs.html">Retour aux devoirs</a><h1>📚 Ma bibliothèque</h1>
+<div class="c">Matière des fichiers à ajouter<select id="m"></select>Choisir des PDF ou des images<input type="file" id="f" multiple accept="application/pdf,image/*"><small>Les fichiers restent sur cet appareil, dans ce navigateur. Garde les originaux.</small><p id="e"></p></div>
+<input id="q" type="search" placeholder="Rechercher un titre"><div id="l"></div></div>
+<div id="v" hidden><button id="x">← Fermer</button> <a class="b" id="d">Télécharger</a><div id="p"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),M=["Algèbre","Probabilités","Logique","IA","Autre"];
+M.forEach(x=>$('m').add(new Option(x)));
+let db,url,obs;
+const req=indexedDB.open('biblio',1);
+req.onupgradeneeded=()=>req.result.createObjectStore('d',{keyPath:'id',autoIncrement:true});
+req.onsuccess=()=>{db=req.result;list()};
+req.onerror=()=>$('e').textContent='Stockage indisponible (évite la navigation privée).';
+const store=m=>db.transaction('d',m).objectStore('d');
+$('f').onchange=()=>{const t=db.transaction('d','readwrite');for(const f of $('f').files)t.objectStore('d').add({n:f.name,m:$('m').value,f});t.oncomplete=()=>{$('f').value='';$('e').textContent='Ajouté.';list()};t.onabort=()=>$('e').textContent='Ajout impossible : stockage plein ?'};
+$('q').oninput=list;
+function list(){store('readonly').getAll().onsuccess=e=>{const l=$('l'),q=$('q').value.toLowerCase();l.textContent=e.target.result.length?'':'Aucun fichier : ajoute ton premier PDF.';
+for(const m of M){const it=e.target.result.filter(x=>x.m===m&&x.n.toLowerCase().includes(q));if(!it.length)continue;l.append(Object.assign(document.createElement('h3'),{textContent:m}));
+for(const x of it){const c=document.createElement('div');c.className='c';c.append(Object.assign(document.createElement('div'),{textContent:x.n}));
+const b=(t,fn)=>c.append(Object.assign(document.createElement('button'),{textContent:t,onclick:fn}),' ');
+b('Lire',()=>read(x));b('Supprimer',ev=>{const s=ev.target;if(s.textContent==='Supprimer'){s.textContent='Confirmer ?';return}store('readwrite').delete(x.id).onsuccess=list});l.append(c)}}}}
+async function read(x){$('h').hidden=true;$('v').hidden=false;scrollTo(0,0);const p=$('p');p.textContent='';url=URL.createObjectURL(x.f);$('d').href=url;$('d').download=x.n;
+if(x.f.type.startsWith('image/')){p.append(Object.assign(new Image(),{src:url}));return}
+try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const doc=await pdfjsLib.getDocument({data:await x.f.arrayBuffer()}).promise;
+obs=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;const c=e.target;obs.unobserve(c);const g=await doc.getPage(+c.dataset.n),w=g.getViewport({scale:1}).width,v=g.getViewport({scale:1400/w});c.width=v.width;c.height=v.height;g.render({canvasContext:c.getContext('2d'),viewport:v})}),{rootMargin:'600px'});
+for(let i=1;i<=doc.numPages;i++){const c=document.createElement('canvas');c.dataset.n=i;c.width=210;c.height=297;p.append(c);obs.observe(c)}
+}catch(err){p.textContent='Lecture impossible ici. La première lecture demande Internet ; sinon utilise Télécharger.'}}
+$('x').onclick=()=>{obs&&obs.disconnect();URL.revokeObjectURL(url);$('v').hidden=true;$('h').hidden=false};
+</script></body></html>

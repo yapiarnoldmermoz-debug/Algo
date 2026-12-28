@@ -1,0 +1,17 @@
+#decor,.cube{display:none}
+body{background:#f5f7fc}
+header{flex-wrap:wrap;background:#192044;gap:12px}
+header b::before{display:inline}
+#info{overflow-wrap:anywhere;max-width:45%}
+#accueil{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+#accueil h1{grid-column:1/-1;line-height:1.2;letter-spacing:-1px;margin:12px 0;font-size:clamp(26px,4vw,40px)}
+#accueil :is(button,a){margin:0!important;padding:20px!important;text-align:left;font:inherit;font-weight:700;color:#24285d;background:white;border:1px solid #d9def1;border-radius:16px;text-decoration:none;box-shadow:0 4px 12px #17213b08}
+#accueil #revision{background:#4438ca;color:white}
+#accueil small{display:block;font-weight:400;opacity:.9;margin-top:4px}
+#accueil :is(button,a):hover{box-shadow:0 4px 16px #302f7622;border-color:#625aea}
+:focus-visible{outline:3px solid #da7900;outline-offset:3px}
+#cam:not(.active){display:none}
+#st{display:block;scroll-margin-top:110px}
+button,section,.g>*{min-width:0;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:640px){#accueil{grid-template-columns:1fr;gap:8px}#accueil :is(button,a){padding:13px!important}header{padding:10px}main{padding:12px}.bar,.hud{flex-wrap:wrap}.g,.work{grid-template-columns:1fr}header b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}

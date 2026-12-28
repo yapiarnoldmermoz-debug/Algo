@@ -1,0 +1,45 @@
+:root{--ink:#1c2541;--mut:#53617b;--bg:#f5f7fc;--card:#fff;--line:#dde3ef;--a:#4942ce;--a2:#5d4cd8;--sun:#ffca65}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--bg);font:16px/1.68 Sora,system-ui,sans-serif;overflow-wrap:anywhere}
+button,a,input,textarea,select{font:inherit}
+button,select,summary{cursor:pointer}
+button,input,select,textarea{min-width:0;max-width:100%}
+a{color:#3d38ba;text-underline-offset:4px}
+button,select,.btn{font-weight:600;font-size:14px;line-height:1.45}
+button,select{border:1px solid #d4dceb;background:white;color:var(--ink);border-radius:10px;padding:10px 15px}
+button:disabled{cursor:not-allowed}
+button:not(:disabled):hover,a.btn:hover{border-color:var(--a);color:var(--a);background:#f1f2ff}
+:focus-visible{outline:3px solid #d67800;outline-offset:3px}
+input,textarea,select{font-size:16px}
+textarea{resize:vertical}
+.symboles,.symboles>div:not([hidden]){display:flex;gap:5px;flex-wrap:wrap}
+.symboles{padding:8px;border:1px solid var(--line);border-radius:12px;background:#f1f3fb;margin:8px 0}
+.symboles>div{flex-basis:100%;border-top:1px solid #ccd3e6;padding-top:6px}
+.symboles button{font:600 16px/1.1 "JetBrains Mono",monospace;min-width:39px;min-height:38px;padding:6px 9px;color:#383497;background:white;border:1px solid #d6d9ee;border-radius:7px;touch-action:manipulation}
+.symboles button:active{background:#e0e0ff}
+.symboles .plus{font:600 14px system-ui;color:white;background:#4641b9}
+body.annexe{max-width:900px;padding:24px 18px 60px;margin:auto}
+.annexe h1{font-size:clamp(25px,4vw,34px);line-height:1.2;letter-spacing:-.035em;margin:18px 0}
+.annexe h2{font-size:20px;line-height:1.4}
+.annexe section,.annexe .tete,.annexe .c,.annexe .carte{padding:clamp(16px,3vw,30px);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 19px #20255806;margin:14px 0}
+.annexe .tete{background:#242555;color:#fff;text-align:left}
+.annexe .tete h1{margin-top:4px;color:white}
+.annexe .carte{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:17px}
+.annexe .carte span{font-size:14px;font-weight:500}
+.annexe .btn,.annexe a.b{display:inline-block;font-size:15px;background:white;color:var(--a);border:1px solid var(--line);padding:12px;border-radius:10px;text-decoration:none}
+.annexe #f.btn,.annexe #h button:first-of-type{background:var(--a);color:white}
+.annexe .q{padding-top:16px;border-top:1px solid var(--line)}
+.annexe .q label{border:1px solid var(--line);padding:9px 12px;border-radius:10px;margin:6px 0;cursor:pointer}
+.annexe label:has(:checked){background:#edecff;border-color:#7772ca}
+.annexe .s{padding:16px 18px;background:#e9f9f3;border-left:4px solid #22866e;color:#174b43;scroll-margin-top:60px}
+.annexe .s p{margin:5px 0}
+.annexe #c{z-index:1;color:#303092;padding:6px 12px;border-radius:8px}
+.annexe #q{padding:14px}
+.annexe input,.annexe select,.annexe textarea{border:1px solid #cdd5e5;border-radius:10px;padding:12px}
+.annexe table{max-width:100%;font-variant-numeric:tabular-nums}
+.annexe details{background:#f1f2ff;border-radius:12px;padding:12px 16px}
+.annexe summary{color:#41369e;font-weight:600}
+@media(max-width:550px){.annexe{font-size:15px}body.annexe{padding:12px}.symboles button{flex:1 0 39px;padding:4px;min-height:40px;max-width:80px}.symboles{padding:6px;gap:4px}.annexe .m td{padding:0 4px}.annexe em{float:none;display:block}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.annexe .btn[hidden]{display:none}
+.annexe textarea{min-height:125px;line-height:1.6}

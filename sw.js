@@ -1,6 +1,6 @@
 const prefix='algo-entrainement-';
-const version=prefix+'v2';
-const files=['./','index.html','accueil.css','isolation.js','manifest.json','icon-192.png','icon-512.png',
+const version=prefix+'v3';
+const files=['./','index.html','accueil.css','commun.css','cours.js','bureau.js','corrections.js','explications.js','qcm.js','symboles.js','illustration.svg','isolation.js','manifest.json','icon-192.png','icon-512.png',
  'devoirs.html','bibliotheque.html','cours-espaces-vectoriels.html','cours-raisonnements.html',
  'pdf.min.mjs','pdf.worker.min.mjs'];
 const urls=new Set(files.map(path=>new URL(path,self.registration.scope).href));

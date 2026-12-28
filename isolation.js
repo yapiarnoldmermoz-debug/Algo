@@ -28,7 +28,7 @@ function isolated(html,validate,timeout=7000){
 async function checkWeb(x,code){
   const tests=x.need.map(([,fn])=>fn.toString()).join(',');
   const script=`<script>(()=>{
-    const {th,col,n,px,v}=${JSON.stringify(x.params)};
+    const {th,col,n,px,v}=${JSON.stringify(x.params||{})};
     const q=(d,s)=>d.querySelector(s),all=(d,s)=>d.querySelectorAll(s).length;
     const css=(w,e)=>w.getComputedStyle(w.document.querySelector(e));
     const click=(d,k)=>{while(k--)q(d,"#b").click()};

@@ -1,1 +1,278 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><style>*{box-sizing:border-box}body{font:17px/1.65 system-ui;max-width:760px;margin:auto;padding:14px;background:#eef0f7;color:#17192b}h1,h2{color:#312e81;line-height:1.3}section{background:#fff;border-radius:14px;padding:4px 16px;margin:14px 0}.b{background:#eef2ff;border-left:4px solid #4f46e5;padding:10px;margin:10px 0}details{margin:12px 0}summary{cursor:pointer;font-weight:600}a{color:#3730a3}li{margin:6px 0}</style><link rel="stylesheet" href="commun.css"></head><body class="annexe"><a href="./">Accueil</a> · <a href="devoirs.html">← Devoirs</a><h1>Récurrence et contraposée, pas à pas</h1><section><h2>La contraposée : comment rédiger</h2><ol><li>Écrire clairement P (hypothèse) et Q (conclusion).</li><li>Former non Q et non P. Attention : non(a et b) = non a ou non b.</li><li>Annoncer : « Montrons la contraposée : non Q ⇒ non P ».</li><li>Supposer non Q, puis avancer par calculs jusqu’à non P.</li><li>Conclure sur la phrase de départ.</li></ol></section><section><h2>Quand l’utiliser ?</h2><ol><li>Quand non Q donne une écriture plus facile à manipuler que P.</li><li>Exemple : « n impair » donne n = 2k+1, alors que « n² pair » ne dit rien directement sur n.</li><li>Ne pas confondre avec la réciproque Q ⇒ P, qui est une autre proposition.</li></ol></section><section><h2>Exemple 1 : si n² est pair, alors n est pair</h2><ol><li><b>Méthode : contraposée.</b> P ⇒ Q est équivalent à non Q ⇒ non P.</li><li>Ici P : « n² est pair » et Q : « n est pair ».</li><li>On démontre donc : si n est impair, alors n² est impair.</li><li><b>Hypothèse</b> : n impair, donc il existe un entier k tel que n = 2k+1.</li><li>On élève au carré : n² = (2k+1)².</li><li>Identité remarquable : n² = 4k² + 4k + 1.</li><li>On factorise par 2 : n² = 2(2k² + 2k) + 1.</li><li>On pose K = 2k² + 2k, qui est un entier. Alors n² = 2K+1, donc n² est impair.</li><li><b>Conclusion</b> : la contraposée est vraie, donc si n² est pair, n est pair.</li></ol></section><section><h2>Exemple 2 : si 4 divise n², alors n est pair</h2><ol><li>Contraposée : si n est impair, alors 4 ne divise pas n².</li><li>n = 2k+1, donc n² = 4k² + 4k + 1 = 4(k²+k) + 1.</li><li>Le reste de la division de n² par 4 est 1, pas 0.</li><li>La contraposée est vraie, donc la proposition aussi.</li></ol></section><section><h2>La récurrence : comment rédiger</h2><ol><li>Nommer la propriété P(n) et préciser à partir de quel rang.</li><li>Initialisation : vérifier le premier rang, en calculant les deux côtés séparément.</li><li>Hérédité : « Soit n fixé. Supposons P(n). Montrons P(n+1). »</li><li>Écrire P(n+1) au brouillon pour connaître le but.</li><li>Faire apparaître l’hypothèse de récurrence, l’utiliser, puis transformer jusqu’au but.</li><li>Conclure avec l’initialisation et l’hérédité. Image : des dominos, on pousse le premier et chacun fait tomber le suivant.</li></ol></section><section><h2>Exemple 1 : la somme des n premiers entiers</h2><ol><li><b>Méthode : récurrence.</b> On note P(n) : 1 + 2 + … + n = n(n+1)/2.</li><li><b>Initialisation</b> (n = 1) : à gauche 1 ; à droite 1×2/2 = 1. P(1) est vraie.</li><li><b>Hérédité</b> : soit n ≥ 1. On suppose P(n) vraie (hypothèse de récurrence).</li><li>But : montrer que 1 + … + n + (n+1) = (n+1)(n+2)/2.</li><li>On utilise l’hypothèse : la somme vaut n(n+1)/2 + (n+1).</li><li>Même dénominateur : n(n+1)/2 + 2(n+1)/2.</li><li>On factorise par (n+1) : (n+1)(n+2)/2. C’est P(n+1).</li><li><b>Conclusion</b> : P(1) est vraie et P est héréditaire, donc P(n) est vraie pour tout n ≥ 1.</li></ol></section><section><h2>Exemple 2 : 8 divise 3²ⁿ − 1</h2><ol><li>P(n) : il existe un entier k tel que 3²ⁿ − 1 = 8k.</li><li>n = 1 : 3² − 1 = 8 = 8×1. Vrai.</li><li>Supposons P(n) : 3²ⁿ = 8k + 1.</li><li>3²⁽ⁿ⁺¹⁾ − 1 = 3²ⁿ × 9 − 1.</li><li>= 9(8k+1) − 1 = 72k + 8.</li><li>= 8(9k+1), avec 9k+1 entier. P(n+1) est vraie.</li><li>Conclusion : 8 divise 3²ⁿ − 1 pour tout n ≥ 1.</li></ol></section><section><h2>Exemple 3 : 2ⁿ ≥ n + 1</h2><ol><li>n = 0 : 1 ≥ 1, vrai.</li><li>Supposons 2ⁿ ≥ n+1.</li><li>On multiplie par 2 (positif) : 2ⁿ⁺¹ ≥ 2n+2.</li><li>Or 2n+2 ≥ n+2 car n ≥ 0.</li><li>Donc 2ⁿ⁺¹ ≥ n+2 : vrai pour tout n.</li></ol></section><section><h2>Erreurs à éviter</h2><ol><li>Oublier l’initialisation.</li><li>Écrire « supposons P(n) pour tout n » : on suppose P(n) pour UN entier n fixé.</li><li>Partir de P(n+1) comme si elle était déjà vraie.</li><li>Arriver au résultat sans avoir utilisé l’hypothèse de récurrence : vérifie alors ton calcul.</li></ol></section></body></html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+/* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
+:root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.site-top{display:flex;align-items:center;min-height:66px;gap:12px;position:sticky;top:0;z-index:12;padding:12px max(22px,calc((100% - 1136px)/2));background:white;color:var(--ink);border-bottom:1px solid var(--line)}
+.site-top b{display:flex;align-items:center;gap:10px;letter-spacing:-.75px;margin-right:auto;font-size:20px;font-weight:750;color:#20214c}
+.site-top b:before{content:"</>";display:block;width:37px;text-align:center;border-radius:10px;font:bold 17px/37px monospace;color:#fff;background:var(--a);margin:0}
+.site-top #navigation{display:flex;align-items:center;gap:6px;min-height:0;max-width:none;margin:0;padding:0}
+.site-top #navigation a,#menuSite{color:#495672;line-height:1.45;font:600 14px/1.45 system-ui,sans-serif;text-decoration:none;border:0;border-radius:10px;padding:9px 13px;white-space:nowrap}
+.site-top #navigation a:is(:hover,[aria-current=page]),body:has(#accueil) #navigation #maison,body:has(#lecon) #navigation #cours,body:has(.atelier-code) #navigation #editeur{background:#efefff;color:var(--a)}
+#menuSite{display:none;align-items:center;gap:6px;min-height:38px;padding:8px 10px;color:#3e3aa5;background:#efefff}
+.site-top:has(#end:not([hidden])) :is(#menuSite,#navigation),body:has(#quit) .site-top :is(#menuSite,#navigation){display:none}
+body:has(#v:not([hidden])) .site-top{position:relative}
+body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65px}
+.bandeau,.hero,.intro{background:var(--banniere);border-radius:23px;color:white}
+.bandeau{position:relative;padding:29px 38px;min-height:198px;display:flex;align-items:center;margin:0 0 22px;isolation:isolate;overflow:hidden}
+.intro>svg{animation:survol 6s ease-in-out infinite}
+.bandeau .art-page{position:absolute;top:0;right:2%;height:100%;width:35%;object-fit:contain;pointer-events:none;animation:survol 6s ease-in-out infinite}
+.bandeau .art-page{z-index:-1}
+@keyframes survol{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+.bandeau>div{max-width:67%}
+.bandeau .kicker,.intro .kicker,.hero .kicker{font-size:12px;font-weight:700;color:var(--menthe);letter-spacing:.14em;text-transform:uppercase}
+.bandeau h1,.intro h1,.hero h1{color:white;font-size:clamp(29px,3.3vw,42px);line-height:1.15;letter-spacing:-.045em;margin:6px 0 9px;font-weight:750}
+.bandeau p,.intro p,#accueil .hero p{color:#e7e7ff;line-height:1.5;font-size:15px;margin:8px 0 0}
+.bandeau .outils-titre{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px}
+.bandeau .outils-titre :is(a,button,select){padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:45px;border:1px solid #bfc2ff65;border-radius:11px;background:#ffffff12;font:600 14px/1.42 system-ui,sans-serif;color:white;text-decoration:none;margin:0}
+.bandeau .outils-titre a:hover,.bandeau .outils-titre button:hover:not(:disabled){background:#ffffff32;color:white}
+.bandeau .outils-titre .couleur,.bandeau #exercice,.bandeau #aideCode{background:var(--miel);border-color:var(--miel);color:#1d2246}
+.bandeau .outils-titre .couleur:hover,.bandeau #exercice:hover,.bandeau #aideCode:hover{background:#ffe09d;border-color:#ffe09d;color:#1d2246}
+.bandeau .outils-titre select{background:white;color:#20214c;font-size:16px;max-width:100%}
+.bandeau .matiere{font-size:0;gap:0;min-width:0}
+.bandeau.compact{min-height:116px;padding:18px 28px;margin-bottom:17px}
+.bandeau.compact h1{font-size:clamp(22px,2.5vw,31px);margin:5px 0}
+.bandeau.compact .art-page{width:25%}
+@media(max-width:960px){
+ .site-top{gap:9px;min-height:60px;padding:10px 16px}
+ .site-top #navigation{display:none}
+ .site-top #menuSite{display:flex;order:3}
+ .site-top #menuSite[aria-expanded=true]+#navigation{display:flex;align-items:stretch;flex-direction:column;position:absolute;right:12px;top:calc(100% + 6px);width:min(245px,90vw);padding:10px;background:#fff;border:1px solid var(--line);box-shadow:0 15px 40px #22265125;border-radius:16px}
+ .site-top #navigation a{padding:12px}
+ .bandeau{padding:24px 27px}
+}
+@media(max-width:640px){
+ body main:not(#v){padding:14px 12px 50px}
+ .site-top{position:relative;padding:9px 14px;min-height:56px}
+ .site-top b{font-size:18px;gap:7px}
+ .site-top:has(#end:not([hidden])){position:sticky}
+ .site-top:has(#end:not([hidden])) b{display:none}
+ .site-top #info:not(:empty){max-width:16%}
+ .site-top:has(#end:not([hidden])) #info:not(:empty){max-width:38%}
+ .bandeau{padding:21px 18px;min-height:150px;margin-bottom:15px}
+ .bandeau>div{width:100%;max-width:none}
+ .bandeau .art-page{width:27%;height:86px;right:1%;top:6px}
+ .bandeau h1{font-size:clamp(23px,6.4vw,29px);max-width:76%}
+ .bandeau p{font-size:14px}
+ .bandeau .kicker{display:block;font-size:11px;max-width:76%;line-height:1.6}
+ .bandeau .outils-titre{gap:7px;margin-top:15px}
+ .bandeau .outils-titre :is(a,button){font-size:13px;padding:8px 11px;min-height:42px}
+ .bandeau.compact{padding:16px;min-height:94px}
+ .bandeau.compact .art-page{height:74px;top:8px}
+}
+@media(max-width:365px){.site-top b{font-size:16px}.site-top #info:not(:empty){max-width:12%}#menuSite{font-size:13px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.bandeau .art-page,.intro>svg{animation:none}}
+
+@media(max-width:640px){
+ .intro>svg{width:27%;height:82px;top:6px;right:1%}
+ .intro h1{max-width:78%;font-size:clamp(21px,6.15vw,26px)}
+ .intro p{max-width:100%;margin-top:13px}
+ .bandeau:not(.compact) p{margin-top:13px}
+}
+</style><style data-source="annexes.css">
+a{text-underline-offset:4px}
+h2{font-size:23px;letter-spacing:-.035em;line-height:1.3;margin:0}
+.rubrique,.suivi,.suiteDevoir,.finCours,.partie h2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rubrique{margin:26px 0 14px;scroll-margin:90px}
+.rubrique span,.carte small{color:var(--mut);font-size:14px}
+.sujets,.fiches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.carte,.fiches a,.partie,.sommaire,.corps-cours section{border:1px solid var(--line);background:white;min-width:0;border-radius:18px;box-shadow:0 4px 14px #1a245206}
+.carte,.fiches a{display:flex;align-items:center;gap:16px;padding:21px;text-align:left;text-decoration:none;line-height:1.4}
+.carte .description{flex:1}.carte b{display:block;font-size:17px;letter-spacing:-.03em}
+.carte small{display:block;margin-top:6px;font-weight:500}.carte>svg,.fiches a svg:last-child{margin-left:auto;color:#656e96}
+.carte svg,.fiches svg{flex:none}
+.carte .icone{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:#eceaff;color:#4842c0;flex:none}
+.carte:nth-child(2) .icone{background:#f4e8ff;color:#812abe}
+.carte:nth-child(3) .icone{background:#fff0cc;color:#955609}
+.carte:nth-child(4) .icone{background:#ddf5ef;color:#137061}
+.carte:nth-child(5) .icone{background:#e3ecff;color:#2a5ea5}
+.fiches a{font-weight:650;font-size:15px;color:#36378c}
+.fiches a:hover,.carte:hover:not(:disabled){border-color:#ada9ec;background:white;box-shadow:0 6px 20px #3334870e}
+#c{background:#eeebff;color:#39319d;border-radius:11px;padding:7px 16px;font-weight:750;font-variant-numeric:tabular-nums}
+.suivi{position:sticky;top:66px;z-index:3;background:var(--bg);padding:10px 0}
+.partie,.suivi,.suiteDevoir,#r{max-width:900px;margin:0 auto 14px}
+#a .bandeau.compact{margin-bottom:4px}
+.partie,.corps-cours section{padding:clamp(16px,3vw,32px)}
+.chap-num,.sommaire strong{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:var(--a)}
+.partie h2{margin-top:6px;font-size:21px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.partie h2 em{background:#e7f8f2;color:#087459;border-radius:9px;font-size:14px;padding:6px 10px;font-style:normal}
+.q{margin:18px 0 8px}.q label{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.q label:has(:checked){background:#f0efff;border-color:#8a82e7}
+textarea{width:100%;padding:13px;min-height:120px;border-radius:12px;border:1px solid #cdd5e5}
+.m{display:inline-table;vertical-align:middle;border:solid var(--ink);border-width:0 2px;border-radius:8px;margin:4px;font-variant-numeric:tabular-nums}.m td{padding:0 7px;text-align:center}
+.s{background:#e8f9f4;border-left:4px solid #279476;border-radius:12px;margin:14px 0;padding:14px 18px;color:#13483b}
+.s p{margin:5px 0}.o{text-decoration:overline}
+.suiteDevoir{justify-content:flex-start}
+.principal{display:inline-block;border:1px solid var(--a);border-radius:11px;background:var(--a);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 16px}
+.principal[hidden]{display:none}
+.corps-cours{display:grid;grid-template-columns:minmax(245px,27%) minmax(0,1fr);gap:20px;align-items:start}
+.corps-cours section{margin:0 0 18px;scroll-margin-top:83px}
+.corps-cours section:target{border-color:#aaa5f0}
+.corps-cours h2{display:flex;align-items:center;gap:12px;font-size:21px}
+.corps-cours p{margin:14px 0 0}
+.sommaire{display:grid;gap:5px;padding:15px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.sommaire strong{padding:4px 8px}
+.sommaire a{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:inherit;text-decoration:none;line-height:1.45;padding:7px 6px;border-radius:10px}
+.sommaire a:hover{background:#f1f1ff;color:#39339c}
+.sommaire span,.corps-cours h2 span{background:#eeedff;color:var(--a);display:grid;place-items:center;border-radius:8px;width:28px;height:28px;flex:none;font-size:14px}
+.corps-cours h2 span{background:var(--a);color:white;width:34px;height:34px}
+.corps-cours .b,details{background:#f2f4ff;padding:14px 18px;border-radius:13px;margin:14px 0;border-left:4px solid var(--a)}
+details{background:#ecf9f5;border-color:#30947e}summary{font-weight:650}
+ol,ul{padding-left:24px}li{margin:7px 0}li::marker{color:var(--a);font-weight:650}
+@media(max-width:810px){.corps-cours{display:block}.sommaire{position:static;grid-template-columns:1fr 1fr;margin-bottom:14px;max-height:none}.sommaire strong{grid-column:1/-1}}
+@media(max-width:640px){
+ .sujets,.fiches{grid-template-columns:1fr;gap:9px}.carte,.fiches a{padding:14px;gap:12px}.carte .icone{width:42px;height:42px;border-radius:13px}
+ .rubrique{gap:5px;margin:21px 0 11px}.rubrique span,.carte small{font-size:12px}.carte b{font-size:15px}
+ .partie h2,.corps-cours h2,h2{font-size:19px}.corps-cours section{scroll-margin-top:8px}
+ .suivi{top:0}.m td{padding:0 4px}.partie{font-size:15px}.suiteDevoir>*{flex:1 1 100%}
+ .sommaire{grid-template-columns:1fr;padding:12px;gap:1px}
+ .sommaire a{padding:6px;font-size:13px}
+}
+</style><style data-source="cartes.css">
+body:has(dialog[open]){overflow:hidden}
+dialog.jeu-cartes,dialog.etude{background:white;color:var(--ink);border:0;width:min(550px,94vw);border-radius:22px;padding:0;max-width:96vw;max-height:92vh;max-height:92dvh;box-shadow:0 24px 85px #191a4838}
+.jeu-cartes::backdrop,.etude::backdrop{background:#13153685;backdrop-filter:blur(4px)}
+.entete-cartes{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 24px;background:var(--banniere);color:white}
+.entete-cartes>div{min-width:0}
+.entete-cartes span{font-weight:750;color:var(--menthe);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.entete-cartes h2{animation:none;background:none;color:white;font-size:20px;line-height:1.3;letter-spacing:-.025em;margin:4px 0 0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entete-cartes button.fermer-cartes{min-height:40px;width:40px;flex:none;border:1px solid #ffffff3d;background:#ffffff19;color:white;padding:1px;font-size:25px}
+.entete-cartes button.fermer-cartes:hover{color:white;background:#ffffff32}
+.interieur-cartes{padding:22px}
+.stats-cartes,.choix-cartes{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stats-cartes b{font-size:15px}
+.stats-cartes .melanger{color:var(--a);background:#f0efff;border-color:transparent;padding:7px 12px}
+.jeu-cartes progress,.etude progress{appearance:none;display:block;width:100%;height:7px;border:none;border-radius:9px;overflow:hidden;background:#e7eaf5;margin:12px 0 18px;accent-color:var(--a)}
+.jeu-cartes progress::-webkit-progress-bar,.etude progress::-webkit-progress-bar{background:#e7eaf5}
+.jeu-cartes progress::-webkit-progress-value,.etude progress::-webkit-progress-value{background:var(--a)}
+.face-carte{border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:safe center;gap:12px;min-height:min(218px,34dvh);max-height:42vh;overflow:auto;background:#f2f2ff;border:1px solid #dbddfa;font-size:18px;font-weight:600;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.face-carte small{font-size:12px;font-weight:750;color:#5148be}
+.face-carte.verso{background:#e7faf3;border-color:#b6eddb;font-size:16px;font-weight:500}
+.face-carte.verso small{color:#0e6951}
+.chiffres-cartes{text-align:center;color:var(--mut);font-size:14px;padding:17px 0}
+.choix-cartes button{min-height:44px;flex:auto}
+.choix-cartes .fort,.etude .fort{background:var(--a);color:#fff;border-color:var(--a)}
+.choix-cartes .revoir{background:#fff3d8;color:#714208;border-color:#ffda90}
+.choix-cartes .succes{background:#0b785e;border-color:#0b785e;color:white}
+@media(max-width:580px){.interieur-cartes,.entete-cartes{padding:16px}.face-carte{padding:16px;font-size:16px}.choix-cartes button{padding:8px 11px}}
+</style></head><body data-page="cours"><header class="site-top">
+ <b>AlgoEntraîne</b>
+ <button id="menuSite" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
+ <nav id="navigation" aria-label="Navigation principale">
+  <a id="maison" href="./">Accueil</a>
+  <a id="cours" href="./?cours=algo">Cours</a>
+  <a id="editeur" href="./?editeur=algo">Éditeur</a>
+  <a id="mesDevoirs" href="devoirs.html">Devoirs</a>
+  <a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a>
+ </nav>
+</header><script data-source="flashcards.js">
+// Les questions et les réponses sont affichées comme du texte, y compris pour les PDF.
+function reviserCartes(titre,cartes,cle){
+ if(!cartes.length)return;
+ const boite=document.createElement('dialog');
+ boite.className='jeu-cartes';
+ boite.setAttribute('aria-labelledby','titre-cartes');
+ boite.innerHTML=`<div class="entete-cartes"><div><span>Flashcards</span><h2 id="titre-cartes"></h2></div>
+ <button aria-label="Fermer les flashcards" class="fermer-cartes" autofocus>×</button></div>
+ <div class="interieur-cartes">
+ <div class="stats-cartes"><b></b><button class="melanger">Mélanger</button></div>
+ <progress aria-label="Progression"></progress>
+ <div class="face-carte" aria-live="polite"><small></small><div></div></div>
+ <div class="chiffres-cartes"></div>
+ <div class="choix-cartes"></div></div>`;
+ document.body.append(boite);
+ const el=s=>boite.querySelector(s),face=el('.face-carte'),zone=el('.choix-cartes');
+ el('h2').textContent=titre;
+ el('.fermer-cartes').onclick=()=>boite.close();
+ boite.onclose=()=>boite.remove();
+ const ident='flash6/'+cle;
+ const tout=cartes.map((_,i)=>i);
+ let note={},ordre=[...tout],pos=0;
+ try{
+  const memo=JSON.parse(localStorage.getItem(ident));
+  if(memo&&typeof memo==='object'&&!Array.isArray(memo))note=memo;
+ }catch{}
+ function etat(k){return note[cartes[k].id??k]}
+ function retenir(ok){
+  note[cartes[ordre[pos]].id??ordre[pos]]=ok;
+  try{localStorage.setItem(ident,JSON.stringify(note))}catch{}
+  pos++;rendre();
+ }
+ function bouton(nom,action,style=''){
+  const b=document.createElement('button');b.type='button';b.textContent=nom;
+  b.onclick=action;b.className=style;zone.append(b);
+ }
+ function serie(indices){pos=0;ordre=[...indices];rendre()}
+ function rendre(reponse=false){
+  const fin=pos>=ordre.length,connues=tout.filter(i=>etat(i)===true),difficiles=tout.filter(i=>etat(i)===false);
+  const carte=cartes[ordre[pos]];
+  el('progress').max=ordre.length;el('progress').value=pos;
+  el('.stats-cartes b').textContent=fin?'Série terminée':'Carte '+(pos+1)+' sur '+ordre.length;
+  el('.melanger').hidden=fin||ordre.length<2;
+  el('.chiffres-cartes').textContent=connues.length+' sur '+cartes.length+' maîtrisées · '+difficiles.length+' à revoir';
+  face.classList.toggle('verso',reponse||fin);
+  face.querySelector('small').textContent=fin?'Bilan':(carte.source?carte.source+' · ':'')+(reponse?'Réponse':'Question');
+  face.querySelector('div').textContent=fin?(difficiles.length?'Reprends les cartes qui te posent encore problème.':connues.length===cartes.length?'Bravo, tu maîtrises cette série !':'Poursuis avec les autres cartes.'):(reponse?carte.r:carte.q);
+  face.scrollTop=0;zone.replaceChildren();
+  if(fin){
+   if(difficiles.length)bouton('Revoir les difficultés',()=>serie(difficiles),'fort');
+   bouton('Recommencer',()=>serie(tout),difficiles.length?'':'fort');
+   bouton('Terminer',()=>boite.close());
+  }else if(reponse){
+   bouton('À revoir',()=>retenir(false),'revoir');
+   bouton('Je sais',()=>retenir(true),'succes');
+   bouton('Question',()=>rendre(false));
+  }else{
+   if(pos>0)bouton('← Précédente',()=>{pos--;rendre()});
+   bouton('Voir la réponse',()=>rendre(true),'fort');
+   if(!pos&&difficiles.length&&ordre.length>difficiles.length)bouton('À revoir ('+difficiles.length+')',()=>serie(difficiles));
+  }
+  if(boite.open)zone.querySelector('button.fort,button.succes')?.focus({preventScroll:true});
+ }
+ el('.melanger').onclick=()=>{
+  const liste=[...ordre];
+  for(let i=liste.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[liste[j],liste[i]]=[liste[i],liste[j]]}
+  serie(liste);
+ };
+ const suite=tout.filter(i=>etat(i)===undefined);
+ if(suite.length&&suite.length<tout.length)ordre=[...suite,...tout.filter(i=>etat(i)!==undefined)];
+ rendre();boite.showModal();
+}
+</script><script data-source="navigation.js">
+(()=>{
+ const menu=document.getElementById('menuSite'),nav=document.getElementById('navigation');
+ const fermer=()=>menu.setAttribute('aria-expanded','false');
+ menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))fermer()});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){fermer();menu.focus()}
+ });
+ document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&e.target!==menu)fermer()});
+ const page=document.body.dataset.page;
+ if(page)document.getElementById(page)?.setAttribute('aria-current','page');
+})();
+function dessinPage(nom){
+ if(nom==='code')return '<img class="art-page" src="illustration.svg" alt="">';
+ return `<svg class="art-page" viewBox="0 0 360 224" aria-hidden="true"><use href="univers.svg#${nom}"/></svg>`;
+}
+</script><main class="lecture-longue"><div class="bandeau"><svg class="art-page" viewBox="0 0 360 224" aria-hidden="true"><use href="univers.svg#livre"/></svg><div><span class="kicker">Logique mathématique</span><h1>Récurrence et contraposée</h1>
+ <p>Choisis une méthode de démonstration et entraîne-toi avec des exemples résolus.</p><div class="outils-titre"><a class="couleur" href="devoirs.html">Voir les devoirs →</a><a href="./?cours=ia&chapitre=3">Voir la leçon</a><button id="flashLong">Flashcards</button></div></div></div>
+ <div class="corps-cours"><nav aria-label="Sommaire du cours" class="sommaire"><strong>Sommaire</strong><a href="#partie-1"><span>1</span>La contraposée : comment rédiger</a>
+<a href="#partie-2"><span>2</span>Quand l’utiliser ?</a>
+<a href="#partie-3"><span>3</span>Exemple 1 : si n² est pair, alors n est pair</a>
+<a href="#partie-4"><span>4</span>Exemple 2 : si 4 divise n², alors n est pair</a>
+<a href="#partie-5"><span>5</span>La récurrence : comment rédiger</a>
+<a href="#partie-6"><span>6</span>Exemple 1 : la somme des n premiers entiers</a>
+<a href="#partie-7"><span>7</span>Exemple 2 : 8 divise 3²ⁿ − 1</a>
+<a href="#partie-8"><span>8</span>Exemple 3 : 2ⁿ ≥ n + 1</a>
+<a href="#partie-9"><span>9</span>Erreurs à éviter</a>
+</nav><div><section id="partie-1"><h2><span>1</span>La contraposée : comment rédiger</h2><ol><li>Écrire clairement P (hypothèse) et Q (conclusion).</li><li>Former non Q et non P. Attention : non(a et b) = non a ou non b.</li><li>Annoncer : « Montrons la contraposée : non Q ⇒ non P ».</li><li>Supposer non Q, puis avancer par calculs jusqu’à non P.</li><li>Conclure sur la phrase de départ.</li></ol></section>
+<section id="partie-2"><h2><span>2</span>Quand l’utiliser ?</h2><ol><li>Quand non Q donne une écriture plus facile à manipuler que P.</li><li>Exemple : « n impair » donne n = 2k+1, alors que « n² pair » ne dit rien directement sur n.</li><li>Ne pas confondre avec la réciproque Q ⇒ P, qui est une autre proposition.</li></ol></section>
+<section id="partie-3"><h2><span>3</span>Exemple 1 : si n² est pair, alors n est pair</h2><ol><li><b>Méthode : contraposée.</b> P ⇒ Q est équivalent à non Q ⇒ non P.</li><li>Ici P : « n² est pair » et Q : « n est pair ».</li><li>On démontre donc : si n est impair, alors n² est impair.</li><li><b>Hypothèse</b> : n impair, donc il existe un entier k tel que n = 2k+1.</li><li>On élève au carré : n² = (2k+1)².</li><li>Identité remarquable : n² = 4k² + 4k + 1.</li><li>On factorise par 2 : n² = 2(2k² + 2k) + 1.</li><li>On pose K = 2k² + 2k, qui est un entier. Alors n² = 2K+1, donc n² est impair.</li><li><b>Conclusion</b> : la contraposée est vraie, donc si n² est pair, n est pair.</li></ol></section>
+<section id="partie-4"><h2><span>4</span>Exemple 2 : si 4 divise n², alors n est pair</h2><ol><li>Contraposée : si n est impair, alors 4 ne divise pas n².</li><li>n = 2k+1, donc n² = 4k² + 4k + 1 = 4(k²+k) + 1.</li><li>Le reste de la division de n² par 4 est 1, pas 0.</li><li>La contraposée est vraie, donc la proposition aussi.</li></ol></section>
+<section id="partie-5"><h2><span>5</span>La récurrence : comment rédiger</h2><ol><li>Nommer la propriété P(n) et préciser à partir de quel rang.</li><li>Initialisation : vérifier le premier rang, en calculant les deux côtés séparément.</li><li>Hérédité : « Soit n fixé. Supposons P(n). Montrons P(n+1). »</li><li>Écrire P(n+1) au brouillon pour connaître le but.</li><li>Faire apparaître l’hypothèse de récurrence, l’utiliser, puis transformer jusqu’au but.</li><li>Conclure avec l’initialisation et l’hérédité. Image : des dominos, on pousse le premier et chacun fait tomber le suivant.</li></ol></section>
+<section id="partie-6"><h2><span>6</span>Exemple 1 : la somme des n premiers entiers</h2><ol><li><b>Méthode : récurrence.</b> On note P(n) : 1 + 2 + … + n = n(n+1)/2.</li><li><b>Initialisation</b> (n = 1) : à gauche 1 ; à droite 1×2/2 = 1. P(1) est vraie.</li><li><b>Hérédité</b> : soit n ≥ 1. On suppose P(n) vraie (hypothèse de récurrence).</li><li>But : montrer que 1 + … + n + (n+1) = (n+1)(n+2)/2.</li><li>On utilise l’hypothèse : la somme vaut n(n+1)/2 + (n+1).</li><li>Même dénominateur : n(n+1)/2 + 2(n+1)/2.</li><li>On factorise par (n+1) : (n+1)(n+2)/2. C’est P(n+1).</li><li><b>Conclusion</b> : P(1) est vraie et P est héréditaire, donc P(n) est vraie pour tout n ≥ 1.</li></ol></section>
+<section id="partie-7"><h2><span>7</span>Exemple 2 : 8 divise 3²ⁿ − 1</h2><ol><li>P(n) : il existe un entier k tel que 3²ⁿ − 1 = 8k.</li><li>n = 1 : 3² − 1 = 8 = 8×1. Vrai.</li><li>Supposons P(n) : 3²ⁿ = 8k + 1.</li><li>3²⁽ⁿ⁺¹⁾ − 1 = 3²ⁿ × 9 − 1.</li><li>= 9(8k+1) − 1 = 72k + 8.</li><li>= 8(9k+1), avec 9k+1 entier. P(n+1) est vraie.</li><li>Conclusion : 8 divise 3²ⁿ − 1 pour tout n ≥ 1.</li></ol></section>
+<section id="partie-8"><h2><span>8</span>Exemple 3 : 2ⁿ ≥ n + 1</h2><ol><li>n = 0 : 1 ≥ 1, vrai.</li><li>Supposons 2ⁿ ≥ n+1.</li><li>On multiplie par 2 (positif) : 2ⁿ⁺¹ ≥ 2n+2.</li><li>Or 2n+2 ≥ n+2 car n ≥ 0.</li><li>Donc 2ⁿ⁺¹ ≥ n+2 : vrai pour tout n.</li></ol></section>
+<section id="partie-9"><h2><span>9</span>Erreurs à éviter</h2><ol><li>Oublier l’initialisation.</li><li>Écrire « supposons P(n) pour tout n » : on suppose P(n) pour UN entier n fixé.</li><li>Partir de P(n+1) comme si elle était déjà vraie.</li><li>Arriver au résultat sans avoir utilisé l’hypothèse de récurrence : vérifie alors ton calcul.</li></ol></section>
+<div class="finCours"><a href="#">↑ Haut de page</a><a class="principal" href="devoirs.html">S’entraîner avec un devoir →</a></div></div></div></main><script>document.getElementById('flashLong').onclick=()=>reviserCartes(document.querySelector('h1').textContent,
+  [["Quelle est la contraposée de P ⇒ Q ?","Non Q ⇒ non P."],["Quelle est la négation de P ⇒ Q ?","P et non Q."],["Par quoi commence une récurrence ?","L’initialisation. Vérifie la propriété pour le premier rang demandé."],["Que faut-il établir dans l’hérédité ?","Pour un rang n arbitraire, suppose P(n) vraie et démontre P(n+1)."]].map(([q,r])=>({q,r})),location.pathname)</script></body></html>

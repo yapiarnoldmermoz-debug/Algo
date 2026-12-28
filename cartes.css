@@ -1,0 +1,26 @@
+body:has(dialog[open]){overflow:hidden}
+dialog.jeu-cartes,dialog.etude{background:white;color:var(--ink);border:0;width:min(550px,94vw);border-radius:22px;padding:0;max-width:96vw;max-height:92vh;max-height:92dvh;box-shadow:0 24px 85px #191a4838}
+.jeu-cartes::backdrop,.etude::backdrop{background:#13153685;backdrop-filter:blur(4px)}
+.entete-cartes{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 24px;background:var(--banniere);color:white}
+.entete-cartes>div{min-width:0}
+.entete-cartes span{font-weight:750;color:var(--menthe);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.entete-cartes h2{animation:none;background:none;color:white;font-size:20px;line-height:1.3;letter-spacing:-.025em;margin:4px 0 0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entete-cartes button.fermer-cartes{min-height:40px;width:40px;flex:none;border:1px solid #ffffff3d;background:#ffffff19;color:white;padding:1px;font-size:25px}
+.entete-cartes button.fermer-cartes:hover{color:white;background:#ffffff32}
+.interieur-cartes{padding:22px}
+.stats-cartes,.choix-cartes{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stats-cartes b{font-size:15px}
+.stats-cartes .melanger{color:var(--a);background:#f0efff;border-color:transparent;padding:7px 12px}
+.jeu-cartes progress,.etude progress{appearance:none;display:block;width:100%;height:7px;border:none;border-radius:9px;overflow:hidden;background:#e7eaf5;margin:12px 0 18px;accent-color:var(--a)}
+.jeu-cartes progress::-webkit-progress-bar,.etude progress::-webkit-progress-bar{background:#e7eaf5}
+.jeu-cartes progress::-webkit-progress-value,.etude progress::-webkit-progress-value{background:var(--a)}
+.face-carte{border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:safe center;gap:12px;min-height:min(218px,34dvh);max-height:42vh;overflow:auto;background:#f2f2ff;border:1px solid #dbddfa;font-size:18px;font-weight:600;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.face-carte small{font-size:12px;font-weight:750;color:#5148be}
+.face-carte.verso{background:#e7faf3;border-color:#b6eddb;font-size:16px;font-weight:500}
+.face-carte.verso small{color:#0e6951}
+.chiffres-cartes{text-align:center;color:var(--mut);font-size:14px;padding:17px 0}
+.choix-cartes button{min-height:44px;flex:auto}
+.choix-cartes .fort,.etude .fort{background:var(--a);color:#fff;border-color:var(--a)}
+.choix-cartes .revoir{background:#fff3d8;color:#714208;border-color:#ffda90}
+.choix-cartes .succes{background:#0b785e;border-color:#0b785e;color:white}
+@media(max-width:580px){.interieur-cartes,.entete-cartes{padding:16px}.face-carte{padding:16px;font-size:16px}.choix-cartes button{padding:8px 11px}}

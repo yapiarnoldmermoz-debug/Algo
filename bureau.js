@@ -11,6 +11,7 @@ const chapitres={
 };
 const durees={algo:MIN,py:MIN,lx:[15,35],web:[30,35,40],ia:[30,35,40,40],hyg:[30,30,40,40],proba:[40,40,40,45],alg:[40,45,40,40],en:Array(7).fill(30)};
 const dessins={
+ cartes:'M8 8h13v12H8zM3 15V3h13M12 12h5m-5 4h3',
  tuteur:'M21 11.5a8.6 8.6 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 21l1.3-5A8.4 8.4 0 0 1 3 11.5a9 8.5 0 0 1 18 0ZM8 10h8m-8 4h5',
  livre:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
  code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18',
@@ -47,7 +48,7 @@ function home(){
  <button data-x>Examen blanc <small>${C==='lx'?'2 scripts, 2 commandes et 4 questions · 45 min':'3 exercices et 20 questions · 60 min'} · Record ${score('x')} %</small></button>
  ${['alg','proba'].includes(C)?['s1','s2'].map((i,k)=>`<button data-s="${i}">Sujet de mathématiques ${k+1}<small>Logique ${k?'sans':'avec'} table de vérité, vecteurs et matrices · 2 h · Record ${score(i)} %</small></button>`).join(''):''}
  <button id="grand" ${gagnes<list.length?'disabled':''}>Grand devoir de synthèse<small>${gagnes<list.length?`Réussis tous les niveaux pour y accéder (${gagnes}/${list.length}).`:'Badge à partir de 70 % · Record '+score('g')+' %'}</small></button></div></div>
- <aside><section class="box"><h3>${icone('flash')} Révision rapide</h3><p>${matieres[C]} · Sans caméra</p><div id="rapide"></div></section>
+ <aside><section class="box"><h3>${icone('flash')} Révision rapide</h3><p>${matieres[C]} · Sans caméra</p><button id="flashMatiere">${icone('cartes')} Flashcards · ${libres*4} cartes</button><div id="rapide"></div></section>
  <section class="box" id="preparer"><h3>${icone('cible')} Préparer une épreuve</h3>
  <p>Active la caméra avant de lancer un niveau ou un examen blanc.</p>
  <label for="nm">Nom et matricule</label><input id="nm" maxlength="80" autocomplete="off" placeholder="Facultatif">
@@ -58,6 +59,7 @@ function home(){
  <details><summary>Mes badges · ${badges.filter(v=>v[1]).length}/${badges.length}</summary><div class="badges">${badges.map(([b,ok])=>`<span class="${ok?'on':''}">${b}</span>`).join('')}</div></details></aside></div>
  <details id="calendrier"><summary>Calendrier des examens · Janvier 2027</summary>${programme()}</details></div>`;
  placerChoix();
+ $("#flashMatiere").onclick=()=>cartesDuCours(C);
  $("#mentor").onclick=()=>ouvrirTuteur(C,0);
  $("#matiere").onchange=e=>{C=e.target.value;home();scrollTo(0,0);$("#matiere").focus({preventScroll:true})};
  $("#libre").onclick=()=>libre(['lx','py'].includes(C)?C:'algo');
@@ -81,13 +83,15 @@ function home(){
 function reviser(c,i=0){
  C=c;
  const f=BOOK[c][i],d=DETAIL[c][i],n=BOOK[c].length;
- $("#app").innerHTML=`<div id="lecon"><div class="ligne"><button id="retour">← Accueil</button>${selection(c)}</div>
+ $("#app").innerHTML=`<div id="lecon">
+ <div class="bandeau">${dessinPage('livre')}<div><span class="kicker">Cours · Chapitre ${i+1} sur ${n}</span>
+ <h1>${chapitres[c][i]}</h1><div class="outils-titre">${selection(c)}<button id="exercice">${icone("crayon")} Exercice ↓</button><button id="flashCours">${icone('cartes')} Flashcards</button><button id="retour">← Accueil</button></div></div></div>
  <div class="lecture"><nav aria-label="Chapitres"><span class="kicker">Sommaire</span>
  ${BOOK[c].map((_,j)=>`<button data-ch="${j}" ${i===j?'aria-current="step"':''}><span>${j+1}</span>${chapitres[c][j]}</button>`).join('')}
  ${c==='alg'?'<a href="cours-espaces-vectoriels.html">Espaces vectoriels en détail</a>':''}
  ${['alg','proba','ia'].includes(c)?'<a href="cours-raisonnements.html">Logique et démonstrations</a>':''}
- </nav><article class="fiche"><span class="kicker">${matieres[c]} · Chapitre ${i+1} sur ${n}</span>
- <h1>${chapitres[c][i]}</h1><div class="liensFiche"><button id="exercice">Exercice ↓</button>${c==='web'?'<button id="tester">Projet web ↓</button>':''}<button id="liensCours">${videoCours[c+i]?"Vidéos et docs":"Ressources"}</button><button id="discuter">${icone('tuteur')} Mon tuteur</button></div><p>${esc(d[0])}</p>
+ </nav><article class="fiche"><div class="introFiche"><h2>La leçon</h2>
+ <div class="liensFiche">${c==='web'?'<button id="tester">Projet web ↓</button>':''}<button id="liensCours">${videoCours[c+i]?"Vidéos et docs":"Ressources"}</button><button id="discuter">${icone('tuteur')} Mon tuteur</button></div></div><p>${esc(d[0])}</p>
  ${c==='web'?leconWeb(i):''}
  <h3>Les points clés</h3><div class="memo">${esc(f)}</div>
  <h3>Exemple commenté</h3><pre>${esc(d[1])}</pre>
@@ -104,6 +108,7 @@ function reviser(c,i=0){
  $('#matiere').onchange=e=>reviser(e.target.value);
  document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>reviser(c,+b.dataset.ch));
  if($('#suivant'))$('#suivant').onclick=()=>reviser(c,i+1);
+ $('#flashCours').onclick=()=>cartesDuCours(c,i);
  $('#liensCours').onclick=()=>$('#references').scrollIntoView({block:'center'});
  $('#discuter').onclick=()=>ouvrirTuteur(c,i);
  afficherCas(c,i);
@@ -111,9 +116,9 @@ function reviser(c,i=0){
  atelier(c,i);$("#exercice").onclick=()=>$("#atelier").scrollIntoView({block:"start"});scrollTo(0,0);
 }
 
-$("#maison").onclick=()=>{home();scrollTo(0,0)};
-$("#cours").onclick=()=>reviser(C);
-$("#editeur").onclick=()=>libre(['lx','py'].includes(C)?C:'algo');
+$("#maison").onclick=e=>{e.preventDefault();home();scrollTo(0,0)};
+$("#cours").onclick=e=>{e.preventDefault();reviser(C)};
+$("#editeur").onclick=e=>{e.preventDefault();libre(['lx','py'].includes(C)?C:'algo')};
 
 // L'ancre conserve sa hauteur quand les deux commandes quittent la bannière.
 function placerChoix(){

@@ -2,7 +2,7 @@
 const ouvrirTuteur=(()=>{
  let active,corpus;
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}0-9]+/gu,' ').trim();
- const commun=new Set('une en il si un de du la le tu me les sur se elle on ai peux avec et est toi ca fait faire sert ai marche fonctionne fonctionnement mon pour peu son mon tu donc des moi mes mon ma nos quels quel quelle quelles comment pourquoi explique expliquer donc donner donne exemple dans cest que qui quoi avec est les par pour pas ton aux peux peut veut sert faire jai suis comprends comprendre cette tres sur aide pourrais bien entre difference avoir fais svp plus comme autre vaut tous dire exercice cours'.split(' '));
+ const commun=new Set('bonjour salut bonsoir bonjour expliquez expliquer stp aimerais voudrais pourrais detail details detailler va notion signifie peu exemple simple comprends comprend suis doit une en il si un de du la le tu me les sur se elle on ai peux avec et est toi ca fait faire sert ai marche fonctionne fonctionnement mon pour peu son mon tu donc des moi mes mon ma nos quels quel quelle quelles comment pourquoi explique expliquer donc donner donne exemple dans cest que qui quoi avec est les par pour pas ton aux peux peut veut sert faire jai suis comprends comprendre cette tres sur aide pourrais bien entre difference avoir fais svp plus comme autre vaut tous dire exercice cours'.split(' '));
  const mots=texte=>[...new Set(norm(texte).split(' ').filter(w=>w.length>1&&!commun.has(w)).map(w=>w.length>4?w.replace(/s$/,''):w))];
  // Vocabulaire des chapitres, puis index pondéré des exemples et des réponses du cours.
  const reperes={
@@ -40,7 +40,56 @@ const ouvrirTuteur=(()=>{
   }
   return {fiches,df};
  }
+ // Les formulations fréquentes et les relances gardent la notion, même si la langue change.
+ function notion(v,c,i){
+  const py=/\b(python|py|elif|indentation|range)\b/.test(v);
+  const algo=/\b(algorithmique|algorithmes?|algo|pseudo code)\b/.test(v);
+  const js=/\b(javascript|js)\b/.test(v);
+  const mat=py?'py':algo?'algo':js?'web':c;
+  const theme=/\b(conditions?|conditionnel(?:le)?s?|if|elif|sinon|sinonsi|else|si alors|finsi)\b/.test(v)&&!/(probabilite|bayes|sachant)/.test(v)?1:
+   /\b(boucles?|tant ?que|while|repeter|iteration|for)\b/.test(v)&&!/\b(range|label|html|bash|linux)\b/.test(v)?2:
+   /\b(variables?|affectation)\b/.test(v)&&!/\b(aleatoire|proba|probabilite|bash)\b/.test(v)?0:
+   /\b(tableaux?|listes?|dictionnaire)\b/.test(v)&&!/\b(html|css|web|tri)\b/.test(v)?3:
+   /\b(recursif|recursivite|recursive|fonctions?|procedures?)\b/.test(v)&&!/\b(linaire|lineaire|application|web|bash|linux)\b/.test(v)?4:
+   /\b(dichotomie|dichotomique)\b/.test(v)?5:null;
+  let rang=theme;
+  if(rang===null&&(py||algo||js)&&['algo','py'].includes(c)&&/^(et |montre |fais |pareil |comment |maintenant )?(ca |la meme chose )?(en |avec )?(python|py|algo|algorithmique|pseudo code|javascript|js)$/.test(v))rang=i;
+  if(rang===null)return null;
+  if(js&&rang===1)return {c:'web',i:2,texte:'En JavaScript, if choisit le bloc à exécuter selon le résultat du test.\n\nif (note >= 10) {\n  console.log("Admis");\n} else {\n  console.log("À revoir");\n}\n\nAvec 10, le test est vrai. Avec 9, il est faux. Le signe = affecte une valeur, === compare sans convertir les types.'};
+  if(!py&&!algo&&(c==='web'&&rang===3||c==='lx'&&rang!==1))return null;
+  const langue=mat==='py'?'py':'algo';
+  const d=DETAIL[langue][rang];
+  let texte=d[0]+'\n\n'+d[1]+'\n\n'+d[2];
+  if(rang===1){
+   const exemple=langue==='py'?
+    'if note >= 16:\n    print("Très bien")\nelif note >= 10:\n    print("Admis")\nelse:\n    print("À revoir")':
+    'Si note ≥ 16 Alors\n  Écrire("Très bien")\nSinonSi note ≥ 10 Alors\n  Écrire("Admis")\nSinon\n  Écrire("À revoir")\nFinSi';
+   texte='Une condition est un test qui donne vrai ou faux. Imagine que tu dois afficher une mention en fonction de la note.\n\n'+exemple+
+    '\n\nAvec 12, le premier test échoue. Le deuxième réussit, donc on affiche « Admis » et on s’arrête à cette branche.\nAvec 16, le premier test réussit déjà. On affiche « Très bien ».\n\n'+
+    (langue==='py'?'En Python, les deux-points et l’indentation délimitent chaque bloc.':'Teste la mention la plus élevée en premier. Sinon, une note de 16 pourrait être classée « Admis ».')+
+    '\n\nÀ toi de jouer. Que va afficher ce programme pour une note de 9 ?';
+  }
+  return {c:langue,i:rang,texte,defi:rang===1};
+ }
+ function corrigerSaisie(v){
+  const options=['conditions','condition','boucles','boucle','matrices','matrice','python','variables','tableaux','javascript','algorithme','algorithmique','recursivite','probabilites','fonctions','dictionnaire','dichotomie','determinant','flexbox','flashcards','apprentissage','hameconnage'];
+  function proche(w,t){
+   if(Math.abs(w.length-t.length)>1)return false;
+   if(w.length!==t.length){
+    const [long,court]=w.length>t.length?[w,t]:[t,w];
+    for(let j=0;j<long.length;j++)if(long.slice(0,j)+long.slice(j+1)===court)return true;
+    return false;
+   }
+   const dif=[];
+   for(let j=0;j<w.length;j++)if(w[j]!==t[j])dif.push(j);
+   return dif.length===1||(dif.length===2&&dif[1]===dif[0]+1&&w[dif[0]]===t[dif[1]]&&w[dif[1]]===t[dif[0]]);
+  }
+  return v.split(' ').map(w=>w.length<5||options.includes(w)?w:options.find(t=>proche(w,t))||w).join(' ');
+ }
+
  function trouver(question,c,i){
+  const cible=notion(norm(question),c,i);
+  if(cible)return cible;
   if(!corpus)corpus=indexer();
   const keys=mots(question),{fiches,df}=corpus;
   let best=0,choix;
@@ -86,9 +135,12 @@ const ouvrirTuteur=(()=>{
    <form id="questionTut"><textarea id="messageTut" rows="2" maxlength="1500" placeholder="Pose ta question…" aria-label="Ta question"></textarea><button class="p" aria-label="Envoyer">${icone('fleche')}</button></form>`;
   document.body.append(dialog);
   const find=s=>dialog.querySelector(s),fil=find('#filTut'),zone=find('#ideesTut'),saisie=find('#messageTut'),statut=find('#modeTut');
-  let cActif=c,chap=i,etape=0,test,dernier='',session,attente=false;
+  let cActif=c,chap=i,etape=0,test,defi=false,dernier='',session,attente=false;
   const controle=new AbortController();
-  function bas(){fil.scrollTop=fil.scrollHeight}
+  function bas(){
+   const fils=fil.querySelectorAll('.moi'),demande=fils[fils.length-1];
+   fil.scrollTop=demande?Math.min(fil.scrollHeight-fil.clientHeight,demande.offsetTop-10):0;
+  }
   function bulle(txt,moi=false){
    const b=document.createElement('div');b.className=moi?'moi':'reponse';b.textContent=txt;fil.append(b);bas();return b;
   }
@@ -101,16 +153,17 @@ const ouvrirTuteur=(()=>{
    bas();
   }
   function menu(){
-   actions([...(x?['Un indice']:[]),'Explique-moi','Un exemple','Quiz','Plan de révision']);
+   actions([...(x?['Un indice']:[]),'Explique-moi','Un exemple','Quiz','Flashcards','Plan de révision']);
   }
   function contexte(){
    find('#chapTut').textContent=matieres[cActif]+' · '+chapitres[cActif][chap];
   }
   function situer(){
+   const destination=cActif,numero=chap;
    if(cActif!==c||i!==chap||!x){
     bouton(fil,'Ouvrir le chapitre →',()=>{
      if(x&&$('#essai')?.value&&!confirm('Ouvrir le chapitre et quitter ta réponse en cours ?'))return;
-     dialog.close();reviser(cActif,chap);
+     dialog.close();reviser(destination,numero);
     });bas();
    }
   }
@@ -144,11 +197,25 @@ const ouvrirTuteur=(()=>{
    actions(['Quiz','Un exemple','Explique-moi']);
   }
   function guide(q){
-   const v=norm(q);
+   const v=corrigerSaisie(norm(q));
+   if(defi&&/^(a revoir|ajourne|ajournee|refuse|non admis|sinon|else|tres bien|admis|9|je ne sais pas|la reponse|reponse|pourquoi|il affiche .+|on affiche .+|ca affiche .+)$/.test(v)){
+    const juste=/a revoir|sinon|else|non admis|ajourne/.test(v);
+    bulle((juste?'Exact ! ':'Regardons les deux tests. ')+'9 est inférieur à 16 et à 10. On arrive dans la dernière branche et le programme affiche « À revoir ». À partir de 10, le deuxième test réussit.');
+    defi=false;menu();return;
+   }
+   defi=false;
+   if(/\b(flash ?cards?|cartes? de revision)\b/.test(v)){
+    const cible=trouver(v.replace(/flash ?cards?|cartes? de revision/g,''),cActif,chap);
+    if(cible){cActif=cible.c;chap=cible.i??0;contexte()}
+    test=null;cartesDuCours(cActif,chap);menu();return;
+   }
    if(test){
     if(v==='quitter le quiz'){test=null;bulle('Quiz terminé. Tu peux poser ta question.');menu();return}
     const j=['a','b','c'].indexOf(v),rep=j>=0?test.options[j]:q;
-    if(!test.options.some(o=>norm(o)===norm(rep))){bulle('Choisis A, B ou C, ou termine le quiz pour poser une autre question.');return}
+    if(!test.options.some(o=>norm(o)===norm(rep))){
+     if(v.split(' ').length>=3){test=null;guide(q);return}
+     bulle('Choisis A, B ou C, ou termine le quiz pour poser une autre question.');return
+    }
     bulle((norm(rep)===norm(test.correct)?'Bravo ! ':'La réponse est « '+test.correct+' ». ')+test.solution);test=null;menu();return;
    }
    if(/\b(erreur|erreurs|bloque|marche pas|aide moi|ne fonctionne pas)\b/.test(v)&&x&&document.getElementById('essai')?.value.trim()){
@@ -173,7 +240,7 @@ const ouvrirTuteur=(()=>{
    if(/^(salut|bonjour|coucou|hello|merci|bonsoir)\b/.test(v)&&v.split(' ').length<4){bulle('On travaille quelle notion ? Essaie « Comment centrer en CSS ? » ou demande un quiz.');menu();return}
    const quiz=/\b(quiz|qcm|teste moi|interroge|questionne|exercice|exercices)\b/.test(v);
    const exemple=/\b(exemple|illustrer|montre|autre exemple)\b/.test(v);
-   const exp=/^(explique moi|explique|pourquoi|resume|je ne comprends pas|explique le cours|plus simple|pas compris|explique autrement|une explication)$/i.test(v);
+   const exp=/^(explique moi|explique|pourquoi|resume|je ne comprends pas|explique le cours|plus simple|pas compris|explique autrement|une explication|reexplique|tu peux reformuler|plus de details|explique moi simplement|et apres)$/i.test(v);
    const res=exp?null:trouver(v.replace(/\b(un|une|quiz|qcm|teste moi|interroge moi|exercice|exercices|questionne moi|exemple|montre|donne|autre|simple|concret)\b/g,' '),cActif,chap);
    if(res){
     if(res.i!==null)chap=res.i;else if(cActif!==res.c)chap=0;
@@ -181,12 +248,17 @@ const ouvrirTuteur=(()=>{
    }
    const d=DETAIL[cActif][chap],cas=casConcrets[cActif][chap];
    if(quiz){interroger();return}
-   if(exemple){bulle(cas[0]+'\n'+cas[1]+'\n\n'+cas[2]);actions(['Quiz','Explique-moi','Plan de révision']);return}
+   if(exemple){bulle(cas[0]+'\n\n'+cas[1]+'\n\n'+cas[2]+'\n\n'+cas[4]);menu();return}
    if(exp||res){
+    defi=!!res?.defi;
     bulle(res?(res.i===null?res.titre+'\n':'')+res.texte:d[0]+'\n\n'+d[1]+'\n\n'+d[2]);
     situer();menu();return;
    }
-   bulle('Je n’ai pas trouvé de réponse assez précise dans les fiches. Indique une notion, par exemple « boucle Python », ou prépare ta question avec le bouton ChatGPT.');menu();
+   bulle('Je ne reconnais pas encore cette formulation. Voici les chapitres de '+matieres[cActif]+'. Choisis celui qui se rapproche de ta question, ou précise la matière.');
+   const sujet=cActif;
+   BOOK[sujet].forEach((_,j)=>bouton(fil,chapitres[sujet][j],()=>{
+    cActif=sujet;chap=j;contexte();dire('Explique-moi',true);
+   }));menu();
   }
   function consigne(){
    return 'Aide-moi en français à comprendre « '+chapitres[cActif][chap]+' » en '+matieres[cActif]+'. Donne un indice à la fois et un exemple différent, puis pose-moi une question avant le corrigé.'+(x&&cActif===c&&chap===i?'\nÉnoncé : '+x.d:'');
@@ -195,7 +267,7 @@ const ouvrirTuteur=(()=>{
    q=q.trim();if(!q||attente)return;
    if(!raccourci){dernier=q;saisie.value=''}
    bulle(q,true);
-   if(!session||raccourci||test){guide(q);bas();return}
+   if(!session||raccourci||test||/flash ?cards?/i.test(q)){guide(q);bas();return}
    attente=true;const b=bulle('Réflexion en cours…');
    try{b.textContent=await session.prompt(consigne()+'\nRappel du cours : '+DETAIL[cActif][chap][0]+'\nQuestion : '+q,{signal:controle.signal})}
    catch{b.textContent='L’IA locale est indisponible. Voici l’aide du cours.';stopIA();guide(q)}
@@ -252,8 +324,9 @@ const ouvrirTuteur=(()=>{
   find('#questionTut').onsubmit=e=>{e.preventDefault();dire(saisie.value)};
   saisie.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();dire(saisie.value)}};
   contexte();
-  bulle('Qu’est-ce qui te bloque ? Je cherche dans les cours, je propose des quiz et je t’aide à organiser tes révisions.'+(x?'\n\nExercice en cours · '+x.t:''));
+  bulle('Pose une question ou choisis une activité. Je peux expliquer une notion, te guider dans un exercice et te faire réviser.'+(x?'\n\nExercice en cours · '+x.t:''));
   menu();
+  if(!x)for(const suggestion of ['Explique-moi les conditions','Comment centrer en CSS ?','Un exemple de boucle en Python'])bouton(fil,suggestion,()=>dire(suggestion,true));
   active={base,c,i,x,revenir:retour,detruire(){
    controle.abort();stopIA();dialog.remove();
    window.visualViewport?.removeEventListener('resize',redimensionner);

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224" fill="none">
+<defs>
+ <linearGradient id="lilas" x2="0.2" y2="1"><stop stop-color="#bab9ff"/><stop offset="1" stop-color="#8174e9"/></linearGradient>
+ <linearGradient id="soleil" x2="0.5" y2="1"><stop stop-color="#ffe599"/><stop offset="1" stop-color="#ffb545"/></linearGradient>
+ <pattern id="points" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#e1ddff" opacity=".25"/></pattern>
+ <path id="etoile" d="M0-14Q1-1 12 0Q1 1 0 14Q-1 1-12 0Q-1-1 0-14" fill="#ffdc85"/>
+ <g id="fond">
+  <rect width="360" height="224" fill="url(#points)"/>
+  <circle cx="185" cy="111" r="98" fill="#aba3ff" opacity=".13"/>
+  <ellipse cx="184" cy="195" rx="112" ry="10" fill="#1f1c5e" opacity=".42"/>
+  <use href="#etoile" x="58" y="46"/><use href="#etoile" x="309" y="71"/>
+  <use href="#etoile" transform="translate(37 162) scale(.75)"/>
+ </g>
+</defs>
+<symbol id="livre" viewBox="0 0 360 224">
+ <use href="#fond"/>
+ <g transform="rotate(-7 173 115)" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M71 64Q118 51 174 78Q230 52 280 65L284 182Q236 168 174 191Q110 166 67 179Z" fill="#292958" stroke="#1d2051" stroke-width="5"/>
+  <path d="M71 59Q118 46 174 73Q230 47 280 60L284 177Q236 163 174 186Q110 161 67 174Z" fill="url(#lilas)" stroke="#b7baff" stroke-width="2"/>
+  <path d="M81 45Q136 38 174 67L174 174Q136 149 79 158Z" fill="#eef0ff" stroke="#fff" stroke-width="2"/>
+  <path d="M174 67Q211 38 267 45L270 158Q214 149 174 174Z" fill="#fff" stroke="#fff" stroke-width="2"/>
+  <path d="M174 68V173" stroke="#c8c6f2" stroke-width="4"/>
+  <path d="M98 69q24-1 40 5" stroke="#554cc4" stroke-width="8"/>
+  <g stroke="#b5b5e4" stroke-width="5">
+   <path d="M97 92q32-1 59 10m-59 6q34-.5 59 10m-59 6q14-1 35 4"/>
+   <path d="M193 81q23-12 59-12m-59 28q23-12 59-12m-59 28q13-8 31-10"/>
+  </g>
+  <path d="M212 48V98L225 86L237 93V44Q223 44 212 48" fill="#ffbf59"/>
+ </g>
+ <g transform="rotate(16 267 152)">
+  <rect x="231" y="124" width="74" height="60" rx="13" fill="#208986"/>
+  <rect x="231" y="119" width="74" height="60" rx="13" fill="#73efd4" stroke="#b4fff1" stroke-width="2"/>
+  <path d="M262 138q12-8 22 0-6 9-12 12l-1 7m-2 8h1" stroke="#203056" stroke-width="5" stroke-linecap="round" transform="translate(-6 -2)"/>
+ </g>
+</symbol>
+<symbol id="copie" viewBox="0 0 360 224">
+ <use href="#fond"/>
+ <g transform="rotate(12 185 114)"><rect x="121" y="40" width="132" height="146" rx="15" fill="url(#lilas)" stroke="#dadaff" stroke-width="2"/></g>
+ <g transform="rotate(-9 151 112)">
+  <rect x="83" y="35" width="138" height="156" rx="14" fill="#262758" stroke="#181a43" stroke-width="4"/>
+  <rect x="83" y="29" width="138" height="156" rx="14" fill="#a89afa" stroke="#d9dcff" stroke-width="2"/>
+  <rect x="93" y="41" width="118" height="133" rx="9" fill="#fff"/>
+  <path d="M132 25h12a9 9 0 0 1 18 0h12q7 0 7 7v15h-56V32q0-7 7-7" fill="#76eed5" stroke="#226d7d" stroke-width="2"/>
+  <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M109 72l6 6 11-14m-17 38 6 6 11-14m-17 38 6 6 11-14" stroke="#12977d"/>
+   <path d="M139 72h52m-52 30h39m-39 30h47" stroke="#8c86d7"/>
+  </g>
+ </g>
+ <g transform="rotate(32 235 110)">
+  <path d="M224 49q0-9 9-9h8q8 0 8 9v95l-12 26-13-26Z" fill="url(#soleil)" stroke="#fff0be" stroke-width="2"/>
+  <path d="M224 61h25v10h-25z" fill="#594eae"/>
+  <path d="m230 157 7 13 6-13Z" fill="#292960"/>
+ </g>
+ <g transform="translate(264 155) rotate(10)">
+  <circle r="37" cy="5" fill="#c58a35"/>
+  <circle r="37" fill="#ffce6d" stroke="#ffe69c" stroke-width="2"/>
+  <circle r="26" fill="#fff7e4"/><path d="M0-15V1L12 8" stroke="#292960" stroke-width="5" stroke-linecap="round"/>
+ </g>
+</symbol>
+<symbol id="coupe" viewBox="0 0 360 224">
+ <use href="#fond"/>
+ <g transform="rotate(-7 180 110)">
+  <path d="M128 62H93q0 58 55 57m82-57h35q0 58-55 57" stroke="#ffc568" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M168 125h22v39h-22Z" fill="#e79c40"/>
+  <path d="M119 45h120q-6 97-60 97t-60-97Z" fill="url(#soleil)" stroke="#ffe697" stroke-width="3"/>
+  <rect x="111" y="36" width="136" height="18" rx="7" fill="#ffe9a3"/>
+  <path d="M179 63l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2Z" fill="#a76718"/>
+  <path d="M156 155h46l14 15h-74z" fill="#ffd285"/>
+  <rect x="128" y="166" width="102" height="24" rx="7" fill="#282756" stroke="#9790e4" stroke-width="2"/>
+  <path d="M158 178h42" stroke="#6cebd4" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <g stroke="#7af0d9" stroke-linecap="round" stroke-width="6"><path d="m77 117 9 17m-7 16-18 4m194-19 17-6m-13 20 13 11"/></g>
+</symbol>
+</svg>

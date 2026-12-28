@@ -1,8 +1,163 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Devoirs — AlgoEntraîne</title><style>*{box-sizing:border-box}body{font:16px/1.6 Georgia,serif;margin:auto;max-width:720px;padding:12px;background:#eef0f7;color:#17192b}
-.tete,section,.carte{background:#fff;border-radius:12px;padding:14px;margin:12px 0;overflow-x:auto}.tete{text-align:center;border-top:6px solid #4f46e5}h1{font-size:21px;margin:4px}h2{font-size:17px;color:#312e81;border-bottom:2px solid #4f46e5;padding-bottom:6px;margin:0}em{float:right;font-size:13px;font-style:normal}
-.q{margin:16px 0 8px}ol{padding-left:22px}li{margin:6px 0}label{display:block;padding:5px}textarea{width:100%;height:100px;border:1px solid #c7c9d9;border-radius:8px;padding:8px;font:15px system-ui;background:#fff;color:#17192b}
-.carte,.btn{display:block;width:100%;text-align:left;border:1px solid #c7c9d9;font:16px system-ui;color:#17192b}.carte span{display:block;color:#4f46e5}.btn{background:#4f46e5;color:#fff;text-align:center;padding:12px;border-radius:10px;margin:8px 0;text-decoration:none}
-.m{display:inline-table;vertical-align:middle;border-left:2px solid;border-right:2px solid;border-radius:8px;margin:4px}.m td{padding:0 8px;text-align:center}.s{background:#e8f5e9;padding:8px;border-radius:8px;margin-top:6px}#c{position:sticky;top:0;text-align:right;font:bold 17px system-ui;background:#eef0f7}.o{text-decoration:overline}</style><link rel="stylesheet" href="commun.css"></head><body class="annexe"><div id="a"></div><script src="symboles.js"></script><script src="qcm.js"></script><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Devoirs — AlgoEntraîne</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
+<style data-source="theme.css">
+/* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
+:root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.site-top{display:flex;align-items:center;min-height:66px;gap:12px;position:sticky;top:0;z-index:12;padding:12px max(22px,calc((100% - 1136px)/2));background:white;color:var(--ink);border-bottom:1px solid var(--line)}
+.site-top b{display:flex;align-items:center;gap:10px;letter-spacing:-.75px;margin-right:auto;font-size:20px;font-weight:750;color:#20214c}
+.site-top b:before{content:"</>";display:block;width:37px;text-align:center;border-radius:10px;font:bold 17px/37px monospace;color:#fff;background:var(--a);margin:0}
+.site-top #navigation{display:flex;align-items:center;gap:6px;min-height:0;max-width:none;margin:0;padding:0}
+.site-top #navigation a,#menuSite{color:#495672;line-height:1.45;font:600 14px/1.45 system-ui,sans-serif;text-decoration:none;border:0;border-radius:10px;padding:9px 13px;white-space:nowrap}
+.site-top #navigation a:is(:hover,[aria-current=page]),body:has(#accueil) #navigation #maison,body:has(#lecon) #navigation #cours,body:has(.atelier-code) #navigation #editeur{background:#efefff;color:var(--a)}
+#menuSite{display:none;align-items:center;gap:6px;min-height:38px;padding:8px 10px;color:#3e3aa5;background:#efefff}
+.site-top:has(#end:not([hidden])) :is(#menuSite,#navigation),body:has(#quit) .site-top :is(#menuSite,#navigation){display:none}
+body:has(#v:not([hidden])) .site-top{position:relative}
+body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65px}
+.bandeau,.hero,.intro{background:var(--banniere);border-radius:23px;color:white}
+.bandeau{position:relative;padding:29px 38px;min-height:198px;display:flex;align-items:center;margin:0 0 22px;isolation:isolate;overflow:hidden}
+.intro>svg{animation:survol 6s ease-in-out infinite}
+.bandeau .art-page{position:absolute;top:0;right:2%;height:100%;width:35%;object-fit:contain;pointer-events:none;animation:survol 6s ease-in-out infinite}
+.bandeau .art-page{z-index:-1}
+@keyframes survol{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+.bandeau>div{max-width:67%}
+.bandeau .kicker,.intro .kicker,.hero .kicker{font-size:12px;font-weight:700;color:var(--menthe);letter-spacing:.14em;text-transform:uppercase}
+.bandeau h1,.intro h1,.hero h1{color:white;font-size:clamp(29px,3.3vw,42px);line-height:1.15;letter-spacing:-.045em;margin:6px 0 9px;font-weight:750}
+.bandeau p,.intro p,#accueil .hero p{color:#e7e7ff;line-height:1.5;font-size:15px;margin:8px 0 0}
+.bandeau .outils-titre{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px}
+.bandeau .outils-titre :is(a,button,select){padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:45px;border:1px solid #bfc2ff65;border-radius:11px;background:#ffffff12;font:600 14px/1.42 system-ui,sans-serif;color:white;text-decoration:none;margin:0}
+.bandeau .outils-titre a:hover,.bandeau .outils-titre button:hover:not(:disabled){background:#ffffff32;color:white}
+.bandeau .outils-titre .couleur,.bandeau #exercice,.bandeau #aideCode{background:var(--miel);border-color:var(--miel);color:#1d2246}
+.bandeau .outils-titre .couleur:hover,.bandeau #exercice:hover,.bandeau #aideCode:hover{background:#ffe09d;border-color:#ffe09d;color:#1d2246}
+.bandeau .outils-titre select{background:white;color:#20214c;font-size:16px;max-width:100%}
+.bandeau .matiere{font-size:0;gap:0;min-width:0}
+.bandeau.compact{min-height:116px;padding:18px 28px;margin-bottom:17px}
+.bandeau.compact h1{font-size:clamp(22px,2.5vw,31px);margin:5px 0}
+.bandeau.compact .art-page{width:25%}
+@media(max-width:960px){
+ .site-top{gap:9px;min-height:60px;padding:10px 16px}
+ .site-top #navigation{display:none}
+ .site-top #menuSite{display:flex;order:3}
+ .site-top #menuSite[aria-expanded=true]+#navigation{display:flex;align-items:stretch;flex-direction:column;position:absolute;right:12px;top:calc(100% + 6px);width:min(245px,90vw);padding:10px;background:#fff;border:1px solid var(--line);box-shadow:0 15px 40px #22265125;border-radius:16px}
+ .site-top #navigation a{padding:12px}
+ .bandeau{padding:24px 27px}
+}
+@media(max-width:640px){
+ body main:not(#v){padding:14px 12px 50px}
+ .site-top{position:relative;padding:9px 14px;min-height:56px}
+ .site-top b{font-size:18px;gap:7px}
+ .site-top:has(#end:not([hidden])){position:sticky}
+ .site-top:has(#end:not([hidden])) b{display:none}
+ .site-top #info:not(:empty){max-width:16%}
+ .site-top:has(#end:not([hidden])) #info:not(:empty){max-width:38%}
+ .bandeau{padding:21px 18px;min-height:150px;margin-bottom:15px}
+ .bandeau>div{width:100%;max-width:none}
+ .bandeau .art-page{width:27%;height:86px;right:1%;top:6px}
+ .bandeau h1{font-size:clamp(23px,6.4vw,29px);max-width:76%}
+ .bandeau p{font-size:14px}
+ .bandeau .kicker{display:block;font-size:11px;max-width:76%;line-height:1.6}
+ .bandeau .outils-titre{gap:7px;margin-top:15px}
+ .bandeau .outils-titre :is(a,button){font-size:13px;padding:8px 11px;min-height:42px}
+ .bandeau.compact{padding:16px;min-height:94px}
+ .bandeau.compact .art-page{height:74px;top:8px}
+}
+@media(max-width:365px){.site-top b{font-size:16px}.site-top #info:not(:empty){max-width:12%}#menuSite{font-size:13px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.bandeau .art-page,.intro>svg{animation:none}}
+
+@media(max-width:640px){
+ .intro>svg{width:27%;height:82px;top:6px;right:1%}
+ .intro h1{max-width:78%;font-size:clamp(21px,6.15vw,26px)}
+ .intro p{max-width:100%;margin-top:13px}
+ .bandeau:not(.compact) p{margin-top:13px}
+}
+</style><style data-source="annexes.css">
+a{text-underline-offset:4px}
+h2{font-size:23px;letter-spacing:-.035em;line-height:1.3;margin:0}
+.rubrique,.suivi,.suiteDevoir,.finCours,.partie h2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rubrique{margin:26px 0 14px;scroll-margin:90px}
+.rubrique span,.carte small{color:var(--mut);font-size:14px}
+.sujets,.fiches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.carte,.fiches a,.partie,.sommaire,.corps-cours section{border:1px solid var(--line);background:white;min-width:0;border-radius:18px;box-shadow:0 4px 14px #1a245206}
+.carte,.fiches a{display:flex;align-items:center;gap:16px;padding:21px;text-align:left;text-decoration:none;line-height:1.4}
+.carte .description{flex:1}.carte b{display:block;font-size:17px;letter-spacing:-.03em}
+.carte small{display:block;margin-top:6px;font-weight:500}.carte>svg,.fiches a svg:last-child{margin-left:auto;color:#656e96}
+.carte svg,.fiches svg{flex:none}
+.carte .icone{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:#eceaff;color:#4842c0;flex:none}
+.carte:nth-child(2) .icone{background:#f4e8ff;color:#812abe}
+.carte:nth-child(3) .icone{background:#fff0cc;color:#955609}
+.carte:nth-child(4) .icone{background:#ddf5ef;color:#137061}
+.carte:nth-child(5) .icone{background:#e3ecff;color:#2a5ea5}
+.fiches a{font-weight:650;font-size:15px;color:#36378c}
+.fiches a:hover,.carte:hover:not(:disabled){border-color:#ada9ec;background:white;box-shadow:0 6px 20px #3334870e}
+#c{background:#eeebff;color:#39319d;border-radius:11px;padding:7px 16px;font-weight:750;font-variant-numeric:tabular-nums}
+.suivi{position:sticky;top:66px;z-index:3;background:var(--bg);padding:10px 0}
+.partie,.suivi,.suiteDevoir,#r{max-width:900px;margin:0 auto 14px}
+#a .bandeau.compact{margin-bottom:4px}
+.partie,.corps-cours section{padding:clamp(16px,3vw,32px)}
+.chap-num,.sommaire strong{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:var(--a)}
+.partie h2{margin-top:6px;font-size:21px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.partie h2 em{background:#e7f8f2;color:#087459;border-radius:9px;font-size:14px;padding:6px 10px;font-style:normal}
+.q{margin:18px 0 8px}.q label{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.q label:has(:checked){background:#f0efff;border-color:#8a82e7}
+textarea{width:100%;padding:13px;min-height:120px;border-radius:12px;border:1px solid #cdd5e5}
+.m{display:inline-table;vertical-align:middle;border:solid var(--ink);border-width:0 2px;border-radius:8px;margin:4px;font-variant-numeric:tabular-nums}.m td{padding:0 7px;text-align:center}
+.s{background:#e8f9f4;border-left:4px solid #279476;border-radius:12px;margin:14px 0;padding:14px 18px;color:#13483b}
+.s p{margin:5px 0}.o{text-decoration:overline}
+.suiteDevoir{justify-content:flex-start}
+.principal{display:inline-block;border:1px solid var(--a);border-radius:11px;background:var(--a);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 16px}
+.principal[hidden]{display:none}
+.corps-cours{display:grid;grid-template-columns:minmax(245px,27%) minmax(0,1fr);gap:20px;align-items:start}
+.corps-cours section{margin:0 0 18px;scroll-margin-top:83px}
+.corps-cours section:target{border-color:#aaa5f0}
+.corps-cours h2{display:flex;align-items:center;gap:12px;font-size:21px}
+.corps-cours p{margin:14px 0 0}
+.sommaire{display:grid;gap:5px;padding:15px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.sommaire strong{padding:4px 8px}
+.sommaire a{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:inherit;text-decoration:none;line-height:1.45;padding:7px 6px;border-radius:10px}
+.sommaire a:hover{background:#f1f1ff;color:#39339c}
+.sommaire span,.corps-cours h2 span{background:#eeedff;color:var(--a);display:grid;place-items:center;border-radius:8px;width:28px;height:28px;flex:none;font-size:14px}
+.corps-cours h2 span{background:var(--a);color:white;width:34px;height:34px}
+.corps-cours .b,details{background:#f2f4ff;padding:14px 18px;border-radius:13px;margin:14px 0;border-left:4px solid var(--a)}
+details{background:#ecf9f5;border-color:#30947e}summary{font-weight:650}
+ol,ul{padding-left:24px}li{margin:7px 0}li::marker{color:var(--a);font-weight:650}
+@media(max-width:810px){.corps-cours{display:block}.sommaire{position:static;grid-template-columns:1fr 1fr;margin-bottom:14px;max-height:none}.sommaire strong{grid-column:1/-1}}
+@media(max-width:640px){
+ .sujets,.fiches{grid-template-columns:1fr;gap:9px}.carte,.fiches a{padding:14px;gap:12px}.carte .icone{width:42px;height:42px;border-radius:13px}
+ .rubrique{gap:5px;margin:21px 0 11px}.rubrique span,.carte small{font-size:12px}.carte b{font-size:15px}
+ .partie h2,.corps-cours h2,h2{font-size:19px}.corps-cours section{scroll-margin-top:8px}
+ .suivi{top:0}.m td{padding:0 4px}.partie{font-size:15px}.suiteDevoir>*{flex:1 1 100%}
+ .sommaire{grid-template-columns:1fr;padding:12px;gap:1px}
+ .sommaire a{padding:6px;font-size:13px}
+}
+</style>
+</head><body data-page="mesDevoirs"><header class="site-top">
+ <b>AlgoEntraîne</b>
+ <button id="menuSite" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
+ <nav id="navigation" aria-label="Navigation principale">
+  <a id="maison" href="./">Accueil</a>
+  <a id="cours" href="./?cours=algo">Cours</a>
+  <a id="editeur" href="./?editeur=algo">Éditeur</a>
+  <a id="mesDevoirs" href="devoirs.html">Devoirs</a>
+  <a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a>
+ </nav>
+</header>
+<script data-source="navigation.js">
+(()=>{
+ const menu=document.getElementById('menuSite'),nav=document.getElementById('navigation');
+ const fermer=()=>menu.setAttribute('aria-expanded','false');
+ menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))fermer()});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){fermer();menu.focus()}
+ });
+ document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&e.target!==menu)fermer()});
+ const page=document.body.dataset.page;
+ if(page)document.getElementById(page)?.setAttribute('aria-current','page');
+})();
+function dessinPage(nom){
+ if(nom==='code')return '<img class="art-page" src="illustration.svg" alt="">';
+ return `<svg class="art-page" viewBox="0 0 360 224" aria-hidden="true"><use href="univers.svg#${nom}"/></svg>`;
+}
+</script><main id="a"></main><script src="symboles.js"></script><script src="qcm.js"></script><script>
 const Q=[["Qui a organisé l’appel à l’atelier de Dartmouth (1956) et proposé le terme « IA » ?", "John McCarthy", "Alan Turing", "Garry Kasparov", "Joseph Weizenbaum"], ["Le test de Turing évalue si une machine :", "peut se faire passer pour un humain en conversation", "calcule plus vite qu’un humain", "possède une conscience", "gagne aux échecs"], ["Une IA faible est une IA qui :", "est spécialisée dans des tâches précises", "fait tout ce que fait un humain", "fonctionne sans données", "se trompe toujours"], ["En 2016, AlphaGo a battu un champion :", "de go", "d’échecs", "de dames", "de poker"], ["Les capteurs d’un agent servent à :", "percevoir l’environnement", "agir sur l’environnement", "fixer le but", "mesurer le coût"], ["Pour une voiture autonome, un actionneur est :", "le volant", "la caméra", "le GPS", "la route"], ["Un agent rationnel :", "choisit la meilleure action selon ce qu’il perçoit", "ne se trompe jamais", "agit au hasard", "est conscient"], ["L’état initial d’un problème est :", "la situation de départ", "la condition de réussite", "le coût d’une action", "la liste des actions"], ["BFS range les états à explorer dans :", "une file", "une pile", "un arbre trié", "une matrice"], ["DFS explore d’abord :", "le plus profondément possible", "niveau par niveau", "au hasard", "depuis le but"], ["Quand toutes les actions ont le même coût, BFS garantit :", "le chemin avec le moins d’actions", "la mémoire minimale", "le calcul le plus rapide", "aucune solution"], ["Un système expert comprend une base de règles, une base de faits et :", "un moteur d’inférence", "un réseau de neurones", "une récompense", "un jeu de test"], ["Le chaînage avant part :", "des faits vers les conclusions", "du but vers les faits", "d’une récompense", "des erreurs"], ["La table de vérité de 4 propositions a :", "16 lignes", "4 lignes", "8 lignes", "12 lignes"], ["Le modus tollens : si A ⇒ B est vraie et B fausse, alors :", "A est fausse", "A est vraie", "B est vraie", "on ne sait rien"], ["L’apprentissage supervisé utilise des données :", "étiquetées", "sans étiquette", "sans valeurs", "uniquement fausses"], ["Prédire le prix d’une maison est un problème de :", "régression", "classification", "regroupement", "chaînage"], ["L’apprentissage par renforcement repose sur :", "des récompenses", "des règles écrites", "un tri", "des doublons"], ["L’exactitude d’un modèle est :", "la proportion de prédictions correctes", "le nombre de données", "la valeur de k", "sa vitesse"], ["Le surapprentissage signifie que le modèle :", "retient les exemples et généralise mal", "apprend trop lentement", "n’a pas de données", "est toujours exact"]];
 let seed,t;const R=n=>(seed=seed*48271%2147483647)%n,pick=a=>a[R(a.length)],some=(a,n)=>{a=[...a];return Array.from({length:n},()=>a.splice(R(a.length),1)[0])},num=x=>String(+x.toFixed(3)).replace('.',',');
 const M=m=>'<table class="m">'+m.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
@@ -45,7 +200,34 @@ return[["Recherche dans un graphe",4,[["Voici les liaisons (non orientées) d’
 ["k plus proches voisins",4,[["Chaque étudiant est décrit par (heures de travail ; note de TD) :<br>"+E_.map((c,i)=>`E${i+1} (${c[0]} ; ${c[1]}) : ${c[2]}`).join("<br>")+`<ol><li>Calculer la distance euclidienne entre N (${N[0]} ; ${N[1]}) et chaque étudiant.</li><li>Prédire la classe de N avec k = 1.</li><li>Même question avec k = 3.</li></ol>`,E(`Formule : d = √((h − ${N[0]})² + (note − ${N[1]})²).`,...E_.map((c,i)=>{const q=(c[0]-N[0])**2+(c[1]-N[1])**2;return`E${i+1} : √((${c[0]}−${N[0]})² + (${c[1]}−${N[1]})²) = √${q} ≈ ${num(Math.sqrt(q))} (${c[2]})`}),`Classement : ${S.map(z=>'E'+(z[1]+1)).join(', ')}.`,`k=1 : le plus proche est E${S[0][1]+1}, donc N est <b>${E_[S[0][1]][2]}</b>.`,`k=3 : ${S.slice(0,3).map(z=>'E'+(z[1]+1)+' '+E_[z[1]][2]).join(', ')}. Vote majoritaire : <b>${v>1?"validé":"ajourné"}</b>.`)]]],
 ["Cours",2,some([["Distinguer IA faible et IA forte, avec un exemple.",E("IA faible : spécialisée dans des tâches précises.","Exemple : assistant vocal, filtre anti-spam.","IA forte : capable de toute tâche intellectuelle humaine.","Elle n’existe pas aujourd’hui.")],["Distinguer apprentissage supervisé et non supervisé.",E("Supervisé : données étiquetées (entrée et réponse attendue).","Exemples : classification (spam ou non), régression (prix d’une maison).","Non supervisé : données sans étiquette ; le modèle cherche une structure.","Exemple : regrouper des clients semblables.")],["Expliquer le chaînage avant et le chaînage arrière.",E("Chaînage avant : on part des faits connus.","On applique chaque règle dont les conditions sont vraies et on ajoute sa conclusion aux faits, jusqu’au but ou au blocage.","Chaînage arrière : on part du but.","On cherche une règle qui le conclut, puis on prouve ses conditions une par une.")],["Qu’est-ce que le surapprentissage ?",E("Le modèle mémorise les exemples d’entraînement, bruit compris.","Signe : très bon score en entraînement, faible sur des données nouvelles.","Remèdes : plus de données, modèle plus simple, validation croisée.")]],2)]]}};
 const A=document.getElementById("a"),get=k=>{try{return JSON.parse(localStorage[k])}catch{}},put=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}},D={Espaces:["Espaces vectoriels",120],IA:["Initiation à l’intelligence artificielle",120],Logique:["Logique mathématique",90],Matrices:["Calcul matriciel et suites",120],"Probabilité":["Probabilité et logique",150]};
-function home(){clearInterval(t);A.innerHTML='<div class="tete"><h1>Devoirs</h1>Choisis un sujet, rédige tes réponses, puis compare-les au corrigé détaillé.</div>'+Object.entries(D).map(([n,d])=>`<button class="carte" onclick="go('${n}')"><b>${d[0]}</b><span>${d[1]} min, 20 points</span></button>`).join("")+'<a class="btn" href="cours-espaces-vectoriels.html">📖 Cours : espaces vectoriels</a><a class="btn" href="cours-raisonnements.html">📖 Cours : récurrence et contraposée</a><a class="btn" href="bibliotheque.html">📚 Ma bibliothèque PDF</a><a class="btn" href="./">Retour à l’application</a>'}
+const vignettes={
+ Espaces:'M4 19V4m0 15h16M4 19 19 4m-7 0h7v7M4 8h7v11',
+ IA:'M6 6h12v12H6zM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3M10 10h4v4h-4z',
+ Logique:'M8 16c0-3-4-4-4-8a8 8 0 0 1 16 0c0 4-4 5-4 8zm1 4h6m-4 3h2',
+ Matrices:'M7 3H4v18h3M17 3h3v18h-3M9 8h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1',
+ Probabilité:'M4 20V12h4v8zm6 0V4h4v16zm6 0V8h4v12z',
+ livre:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ suite:'M5 12h14m-6-6 6 6-6 6'
+};
+const picto=k=>`<svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${vignettes[k]}"/></svg>`;
+function home(){
+ clearInterval(t);
+ A.innerHTML=`<div class="bandeau">${dessinPage('copie')}<div>
+ <span class="kicker">Entraînement · Licence 1</span><h1>Devoirs et corrigés</h1>
+ <p>Choisis un sujet et compare tes réponses au corrigé détaillé.</p>
+ <div class="outils-titre"><a class="couleur" href="#sujets">Choisir un devoir ↓</a><a href="#fiches">${picto('livre')} Fiches de cours</a></div></div></div>
+ <div id="sujets" class="rubrique"><h2>Mes sujets</h2><span>5 devoirs · 20 points chacun</span></div>
+ <div class="sujets">${Object.entries(D).map(([n,d])=>{
+  const ancien=get('dv2'+n),reprendre=ancien&&Object.values(ancien.r||{}).some(v=>String(v).trim());
+  return `<button class="carte" data-sujet="${n}"><span class="icone">${picto(n)}</span>
+  <span class="description"><b>${d[0]}</b><small>${d[1]} min · ${reprendre?'Reprendre le devoir':'Commencer'}</small></span>${picto('suite')}</button>`
+ }).join('')}</div>
+ <div id="fiches" class="rubrique"><h2>Fiches de cours</h2></div>
+ <div class="fiches"><a href="cours-espaces-vectoriels.html">${picto('livre')} Espaces vectoriels ${picto('suite')}</a>
+ <a href="cours-raisonnements.html">${picto('livre')} Récurrence et contraposée ${picto('suite')}</a></div>`;
+ for(const el of A.querySelectorAll('.carte'))el.onclick=()=>go(el.dataset.sujet);
+ scrollTo(0,0);
+}
 const OLD=G["Probabilité"];
 G["Probabilité"]=()=>{const L=(...l)=>'<ol>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ol>',f=x=>String(+x.toFixed(4)).replace('.',','),C=(n,p)=>{let r=1;for(let i=1;i<=p;i++)r=r*(n-p+i)/i;return Math.round(r)},Q=(t,q,c)=>[t,6,[[q,c]]];
 const Phi=z=>{const u=1/(1+.2316419*Math.abs(z)),q=Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*u*(.31938153+u*(-.356563782+u*(1.781477937+u*(-1.821255978+u*1.330274429))));return z<0?q:1-q};
@@ -63,7 +245,9 @@ Q("Approximation de Poisson",`Une usine produit ${f(100*p)} % d’articles défe
 return[...some(all,2),...some(OLD(),2).map(e=>[e[0],4,e[2]])]};
 function go(n,neuf){clearInterval(t);let S=get("dv2"+n);if(neuf||!S)S={s:1+Math.floor(Math.random()*2e9),r:{}};put("dv2"+n,S);seed=S.s;
 let ex=[],sol=[],i=0;if(n=="IA"){ex.push(["Questions à choix multiples",10,some(Q,20).map((q,j)=>{const o=some(q.slice(1),4);sol[j]=o.indexOf(q[1]);return[q[0]+o.map((x,z)=>`<label><input type="radio" name="q${j}" value="${z}"> ${x}</label>`).join(""),q[1]+"<p>"+explicationsIA[Q.indexOf(q)]+"</p>",1]})])}ex.push(...G[n]());
-A.innerHTML='<div id="c"></div><div class="tete"><small>AlgoEntraîne, Licence 1</small><h1>'+D[n][0]+`</h1>Durée : ${D[n][1]} min. Barème : 20 points.<br><i>${n=="Probabilité"?"Calculatrice autorisée.":"Calculatrice et documents interdits."}</i></div>`+ex.map(([titre,pts,l],j)=>`<section><h2>Exercice ${j+1} : ${titre}<em>${pts} pts</em></h2>`+l.map(([e,c,qcm],k)=>`<div class="q"><b>${k+1}.</b> ${e}</div>`+(qcm?"":`<textarea data-n="${i++}" placeholder="Ta réponse"></textarea>`)+`<div class="s" hidden><b>Corrigé :</b> ${c}</div>`).join("")+'</section>').join("")+`<p id="r"></p><button class="btn" id="f">Terminer et voir le corrigé</button><button class="btn" onclick="go('${n}',1)">Générer un autre devoir</button><button class="btn" onclick="home()">Retour</button>`;scrollTo(0,0);
+A.innerHTML=`<div class="bandeau compact">${dessinPage('copie')}<div><span class="kicker">Devoir · ${D[n][1]} min · 20 points</span>
+<h1>${D[n][0]}</h1><p>${n==="Probabilité"?"Calculatrice autorisée.":"Calculatrice et documents interdits."}</p></div></div>
+<div class="suivi"><button onclick="home()">← Mes sujets</button><span id="c"></span></div>`+ex.map(([titre,pts,l],j)=>`<section class="partie"><span class="chap-num">Exercice ${j+1}</span><h2>${titre}<em>${pts} pts</em></h2>`+l.map(([e,c,qcm],k)=>`<div class="q"><b>${k+1}.</b> ${e}</div>`+(qcm?"":`<textarea data-n="${i++}" aria-label="Exercice ${j+1}, réponse ${k+1}" placeholder="Ta réponse"></textarea>`)+`<div class="s" hidden><b>Corrigé :</b> ${c}</div>`).join("")+'</section>').join("")+`<p id="r"></p><div class="suiteDevoir"><button class="principal" id="f">Terminer et voir le corrigé</button><button onclick="if(confirm('Remplacer ce devoir et ses réponses par un nouveau sujet ?'))go('${n}',1)">Générer un autre devoir</button><button onclick="home()">Retour</button></div>`;scrollTo(0,0);
 A.querySelectorAll("textarea").forEach(x=>{x.value=S.r[x.dataset.n]||"";symboles(x);x.oninput=()=>{S.r[x.dataset.n]=x.value;put("dv2"+n,S)}});
 A.querySelectorAll('input[type=radio]').forEach(r=>{
    r.checked=S.r[r.name]===r.value;

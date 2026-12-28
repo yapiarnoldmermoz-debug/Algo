@@ -1,0 +1,20 @@
+article .creerFiche{margin-top:9px;width:100%;background:#eeedff;color:#3e38ab;border-color:#e3dfff;font-size:14px}
+dialog.etude{width:min(630px,95vw)}
+.etude .entete-cartes{position:sticky;top:0;z-index:1}
+.contenuPDF{padding:20px 23px}
+.avancement p{color:var(--mut);font-size:14px;margin:0 0 12px}
+.resultatPDF h3{margin:18px 0 5px;font-size:20px}
+.resultatPDF .fort{width:100%}
+.resultatPDF small,.optionsPDF small{display:block;line-height:1.55;font-size:14px;margin-bottom:13px}
+.lignePDF{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.lignePDF p{font-size:15px;line-height:1.65}
+.lignePDF button{padding:6px 9px;background:#f3f2ff;color:#453eba;white-space:nowrap;min-height:36px;font-size:13px;flex:none}
+.oubliPDF{padding:10px 14px;font-size:14px;background:#fff3d6;margin:12px 0;border-radius:11px}
+.optionsPDF{background:#f2f4fb;padding:14px 17px;border-radius:14px}
+.optionsPDF summary{font-weight:650;color:#37368c;font-size:15px}
+.plage{display:flex;gap:14px;margin:12px 0}
+.plage label{flex:1;min-width:0;font-size:14px}
+.plage input{display:block;background:#fff;border:1px solid var(--line);border-radius:9px;width:100%;padding:8px;margin:5px 0}
+.scan{display:flex;align-items:baseline;gap:7px;margin:4px 0 7px;font-size:14px}
+.scan input{width:17px;height:17px;flex:none}
+@media(max-width:520px){.contenuPDF{padding:15px}.lignePDF{gap:8px}.lignePDF p{font-size:14px}.optionsPDF{padding:12px}}

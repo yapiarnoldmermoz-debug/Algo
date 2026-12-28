@@ -1,13 +1,15 @@
 // Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v5';
+const version=prefix+'v6';
 const root=self.registration.scope;
 const essentiel=['index.html','commun.css','devoirs.html','bibliotheque.html',
   'cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];
 const outils=['moteurs/bash.js','moteurs/python.js','moteurs/katex.css','moteurs/katex.js',
-  'pdf.min.mjs','pdf.worker.min.mjs','illustration.svg','manifest.json','icon-192.png','icon-512.png'];
+  'pdf.min.mjs','pdf.worker.min.mjs','illustration.svg','univers.svg','manifest.json','icon-192.png','icon-512.png'];
 const url=path=>new URL(path,root).href;
-const autorises=new Set([...essentiel,...outils].map(url));
+// Le moteur de lecture des scans est mis en cache uniquement à la première utilisation.
+const scans=['ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-lstm.wasm.js','ocr/fra.traineddata.gz'];
+const autorises=new Set([...essentiel,...outils,...scans].map(url));
 const ouvrir=()=>caches.open(version);
 const demande=path=>new Request(url(path),{cache:'reload'});
 self.addEventListener('install',event=>event.waitUntil((async()=>{

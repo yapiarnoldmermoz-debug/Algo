@@ -99,7 +99,7 @@ function projetWeb(i){
  $('#apercu').onclick=()=>{peindre(edit.value);statut.textContent='Aperçu actualisé.';$('#rendu').scrollIntoView({block:'nearest'})};
  $('#origine').onclick=()=>{
   if(edit.value!==sources[i]&&!confirm('Remplacer ton code par le code de départ ?'))return;
-  edit.value=sources[i];edit.oninput();peindre(edit.value);
+  edit.value=sources[i];edit.dispatchEvent(new Event("input"));peindre(edit.value);
  };
  $('#tester').onclick=()=>zone.scrollIntoView();
 }

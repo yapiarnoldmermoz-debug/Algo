@@ -1,0 +1,38 @@
+/* Même police et mêmes espacements pour le texte du champ et la couche colorée. */
+#app .editeur-colore{
+ --marge-code:15px;position:relative;display:block;min-width:0;width:100%;
+ background:#171d39;border-radius:12px;color:#f1f3ff;isolation:isolate;
+ margin:8px 0 14px;text-align:left
+}
+#app .editeur-colore:focus-within{outline:3px solid #8076ec;outline-offset:2px}
+#app .editeur-colore :is(textarea,input,.code-couleur){
+ display:block;box-sizing:border-box;margin:0;padding:var(--marge-code);border:none;
+ font:400 16px/25px "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;
+ text-align:left;letter-spacing:normal;word-spacing:normal;tab-size:4;white-space:pre;
+ text-transform:none;overflow-wrap:normal;word-break:normal;direction:ltr;
+ -webkit-text-size-adjust:none;text-size-adjust:none;font-kerning:none
+}
+#app .editeur-colore :is(textarea,input){
+ width:100%;background:transparent;caret-color:#ffdd80;color:#f1f3ff;
+ position:relative;outline:0;overflow:auto;border-radius:inherit
+}
+#app .editeur-colore .coloration{
+ display:none;position:absolute;inset:0;pointer-events:none;user-select:none;
+ overflow:hidden;border-radius:inherit;color:#f1f3ff
+}
+#app .editeur-colore .code-couleur{width:max-content;max-width:none}
+#app .editeur-colore.commande{flex:1;min-width:60px;--marge-code:0;background:none;margin:0;border-radius:0;outline:none}
+#app .editeur-colore.commande input{height:25px;overflow:hidden}
+@media screen and (forced-colors:none){
+ #app .editeur-colore.actif .coloration{display:block}
+ #app .editeur-colore.actif :is(input,textarea){color:transparent;-webkit-text-fill-color:transparent}
+ #app .editeur-colore.actif :is(input,textarea)::placeholder{color:#bbc5e0;-webkit-text-fill-color:#bbc5e0;opacity:1}
+ #app .editeur-colore.actif :is(input,textarea)::selection{background:#7392e977}
+}
+.coloration :is(.tok-comment,.tok-doctype,.tok-shebang,.tok-prolog){color:#a9b6ce}
+.coloration :is(.tok-keyword,.tok-tag,.tok-atrule,.tok-important){color:#dca6ff}
+.coloration :is(.tok-builtin,.tok-function,.tok-property,.tok-property-access,.tok-attr-name){color:#69e5ff}
+.coloration :is(.tok-number,.tok-boolean,.tok-constant,.tok-variable,.tok-class-name){color:#ffda7c}
+.coloration :is(.tok-string,.tok-triple-quoted-string,.tok-attr-value,.tok-selector,.tok-template-string){color:#91edb6}
+.coloration :is(.tok-operator,.tok-entity,.tok-regex){color:#ff9cae}
+.coloration .tok-punctuation{color:#cdd5f7}

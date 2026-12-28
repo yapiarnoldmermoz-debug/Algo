@@ -1,0 +1,54 @@
+#lecon .fiche .introFiche{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#lecon .introFiche h2{background:none;color:var(--ink);padding:0;margin:0;font-size:23px}
+#lecon .liensFiche{margin:0}
+#lecon .fiche{padding:clamp(16px,2.6vw,32px)}
+#lecon .fiche pre{font-size:15px;line-height:1.65}
+#lecon .bandeau h1{font-size:clamp(26px,3vw,38px)}
+.lecture nav{max-height:calc(100vh - 110px);overflow:auto}
+.lecture nav button span{background:#efefff;color:#3c37ad}
+.lecture nav button[aria-current] span{background:var(--a);color:#fff}
+#app .atelier-code{padding:0;border:0;background:transparent}
+.atelier-code>.bar,#app>.bar:has([data-k]){gap:7px;background:#e9edf8;border-radius:14px;margin-bottom:16px;padding:6px;display:flex;flex-wrap:wrap}
+.atelier-code .bar [data-g],#app>.bar [data-k]{background:transparent;border:0;color:var(--mut);padding:9px 16px}
+.atelier-code .bar [data-g].p,#app>.bar [data-k].p{background:#fff;color:var(--a);box-shadow:0 2px 5px #25227410}
+.edition>div,.work>section,#app:has(#quit) .choix{padding:22px;border:1px solid var(--line);border-radius:18px;background:white}
+.edition label{font-size:17px;letter-spacing:-.02em;margin-bottom:8px;display:block;font-weight:700}
+.edition .symboles{margin:14px 0 10px}.edition textarea{width:100%}
+.edition #inp{margin-bottom:3px}.edition #go{margin:6px 0 18px;padding:13px}
+#app:has(#quit) .choix,#app:has(#quit)>.hud,#app:has(#quit)>h3,#app:has(#quit)>.solution{max-width:760px;margin:18px auto}
+#app:has(#quit) .choix button{animation:none}
+#app #quit{display:block;margin:18px auto}
+#app:has(#back)>:is(label,h4){max-width:840px;margin-left:auto;margin-right:auto}
+#app:has(#back)>label{border:1px solid var(--line);padding:13px 16px}
+#app .epreuve+div.bar{position:relative;top:auto;max-width:100%}
+.work h3{margin-top:0}.work textarea#code{background:#171d39;color:#edf0ff}
+@media(max-width:810px){.lecture nav{max-height:none}}
+@media(max-width:640px){
+ .edition>div,.work>section,#app:has(#quit) .choix{padding:14px}
+ .atelier-code .bar{gap:2px}.atelier-code .bar [data-g]{padding:7px 5px;flex:1;font-size:13px}
+ .bandeau .outils-titre .matiere,.bandeau .matiere select{width:100%}
+ #lecon .bandeau h1{font-size:clamp(22px,6vw,27px)}
+ #lecon .bandeau .outils-titre button{flex:1}
+ #lecon .fiche .introFiche{display:block}#lecon .introFiche h2{font-size:20px;margin:0 0 12px}
+ #lecon .liensFiche button{font-size:13px;padding:7px 9px}
+ .site-top #info:empty{display:none}
+ #app>.bar [data-k]{font-size:13px;padding:7px 10px}
+}
+
+
+#flashMatiere{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#eeedff;border:1px solid #d5d0fc;color:#3c37ae;margin:12px 0}
+#flashMatiere:hover{background:#e3e0ff}
+#filTut{position:relative}
+#filTut button{margin-right:6px;max-width:100%;text-align:left;white-space:normal;padding:9px 11px;font-size:14px}
+#filTut .reponse{box-shadow:0 2px 4px #35276905}
+#tuteur .enteteTut{background:var(--banniere)}
+#tuteur #outilsTut [hidden]{display:none}
+@media(max-width:640px){
+ #lecon #retour{display:none}
+ #lecon .bandeau .outils-titre button{padding:8px;min-width:0}
+ #lecon .bandeau .outils-titre svg{width:17px}
+ .fiche #discuter svg{display:none}
+ #lecon .liensFiche button{padding:7px;font-size:12px;flex:auto}
+ #lecon .bandeau .outils-titre #retour{display:inline-flex;font-size:12px;flex:0 0 auto}
+}
+@media(max-width:385px){#lecon .bandeau .outils-titre svg{display:none}}

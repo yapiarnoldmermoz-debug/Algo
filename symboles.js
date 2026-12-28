@@ -42,5 +42,7 @@ function symboles(champ,langue='math'){
  remplir(autres,extra[langue]);zone.append(autres);
  const cible=champ.id==='cli'?champ.closest('#tw'):champ;
  cible.before(zone);
+ // Laisser l'appelant terminer la création du champ et restaurer son brouillon.
+ if(!texte&&typeof colorerEditeur==='function')queueMicrotask(()=>colorerEditeur(champ,langue));
  if(!champ.hasAttribute('aria-label'))champ.setAttribute('aria-label',texte?'Ta réponse':'Code à modifier');
 }

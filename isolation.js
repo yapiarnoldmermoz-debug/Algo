@@ -1,3 +1,30 @@
+// Ces outils ne sont nécessaires ni pour l’accueil ni pour lire les cours.
+const chargements=new Map();
+function chargerOutil(nom){
+  const outils={bash:'JB',python:'AlgoSkulpt',katex:'katex'};
+  if(window[outils[nom]])return Promise.resolve();
+  if(chargements.has(nom))return chargements.get(nom);
+  const promesse=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timer=setTimeout(echec,30000);
+    function echec(){
+      clearTimeout(timer);
+      script.remove();
+      chargements.delete(nom);
+      reject(new Error("Chargement de "+nom+" impossible. Vérifie ta connexion puis réessaie."));
+    }
+    script.onload=()=>{
+      if(!window[outils[nom]])return echec();
+      clearTimeout(timer);
+      resolve();
+    };
+    script.onerror=echec;
+    script.src="moteurs/"+nom+".js";
+    document.head.appendChild(script);
+  });
+  chargements.set(nom,promesse);
+  return promesse;
+}
 const policy = `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">`;
 function frame(code, el) {
   el.setAttribute('sandbox','allow-scripts');
@@ -40,7 +67,8 @@ async function checkWeb(x,code){
   return x.need.map(([name],i)=>[name,results[i]]);
 }
 async function executeStudent(language,code,input){
-  const source=language==='py'?document.getElementById('python-source').textContent:'';
+  if(language==='py')await chargerOutil('python');
+  const source=language==='py'?window.AlgoSkulpt:'';
   const program=source+'\n'+document.getElementById('interpreter').textContent+`
     self.onmessage=async({data:[code,input]})=>{
       try{

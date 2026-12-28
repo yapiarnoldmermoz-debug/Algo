@@ -1,30 +1,65 @@
+// Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v3';
-const files=['./','index.html','accueil.css','commun.css','cours.js','bureau.js','corrections.js','explications.js','qcm.js','symboles.js','illustration.svg','isolation.js','manifest.json','icon-192.png','icon-512.png',
- 'devoirs.html','bibliotheque.html','cours-espaces-vectoriels.html','cours-raisonnements.html',
- 'pdf.min.mjs','pdf.worker.min.mjs'];
-const urls=new Set(files.map(path=>new URL(path,self.registration.scope).href));
+const version=prefix+'v4';
+const root=self.registration.scope;
+const essentiel=['index.html','commun.css','devoirs.html','bibliotheque.html',
+  'cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];
+const outils=['moteurs/bash.js','moteurs/python.js','moteurs/katex.css','moteurs/katex.js',
+  'pdf.min.mjs','pdf.worker.min.mjs','illustration.svg','manifest.json','icon-192.png','icon-512.png'];
+const url=path=>new URL(path,root).href;
+const autorises=new Set([...essentiel,...outils].map(url));
+const ouvrir=()=>caches.open(version);
+const demande=path=>new Request(url(path),{cache:'reload'});
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- const cache=await caches.open(version);
- await cache.addAll(files.map(path=>new Request(path,{cache:'reload'})));
- await self.skipWaiting();
+  const cache=await ouvrir();
+  await cache.addAll(essentiel.map(demande));
+  // Une ressource facultative indisponible ne doit pas bloquer l’accueil.
+  await Promise.allSettled(outils.map(path=>cache.add(demande(path))));
+  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const key of await caches.keys()){
-   if(key.startsWith(prefix)&&key!==version)await caches.delete(key);
- }
- await clients.claim();
+  for(const key of await caches.keys()){
+    if(key.startsWith(prefix)&&key!==version)await caches.delete(key);
+  }
+  await clients.claim();
 })()));
+
 self.addEventListener('fetch',event=>{
- const req=event.request;
- if(req.method!=='GET'||!urls.has(req.url))return;
- event.respondWith((async()=>{
-   const cache=await caches.open(version);
-   try{
-     const res=await fetch(req);
-     if(res.ok&&!res.redirected)await cache.put(req,res.clone()).catch(()=>{});
-     if(res.status<500)return res;
-     return await cache.match(req)||res;
-   }catch{return await cache.match(req)||Response.error()}
- })());
+  const req=event.request;
+  if(req.method!=='GET')return;
+  const u=new URL(req.url);
+  const relance=u.searchParams.has('actualiser');
+  if(req.mode==='navigate')u.search='';
+  const key=u.href===root?url('index.html'):u.href;
+  if(!autorises.has(key))return;
+  const local=ouvrir().then(c=>c.match(key)).catch(()=>undefined);
+  if(req.mode==='navigate'){
+    // Si le réseau se fige, rouvrir rapidement la dernière copie valide.
+    const reseau=fetch(req,{cache:'no-cache'}).catch(()=>null);
+    event.waitUntil(reseau.then(async res=>{
+      if(res?.ok&&!res.redirected){
+        const copie=res.clone();
+        await (await ouvrir()).put(key,copie);
+      }
+    }).catch(()=>{}));
+    event.respondWith((async()=>{
+      const saved=await local;
+      const response=saved
+        ?await Promise.race([reseau,new Promise(resolve=>setTimeout(()=>resolve(null),relance?4500:1800))])
+        :await reseau;
+      if(response?.ok)return response;
+      return saved||response||Response.error();
+    })());
+    return;
+  }
+  event.respondWith((async()=>{
+    const saved=await local;
+    if(saved)return saved;
+    const res=await fetch(req);
+    if(res.ok&&!res.redirected){
+      const copie=res.clone();
+      await ouvrir().then(c=>c.put(key,copie)).catch(()=>{});
+    }
+    return res;
+  })());
 });

@@ -209,11 +209,13 @@ function atelier(c,i){
   ${x.c?`<p>Exemple d’entrée · <code>${esc(x.c[0][0])}</code></p>`:''}
   <label for="essai">${code?'Écris ton programme':'Ta réponse'} · Entraînement sans note</label>
   <textarea id="essai" rows="${code?7:3}" spellcheck="false" autocapitalize="off" aria-label="Réponse à l’exercice"></textarea>
-  <button id="verifier" class="p">Vérifier ma réponse</button><pre role="status" hidden id="verdict"></pre>
+  <button id="verifier" class="p">Vérifier ma réponse</button> <button id="aider">${icone('tuteur')} Un indice</button><pre role="status" hidden id="verdict"></pre>
   <details><summary>Voir le corrigé pas à pas</summary>${reponseModele(x,c)}</details>
   <button id="autre">Autre exercice du chapitre</button>`;
   const champ=$('#essai'),out=$('#verdict'),bouton=$('#verifier');
   symboles(champ,x.kind==='ia'?'math':c);
+  zone.sujet=x;
+  $('#aider').onclick=()=>ouvrirTuteur(c,i,true);
   bouton.onclick=async()=>{
    bouton.disabled=true;out.hidden=false;out.textContent='Vérification en cours…';
    const val=champ.value;

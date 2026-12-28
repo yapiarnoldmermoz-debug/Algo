@@ -308,6 +308,89 @@ details,main h2,main #tw{animation:none!important}
 [data-k]{text-align:left}
 #verdict{margin-bottom:14px}
 @media(max-width:640px){#app .bar:has([data-k]){display:grid;grid-template-columns:1fr 1fr;gap:5px}#app .bar:has([data-k]) button{padding:7px;font-size:13px}}
+</style><style data-source="revision.css">
+/* L'illustration peut bouger indépendamment du texte et des commandes. */
+.hero{position:relative;background:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8)}
+.hero::after{content:"";position:absolute;pointer-events:none;inset:0 1% 0 auto;width:41%;background:url('illustration.svg') center/contain no-repeat;animation:vol 5.8s ease-in-out infinite}
+@keyframes vol{0%,100%{transform:translateY(4px) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes souffle{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
+#ancre{margin-top:15px}
+#flottant{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;animation:souffle 5s ease-in-out infinite}
+#flottant:hover,#flottant:focus-within{animation-play-state:paused}
+#flottant .matiere{min-width:0}#flottant select,#flottant #revision{box-shadow:0 6px 14px #110e462b;margin:0}
+#flottant #revision{white-space:nowrap;flex-shrink:0}
+#flottant.fixe{animation:none;position:fixed;top:var(--haut);z-index:8;left:50%;transform:translateX(-50%);padding:7px 8px;border-radius:17px;background:#262660;box-shadow:0 7px 18px #17204829}
+#flottant.fixe select,#flottant.fixe #revision{min-height:41px;height:43px;padding:7px 13px}
+html:has(.fixe){scroll-padding-top:155px}
+.raccourcis{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.raccourcis>*{padding:16px 14px;gap:10px}.raccourcis .coach i{background:#f3e7ff;color:#8432bf}
+.liensFiche,.fiche div.liensFiche{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#discuter,#aider,#aideCode{background:#f4ecff;color:#6328a0}
+.fiche button svg{margin-right:4px}.fiche h3{margin:28px 0 10px}.fiche h4{margin:20px 0 6px}
+#cas,#projet,#references{border-radius:16px;padding:clamp(13px,2vw,24px);margin:23px 0;background:#f2f5fc;scroll-margin-top:87px}
+#cas h3,#projet h3,#references h3{margin-top:4px}
+#cas{background:#effaf7;border:1px solid #cfede6}
+#cas .kicker{color:#106759}
+.fiche .optionsCas{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.optionsCas button{font-size:15px;text-align:left}
+.optionsCas button[aria-pressed=true]{border-color:#993b2b;background:#ffede6;color:#902f1f}
+.optionsCas button.juste[aria-pressed=true]{border-color:#118260;background:#d2faea;color:#115842}
+#expCas:not(:empty){margin:13px 0 0}
+#projet{border:1px solid #dbdef8;background:#f5f5ff}
+#atelier,#projet,#cas{overflow-wrap:anywhere}
+#sourceWeb{height:265px;padding:14px;font:16px/1.6 monospace;background:#1d2143;color:#f9faff;resize:vertical;white-space:pre;width:100%;tab-size:2}
+#rendu{margin-top:12px;background:white;border:1px solid #ced4e6;display:block;height:265px;width:100%;border-radius:12px}
+#references a{display:block;margin-top:8px;font-weight:600;font-size:15px}
+#references small{margin:9px 0}
+.concepts details{border:1px solid var(--line);margin:10px 0}
+.concepts pre{white-space:pre-wrap}
+@media(max-width:1080px){.raccourcis small{display:none}.raccourcis>*>svg{display:none}}
+@media(max-width:810px){.hero::after{width:32%}.raccourcis>*{font-size:14px}.raccourcis{gap:7px}}
+@media(max-width:640px){
+ .hero::after{width:33%;height:90px;top:3px;right:0}
+ #flottant:not(.fixe){display:grid;grid-template-columns:100%;width:100%;gap:9px}
+ #flottant.fixe{width:calc(100% - 20px);gap:6px;padding:6px;border-radius:15px}
+ #flottant.fixe #revision{width:auto;font-size:13px;padding:5px 9px}#flottant.fixe svg{display:none}
+ #flottant.fixe select{font-size:15px;padding:6px}
+ html:has(.fixe){scroll-padding-top:75px}
+ .raccourcis{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 20px}
+ .raccourcis>*{flex-direction:row;text-align:left;font-size:13px;padding:10px;gap:8px;min-height:64px}
+ .liensFiche button{font-size:13px;padding:7px 9px}
+ #projet,#cas,#references{scroll-margin-top:10px}
+ .fiche #rendu{height:315px}
+}
+@media(max-width:370px){.hero::after{width:29%;height:80px}.raccourcis>*{font-size:12px;gap:5px;padding:7px}.raccourcis i{width:28px;height:31px}}
+@media(prefers-reduced-motion:reduce){.hero::after,#flottant{animation:none!important}}
+
+
+body:has(#tuteur[open]){overflow:hidden}
+#tuteur{position:fixed;width:min(490px,95vw);height:min(720px,94vh);height:min(720px,94dvh);margin:0 auto;top:50%;bottom:auto;transform:translateY(-50%);padding:0;overflow:hidden;border:1px solid #dadeef;border-radius:22px;box-shadow:0 28px 95px #12133238;color:var(--ink);background:#fff}
+#tuteur[open]{display:flex;flex-direction:column}
+#tuteur::backdrop{background:#14162c72;backdrop-filter:blur(3px)}
+#tuteur *{min-width:0}
+.enteteTut,#outilsTut,#ideesTut,#questionTut{display:flex;align-items:center;gap:8px;padding:13px 16px}
+.enteteTut{background:#272865;color:white;gap:12px}
+.enteteTut>span{border-radius:13px;padding:9px 11px;background:#43448d;color:#83f3db}
+.enteteTut>div{flex:1;line-height:1.3;font-size:17px}
+#chapTut{color:#e2e3ff;line-height:1.35}
+#fermerTut{font-size:24px;padding:1px;width:38px;height:38px;color:white;background:#454689;border:0}
+#outilsTut{background:#f1f2ff;gap:5px;flex-wrap:wrap;padding:8px 12px}
+#outilsTut span{margin-right:auto;font-size:12px;font-weight:600;color:#465586}
+#outilsTut button{padding:6px 9px;font-size:12px;color:#3f399e}
+#filTut{flex:1;overflow:auto;padding:14px;overscroll-behavior:contain;background:#f8f9fd;line-height:1.55}
+#filTut div{max-width:96%;white-space:pre-wrap;border-radius:16px;margin-bottom:10px;padding:12px 14px;overflow-wrap:anywhere}
+#filTut .moi{margin-left:auto;width:fit-content;background:#4842c7;color:white;border-bottom-right-radius:3px}
+#filTut .reponse{border:1px solid var(--line);border-bottom-left-radius:3px;background:white}
+#filTut a{display:block;margin:6px;font-size:14px}
+#filTut button{margin-bottom:10px;color:#393391}
+#filTut textarea,#messageTut{background:white;color:#1f2846;border:1px solid #c9d1e4;border-radius:12px;width:100%;padding:10px;font:16px/1.35 system-ui;min-height:52px;max-height:165px}
+#filTut textarea{margin:10px 0}
+#ideesTut{flex-wrap:wrap;gap:5px;padding:10px 12px 4px;border-top:1px solid #e7ebf6}
+#ideesTut button{font-size:13px;padding:8px 10px;background:#f5f4ff;border-color:#e2e0ff;border-radius:18px;color:#3b3599}
+#questionTut{padding:9px 12px 13px}
+#questionTut button{padding:12px 14px}
+#messageTut{resize:none}
+@media(max-height:580px){#ideesTut{flex-wrap:nowrap;overflow:auto}#ideesTut button{flex:none}#outilsTut,.enteteTut,#questionTut{padding:5px 10px}#chapTut{display:none}}
 </style></head><body>
 <header><b>AlgoEntraîne</b><nav id="navigation" aria-label="Navigation principale"><button id="maison">Accueil</button><button id="cours">Cours</button><button id="editeur">Éditeur</button><a href="devoirs.html">Devoirs</a><a href="bibliotheque.html">Bibliothèque</a></nav><span id="info"></span><span id="time"></span><button id="end" hidden>Soumettre ma copie</button></header>
 <main id="app">
@@ -422,8 +505,9 @@ function chargerOutil(nom){
   return promesse;
 }
 const policy = `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">`;
-function frame(code, el) {
-  el.setAttribute('sandbox','allow-scripts');
+function frame(code, el, demoForm=false) {
+  // Le projet web écoute submit en local. La CSP interdit tout envoi du formulaire.
+  el.setAttribute('sandbox',demoForm?'allow-scripts allow-forms':'allow-scripts');
   el.referrerPolicy='no-referrer';
   el.srcdoc=policy+code;
 }
@@ -893,12 +977,16 @@ color, text-align, padding (dedans), margin (dehors), border
 display: flex; justify-content: center;
 display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;`,
 `const x = document.getElementById("x");
-b.onclick = () => { r.textContent = Number(x.value) + 1; };
+const b = document.querySelector("#b");
+const r = document.querySelector("#r");
+b.addEventListener("click", () => {
+  r.textContent = Number(x.value) + 1;
+});
 createElement + appendChild pour ajouter ; remove() pour supprimer.
 e.preventDefault() empêche un formulaire de recharger la page.`],
 ia:[`IA : systèmes réalisant des tâches qui demandent d'ordinaire l'intelligence humaine.
 1950 Turing, 1956 le nom (Dartmouth), 1958 perceptron, 1966 ELIZA, 1997 Deep Blue, 2012 AlexNet, 2016 AlphaGo, 2017 Transformer, 2022 ChatGPT.
-L’apprentissage profond fait partie de l’apprentissage automatique. Beaucoup de modèles génératifs actuels utilisent des réseaux profonds. ; la symbolique est à part.
+L’apprentissage profond fait partie de l’apprentissage automatique. Beaucoup de modèles génératifs actuels utilisent des réseaux profonds. L’IA symbolique utilise des faits et des règles.
 Limites : hallucinations, dépendance aux données, pas de bon sens, biais.`,
 `Agent : perçoit (capteurs), décide, agit (actionneurs) pour un but.
 Problème : état, état initial, actions, test de but, coût.
@@ -1043,13 +1131,14 @@ function libreLinux(){
  c.oninput=()=>{db.libre["libre-lx"]=c.value;save()};
  $("#go").onclick=async()=>{const out=$("#out");out.textContent="Exécution…";try{await sh.writeFile("/home/etudiant/script.sh",c.value)}catch(e){out.textContent=e.message;return}if(!c.isConnected)return;const q=$("#inp").value;const r=await sh_run("bash /home/etudiant/script.sh",q+"\n");print("bash ~/script.sh",r&&!r.endsWith("\n")?r+"\n":r);$("#out").textContent="Script exécuté."}}
 function libre(lang="algo"){
- $("#app").innerHTML=`<div class="atelier-code"><button id="retour">← Accueil</button><h1>Éditeur de code</h1>
+ $("#app").innerHTML=`<div class="atelier-code"><button id="retour">← Accueil</button> <button id="aideCode">Mon tuteur</button><h1>Éditeur de code</h1>
  <div class="bar">${[["algo","Algorithme"],["py","Python"],["lx","Linux"]].map(([k,n])=>`<button data-g="${k}" class="${k==lang?"p":""}">${n}</button>`).join("")}</div>
  <div class="edition"><div><label for="code">Programme</label>
  <small>Place le curseur puis choisis un symbole. Le bouton « Plus » affiche les autres caractères.</small>
  <textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></div>
  <div><label for="inp">Entrées</label><small>Écris une valeur par ligne.</small><textarea id="inp" spellcheck="false"></textarea>
  <button class="p" id="go">Exécuter le programme</button><label for="out">Résultat</label><pre id="out" role="status">En attente d’exécution.</pre></div></div></div>`;
+ $("#aideCode").onclick=()=>ouvrirTuteur(lang,0);
  const c=$("#code"),k="libre-"+lang;symboles(c,lang);
  c.value=(db.libre||={})[k]??(lang=="py"?'nom = input()\nprint("Bonjour", nom)':'Algorithme Bonjour\nVariables\n  nom : chaîne\nDébut\n  Lire(nom)\n  Écrire("Bonjour ", nom)\nFin');
  $("#inp").value="Awa";c.oninput=()=>{db.libre[k]=c.value;save()};
@@ -1933,7 +2022,495 @@ en:[
 "Un objet vague comme Help ne permet pas au destinataire de comprendre l’urgence ou le sujet.",
 "Comment signaler un blocage pendant une réunion d’équipe ?","I am blocked by a login issue. La phrase indique l’obstacle. Tu peux préciser la demande avec Could you help me sign in?"]]
 });
-</script><script data-source="bureau.js">
+</script><script data-source="entrainement.js">
+// Un cas concret par chapitre. Le premier choix est juste avant le mélange.
+const casConcrets={
+web:[
+["Un champ que l’on peut toucher","Le formulaire d’un club demande un prénom. Dans <label for=\"prenom\">Prénom</label>, for cible un seul champ dans la page. Dans <input id=\"prenom\" name=\"membre\">, id permet cette association et name désigne la clé utilisée lors de l’envoi. Changer name ne casse donc pas le lien avec l’étiquette.","Le club veut recevoir membre=Awa. Quel attribut doit valoir « membre » ?",["name","id","for"],"Le navigateur forme une paire avec le nom du champ et la valeur saisie. Laisse for et id égaux à prenom, puis donne à name la valeur membre."],
+["Une carte de révision trop large","La zone disponible mesure 320 px. Ta carte a une largeur de 100 %, 16 px de remplissage à gauche et à droite et deux bordures de 2 px. Avec content-box, le contenu seul occupe déjà les 320 px. La largeur totale atteint donc 356 px.","Avec border-box, quelle largeur reste pour le contenu ?",["284 px","320 px","288 px"],"Les bordures et les espacements intérieurs entrent dans les 320 px. Retire 2 × 16 puis 2 × 2. Il reste 284 px. Les marges extérieures restent en dehors du calcul."],
+["Un clic, une seule action","Dans un formulaire, on peut valider avec le bouton ou avec Entrée depuis un champ texte. Un écouteur sur submit capte les deux chemins. Appelle event.preventDefault() pour traiter les données sur place. Laisse la validation des champs obligatoires au navigateur.","Où écouter submit pour traiter ces deux gestes ?",["Sur le formulaire","Sur le paragraphe du résultat","Sur le bouton uniquement"],"La soumission appartient au formulaire. Écouter aussi click pour effectuer le même calcul risque de compter deux fois une seule validation."]],
+algo:[
+["Garder la valeur de départ","Pour suivre un programme, trace une colonne par variable. Si a vaut 7 et b vaut 2, l’instruction a ← b copie 2 dans a. Le 7 disparaît si tu ne l’as pas gardé ailleurs.","Après a ← b puis b ← a, que vaut le couple (a, b) ?",["(2, 2)","(2, 7)","(7, 7)"],"La seconde ligne lit le nouveau a. Pour échanger les valeurs, commence par t ← a, puis fais a ← b et b ← t."],
+["Tester la frontière","L’entrée est gratuite avant 12 ans, à tarif réduit de 12 à 17 ans et au plein tarif ensuite. Commence par âge < 12. Dans le cas contraire, tu sais déjà que l’âge atteint 12 ans.","Quel test suffit alors pour reconnaître le tarif réduit ?",["âge < 18","âge ≤ 18","âge > 12"],"Après le premier refus, l’âge est au moins 12. Le test strict exclut 18. Teste toujours les voisins du seuil, ici 11, 12, 17 et 18."],
+["Distinguer compteur et somme","Un vendeur enregistre trois ventes de 4, 7 et 2 unités. Un compteur augmente de 1 par vente. La somme augmente du nombre d’unités vendues. Les deux commencent à zéro et suivent le même parcours.","Quel couple (compteur, somme) lis-tu juste après la deuxième vente ?",["(2, 11)","(2, 7)","(3, 13)"],"Après la première vente on a (1, 4). Ajoute 1 au compteur et 7 à la somme. Le 2 de la dernière vente ne sera lu qu’au troisième tour."],
+["Le maximum peut être négatif","Pour trouver la température maximale dans [−4, −9, −2], pars de la première mesure. À chaque tour, garde la plus grande des valeurs déjà lues. Cette propriété justifie la méthode à chaque étape.","Pourquoi un départ à zéro donnerait-il un résultat faux ?",["Aucune mesure ne dépasserait zéro","Le tableau serait vide","Le parcours s’arrêterait à −9"],"Avec −4 comme premier maximum, −9 ne change rien. Puis −2 dépasse −4. La bonne réponse est −2, une valeur présente dans le tableau."],
+["Revenir d’un appel récursif","Pour n entier positif ou nul, définis S(0)=0 et S(n)=n+S(n−1) si n>0. Pour S(3), suspends chaque addition tant que le terme suivant manque. La descente finit à zéro.","Quelle est la première addition au retour ?",["1 + 0","3 + 2","2 + 3"],"S(0) rend 0, donc S(1) rend 1. S(2) rend ensuite 2+1 et S(3) rend 3+3. Le résultat final vaut 6."],
+["Éliminer la bonne moitié","Dans [2, 5, 8, 11, 14, 19, 23], le milieu vaut 11. On cherche 14. Comme la liste est triée, aucune case située avant 11 ne peut contenir 14.","Quelles valeurs restent après la première comparaison ?",["14, 19, 23","11, 14, 19, 23","2, 5, 8"],"Écarte aussi 11, déjà testé. Le nouveau milieu vaut 19, donc seul 14 reste à gauche. Sans tri, cette élimination serait injustifiée."]],
+py:[
+["Distinguer texte et nombre","Deux saisies au clavier donnent '12' et '3'. input() livre du texte, même lorsque tu tapes des chiffres. Sur du texte, + colle les valeurs. Sur des entiers, + calcule leur somme.","Que vaut int('12' + '3') ?",["123","15","Une erreur"],"Python termine d’abord l’intérieur des parenthèses. Le texte '123' devient ensuite l’entier 123. Pour obtenir 15, convertis chaque saisie avant le +."],
+["Ne classer qu’une fois","Avec deux if séparés, une note de 17 peut valider à la fois note >= 10 et note >= 16. Une chaîne if, elif, else retient la première branche vraie.","Pour afficher uniquement la meilleure mention, quel test faut-il placer en premier ?",["note >= 16","note >= 10","note >= 0"],"Le cas le plus exigeant vient en premier. Ensuite, elif note >= 10 ne concerne plus que les notes comprises entre 10 inclus et 16 exclu."],
+["Sauter de deux en deux","Dans range(début, fin, pas), Python fournit le début puis ajoute le pas tant que la borne de fin n’est pas atteinte ou dépassée. Pour descendre, utilise un pas négatif.","Que produit list(range(7, 1, -2)) ?",["[7, 5, 3]","[7, 5, 3, 1]","[5, 3, 1]"],"Pars de 7, retire 2 pour obtenir 5 puis 3. Le candidat suivant est 1, la borne exclue. Pour inclure 1, choisis 0 comme borne."],
+["Compter des occurrences","Pour compter les mots, crée d = {}. Pour chaque mot m, écris d[m] = d.get(m, 0) + 1. Lors de la première rencontre, get fournit zéro. Les fois suivantes il donne le compteur existant.","Après 'riz', 'eau', 'riz', combien de clés contient d ?",["2","3","1"],"Les clés sont 'riz' et 'eau'. Leurs compteurs valent 2 et 1. len(d) compte les mots distincts, sum(d.values()) compte toutes les occurrences."],
+["Afficher ou renvoyer","Une fonction qui exécute print(x*x) écrit le résultat à l’écran. L’appelant a besoin de return x*x pour récupérer ce résultat et l’utiliser dans un calcul.","Si carre(3) affiche 9 sans return, que reçoit y = carre(3) ?",["None","9","'9'"],"Sans return explicite, Python renvoie None en fin de fonction. Teste la différence avec print(carre(3) + 1) après avoir remplacé print par return dans carre."],
+["Réduire les essais","Pour savoir si 29 est premier, essaie les diviseurs entiers à partir de 2. Si deux facteurs étaient tous deux supérieurs à la racine de 29, leur produit dépasserait 29. Un facteur suffirait donc avant cette limite.","Quel est le dernier entier à tester pour 29 ?",["5","6","14"],"5² vaut 25 et 6² vaut 36. Teste 2, 3, 4 et 5. Aucun ne divise 29. Dans le programme, utilise d*d <= n pour inclure la racine des carrés parfaits et écarte n < 2."]],
+lx:[
+["Lire une chaîne de commandes","Dans printf 'B\\nA\\nB\\n' | sort | uniq -c, printf produit trois lignes. sort rapproche les deux B. uniq -c affiche ensuite le nombre d’occurrences de chaque groupe de lignes identiques consécutives.","Que se passe-t-il sans sort ?",["Les deux B restent séparés","Les B sont toujours regroupés","A disparaît"],"uniq compare des voisins. Sans tri, B, A et B forment trois groupes d’une ligne. Après le tri, A forme un groupe et B un groupe de deux."],
+["Garder un argument intact","Le script reçoit deux noms de dossiers, dont « Mes notes ». Avec for dossier in \"$@\", Bash transmet chaque argument entier à la boucle, y compris les espaces.","Combien de tours fait le script appelé avec \"Mes notes\" Audio ?",["2","3","1"],"Les guillemets de l’appel réunissent Mes et notes. Dans la boucle, les guillemets autour de $@ conservent cette séparation. Vérifie le nombre d’arguments avec echo \"$#\"."]],
+ia:[
+["Reconnaître la tâche","Un café veut prévoir le nombre de commandes demain et classer chaque avis comme positif ou négatif. Le premier résultat est une quantité. Le second est une catégorie, même si on code les avis par 0 et 1.","Quelle tâche relève de la régression ?",["Prévoir le nombre de commandes","Classer les avis","Les deux, car on utilise des chiffres"],"La question décisive est ce que représente la sortie. Une différence de dix commandes a un sens quantitatif. Les codes des catégories servent seulement à les identifier."],
+["Choisir le bon parcours","Une carte possède les liaisons A–B, B–D, A–C, C–E et E–D. Depuis A, le parcours en largeur (BFS) visite d’abord les voisins immédiats, puis les sommets à deux liaisons. Il utilise une file, premier entré, premier sorti.","Si chaque liaison dure une minute, quel trajet mène le plus vite à D ?",["A–B–D","A–C–E–D","Les deux se valent"],"D est accessible dès la deuxième couche. Le détour par C demande trois minutes. Si les durées diffèrent, minimiser le nombre de liaisons ne garantit plus la durée minimale."],
+["Remonter une implication","La règle du club dit que toute personne inscrite reçoit une carte. Awa possède une carte. Peut-être que les invités en reçoivent aussi. Une implication donne une conclusion lorsque sa condition est vraie.","Que peut-on déduire sur l’inscription d’Awa avec cette seule règle ?",["On ne peut pas conclure","Elle est inscrite","Elle est invitée"],"La règle garantit inscrite ⇒ carte. Elle ne garantit pas carte ⇒ inscrite. Pour réfuter cette réciproque, il suffit de trouver un invité qui possède une carte."],
+["Éviter de mémoriser le test","Sur 1 000 photos, on peut en réserver 700 pour apprendre, 150 pour comparer les réglages et 150 pour l’évaluation finale. Si la même photo apparaît dans deux lots, le score risque d’être trompeur.","Quel lot utiliser pour choisir le nombre de voisins de k-NN ?",["La validation","Le test final","Les trois réunis"],"Compare les réglages sur la validation. Quand ton choix est arrêté, utilise le test pour estimer la performance sur des données inédites. Ces proportions sont un exemple."]],
+hyg:[
+["Un SMS annonce un colis bloqué","Un message demande de payer dans les dix minutes. Le logo et le nom affichés sont faciles à imiter. L’urgence sert à te faire agir avant de vérifier.","Quel premier geste permet de vérifier la livraison ?",["Ouvrir soi-même l’application officielle","Répondre avec son adresse","Payer pour éviter le retard"],"Consulte le suivi depuis un accès que tu connais déjà. En cas de doute, contacte le transporteur avec un numéro obtenu indépendamment du message."],
+["Un mot de passe par service","Supposons qu’un compte peu utilisé divulgue ton mot de passe. Si tu utilises aussi ce mot de passe pour ta messagerie, celle-ci est exposée. Un gestionnaire peut générer et retenir une valeur différente pour chaque compte.","Que faire si tu reçois une demande de validation que tu n’as pas lancée ?",["La refuser puis vérifier le compte","L’accepter pour fermer la notification","Envoyer le code au support par SMS"],"Refuse la demande, consulte les sessions depuis le site officiel et sécurise le compte. Ne communique jamais un code de validation à une personne qui le réclame."],
+["Limiter les données collectées","Pour compter les places à prévoir à un atelier, le club a besoin du nombre de participants. Demander une date de naissance complète ou une photo du document d’identité ajoute des données sensibles à protéger.","Si aucun suivi individuel n’est nécessaire, que conserver ?",["Le total des participants","La liste des pièces d’identité","Les adresses personnelles"],"Définis d’abord le but. Garde le minimum utile pendant la durée nécessaire. Un simple total suffit pour préparer les sièges."],
+["Distinguer les faits des hypothèses","À 14 h, un journal indique une connexion depuis un appareil inconnu. À 14 h 05, la titulaire signale qu’elle ne reconnaît pas cette connexion. Le rapport doit garder la chronologie et séparer les pistes des observations.","Quelle phrase est vérifiable avec ces éléments ?",["La titulaire a signalé la connexion à 14 h 05","Un proche a utilisé le compte","Le téléphone a été volé"],"Le signalement est daté. La cause reste à établir. Préviens le responsable, conserve les éléments utiles et évite de diffuser des renseignements personnels."]],
+proba:[
+["Groupe ou classement","Quatre élèves veulent former un binôme. Il y a quatre choix pour le premier nom et trois pour le suivant. Mais Awa puis Ali désigne le même groupe qu’Ali puis Awa. Chaque groupe a été compté deux fois.","Combien de binômes différents peut-on former ?",["6","12","4"],"Divise 4 × 3 par 2. Si tu désignes une présidente et un secrétaire, les rôles sont distincts et les 12 affectations comptent."],
+["Ne pas compter deux fois","Sur 30 personnes, 18 étudient Python, 14 le web et 7 les deux. Additionner les deux premières valeurs compte deux fois les 7 personnes de l’intersection.","Combien n’étudient aucune des deux matières ?",["5","7","2"],"L’union contient 18 + 14 − 7 = 25 personnes. Son complément en contient 30 − 25 = 5. Pour une personne choisie au hasard, la probabilité vaut 5/30."],
+["Changer de population","Sur 100 élèves, 40 prennent le bus, 20 arrivent en retard et 8 font les deux. « Parmi les retardataires » fixe la population de référence à 20. « Parmi les usagers du bus » la fixe à 40.","Quelle part des retardataires prend le bus ?",["8/20","8/40","8/100"],"Dans le groupe des 20 retardataires, 8 prennent le bus. Cela fait 40 %. En inversant la condition, 8 usagers du bus sur 40 sont en retard, soit 20 %."],
+["Un gain moyen qui n’arrive jamais","Un jeu verse 900 F avec une probabilité de 1/3 et zéro sinon. L’espérance du montant versé vaut 900 × 1/3 + 0 × 2/3, soit 300 F. Il faut encore tenir compte du prix payé pour jouer.","Si la partie coûte 350 F, quelle est l’espérance du gain net ?",["−50 F","300 F","550 F"],"Retranche les 350 F à chaque partie. La moyenne théorique vaut 300 − 350 = −50 F, même si une partie isolée rapporte soit 550 F, soit −350 F."]],
+alg:[
+["Composer une commande","Une ligne [2, 3] représente deux cahiers et trois stylos. La colonne des prix contient 400 puis 100. Le produit ligne par colonne associe chaque quantité à son prix puis additionne les coûts.","Quel est le prix total ?",["1 100 F","500 F","1 400 F"],"On calcule 2 × 400 + 3 × 100 = 1 100. Pour une deuxième commande, ajoute une deuxième ligne de quantités. Le produit d’une matrice 2 × 2 par une colonne 2 × 1 donne deux totaux."],
+["Deux équations qui disent la même chose","Le système x + y = 4 et 2x + 2y = 8 donne un déterminant nul. En retirant deux fois la première ligne à la seconde, il reste 0 = 0. Le second renseignement n’ajoute aucune contrainte.","Combien de solutions réelles existe-t-il ?",["Une infinité","Aucune","Une seule"],"Choisis librement x = t et prends y = 4 − t. Si le 8 avait été 9, il resterait 0 = 1. Un déterminant nul ne suffit donc pas à distinguer ces deux cas."],
+["Une droite passant par l’origine","Tout vecteur du plan vérifiant y = 3x s’écrit (t, 3t) = t(1, 3). On peut fabriquer tous ces vecteurs avec un seul vecteur non nul. Celui-ci forme une base de cette droite.","Quelle est la dimension de cet espace ?",["1","2","3"],"La dimension compte les vecteurs d’une base. Le fait que chaque vecteur ait deux coordonnées indique la dimension du plan ambiant. Il n’y a ici qu’un seul paramètre libre."],
+["Ce qu’une projection oublie","La transformation f(x, y) = (x, 0) conserve la première coordonnée. Son image est l’axe horizontal. Son noyau rassemble les vecteurs envoyés sur (0, 0).","Quel vecteur appartient au noyau ?",["(0, 7)","(7, 0)","(1, 1)"],"Pour annuler la sortie, impose x = 0. La seconde coordonnée reste libre. Le noyau est donc l’axe vertical. Sa dimension 1 plus le rang 1 redonnent la dimension 2 du départ."]],
+en:[
+["Storage ou memory ?","Un ordinateur affiche « Not enough storage space ». Storage désigne l’espace pour conserver les fichiers. Dans « The app uses too much memory », memory désigne généralement la mémoire vive utilisée pendant l’exécution.","Comment demander de libérer de l’espace sur le disque ?",["Free up disk space.","Restart the keyboard.","Turn up the volume."],"Free up signifie libérer. Disk précise qu’il s’agit du stockage et space désigne la place disponible."],
+["Lire une erreur avant de traduire","Dans « File not found. Check the path. », repère le nom file, l’état not found puis le verbe check. Le problème concerne un fichier introuvable. Le message suggère de vérifier son emplacement.","Comment traduire « Check the file name » ?",["Vérifie le nom du fichier.","Enregistre le fichier.","Change le dossier."],"Le dernier nom, name, est le mot central. File précise quel nom contrôler. Check invite à vérifier avant de modifier."],
+["Décrire un échange réseau","The browser sends a request. The server returns a response. Le navigateur envoie une requête. Le serveur renvoie une réponse. Request désigne la demande et response ce que l’autre machine retourne.","Quel mot complète « The server sends a … back » dans cet échange ?",["response","password manager","keyboard"],"Back exprime le retour vers le client. On peut aussi dire « The server responds to the request ». Respond est ici le verbe."],
+["Découper une expression longue","Dans « an AI-powered spam filter », le dernier nom filter désigne l’objet. Spam indique ce qu’il filtre. AI-powered explique la technologie utilisée.","Quelle traduction garde les trois informations ?",["Un filtre antispam utilisant l’IA","Un outil pour envoyer du spam","Un filtre qui désactive l’IA"],"Pars du nom central, ajoute sa fonction, puis son moyen. La même méthode fonctionne pour « a cloud-based backup service », un service de sauvegarde dans le cloud."],
+["Écrire une consigne sans ambiguïté","La phrase « Save it and close it » devient confuse s’il y a plusieurs fenêtres. Écris une action par phrase et nomme sa cible. « Save the report. Close the editor. »","Quelle instruction demande de joindre le fichier ?",["Attach the file.","Open the file.","Delete the file."],"Attach signifie joindre. Pour préciser la destination, écris « Attach the file to your email ». Retiens ensemble le verbe et sa préposition."],
+["Poser une question au présent","The app works offline. Pour poser une question au présent simple avec un sujet singulier comme the app, place does avant le sujet et remets le verbe à sa forme de base.","Quelle question est correcte ?",["Does the app work offline?","Does the app works offline?","Do the app works offline?"],"Does porte déjà la marque de la troisième personne. Work reste donc sans s. Au pluriel, on dit « Do the apps work offline? »."],
+["Décrire un problème reproductible","« It is broken » dit peu de chose. Compare avec « When I tap Save, the page goes blank. I expected a confirmation. » On peut reproduire le geste et comparer le résultat affiché à celui attendu.","Quelle phrase donne le résultat attendu ?",["I expected a confirmation.","I use Chrome.","I tapped Save."],"Expected indique l’attente. La deuxième réponse décrit l’environnement et la troisième le geste. Réunis ces informations dans ton rapport."]]
+};
+
+function afficherCas(c,i){
+ const [nom,texte,q,opts,exp]=casConcrets[c][i];
+ const box=$('#cas');
+ box.innerHTML=`<span class="kicker">Cas pratique</span><h3>${esc(nom)}</h3><p>${esc(texte)}</p>
+ <strong>${esc(q)}</strong><div class="optionsCas"></div><p id="expCas" role="status"></p>`;
+ const choix=box.querySelector('.optionsCas');
+ for(const v of mix([...opts])){
+  const b=document.createElement('button');b.textContent=v;
+  b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+   for(const btn of choix.children)btn.setAttribute('aria-pressed',btn===b);
+   b.classList.toggle('juste',v===opts[0]);
+   $('#expCas').textContent=v===opts[0]?'Bravo ! '+exp:'À revoir. La bonne réponse est « '+opts[0]+' ». '+exp;
+  };choix.append(b);
+ }
+}
+const documentsCours={
+ algo:[['France-IOI · Parcours et problèmes','https://www.france-ioi.org/algo/chapters.php']],
+ py:[['Python · Tutoriel officiel en français','https://docs.python.org/fr/3/tutorial/'],
+ ['Python · Conditions, boucles et fonctions','https://docs.python.org/fr/3/tutorial/controlflow.html'],
+ ['Python · Structures de données','https://docs.python.org/fr/3/tutorial/datastructures.html']],
+ ia:[['Google · Introduction à l’apprentissage automatique','https://developers.google.com/machine-learning/intro-to-ml?hl=fr'],
+ ['Google · Entraînement, validation et test','https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=fr']],
+ lx:[['GNU Bash · Les tubes (anglais)','https://www.gnu.org/software/bash/manual/html_node/Pipelines.html'],
+ ['GNU Bash · Les paramètres (anglais)','https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html']],
+ hyg:[['Bercy · Se protéger de l’hameçonnage','https://www.economie.gouv.fr/particuliers/numerique-et-cybersecurite/comment-se-premunir-contre-lhameconnage'],
+ ['CNIL · Les mots de passe','https://www.cnil.fr/fr/les-conseils-de-la-cnil-pour-un-bon-mot-de-passe'],
+ ['CNIL · Tes droits sur tes données','https://www.cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles']],
+ en:[['British Council · Le présent simple (anglais)','https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-simple'],
+ ['MDN · Le fonctionnement d’Internet (anglais)','https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work']],
+ proba:[['Wikipédia · Probabilités','https://fr.wikipedia.org/wiki/Probabilit%C3%A9s'],['Wikipédia · Probabilité conditionnelle','https://fr.wikipedia.org/wiki/Probabilit%C3%A9_conditionnelle']]
+};
+const videoCours={
+ 'web0':[['Grafikart · Les formulaires','r-X7DutXeIY','form-html-1032']],
+ 'web1':[['Grafikart · Les flexbox','6I29C_6FPPA','css-flexbox-2325']],
+ 'web2':[['Grafikart · Manipuler le DOM','sXwPfnsKGiE','javascript-dom-2071'],['Grafikart · Les écouteurs d’évènements','55EXq7ZjL4Q','javascript-eventlistener-2072']],
+ 'py0':[['Exo7 · Premiers pas avec Python','Q63Tpbhnt1E','algo']],
+ 'py5':[['Exo7 · Écriture des entiers','I31DDwdm6HE','algo']],
+ 'algo0':[['Exo7 · Premiers pas avec Python','Q63Tpbhnt1E','algo']],
+ 'algo1':[['Exo7 · Logique','aWSe1fjJHEM','logique']],
+ 'algo5':[['Exo7 · Écriture des entiers','I31DDwdm6HE','algo']],
+ 'ia2':[['Exo7 · Raisonnements','B-I5yZd0Wbk','logique']],
+ 'alg0':[['Exo7 · Multiplication de matrices','rxz6nYDwE1Q','matrices']],
+ 'alg1':[['Exo7 · Déterminant en dimension 2 et 3','llMn-67irWo','determinants']],
+ 'alg2':[['Exo7 · Sous-espace vectoriel','yyO3GMjLXHU','ev']],
+ 'alg3':[['Exo7 · Applications linéaires en dimension finie','UW_GIbUl9n4','matlin']]
+};
+function sourcesCours(c,i){
+ const mdn='https://developer.mozilla.org/fr/docs/Learn_web_development/Core/';
+ const docs=c==='web'?[
+  [['MDN · Syntaxe HTML',mdn+'Structuring_content/Basic_HTML_syntax'],['W3C · Associer étiquettes et champs (anglais)','https://www.w3.org/WAI/tutorials/forms/labels/'],['MDN · Tableaux',mdn+'Structuring_content/HTML_table_basics']],
+  [['MDN · Les axes de Flexbox',mdn+'CSS_layout/Flexbox'],['MDN · Les grilles',mdn+'CSS_layout/Grids'],['MDN · Calcul des dimensions','https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/box-sizing']],
+  [['MDN · Introduction aux évènements',mdn+'Scripting/Events'],['MDN · querySelector','https://developer.mozilla.org/fr/docs/Web/API/Document/querySelector'],['MDN · textContent','https://developer.mozilla.org/fr/docs/Web/API/Node/textContent']]
+ ][i]:documentsCours[c]||[];
+ const lien=(titre,url)=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${esc(titre)} ↗</a>`;
+ const videos=videoCours[c+i]||[];
+ return '<h3>Pour aller plus loin</h3>'+docs.map(x=>lien(...x)).join('')+
+ videos.map(([nom,id,page])=>lien('▷ YouTube · '+nom,'https://www.youtube.com/watch?v='+id)+lien(c==='web'?'Fiche vidéo · '+nom:'Support PDF · '+nom,c==='web'?'https://grafikart.fr/tutoriels/'+page:'https://exo7.emath.fr/cours/ch_'+page+'.pdf')).join('')+
+ '<small>Liens externes à ouvrir avec une connexion. '+(videos.length?'Fais une pause avant chaque résultat et essaie de le prévoir.':'Lis un exemple, ferme la page puis refais-le de mémoire.')+'</small>';
+}
+</script>
+<script data-source="web.js">
+// Trois étapes autonomes pour fabriquer une liste de révision.
+const approfondirWeb=[
+[
+['Comment le navigateur construit-il la page ?','Le serveur envoie du texte HTML. Le navigateur transforme les éléments imbriqués en un arbre, le DOM. Dans cet exemple, le titre et le paragraphe sont deux enfants de main. head contient les réglages de la page. body contient ce que tu lis.','<!doctype html>\n<html lang="fr">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>Mon carnet</title>\n  </head>\n  <body>\n    <main>\n      <h1>Mes révisions</h1>\n      <p>Objectif du jour</p>\n    </main>\n  </body>\n</html>','title nomme l’onglet. h1 annonce le sujet dans la page. lang aide notamment les lecteurs d’écran à prononcer le français. Le réglage viewport permet au navigateur mobile de travailler avec la largeur de l’appareil.'],
+['Quelle balise choisir pour un lien, une image ou une action ?','Commence par le rôle de l’élément. Un lien avec href mène à une destination. Un bouton lance une action. Une image informative a besoin d’un texte alternatif qui transmet son information.','<a href="cours.html">Lire le cours</a>\n<img src="courbe.png" alt="Les résultats passent de 8 à 14 sur 20.">\n<button type="button">Afficher la suite</button>','Le navigateur cherche cours.html dans le dossier de la page actuelle. img est un élément vide. Pour une décoration, écris alt="". Pour ajouter un comportement au bouton, on utilisera JavaScript.'],
+['Quand employer une liste ou un tableau ?','Choisis ul pour un ensemble sans ordre, ol pour une suite d’étapes. Chaque élément de liste est un li. Un tableau convient lorsque le croisement d’une ligne et d’une colonne donne une information.','<table>\n  <caption>Résultats du lundi</caption>\n  <tr><th scope="col">Matière</th><th scope="col">Note</th></tr>\n  <tr><th scope="row">Web</th><td>14</td></tr>\n</table>','Le 14 prend son sens avec les en-têtes Web et Note. th désigne un en-tête, td une donnée et tr une ligne. Pour aligner des éléments décoratifs, utilise le CSS.']
+],
+[
+['Pourquoi mon style ne s’applique-t-il pas ?','Lis .fiche p comme « les paragraphes situés dans un élément de classe fiche ». Le point indique une classe réutilisable. Le symbole # cible un identifiant unique. Les accolades regroupent les déclarations.','<style>\n  p { color: navy; }\n  .fiche p { color: teal; }\n  .fiche p { color: purple; }\n</style>\n<section class="fiche"><p>Réviser le DOM</p></section>','Dans cette feuille, les deux règles .fiche p sont plus spécifiques que p. À spécificité égale et dans les mêmes conditions de cascade, la dernière déclaration gagne. Le texte devient violet.'],
+['Comment placer les éléments sur deux axes ?','Flexbox organise les enfants directs du conteneur. Avec une écriture horizontale et flex-direction: row, l’axe principal suit la ligne. justify-content répartit la place libre sur cet axe. align-items règle la position dans l’autre direction.','.outils {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}','Pour deux boutons de 90 px qui ne rétrécissent pas dans une ligne de 210 px, l’intervalle final atteint 30 px. Sur une ligne de 180 px, les boutons et les 12 px minimum ne tiennent plus. Le second passe à la ligne.'],
+['Comment adapter une grille au téléphone ?','Grid organise à la fois les lignes et les colonnes. Commence avec une colonne. Quand la largeur de la fenêtre atteint 640 px, la règle @media active deux colonnes égales.','.cartes {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: 1fr;\n}\n@media (min-width: 640px) {\n  .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}','Pour une grille de 700 px sur un écran assez large, retire les 16 px du milieu. Chaque colonne reçoit 342 px. minmax(0, 1fr) permet aux pistes de rétrécir. Si le texte contient un mot très long, ajoute overflow-wrap: anywhere sur la carte.']
+],
+[
+['Pourquoi querySelector renvoie-t-il null ?','Le DOM est la représentation de la page en mémoire. querySelector prend un sélecteur CSS et renvoie le premier élément correspondant. Si l’élément manque ou si le script s’exécute avant la lecture du HTML, le résultat est null.','<p id="etat">En attente</p>\n<script>\n  const etat = document.querySelector("#etat");\n  etat.textContent = "Prêt";\n<\/script>','Le # indique un id. Pour une classe, écris .etat. Place le script après les éléments concernés ou charge un fichier externe avec defer. Avec querySelectorAll tu obtiens une liste de correspondances.'],
+['Quand une fonction de clic se lance-t-elle ?','addEventListener associe une fonction à un événement. Quand le navigateur observe cet événement, il appelle la fonction et lui fournit un objet qui décrit ce qui vient de se passer.','let clics = 0;\nfunction compter(event) {\n  clics += 1;\n  event.currentTarget.textContent = clics;\n}\nbouton.addEventListener("click", compter);','Ici bouton doit déjà désigner un élément. Écris compter sans parenthèses pour fournir la fonction. Avec compter(), tu l’appellerais immédiatement sans lui passer l’événement attendu.'],
+['Comment ajouter une tâche sans effacer les précédentes ?','Sépare la saisie, la validation et la mise à jour. trim() retire les espaces aux deux extrémités. Une valeur vide doit arrêter le traitement. Fabrique ensuite un élément li pour chaque nouvelle tâche.','const texte = champ.value.trim();\nif (texte) {\n  const ligne = document.createElement("li");\n  ligne.textContent = texte;\n  liste.append(ligne);\n}','champ et liste sont ici les deux éléments déjà sélectionnés. Grâce à textContent, le texte saisi reste du texte, même s’il contient des signes < ou >. append ajoute le nouvel enfant à la fin de la liste.']
+]];
+function leconWeb(i){
+ return `<section class="concepts"><h3>Comprendre par la pratique</h3>${approfondirWeb[i].map(([titre,texte,code,bilan],n)=>`<details ${n===0?'open':''}><summary>${esc(titre)}</summary><p>${esc(texte)}</p><pre>${esc(code)}</pre><p>${esc(bilan)}</p></details>`).join('')}</section>`;
+}
+const baseCarnet=`<main>
+  <h1>Mon carnet</h1>
+  <form id="ajout">
+    <label for="sujet">Sujet à réviser</label>
+    <div class="ligne">
+      <input id="sujet" required>
+      <button>Ajouter</button>
+    </div>
+  </form>
+  <ul id="liste">
+    <li>Lire un formulaire HTML</li>
+  </ul>
+</main>`;
+const styleCarnet=`<style>
+  * { box-sizing: border-box; }
+  body { font: 16px system-ui; color: #27265c; }
+  main { padding: 10px; }
+  h1 { font-size: 21px; }
+  .ligne {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  input, button {
+    padding: 9px;
+    border: 1px solid #bab9ef;
+    border-radius: 8px;
+    font: inherit;
+  }
+  input { min-width: 0; flex: 1 1 130px; }
+  button { color: white; background: #4942ce; }
+  li { overflow-wrap: anywhere; }
+</style>`;
+const actionCarnet=`<script>
+  const form = document.querySelector("#ajout");
+  const champ = document.querySelector("#sujet");
+  const liste = document.querySelector("#liste");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const sujet = champ.value.trim();
+    if (!sujet) return;
+    const ligne = document.createElement("li");
+    ligne.textContent = sujet;
+    liste.append(ligne);
+    champ.value = "";
+    champ.focus();
+  });
+<\/script>`;
+function projetWeb(i){
+ const sources=[baseCarnet,styleCarnet,actionCarnet],noms=['HTML','CSS','JavaScript'];
+ const missions=[
+ 'Ajoute un deuxième li sous le premier. Lance l’aperçu puis touche l’étiquette du champ. Le curseur doit arriver dans la zone de saisie.',
+ 'Remplace gap: 8px par gap: 20px et change la couleur du bouton. Observe le résultat, puis essaie flex-direction: column dans .ligne.',
+ 'Ajoute deux sujets par Entrée et par clic. Change liste.append(ligne) en liste.prepend(ligne), relance et observe dans quel ordre les sujets apparaissent.'
+ ];
+ const zone=$('#projet');
+ zone.innerHTML=`<span class="kicker">Projet web · Étape ${i+1} sur 3</span><h3>Mon carnet de révision</h3>
+ <p>${missions[i]}</p><small>Chaque étape repart d’une base fonctionnelle. ${i<2?'L’ajout interactif sera activé à l’étape JavaScript. ':''}Seul le code modifié est sauvegardé dans ce navigateur.</small>
+ <label for="sourceWeb"><b>${noms[i]} à modifier</b></label>
+ <textarea id="sourceWeb" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+ <div class="liensFiche"><button id="apercu" class="p">Lancer l’aperçu</button><button id="origine">Code de départ</button></div>
+ <small id="enregistre" role="status"></small>
+ <iframe id="rendu" title="Aperçu du carnet de révision" sandbox="allow-scripts"></iframe>
+ <small>Le carnet fonctionne ici en local. Son contenu est remis à zéro à chaque lancement.</small>`;
+ const edit=$('#sourceWeb'),cle='carnetWeb'+i,statut=$('#enregistre');
+ edit.value=sources[i];symboles(edit,'web');
+ const peindre=code=>{
+  const rendu=sources.slice(0,i+1);rendu[i]=code;
+  frame('<meta name="viewport" content="width=device-width, initial-scale=1">'+rendu.join('\n'),$('#rendu'),i===2);
+ };
+ peindre(edit.value);
+ try{
+  const saved=localStorage.getItem(cle);
+  if(saved!==null&&saved!==edit.value){edit.value=saved;statut.textContent='Brouillon retrouvé. Lance l’aperçu pour le tester.'}
+ }catch{}
+ edit.oninput=()=>{try{localStorage.setItem(cle,edit.value);statut.textContent='Brouillon enregistré.'}catch{statut.textContent='Enregistrement indisponible.'}};
+ $('#apercu').onclick=()=>{peindre(edit.value);statut.textContent='Aperçu actualisé.';$('#rendu').scrollIntoView({block:'nearest'})};
+ $('#origine').onclick=()=>{
+  if(edit.value!==sources[i]&&!confirm('Remplacer ton code par le code de départ ?'))return;
+  edit.value=sources[i];edit.oninput();peindre(edit.value);
+ };
+ $('#tester').onclick=()=>zone.scrollIntoView();
+}
+</script>
+<script data-source="tuteur.js">
+// La recherche et les quiz s'exécutent dans l'onglet, sans appel à un service.
+const ouvrirTuteur=(()=>{
+ let active,corpus;
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}0-9]+/gu,' ').trim();
+ const commun=new Set('une en il si un de du la le tu me les sur se elle on ai peux avec et est toi ca fait faire sert ai marche fonctionne fonctionnement mon pour peu son mon tu donc des moi mes mon ma nos quels quel quelle quelles comment pourquoi explique expliquer donc donner donne exemple dans cest que qui quoi avec est les par pour pas ton aux peux peut veut sert faire jai suis comprends comprendre cette tres sur aide pourrais bien entre difference avoir fais svp plus comme autre vaut tous dire exercice cours'.split(' '));
+ const mots=texte=>[...new Set(norm(texte).split(' ').filter(w=>w.length>1&&!commun.has(w)).map(w=>w.length>4?w.replace(/s$/,''):w))];
+ // Vocabulaire des chapitres, puis index pondéré des exemples et des réponses du cours.
+ const reperes={
+ web:['html balise attribut lien image formulaire input label titre liste href alt tableau','css style position flexbox flex grille grid centrer padding marge border margin responsive aligner','javascript js dom clic click bouton evenement queryselector texte submit fonction addeventlistener'],
+ algo:['variable affectation permutation div mod','condition si alors sinon','boucle tantque repeter pour compteur','tableau case indice maximum','fonction procedure recursivite arret factorielle','tri dichotomie complexite recherche'],
+ py:['python input print int float chaine conversion','if else elif indentation','range boucle while for pas','liste dictionnaire append cle','def return recursion none','premier binaire diviseur'],
+ lx:['linux commande tube fichier dossier grep chemin','bash script argument dollar shell boucle'],
+ en:['anglais materiel memoire','anglais logiciel erreur programmation','anglais reseau internet','anglais ia securite','anglais documentation ecriture','anglais grammaire present simple','anglais communication traduction'],
+ alg:['matrice multiplication produit','determinant systeme cramer','espace vectoriel base dimension','application lineaire noyau rang image'],
+ proba:['denombrement combinaison arrangement','probabilite evenement intersection union','conditionnelle sachant bayes','esperance variance loi'],
+ ia:['ia intelligence artificielle classification','bfs dfs recherche graphe','logique implication raisonnement','apprentissage validation knn donnees'],
+ hyg:['phishing hameconnage','mot passe authentification','donnees protection sauvegarde','incident signalement']
+ };
+ function indexer(){
+  const fiches=[],df=new Map();
+  function ajouter(c,i,titre,texte,score=1){
+   const forts=mots(titre),tous=new Set([...forts,...mots(texte)]);
+   for(const w of tous)df.set(w,1+(df.get(w)||0));
+   fiches.push({c,i,titre,texte,forts,tous,score});
+  }
+  ajouter('web',0,'différence html css javascript','HTML donne un rôle au contenu. CSS règle sa présentation. JavaScript gère les interactions.\n\nDans le carnet, HTML crée le bouton, CSS lui donne sa couleur et JavaScript ajoute une ligne quand tu valides.',1.25);
+  ajouter('web',1,'centrer centre css flexbox aligner horizontal vertical','Pour centrer un élément, donne une hauteur au parent puis applique-lui ces règles.\n\n.parent {\n  display: flex;\n  min-height: 180px;\n  justify-content: center;\n  align-items: center;\n}\n\nEn ligne, justify-content agit horizontalement et align-items verticalement. En colonne, les rôles s’inversent. Pour le texte seul, essaie text-align: center.',1.28);
+  ajouter('web',1,'padding margin marge différence','Le padding est entre le contenu et la bordure. La marge (margin) est à l’extérieur.\n\n.carte { padding: 12px; margin: 8px; }\nLe texte est à 12 px du bord intérieur. Pour voir l’effet de la marge, place deux cartes côte à côte.',1.22);
+  ajouter('web',0,'html balise attribut','HTML organise le contenu d’une page avec des éléments. Dans <a href="cours.html">Réviser</a>, <a> crée le lien et href donne sa destination. « Réviser » est le texte sur lequel on clique.',1.08);
+  ajouter('web',2,'javascript js evenement clic bouton click','JavaScript permet de réagir à un geste. Sélectionne le bouton, puis indique la fonction à appeler au clic.\n\nconst b = document.querySelector("button");\nb.addEventListener("click", () => {\n  b.textContent = "Bravo !";\n});\n\nPlace ce code après le bouton dans une balise script.',1.15);
+  ajouter('py',2,'range boucle python for borne','range(début, fin, pas) génère des entiers sans inclure la borne de fin.\n\nfor i in range(1, 6, 2):\n    print(i)\n\nTu pars de 1 puis tu avances de 2. Tu affiches 1, 3 et 5. Le candidat suivant, 7, dépasse 6.',1.2);
+  ajouter('algo',2,'boucle tantque tant que repeter pour différence','Une boucle répète un bloc. Utilise Pour si le nombre de tours est connu. TantQue vérifie la condition avant chaque tour. Répéter la vérifie après.\n\nPour i de 1 à 3 Faire\n  Écrire(i)\nFinPour\n\nLa sortie est 1, puis 2, puis 3.',1.25);
+  for(const c of Object.keys(BOOK)){
+   DETAIL[c].forEach((d,i)=>{
+    ajouter(c,i,chapitres[c][i]+' '+reperes[c][i],d[0]+'\n\n'+d[3]);
+    const [titre,texte]=casConcrets[c][i];ajouter(c,i,titre,texte,.94);
+    if(c==='web')for(const [t,s,code,bilan] of approfondirWeb[i])ajouter(c,i,t,s+'\n\n'+code+'\n\n'+bilan,1.08);
+   });
+   for(const [titre,texte] of Object.entries(rappels[c]))ajouter(c,null,titre,texte,.89);
+  }
+  return {fiches,df};
+ }
+ function trouver(question,c,i){
+  if(!corpus)corpus=indexer();
+  const keys=mots(question),{fiches,df}=corpus;
+  let best=0,choix;
+  const mat=keys.some(w=>['html','css','web','javascript','flexbox','dom','js'].includes(w))?'web':
+   keys.some(w=>['python','py','range','elif'].includes(w))?'py':
+   keys.some(w=>['algo','algorithmique','algorithme'].includes(w))?'algo':
+   keys.some(w=>['anglais','traduire'].includes(w))?'en':
+   keys.some(w=>['probabilite','proba'].includes(w))?'proba':
+   keys.some(w=>['ia','bfs','dfs'].includes(w))?'ia':
+   keys.some(w=>['linux','bash'].includes(w))?'lx':
+   keys.some(w=>['matrice','algebre'].includes(w))?'alg':null;
+  if(mat&&keys.length===1&&['py','python','algo','algorithmique','web','linux','anglais','javascript','js','html','css','ia','proba','algebre'].includes(keys[0])){
+   const i=keys[0]==='css'?1:['javascript','js'].includes(keys[0])?2:0;
+   return {c:mat,i,texte:DETAIL[mat][i][0]+'\n\n'+DETAIL[mat][i][1]};
+  }
+  const precis=keys.filter(k=>!['python','py','algo','algorithmique','web','anglais','linux','javascript','js'].includes(k));
+  const retenus=precis.length?precis:keys;
+  for(const row of fiches){
+   if(mat&&row.c!==mat)continue;
+   let score=0;
+   for(const w of retenus){
+    if(!row.tous.has(w))continue;
+    score+=Math.log(1+fiches.length/df.get(w))*(row.forts.includes(w)?2:1);
+   }
+   score*=row.score*(row.c===(mat||c)?1.25:1)*(row.c===c&&row.i===i?1.06:1);
+   if(score>best){choix=row;best=score}
+  }
+  return choix;
+ }
+ const langue={expectedInputs:[{type:'text',languages:['fr']}],expectedOutputs:[{type:'text',languages:['fr']}]};
+ return function ouvrir(c,i=0,indice=false){
+  const x=document.getElementById('atelier')?.sujet;
+  const base=document.getElementById('app').firstElementChild;
+  if(active?.base===base&&active.x===x&&active.c===c&&active.i===i){active.revenir(indice);return}
+  active?.detruire();
+  const dialog=document.createElement('dialog');dialog.id='tuteur';dialog.setAttribute('aria-labelledby','titreTut');
+  dialog.innerHTML=`<div class="enteteTut"><span>${icone('tuteur')}</span><div><b id="titreTut">Mon tuteur</b><small id="chapTut"></small></div>
+   <button type="button" id="fermerTut" autofocus aria-label="Fermer le tuteur">×</button></div>
+   <div id="outilsTut"><span id="modeTut">Aide guidée · hors ligne</span>
+    <button id="localIA" hidden>IA de Chrome</button><button id="ouvrirGPT" title="Préparer une question pour ChatGPT">ChatGPT</button></div>
+   <div id="filTut" role="log" aria-label="Discussion" aria-live="polite"></div>
+   <div id="ideesTut"></div>
+   <form id="questionTut"><textarea id="messageTut" rows="2" maxlength="1500" placeholder="Pose ta question…" aria-label="Ta question"></textarea><button class="p" aria-label="Envoyer">${icone('fleche')}</button></form>`;
+  document.body.append(dialog);
+  const find=s=>dialog.querySelector(s),fil=find('#filTut'),zone=find('#ideesTut'),saisie=find('#messageTut'),statut=find('#modeTut');
+  let cActif=c,chap=i,etape=0,test,dernier='',session,attente=false;
+  const controle=new AbortController();
+  function bas(){fil.scrollTop=fil.scrollHeight}
+  function bulle(txt,moi=false){
+   const b=document.createElement('div');b.className=moi?'moi':'reponse';b.textContent=txt;fil.append(b);bas();return b;
+  }
+  function bouton(parent,label,fn){
+   const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.onclick=fn;parent.append(btn);return btn;
+  }
+  function actions(labels){
+   zone.replaceChildren();
+   for(const label of labels)bouton(zone,label,()=>dire(label,true));
+   bas();
+  }
+  function menu(){
+   actions([...(x?['Un indice']:[]),'Explique-moi','Un exemple','Quiz','Plan de révision']);
+  }
+  function contexte(){
+   find('#chapTut').textContent=matieres[cActif]+' · '+chapitres[cActif][chap];
+  }
+  function situer(){
+   if(cActif!==c||i!==chap||!x){
+    bouton(fil,'Ouvrir le chapitre →',()=>{
+     if(x&&$('#essai')?.value&&!confirm('Ouvrir le chapitre et quitter ta réponse en cours ?'))return;
+     dialog.close();reviser(cActif,chap);
+    });bas();
+   }
+  }
+  function aider(){
+   if(x){cActif=c;chap=i;contexte()}
+   if(!x){bulle('Ouvre un cours, puis touche « Un indice » sous l’exercice. Je pourrai alors te guider sur son énoncé exact.');situer();return}
+   const pistes=explication(x);
+   if(etape>=pistes.length){
+    bulle('Compare ton essai à la solution de « '+x.t+' » dans le corrigé.');
+    bouton(fil,'Ouvrir le corrigé',()=>{dialog.close();const d=$('#atelier details');d.open=true;d.scrollIntoView({block:'center'})});menu();return;
+   }
+   const feedback=$('#verdict')?.textContent||'';
+   bulle('« '+x.t+' » · Étape '+(etape+1)+'/'+pistes.length+'\n'+pistes[etape++]+
+    (etape===1&&feedback.includes('À revoir')?'\n\nLe premier contrôle à revoir est « '+feedback.split('\n').find(v=>v.startsWith('À revoir')).split(' · ')[1]+' ».':''));
+   actions([etape===pistes.length?'Voir le corrigé':'Indice suivant','Un exemple','Quiz']);
+  }
+  function interroger(){
+   const cas=casConcrets[cActif][chap];
+   test={options:mix([...cas[3]]),correct:cas[3][0],solution:cas[4]};
+   bulle(cas[1]+'\n\n'+cas[2]+'\n'+test.options.map((o,j)=>'ABC'[j]+'. '+o).join('\n'));
+   actions(['A','B','C','Quitter le quiz']);
+  }
+  function planning(q){
+   const duree=Number(q.match(/\b([1-9]\d?)\s*(?:min|minutes?)\b/)?.[1]||25);
+   const a=Math.max(1,Math.round(duree*.2)),b=Math.max(1,Math.round(duree*.6));
+   const msg=duree<4?'Ferme le cours. Récite une règle, puis vérifie-la.':a+' min · Ferme le cours et note ce que tu sais déjà.\n'+b+' min · Refais « '+casConcrets[cActif][chap][0]+' » sans regarder le corrigé.\n'+(duree-a-b)+' min · Compare les étapes et écris une erreur à éviter.';
+   bulle(chapitres[cActif][chap]+' en '+duree+' min\n\n'+msg+'\n\nDemain, refais un essai de mémoire. Trois jours plus tard, alterne cette notion avec un autre chapitre.');
+   for(const [label,id] of [['Révisions espacées','7/21-1'],['Rappel actif','6/23-1']]){
+    const a=document.createElement('a');a.textContent=label+' · The Learning Scientists ↗';a.href='https://www.learningscientists.org/blog/2016/'+id;a.target='_blank';a.rel='noopener noreferrer';fil.append(a);
+   }
+   actions(['Quiz','Un exemple','Explique-moi']);
+  }
+  function guide(q){
+   const v=norm(q);
+   if(test){
+    if(v==='quitter le quiz'){test=null;bulle('Quiz terminé. Tu peux poser ta question.');menu();return}
+    const j=['a','b','c'].indexOf(v),rep=j>=0?test.options[j]:q;
+    if(!test.options.some(o=>norm(o)===norm(rep))){bulle('Choisis A, B ou C, ou termine le quiz pour poser une autre question.');return}
+    bulle((norm(rep)===norm(test.correct)?'Bravo ! ':'La réponse est « '+test.correct+' ». ')+test.solution);test=null;menu();return;
+   }
+   if(/\b(erreur|erreurs|bloque|marche pas|aide moi|ne fonctionne pas)\b/.test(v)&&x&&document.getElementById('essai')?.value.trim()){
+    const verdict=document.getElementById('verdict');
+    if(verdict.hidden){
+     bulle('Lance « Vérifier ma réponse » pour identifier le premier point à corriger. Ton essai reste sur cette page.');
+     bouton(fil,'Vérifier mon essai',()=>{dialog.close();document.getElementById('verifier').click();verdict.scrollIntoView({block:'center'})});return;
+    }
+    const retour=verdict.textContent.slice(0,350);
+    if(/Bravo|Bonne réponse/.test(retour)||retour.split('\n').every(s=>s.startsWith('✓'))){
+     bulle('Les contrôles de cet exercice sont réussis. Essaie de justifier chaque étape sans le corrigé.');menu();return;
+    }
+    bulle('Dernière vérification\n'+retour+'\n\n'+(x.c?'Refais le calcul à la main avec cette entrée et compare chaque variable.':x.need?'Commence par le premier contrôle marqué « À revoir ».':'Relis la consigne et compare le format de ta réponse à celui demandé.'));
+    actions(['Un indice','Un exemple','Quiz']);return;
+   }
+   if(/\b(indice|bloque|bloquee|corrige|solution|etape suivante|suivant)\b/.test(v)||v==='aide moi'){aider();return}
+   if(/\b(bosser|bosse|organiser|astuce|astuces|apprendre|conseil|conseils|planning|plan|demotive|motivation|reviser|revision|revisions|memoriser|concentrer|examen)\b/.test(v)){
+    const cible=trouver(v.replace(/\b(reviser|astuces?|plan|organiser|minutes?|min|bosser|revision|apprendre|conseils?|[0-9]+)\b/g,''),cActif,chap);
+    if(cible){cActif=cible.c;chap=cible.i??0;contexte()}
+    planning(v);return
+   }
+   if(/^(salut|bonjour|coucou|hello|merci|bonsoir)\b/.test(v)&&v.split(' ').length<4){bulle('On travaille quelle notion ? Essaie « Comment centrer en CSS ? » ou demande un quiz.');menu();return}
+   const quiz=/\b(quiz|qcm|teste moi|interroge|questionne|exercice|exercices)\b/.test(v);
+   const exemple=/\b(exemple|illustrer|montre|autre exemple)\b/.test(v);
+   const exp=/^(explique moi|explique|pourquoi|resume|je ne comprends pas|explique le cours|plus simple|pas compris|explique autrement|une explication)$/i.test(v);
+   const res=exp?null:trouver(v.replace(/\b(un|une|quiz|qcm|teste moi|interroge moi|exercice|exercices|questionne moi|exemple|montre|donne|autre|simple|concret)\b/g,' '),cActif,chap);
+   if(res){
+    if(res.i!==null)chap=res.i;else if(cActif!==res.c)chap=0;
+    cActif=res.c;contexte();
+   }
+   const d=DETAIL[cActif][chap],cas=casConcrets[cActif][chap];
+   if(quiz){interroger();return}
+   if(exemple){bulle(cas[0]+'\n'+cas[1]+'\n\n'+cas[2]);actions(['Quiz','Explique-moi','Plan de révision']);return}
+   if(exp||res){
+    bulle(res?(res.i===null?res.titre+'\n':'')+res.texte:d[0]+'\n\n'+d[1]+'\n\n'+d[2]);
+    situer();menu();return;
+   }
+   bulle('Je n’ai pas trouvé de réponse assez précise dans les fiches. Indique une notion, par exemple « boucle Python », ou prépare ta question avec le bouton ChatGPT.');menu();
+  }
+  function consigne(){
+   return 'Aide-moi en français à comprendre « '+chapitres[cActif][chap]+' » en '+matieres[cActif]+'. Donne un indice à la fois et un exemple différent, puis pose-moi une question avant le corrigé.'+(x&&cActif===c&&chap===i?'\nÉnoncé : '+x.d:'');
+  }
+  async function dire(q,raccourci=false){
+   q=q.trim();if(!q||attente)return;
+   if(!raccourci){dernier=q;saisie.value=''}
+   bulle(q,true);
+   if(!session||raccourci||test){guide(q);bas();return}
+   attente=true;const b=bulle('Réflexion en cours…');
+   try{b.textContent=await session.prompt(consigne()+'\nRappel du cours : '+DETAIL[cActif][chap][0]+'\nQuestion : '+q,{signal:controle.signal})}
+   catch{b.textContent='L’IA locale est indisponible. Voici l’aide du cours.';stopIA();guide(q)}
+   finally{attente=false;bas()}
+  }
+  function retour(ind){
+   if(!dialog.open)dialog.showModal();
+   if(ind){test=null;dire('Un indice',true)}
+   bas();
+  }
+  function stopIA(){
+   session?.destroy();session=null;statut.textContent='Aide guidée · hors ligne';find('#localIA').textContent='IA de Chrome';
+  }
+  const ia=find('#localIA');
+  if(window.LanguageModel?.availability){
+   LanguageModel.availability(langue).then(etat=>{
+    if(!['available','downloadable','downloading'].includes(etat))return;
+    ia.hidden=false;
+    ia.onclick=async()=>{
+     if(session){stopIA();return}
+     if(etat!=='available'&&!confirm('Chrome doit télécharger un modèle qui peut occuper plusieurs Go. Continuer avec une connexion Wi-Fi ?'))return;
+     ia.disabled=true;statut.textContent='Préparation…';
+     try{
+      session=await LanguageModel.create({...langue,signal:controle.signal,
+       initialPrompts:[{role:'system',content:'Tu es un professeur patient. Réponds en français en moins de 140 mots. Explique le raisonnement. Signale tes incertitudes. Ne demande jamais de données personnelles.'}],
+       monitor(m){m.addEventListener('downloadprogress',e=>{statut.textContent='Téléchargement '+Math.round(100*e.loaded)+' %'})}
+      });
+      ia.textContent='Mode guidé';statut.textContent='IA locale · Chrome';
+      bulle('L’IA de Chrome répond maintenant à tes messages sur cet appareil. Vérifie ses réponses avec le cours. Les boutons rapides restent guidés.');
+     }catch{stopIA();bulle('L’IA de Chrome n’a pas pu démarrer. Le tuteur guidé reste disponible.')}
+     finally{ia.disabled=false}
+    };
+   }).catch(()=>{});
+  }
+  find('#ouvrirGPT').onclick=()=>{
+   const b=bulle('Continuer avec ChatGPT\nRelis le texte avant de le copier. Ouvre ensuite ChatGPT et colle-le dans une discussion. Aucun message n’est envoyé automatiquement.');
+   const texte=document.createElement('textarea');texte.rows=5;texte.setAttribute('aria-label','Question à copier');
+   texte.value=consigne()+'\n'+(saisie.value.trim()||dernier||'Explique-moi le premier pas.');b.append(texte);
+   const copie=bouton(b,'Copier la question',async()=>{
+    try{await navigator.clipboard.writeText(texte.value);copie.textContent='Question copiée'}
+    catch{texte.focus();texte.select();copie.textContent='Copie le texte sélectionné'}
+   });
+   const a=document.createElement('a');a.href='https://chatgpt.com/';a.textContent='Ouvrir ChatGPT';a.target='_blank';a.rel='noopener noreferrer';b.append(a);bas();
+  };
+  function redimensionner(){
+   if(!window.visualViewport)return;
+   dialog.style.maxHeight=(visualViewport.height-14)+'px';
+   dialog.style.top=(visualViewport.offsetTop+visualViewport.height/2)+'px';
+  }
+  window.visualViewport?.addEventListener('resize',redimensionner);
+  window.visualViewport?.addEventListener('scroll',redimensionner);
+  redimensionner();
+  find('#fermerTut').onclick=()=>dialog.close();
+  find('#questionTut').onsubmit=e=>{e.preventDefault();dire(saisie.value)};
+  saisie.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();dire(saisie.value)}};
+  contexte();
+  bulle('Qu’est-ce qui te bloque ? Je cherche dans les cours, je propose des quiz et je t’aide à organiser tes révisions.'+(x?'\n\nExercice en cours · '+x.t:''));
+  menu();
+  active={base,c,i,x,revenir:retour,detruire(){
+   controle.abort();stopIA();dialog.remove();
+   window.visualViewport?.removeEventListener('resize',redimensionner);
+   window.visualViewport?.removeEventListener('scroll',redimensionner);
+  }};
+  retour(indice);
+ };
+})();
+</script>
+<script data-source="bureau.js">
 const matieres={algo:'Algorithmique',py:'Python',lx:'Linux',web:'Développement web',ia:'Intelligence artificielle',hyg:'Hygiène numérique',proba:'Probabilités',alg:'Algèbre linéaire',en:'Anglais'};
 const chapitres={
  algo:['Séquences et variables','Conditions','Boucles','Tableaux','Fonctions et récursivité','Algorithmes classiques','Synthèse'],
@@ -1947,6 +2524,7 @@ const chapitres={
 };
 const durees={algo:MIN,py:MIN,lx:[15,35],web:[30,35,40],ia:[30,35,40,40],hyg:[30,30,40,40],proba:[40,40,40,45],alg:[40,45,40,40],en:Array(7).fill(30)};
 const dessins={
+ tuteur:'M21 11.5a8.6 8.6 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 21l1.3-5A8.4 8.4 0 0 1 3 11.5a9 8.5 0 0 1 18 0ZM8 10h8m-8 4h5',
  livre:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
  code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18',
  crayon:'M14 5l5 5M3 21l5-1L21 7l-4-4L4 16Z',
@@ -1966,11 +2544,12 @@ function home(){
  $("#app").innerHTML=`<div id="accueil">
  <div class="hero"><div><span class="kicker">Espace de révision</span><h1>Que veux-tu travailler ?</h1>
  <p>Choisis une matière pour retrouver ses cours, ses exercices et ses corrigés.</p>
- ${selection(C)}<button id="revision">${icone('livre')} Voir le cours</button></div></div>
+ <div id="ancre"><div id="flottant">${selection(C)}<button id="revision">${icone('livre')} Voir le cours</button></div></div></div></div>
  <nav class="raccourcis" aria-label="Outils">
  <button id="libre"><i>${icone('code')}</i><span>Éditeur de code<small>Algo, Python et Linux</small></span>${icone('fleche')}</button>
  <a href="devoirs.html"><i>${icone('crayon')}</i><span>Devoirs et corrigés<small>Mathématiques et IA</small></span>${icone('fleche')}</a>
- <a href="bibliotheque.html"><i>${icone('dossier')}</i><span>Ma bibliothèque<small>Mes PDF et images</small></span>${icone('fleche')}</a></nav>
+ <a href="bibliotheque.html"><i>${icone('dossier')}</i><span>Ma bibliothèque<small>Mes PDF et images</small></span>${icone('fleche')}</a>
+ <button class="coach" id="mentor"><i>${icone('tuteur')}</i><span>Mon tuteur<small>Questions et astuces</small></span>${icone('fleche')}</button></nav>
  <div class="tableau"><div><span class="kicker">Mon parcours</span><h2>${matieres[C]}</h2>
  <p class="muted">${libres} chapitres à réviser librement. Les épreuves chronométrées nécessitent une caméra.</p>
  <label class="ouvrir"><input id="free" type="checkbox"> Déverrouiller tous les niveaux pour réviser</label>
@@ -1991,7 +2570,9 @@ function home(){
  <div id="avancement"></div>
  <details><summary>Mes badges · ${badges.filter(v=>v[1]).length}/${badges.length}</summary><div class="badges">${badges.map(([b,ok])=>`<span class="${ok?'on':''}">${b}</span>`).join('')}</div></details></aside></div>
  <details id="calendrier"><summary>Calendrier des examens · Janvier 2027</summary>${programme()}</details></div>`;
- $("#matiere").onchange=e=>{C=e.target.value;home();$("#matiere").focus({preventScroll:true})};
+ placerChoix();
+ $("#mentor").onclick=()=>ouvrirTuteur(C,0);
+ $("#matiere").onchange=e=>{C=e.target.value;home();scrollTo(0,0);$("#matiere").focus({preventScroll:true})};
  $("#libre").onclick=()=>libre(['lx','py'].includes(C)?C:'algo');
  $("#revision").onclick=()=>reviser(C);
  document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>reviser(C,+b.dataset.lesson));
@@ -2019,25 +2600,48 @@ function reviser(c,i=0){
  ${c==='alg'?'<a href="cours-espaces-vectoriels.html">Espaces vectoriels en détail</a>':''}
  ${['alg','proba','ia'].includes(c)?'<a href="cours-raisonnements.html">Logique et démonstrations</a>':''}
  </nav><article class="fiche"><span class="kicker">${matieres[c]} · Chapitre ${i+1} sur ${n}</span>
- <h1>${chapitres[c][i]}</h1><button id="exercice">Aller à l’exercice ↓</button><p>${esc(d[0])}</p>
+ <h1>${chapitres[c][i]}</h1><div class="liensFiche"><button id="exercice">Exercice ↓</button>${c==='web'?'<button id="tester">Projet web ↓</button>':''}<button id="liensCours">${videoCours[c+i]?"Vidéos et docs":"Ressources"}</button><button id="discuter">${icone('tuteur')} Mon tuteur</button></div><p>${esc(d[0])}</p>
+ ${c==='web'?leconWeb(i):''}
  <h3>Les points clés</h3><div class="memo">${esc(f)}</div>
  <h3>Exemple commenté</h3><pre>${esc(d[1])}</pre>
  <h4>Le raisonnement étape par étape</h4><ol>${d[2].split('\n').map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
  <p class="attention"><strong>Piège à éviter</strong><br>${esc(d[3])}</p>
+ <section id="cas"></section>
+ ${c==='web'?'<section id="projet"></section>':''}
  <h3>À toi de jouer</h3><p>${esc(d[4])}</p><details><summary>Voir la réponse expliquée</summary><p>${esc(d[5])}</p></details>
  <section id="atelier"></section>
+ <section id="references">${sourcesCours(c,i)}</section>
  ${c==='algo'?`<details><summary>Les 12 structures du cours</summary>${structures()}</details>`:''}
  <div class="ligne"><button id="go">Voir les épreuves</button>${i+1<n?'<button class="p" id="suivant">Chapitre suivant →</button>':''}</div></article></div></div>`;
  $("#retour").onclick=()=>{home();scrollTo(0,0)};$("#go").onclick=()=>{home();$('.etapes').scrollIntoView()};
  $('#matiere').onchange=e=>reviser(e.target.value);
  document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>reviser(c,+b.dataset.ch));
  if($('#suivant'))$('#suivant').onclick=()=>reviser(c,i+1);
+ $('#liensCours').onclick=()=>$('#references').scrollIntoView({block:'center'});
+ $('#discuter').onclick=()=>ouvrirTuteur(c,i);
+ afficherCas(c,i);
+ if(c==='web')projetWeb(i);
  atelier(c,i);$("#exercice").onclick=()=>$("#atelier").scrollIntoView({block:"start"});scrollTo(0,0);
 }
 
 $("#maison").onclick=()=>{home();scrollTo(0,0)};
 $("#cours").onclick=()=>reviser(C);
 $("#editeur").onclick=()=>libre(['lx','py'].includes(C)?C:'algo');
+
+// L'ancre conserve sa hauteur quand les deux commandes quittent la bannière.
+function placerChoix(){
+ const point=document.getElementById('ancre');
+ if(!point)return;
+ const bar=point.firstElementChild, top=innerWidth<=640?7:document.querySelector('header').offsetHeight+8;
+ const fixe=point.getBoundingClientRect().top<top;
+ if(fixe){
+  bar.style.setProperty('--haut',top+'px');
+  if(!bar.classList.contains('fixe'))point.style.minHeight=bar.offsetHeight+'px';
+ }else point.style.minHeight='';
+ bar.classList.toggle('fixe',fixe);
+}
+addEventListener('scroll',placerChoix,{passive:true});
+addEventListener('resize',placerChoix);
 </script><script data-source="explications.js">
 const rappels = {
   "algo": {
@@ -2591,11 +3195,13 @@ function atelier(c,i){
   ${x.c?`<p>Exemple d’entrée · <code>${esc(x.c[0][0])}</code></p>`:''}
   <label for="essai">${code?'Écris ton programme':'Ta réponse'} · Entraînement sans note</label>
   <textarea id="essai" rows="${code?7:3}" spellcheck="false" autocapitalize="off" aria-label="Réponse à l’exercice"></textarea>
-  <button id="verifier" class="p">Vérifier ma réponse</button><pre role="status" hidden id="verdict"></pre>
+  <button id="verifier" class="p">Vérifier ma réponse</button> <button id="aider">${icone('tuteur')} Un indice</button><pre role="status" hidden id="verdict"></pre>
   <details><summary>Voir le corrigé pas à pas</summary>${reponseModele(x,c)}</details>
   <button id="autre">Autre exercice du chapitre</button>`;
   const champ=$('#essai'),out=$('#verdict'),bouton=$('#verifier');
   symboles(champ,x.kind==='ia'?'math':c);
+  zone.sujet=x;
+  $('#aider').onclick=()=>ouvrirTuteur(c,i,true);
   bouton.onclick=async()=>{
    bouton.disabled=true;out.hidden=false;out.textContent='Vérification en cours…';
    const val=champ.value;
@@ -2633,6 +3239,12 @@ function rappel(question,bon,c){
 }
 </script><script>
 home();
+// Un lien vers un chapitre ne doit jamais empêcher l'ouverture de l'accueil.
+(()=>{
+ const query=new URLSearchParams(location.search);
+ const cours=query.get('cours'),rang=Number(query.get('chapitre')||1)-1;
+ if(Object.prototype.hasOwnProperty.call(BOOK,cours)&&Number.isInteger(rang)&&rang>=0&&rang<BOOK[cours].length)reviser(cours,rang);
+})();
 </script><script>(()=>{
 const T=s=>s.replace(/−/g,'-').replace(/×/g,'\\times ').replace(/∩/g,'\\cap ').replace(/∪/g,'\\cup ').replace(/≤/g,'\\le ').replace(/≥/g,'\\ge ').replace(/≠/g,'\\ne ').replace(/∅/g,'\\varnothing ').replace(/Ā/g,'\\bar{A}').replace(/M̄/g,'\\bar{M}').replace(/λ/g,'\\lambda ').replace(/²/g,'^2').replace(/\|/g,'\\mid ').replace(/%/g,'\\%').replace(/\b(Card|rg|dim|Ker|Im)\b/g,'\\operatorname{$1}').replace(/\bdet\b/g,'\\det ');
 const pm=r=>'\\begin{pmatrix}'+r.map(l=>T(l.join('&'))).join('\\\\')+'\\end{pmatrix}';

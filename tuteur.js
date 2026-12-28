@@ -1,0 +1,264 @@
+// La recherche et les quiz s'exécutent dans l'onglet, sans appel à un service.
+const ouvrirTuteur=(()=>{
+ let active,corpus;
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}0-9]+/gu,' ').trim();
+ const commun=new Set('une en il si un de du la le tu me les sur se elle on ai peux avec et est toi ca fait faire sert ai marche fonctionne fonctionnement mon pour peu son mon tu donc des moi mes mon ma nos quels quel quelle quelles comment pourquoi explique expliquer donc donner donne exemple dans cest que qui quoi avec est les par pour pas ton aux peux peut veut sert faire jai suis comprends comprendre cette tres sur aide pourrais bien entre difference avoir fais svp plus comme autre vaut tous dire exercice cours'.split(' '));
+ const mots=texte=>[...new Set(norm(texte).split(' ').filter(w=>w.length>1&&!commun.has(w)).map(w=>w.length>4?w.replace(/s$/,''):w))];
+ // Vocabulaire des chapitres, puis index pondéré des exemples et des réponses du cours.
+ const reperes={
+ web:['html balise attribut lien image formulaire input label titre liste href alt tableau','css style position flexbox flex grille grid centrer padding marge border margin responsive aligner','javascript js dom clic click bouton evenement queryselector texte submit fonction addeventlistener'],
+ algo:['variable affectation permutation div mod','condition si alors sinon','boucle tantque repeter pour compteur','tableau case indice maximum','fonction procedure recursivite arret factorielle','tri dichotomie complexite recherche'],
+ py:['python input print int float chaine conversion','if else elif indentation','range boucle while for pas','liste dictionnaire append cle','def return recursion none','premier binaire diviseur'],
+ lx:['linux commande tube fichier dossier grep chemin','bash script argument dollar shell boucle'],
+ en:['anglais materiel memoire','anglais logiciel erreur programmation','anglais reseau internet','anglais ia securite','anglais documentation ecriture','anglais grammaire present simple','anglais communication traduction'],
+ alg:['matrice multiplication produit','determinant systeme cramer','espace vectoriel base dimension','application lineaire noyau rang image'],
+ proba:['denombrement combinaison arrangement','probabilite evenement intersection union','conditionnelle sachant bayes','esperance variance loi'],
+ ia:['ia intelligence artificielle classification','bfs dfs recherche graphe','logique implication raisonnement','apprentissage validation knn donnees'],
+ hyg:['phishing hameconnage','mot passe authentification','donnees protection sauvegarde','incident signalement']
+ };
+ function indexer(){
+  const fiches=[],df=new Map();
+  function ajouter(c,i,titre,texte,score=1){
+   const forts=mots(titre),tous=new Set([...forts,...mots(texte)]);
+   for(const w of tous)df.set(w,1+(df.get(w)||0));
+   fiches.push({c,i,titre,texte,forts,tous,score});
+  }
+  ajouter('web',0,'différence html css javascript','HTML donne un rôle au contenu. CSS règle sa présentation. JavaScript gère les interactions.\n\nDans le carnet, HTML crée le bouton, CSS lui donne sa couleur et JavaScript ajoute une ligne quand tu valides.',1.25);
+  ajouter('web',1,'centrer centre css flexbox aligner horizontal vertical','Pour centrer un élément, donne une hauteur au parent puis applique-lui ces règles.\n\n.parent {\n  display: flex;\n  min-height: 180px;\n  justify-content: center;\n  align-items: center;\n}\n\nEn ligne, justify-content agit horizontalement et align-items verticalement. En colonne, les rôles s’inversent. Pour le texte seul, essaie text-align: center.',1.28);
+  ajouter('web',1,'padding margin marge différence','Le padding est entre le contenu et la bordure. La marge (margin) est à l’extérieur.\n\n.carte { padding: 12px; margin: 8px; }\nLe texte est à 12 px du bord intérieur. Pour voir l’effet de la marge, place deux cartes côte à côte.',1.22);
+  ajouter('web',0,'html balise attribut','HTML organise le contenu d’une page avec des éléments. Dans <a href="cours.html">Réviser</a>, <a> crée le lien et href donne sa destination. « Réviser » est le texte sur lequel on clique.',1.08);
+  ajouter('web',2,'javascript js evenement clic bouton click','JavaScript permet de réagir à un geste. Sélectionne le bouton, puis indique la fonction à appeler au clic.\n\nconst b = document.querySelector("button");\nb.addEventListener("click", () => {\n  b.textContent = "Bravo !";\n});\n\nPlace ce code après le bouton dans une balise script.',1.15);
+  ajouter('py',2,'range boucle python for borne','range(début, fin, pas) génère des entiers sans inclure la borne de fin.\n\nfor i in range(1, 6, 2):\n    print(i)\n\nTu pars de 1 puis tu avances de 2. Tu affiches 1, 3 et 5. Le candidat suivant, 7, dépasse 6.',1.2);
+  ajouter('algo',2,'boucle tantque tant que repeter pour différence','Une boucle répète un bloc. Utilise Pour si le nombre de tours est connu. TantQue vérifie la condition avant chaque tour. Répéter la vérifie après.\n\nPour i de 1 à 3 Faire\n  Écrire(i)\nFinPour\n\nLa sortie est 1, puis 2, puis 3.',1.25);
+  for(const c of Object.keys(BOOK)){
+   DETAIL[c].forEach((d,i)=>{
+    ajouter(c,i,chapitres[c][i]+' '+reperes[c][i],d[0]+'\n\n'+d[3]);
+    const [titre,texte]=casConcrets[c][i];ajouter(c,i,titre,texte,.94);
+    if(c==='web')for(const [t,s,code,bilan] of approfondirWeb[i])ajouter(c,i,t,s+'\n\n'+code+'\n\n'+bilan,1.08);
+   });
+   for(const [titre,texte] of Object.entries(rappels[c]))ajouter(c,null,titre,texte,.89);
+  }
+  return {fiches,df};
+ }
+ function trouver(question,c,i){
+  if(!corpus)corpus=indexer();
+  const keys=mots(question),{fiches,df}=corpus;
+  let best=0,choix;
+  const mat=keys.some(w=>['html','css','web','javascript','flexbox','dom','js'].includes(w))?'web':
+   keys.some(w=>['python','py','range','elif'].includes(w))?'py':
+   keys.some(w=>['algo','algorithmique','algorithme'].includes(w))?'algo':
+   keys.some(w=>['anglais','traduire'].includes(w))?'en':
+   keys.some(w=>['probabilite','proba'].includes(w))?'proba':
+   keys.some(w=>['ia','bfs','dfs'].includes(w))?'ia':
+   keys.some(w=>['linux','bash'].includes(w))?'lx':
+   keys.some(w=>['matrice','algebre'].includes(w))?'alg':null;
+  if(mat&&keys.length===1&&['py','python','algo','algorithmique','web','linux','anglais','javascript','js','html','css','ia','proba','algebre'].includes(keys[0])){
+   const i=keys[0]==='css'?1:['javascript','js'].includes(keys[0])?2:0;
+   return {c:mat,i,texte:DETAIL[mat][i][0]+'\n\n'+DETAIL[mat][i][1]};
+  }
+  const precis=keys.filter(k=>!['python','py','algo','algorithmique','web','anglais','linux','javascript','js'].includes(k));
+  const retenus=precis.length?precis:keys;
+  for(const row of fiches){
+   if(mat&&row.c!==mat)continue;
+   let score=0;
+   for(const w of retenus){
+    if(!row.tous.has(w))continue;
+    score+=Math.log(1+fiches.length/df.get(w))*(row.forts.includes(w)?2:1);
+   }
+   score*=row.score*(row.c===(mat||c)?1.25:1)*(row.c===c&&row.i===i?1.06:1);
+   if(score>best){choix=row;best=score}
+  }
+  return choix;
+ }
+ const langue={expectedInputs:[{type:'text',languages:['fr']}],expectedOutputs:[{type:'text',languages:['fr']}]};
+ return function ouvrir(c,i=0,indice=false){
+  const x=document.getElementById('atelier')?.sujet;
+  const base=document.getElementById('app').firstElementChild;
+  if(active?.base===base&&active.x===x&&active.c===c&&active.i===i){active.revenir(indice);return}
+  active?.detruire();
+  const dialog=document.createElement('dialog');dialog.id='tuteur';dialog.setAttribute('aria-labelledby','titreTut');
+  dialog.innerHTML=`<div class="enteteTut"><span>${icone('tuteur')}</span><div><b id="titreTut">Mon tuteur</b><small id="chapTut"></small></div>
+   <button type="button" id="fermerTut" autofocus aria-label="Fermer le tuteur">×</button></div>
+   <div id="outilsTut"><span id="modeTut">Aide guidée · hors ligne</span>
+    <button id="localIA" hidden>IA de Chrome</button><button id="ouvrirGPT" title="Préparer une question pour ChatGPT">ChatGPT</button></div>
+   <div id="filTut" role="log" aria-label="Discussion" aria-live="polite"></div>
+   <div id="ideesTut"></div>
+   <form id="questionTut"><textarea id="messageTut" rows="2" maxlength="1500" placeholder="Pose ta question…" aria-label="Ta question"></textarea><button class="p" aria-label="Envoyer">${icone('fleche')}</button></form>`;
+  document.body.append(dialog);
+  const find=s=>dialog.querySelector(s),fil=find('#filTut'),zone=find('#ideesTut'),saisie=find('#messageTut'),statut=find('#modeTut');
+  let cActif=c,chap=i,etape=0,test,dernier='',session,attente=false;
+  const controle=new AbortController();
+  function bas(){fil.scrollTop=fil.scrollHeight}
+  function bulle(txt,moi=false){
+   const b=document.createElement('div');b.className=moi?'moi':'reponse';b.textContent=txt;fil.append(b);bas();return b;
+  }
+  function bouton(parent,label,fn){
+   const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.onclick=fn;parent.append(btn);return btn;
+  }
+  function actions(labels){
+   zone.replaceChildren();
+   for(const label of labels)bouton(zone,label,()=>dire(label,true));
+   bas();
+  }
+  function menu(){
+   actions([...(x?['Un indice']:[]),'Explique-moi','Un exemple','Quiz','Plan de révision']);
+  }
+  function contexte(){
+   find('#chapTut').textContent=matieres[cActif]+' · '+chapitres[cActif][chap];
+  }
+  function situer(){
+   if(cActif!==c||i!==chap||!x){
+    bouton(fil,'Ouvrir le chapitre →',()=>{
+     if(x&&$('#essai')?.value&&!confirm('Ouvrir le chapitre et quitter ta réponse en cours ?'))return;
+     dialog.close();reviser(cActif,chap);
+    });bas();
+   }
+  }
+  function aider(){
+   if(x){cActif=c;chap=i;contexte()}
+   if(!x){bulle('Ouvre un cours, puis touche « Un indice » sous l’exercice. Je pourrai alors te guider sur son énoncé exact.');situer();return}
+   const pistes=explication(x);
+   if(etape>=pistes.length){
+    bulle('Compare ton essai à la solution de « '+x.t+' » dans le corrigé.');
+    bouton(fil,'Ouvrir le corrigé',()=>{dialog.close();const d=$('#atelier details');d.open=true;d.scrollIntoView({block:'center'})});menu();return;
+   }
+   const feedback=$('#verdict')?.textContent||'';
+   bulle('« '+x.t+' » · Étape '+(etape+1)+'/'+pistes.length+'\n'+pistes[etape++]+
+    (etape===1&&feedback.includes('À revoir')?'\n\nLe premier contrôle à revoir est « '+feedback.split('\n').find(v=>v.startsWith('À revoir')).split(' · ')[1]+' ».':''));
+   actions([etape===pistes.length?'Voir le corrigé':'Indice suivant','Un exemple','Quiz']);
+  }
+  function interroger(){
+   const cas=casConcrets[cActif][chap];
+   test={options:mix([...cas[3]]),correct:cas[3][0],solution:cas[4]};
+   bulle(cas[1]+'\n\n'+cas[2]+'\n'+test.options.map((o,j)=>'ABC'[j]+'. '+o).join('\n'));
+   actions(['A','B','C','Quitter le quiz']);
+  }
+  function planning(q){
+   const duree=Number(q.match(/\b([1-9]\d?)\s*(?:min|minutes?)\b/)?.[1]||25);
+   const a=Math.max(1,Math.round(duree*.2)),b=Math.max(1,Math.round(duree*.6));
+   const msg=duree<4?'Ferme le cours. Récite une règle, puis vérifie-la.':a+' min · Ferme le cours et note ce que tu sais déjà.\n'+b+' min · Refais « '+casConcrets[cActif][chap][0]+' » sans regarder le corrigé.\n'+(duree-a-b)+' min · Compare les étapes et écris une erreur à éviter.';
+   bulle(chapitres[cActif][chap]+' en '+duree+' min\n\n'+msg+'\n\nDemain, refais un essai de mémoire. Trois jours plus tard, alterne cette notion avec un autre chapitre.');
+   for(const [label,id] of [['Révisions espacées','7/21-1'],['Rappel actif','6/23-1']]){
+    const a=document.createElement('a');a.textContent=label+' · The Learning Scientists ↗';a.href='https://www.learningscientists.org/blog/2016/'+id;a.target='_blank';a.rel='noopener noreferrer';fil.append(a);
+   }
+   actions(['Quiz','Un exemple','Explique-moi']);
+  }
+  function guide(q){
+   const v=norm(q);
+   if(test){
+    if(v==='quitter le quiz'){test=null;bulle('Quiz terminé. Tu peux poser ta question.');menu();return}
+    const j=['a','b','c'].indexOf(v),rep=j>=0?test.options[j]:q;
+    if(!test.options.some(o=>norm(o)===norm(rep))){bulle('Choisis A, B ou C, ou termine le quiz pour poser une autre question.');return}
+    bulle((norm(rep)===norm(test.correct)?'Bravo ! ':'La réponse est « '+test.correct+' ». ')+test.solution);test=null;menu();return;
+   }
+   if(/\b(erreur|erreurs|bloque|marche pas|aide moi|ne fonctionne pas)\b/.test(v)&&x&&document.getElementById('essai')?.value.trim()){
+    const verdict=document.getElementById('verdict');
+    if(verdict.hidden){
+     bulle('Lance « Vérifier ma réponse » pour identifier le premier point à corriger. Ton essai reste sur cette page.');
+     bouton(fil,'Vérifier mon essai',()=>{dialog.close();document.getElementById('verifier').click();verdict.scrollIntoView({block:'center'})});return;
+    }
+    const retour=verdict.textContent.slice(0,350);
+    if(/Bravo|Bonne réponse/.test(retour)||retour.split('\n').every(s=>s.startsWith('✓'))){
+     bulle('Les contrôles de cet exercice sont réussis. Essaie de justifier chaque étape sans le corrigé.');menu();return;
+    }
+    bulle('Dernière vérification\n'+retour+'\n\n'+(x.c?'Refais le calcul à la main avec cette entrée et compare chaque variable.':x.need?'Commence par le premier contrôle marqué « À revoir ».':'Relis la consigne et compare le format de ta réponse à celui demandé.'));
+    actions(['Un indice','Un exemple','Quiz']);return;
+   }
+   if(/\b(indice|bloque|bloquee|corrige|solution|etape suivante|suivant)\b/.test(v)||v==='aide moi'){aider();return}
+   if(/\b(bosser|bosse|organiser|astuce|astuces|apprendre|conseil|conseils|planning|plan|demotive|motivation|reviser|revision|revisions|memoriser|concentrer|examen)\b/.test(v)){
+    const cible=trouver(v.replace(/\b(reviser|astuces?|plan|organiser|minutes?|min|bosser|revision|apprendre|conseils?|[0-9]+)\b/g,''),cActif,chap);
+    if(cible){cActif=cible.c;chap=cible.i??0;contexte()}
+    planning(v);return
+   }
+   if(/^(salut|bonjour|coucou|hello|merci|bonsoir)\b/.test(v)&&v.split(' ').length<4){bulle('On travaille quelle notion ? Essaie « Comment centrer en CSS ? » ou demande un quiz.');menu();return}
+   const quiz=/\b(quiz|qcm|teste moi|interroge|questionne|exercice|exercices)\b/.test(v);
+   const exemple=/\b(exemple|illustrer|montre|autre exemple)\b/.test(v);
+   const exp=/^(explique moi|explique|pourquoi|resume|je ne comprends pas|explique le cours|plus simple|pas compris|explique autrement|une explication)$/i.test(v);
+   const res=exp?null:trouver(v.replace(/\b(un|une|quiz|qcm|teste moi|interroge moi|exercice|exercices|questionne moi|exemple|montre|donne|autre|simple|concret)\b/g,' '),cActif,chap);
+   if(res){
+    if(res.i!==null)chap=res.i;else if(cActif!==res.c)chap=0;
+    cActif=res.c;contexte();
+   }
+   const d=DETAIL[cActif][chap],cas=casConcrets[cActif][chap];
+   if(quiz){interroger();return}
+   if(exemple){bulle(cas[0]+'\n'+cas[1]+'\n\n'+cas[2]);actions(['Quiz','Explique-moi','Plan de révision']);return}
+   if(exp||res){
+    bulle(res?(res.i===null?res.titre+'\n':'')+res.texte:d[0]+'\n\n'+d[1]+'\n\n'+d[2]);
+    situer();menu();return;
+   }
+   bulle('Je n’ai pas trouvé de réponse assez précise dans les fiches. Indique une notion, par exemple « boucle Python », ou prépare ta question avec le bouton ChatGPT.');menu();
+  }
+  function consigne(){
+   return 'Aide-moi en français à comprendre « '+chapitres[cActif][chap]+' » en '+matieres[cActif]+'. Donne un indice à la fois et un exemple différent, puis pose-moi une question avant le corrigé.'+(x&&cActif===c&&chap===i?'\nÉnoncé : '+x.d:'');
+  }
+  async function dire(q,raccourci=false){
+   q=q.trim();if(!q||attente)return;
+   if(!raccourci){dernier=q;saisie.value=''}
+   bulle(q,true);
+   if(!session||raccourci||test){guide(q);bas();return}
+   attente=true;const b=bulle('Réflexion en cours…');
+   try{b.textContent=await session.prompt(consigne()+'\nRappel du cours : '+DETAIL[cActif][chap][0]+'\nQuestion : '+q,{signal:controle.signal})}
+   catch{b.textContent='L’IA locale est indisponible. Voici l’aide du cours.';stopIA();guide(q)}
+   finally{attente=false;bas()}
+  }
+  function retour(ind){
+   if(!dialog.open)dialog.showModal();
+   if(ind){test=null;dire('Un indice',true)}
+   bas();
+  }
+  function stopIA(){
+   session?.destroy();session=null;statut.textContent='Aide guidée · hors ligne';find('#localIA').textContent='IA de Chrome';
+  }
+  const ia=find('#localIA');
+  if(window.LanguageModel?.availability){
+   LanguageModel.availability(langue).then(etat=>{
+    if(!['available','downloadable','downloading'].includes(etat))return;
+    ia.hidden=false;
+    ia.onclick=async()=>{
+     if(session){stopIA();return}
+     if(etat!=='available'&&!confirm('Chrome doit télécharger un modèle qui peut occuper plusieurs Go. Continuer avec une connexion Wi-Fi ?'))return;
+     ia.disabled=true;statut.textContent='Préparation…';
+     try{
+      session=await LanguageModel.create({...langue,signal:controle.signal,
+       initialPrompts:[{role:'system',content:'Tu es un professeur patient. Réponds en français en moins de 140 mots. Explique le raisonnement. Signale tes incertitudes. Ne demande jamais de données personnelles.'}],
+       monitor(m){m.addEventListener('downloadprogress',e=>{statut.textContent='Téléchargement '+Math.round(100*e.loaded)+' %'})}
+      });
+      ia.textContent='Mode guidé';statut.textContent='IA locale · Chrome';
+      bulle('L’IA de Chrome répond maintenant à tes messages sur cet appareil. Vérifie ses réponses avec le cours. Les boutons rapides restent guidés.');
+     }catch{stopIA();bulle('L’IA de Chrome n’a pas pu démarrer. Le tuteur guidé reste disponible.')}
+     finally{ia.disabled=false}
+    };
+   }).catch(()=>{});
+  }
+  find('#ouvrirGPT').onclick=()=>{
+   const b=bulle('Continuer avec ChatGPT\nRelis le texte avant de le copier. Ouvre ensuite ChatGPT et colle-le dans une discussion. Aucun message n’est envoyé automatiquement.');
+   const texte=document.createElement('textarea');texte.rows=5;texte.setAttribute('aria-label','Question à copier');
+   texte.value=consigne()+'\n'+(saisie.value.trim()||dernier||'Explique-moi le premier pas.');b.append(texte);
+   const copie=bouton(b,'Copier la question',async()=>{
+    try{await navigator.clipboard.writeText(texte.value);copie.textContent='Question copiée'}
+    catch{texte.focus();texte.select();copie.textContent='Copie le texte sélectionné'}
+   });
+   const a=document.createElement('a');a.href='https://chatgpt.com/';a.textContent='Ouvrir ChatGPT';a.target='_blank';a.rel='noopener noreferrer';b.append(a);bas();
+  };
+  function redimensionner(){
+   if(!window.visualViewport)return;
+   dialog.style.maxHeight=(visualViewport.height-14)+'px';
+   dialog.style.top=(visualViewport.offsetTop+visualViewport.height/2)+'px';
+  }
+  window.visualViewport?.addEventListener('resize',redimensionner);
+  window.visualViewport?.addEventListener('scroll',redimensionner);
+  redimensionner();
+  find('#fermerTut').onclick=()=>dialog.close();
+  find('#questionTut').onsubmit=e=>{e.preventDefault();dire(saisie.value)};
+  saisie.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();dire(saisie.value)}};
+  contexte();
+  bulle('Qu’est-ce qui te bloque ? Je cherche dans les cours, je propose des quiz et je t’aide à organiser tes révisions.'+(x?'\n\nExercice en cours · '+x.t:''));
+  menu();
+  active={base,c,i,x,revenir:retour,detruire(){
+   controle.abort();stopIA();dialog.remove();
+   window.visualViewport?.removeEventListener('resize',redimensionner);
+   window.visualViewport?.removeEventListener('scroll',redimensionner);
+  }};
+  retour(indice);
+ };
+})();

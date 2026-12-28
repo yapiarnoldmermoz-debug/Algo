@@ -26,8 +26,9 @@ function chargerOutil(nom){
   return promesse;
 }
 const policy = `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">`;
-function frame(code, el) {
-  el.setAttribute('sandbox','allow-scripts');
+function frame(code, el, demoForm=false) {
+  // Le projet web écoute submit en local. La CSP interdit tout envoi du formulaire.
+  el.setAttribute('sandbox',demoForm?'allow-scripts allow-forms':'allow-scripts');
   el.referrerPolicy='no-referrer';
   el.srcdoc=policy+code;
 }

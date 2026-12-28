@@ -1,6 +1,6 @@
 // Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v4';
+const version=prefix+'v5';
 const root=self.registration.scope;
 const essentiel=['index.html','commun.css','devoirs.html','bibliotheque.html',
   'cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];

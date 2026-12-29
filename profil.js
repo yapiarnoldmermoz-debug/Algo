@@ -6,6 +6,7 @@
  afficherCursus();addEventListener('pageshow',afficherCursus);
  const profil=lire('profil7',{}),form=id('identite');
  const photoValide=v=>/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(v);
+ let choixPhoto=0;
  let photo=photoValide(profil.photo)?profil.photo:'';
  const tenues={...optionsAlgo.tenues},surnoms={...optionsAlgo.nomsGuides};
  const avatar=choix=>{
@@ -13,7 +14,10 @@
   for(const btn of form.querySelectorAll('[data-avatar]'))btn.setAttribute('aria-pressed',String(!photo&&btn.dataset.avatar===choix));
  };
  avatar(profil.avatar||optionsAlgo.personnage);
- for(const btn of form.querySelectorAll('[data-avatar]'))btn.onclick=()=>{photo='';avatar(btn.dataset.avatar);id('etatPhoto').textContent='Avatar sélectionné.'};
+ for(const btn of form.querySelectorAll('[data-avatar]'))btn.onclick=()=>{
+  choixPhoto++;photo='';avatar(btn.dataset.avatar);
+  id('etatPhoto').textContent=enregistrer()?'Avatar enregistré sur cet appareil.':'Avatar non enregistré. Vérifie le stockage du navigateur.';
+ };
  form.elements.guide.value=optionsAlgo.personnage;
  function cabine(){
   const nom=form.elements.guide.value;
@@ -27,37 +31,52 @@
    if(!photo&&btn.getAttribute('aria-pressed')==='true')id('portrait').src=image;
   }
  }
- for(const radio of form.querySelectorAll('[name=guide]'))radio.onchange=cabine;
- id('tenue').onchange=()=>{tenues[form.elements.guide.value]=id('tenue').value;cabine()};
- id('surnom').oninput=()=>surnoms[form.elements.guide.value]=id('surnom').value;
+ for(const radio of form.querySelectorAll('[name=guide]'))radio.onchange=()=>{cabine();enregistrer()};
+ id('tenue').onchange=()=>{tenues[form.elements.guide.value]=id('tenue').value;cabine();enregistrer()};
+ id('surnom').oninput=()=>{surnoms[form.elements.guide.value]=id('surnom').value;enregistrer()};
  cabine();
  for(const k of ['pseudo','classe','objectif'])id(k).value=profil[k]||'';
- if(compte&&!id('pseudo').value)id('pseudo').value=compte.prenom||'';
+ if(compte&&typeof profil.pseudo!=='string')id('pseudo').value=compte.prenom||'';
+ // Écriture immédiate, y compris quand Android ferme la page sans événement de sortie.
+ for(const k of ['pseudo','classe','objectif'])id(k).oninput=()=>enregistrer();
  id('photo').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  e.target.value='';
+  e.target.value='';const numero=++choixPhoto;id('etatPhoto').textContent='Préparation de la photo…';
   try{
    if(!['image/jpeg','image/webp','image/png'].includes(f.type)||f.size>5242880)throw Error();
    const img=await createImageBitmap(f);
    try{
+    if(choixPhoto!==numero)return;
     const c=document.createElement('canvas');c.width=c.height=224;
     const ctx=c.getContext('2d');ctx.fillStyle='#ecebff';ctx.fillRect(0,0,224,224);
     const d=Math.min(img.width,img.height);
     ctx.drawImage(img,(img.width-d)/2,(img.height-d)/2,d,d,0,0,224,224);
-    photo=c.toDataURL('image/jpeg',.88);avatar();id('etatPhoto').textContent='Aperçu prêt. Enregistre pour conserver la photo.';
+    const nouvelle=c.toDataURL('image/jpeg',.88);
+    if(!photoValide(nouvelle))throw Error();
+    photo=nouvelle;avatar();
+    id('etatPhoto').textContent=enregistrer()?'Photo enregistrée sur cet appareil.':'Photo non enregistrée. Vérifie le stockage du navigateur.';
    }finally{img.close()}
-  }catch{id('etatPhoto').textContent='Choisis une photo lisible en JPEG, PNG ou WebP de 5 Mo maximum.'}
+  }catch{if(numero===choixPhoto)id('etatPhoto').textContent='Choisis une photo lisible en JPEG, PNG ou WebP de 5 Mo maximum.'}
  };
- form.onsubmit=e=>{
-  e.preventDefault();
+ function enregistrer(manuel=false){
   const data={photo,avatar:form.querySelector('[aria-pressed=true]')?.dataset.avatar};
   for(const k of ['pseudo','classe','objectif'])data[k]=id(k).value.trim();
   optionsAlgo.personnage=form.elements.guide.value;optionsAlgo.tenues={...tenues};optionsAlgo.nomsGuides={...surnoms};
   try{
    stockage.setItem('profil7',JSON.stringify(data));stockage.setItem('preferences7',JSON.stringify(optionsAlgo));
-   id('sauve').textContent='Profil enregistré dans ce navigateur.';window.mina?.('bravo');
-  }catch{id('sauve').textContent='Impossible de conserver le profil. Vérifie le stockage du navigateur.'}
- };
+   const message=manuel?'Profil enregistré dans ce navigateur.':'Modifications enregistrées sur cet appareil.';
+   if(id('sauve').textContent!==message)id('sauve').textContent=message;
+   id('autoProfil').textContent='Enregistré sur cet appareil';
+   id('autoProfil').classList.remove('erreur');
+   if(manuel)window.mina?.('bravo');
+   return true;
+  }catch{
+   id('sauve').textContent='Impossible de conserver le profil. Vérifie le stockage du navigateur.';
+   id('autoProfil').textContent='Échec de sauvegarde. Vérifie le stockage du navigateur.';
+   id('autoProfil').classList.add('erreur');return false;
+  }
+ }
+ form.onsubmit=e=>{e.preventDefault();enregistrer(true)};
  document.getElementById('prefs').addEventListener('close',()=>{
   form.elements.guide.value=optionsAlgo.personnage;cabine();
  });

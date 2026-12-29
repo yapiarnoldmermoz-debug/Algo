@@ -78,3 +78,6 @@
 #monEspace #confidentialite{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:690px){#profil #connexion{margin-bottom:14px}#monEspace #connexion{padding:16px}}
 @media(max-width:370px){#monEspace #connexion{padding-inline:12px}}
+#monEspace #autoProfil{margin:-9px 0 14px;display:flex;align-items:baseline;gap:7px}
+#autoProfil::before{content:"";background:#16a187;flex:none;width:8px;height:8px;border-radius:100%}
+#autoProfil.erreur::before{background:#e85c30}

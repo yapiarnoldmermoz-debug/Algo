@@ -52,3 +52,16 @@
  #lecon .bandeau .outils-titre #retour{display:inline-flex;font-size:12px;flex:0 0 auto}
 }
 @media(max-width:385px){#lecon .bandeau .outils-titre svg{display:none}}
+.defis{margin:12px 0 16px;background:white;padding:14px 20px;border:1px solid var(--line);border-radius:16px}
+.defis label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700}
+.defis select{flex:1;width:100%;min-width:min(215px,100%);padding:10px;background:#f7f8ff;border:1px solid #c9d1e8;border-radius:11px;color:var(--ink)}
+#mission h3{margin-bottom:4px}#mission p{margin:8px 0;white-space:pre-wrap}
+.pense-bete{margin:12px 0;background:#f4f3ff;padding:12px 16px;border:1px solid #dfdcff;border-radius:12px}
+.pense-bete summary,.solution summary{color:#4338ae;font-weight:700;cursor:pointer}
+.pense-bete[open] summary{margin-bottom:9px}
+.pense-bete pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.langWeb textarea{height:340px}.ongletsWeb{display:flex;gap:5px;flex-wrap:wrap}
+.ongletsWeb button{padding:7px 10px}
+#vueWeb{margin-top:14px;border-radius:14px;border:1px solid var(--line);width:100%;height:365px;background:white}
+@media(max-width:660px){.atelier-code>.bar:has([data-g]){display:grid;grid-template-columns:1fr 1fr}.atelier-code .bar [data-g]{padding:6px;font-size:14px}.defis{padding:12px}.ongletsWeb button{font-size:13px;padding:6px 9px}}
+.plan-lien{display:block;color:#453eaf;font-size:15px;font-weight:650;margin:10px auto 15px;text-align:center}

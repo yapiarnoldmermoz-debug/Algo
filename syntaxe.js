@@ -46,7 +46,8 @@
    if(code.length>50000){cadre.classList.remove('actif');texte.replaceChildren();return}
    try{
     let langueActive=langues[langue];
-    if(langue==='web'&&!/<[a-z!/?]/i.test(code)){
+    if(champ.dataset.syntaxe)langueActive=Prism.languages[champ.dataset.syntaxe];
+    else if(langue==='web'&&!/<[a-z!/?]/i.test(code)){
      langueActive=/^\s*(?:@[a-z]+|[.#\w:[*][^{;]*\{[^{}]*[\w-]+\s*:)/i.test(code)
       ?Prism.languages.css:Prism.languages.javascript;
     }

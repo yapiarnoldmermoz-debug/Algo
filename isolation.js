@@ -25,12 +25,21 @@ function chargerOutil(nom){
   chargements.set(nom,promesse);
   return promesse;
 }
-const policy = `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">`;
-function frame(code, el, demoForm=false) {
-  // Le projet web écoute submit en local. La CSP interdit tout envoi du formulaire.
-  el.setAttribute('sandbox',demoForm?'allow-scripts allow-forms':'allow-scripts');
+// bac.html est un document statique du site que le service worker peut servir
+// hors connexion. Seul son cadre interne, d'origine opaque, reçoit le code.
+const politiqueAtelier=`<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">`;
+function frame(code,el,demoForm=false){
   el.referrerPolicy='no-referrer';
-  el.srcdoc=policy+code;
+  function montrer(){
+    const vue=el.contentDocument?.getElementById('sortieIsolee');
+    if(!vue||vue.tagName!=='IFRAME')return false;
+    vue.setAttribute('sandbox',demoForm?'allow-scripts allow-forms':'allow-scripts');
+    vue.srcdoc=politiqueAtelier+code;
+    return true;
+  }
+  if(montrer())return;
+  el.onload=()=>{el.onload=null;montrer()};
+  el.src='bac.html';
 }
 function isolated(html,validate,timeout=7000){
   return new Promise((resolve,reject)=>{
@@ -45,12 +54,12 @@ function isolated(html,validate,timeout=7000){
       if(error)reject(Error(error));else resolve(value);
     }
     function receive({source,data,origin}){
-      if(source!==el.contentWindow||origin!=='null'||!validate(data))return;
+      if(!source||source!==el.contentWindow?.frames[0]||origin!=='null'||!validate(data))return;
       end(data,data.error);
     }
     addEventListener('message',receive);
-    frame(html,el);
     document.body.append(el);
+    frame(html,el);
   });
 }
 async function checkWeb(x,code){
@@ -60,7 +69,7 @@ async function checkWeb(x,code){
     const q=(d,s)=>d.querySelector(s),all=(d,s)=>d.querySelectorAll(s).length;
     const css=(w,e)=>w.getComputedStyle(w.document.querySelector(e));
     const click=(d,k)=>{while(k--)q(d,"#b").click()};
-    addEventListener('load',()=>parent.postMessage([${tests}].map(f=>{
+    addEventListener('load',()=>parent.parent.postMessage([${tests}].map(f=>{
       try{return !!f(document,window)}catch{return false}
     }),'*'));
   })()</script>`;
@@ -80,8 +89,8 @@ async function executeStudent(language,code,input){
   const encode=value=>JSON.stringify(value).replaceAll('<','\\u003c');
   const response=await isolated(`<script>
     const worker=new Worker(URL.createObjectURL(new Blob([${encode(program)}],{type:'text/javascript'})));
-    worker.onmessage=e=>{worker.terminate();parent.postMessage(e.data,'*')};
-    worker.onerror=e=>parent.postMessage({error:e.message||'Interpréteur indisponible'},'*');
+    worker.onmessage=e=>{worker.terminate();parent.parent.postMessage(e.data,'*')};
+    worker.onerror=e=>parent.parent.postMessage({error:e.message||'Interpréteur indisponible'},'*');
     worker.postMessage(${encode([code,input])});
   </script>`,d=>d&&(typeof d.error==='string'||typeof d.result==='string'));
   return response.result;

@@ -7,7 +7,7 @@
 #app .editeur-colore:focus-within{outline:3px solid #8076ec;outline-offset:2px}
 #app .editeur-colore :is(textarea,input,.code-couleur){
  display:block;box-sizing:border-box;margin:0;padding:var(--marge-code);border:none;
- font:400 16px/25px "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;
+ font:400 var(--taille-code,16px)/1.56 "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;
  text-align:left;letter-spacing:normal;word-spacing:normal;tab-size:4;white-space:pre;
  text-transform:none;overflow-wrap:normal;word-break:normal;direction:ltr;
  -webkit-text-size-adjust:none;text-size-adjust:none;font-kerning:none
@@ -22,7 +22,7 @@
 }
 #app .editeur-colore .code-couleur{width:max-content;max-width:none}
 #app .editeur-colore.commande{flex:1;min-width:60px;--marge-code:0;background:none;margin:0;border-radius:0;outline:none}
-#app .editeur-colore.commande input{height:25px;overflow:hidden}
+#app .editeur-colore.commande input{height:1.56em;overflow:hidden}
 @media screen and (forced-colors:none){
  #app .editeur-colore.actif .coloration{display:block}
  #app .editeur-colore.actif :is(input,textarea){color:transparent;-webkit-text-fill-color:transparent}

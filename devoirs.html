@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Devoirs — AlgoEntraîne</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-oaI/5iFE7dkn91VbYkIBQQo3sHrMg6Tn7BRxDxWSRew=' 'sha256-OzjHEid1KoFhpGmFukrGxWeNE7kt6gjkYGld11h6PRY=' 'sha256-RQOdBckSwEqN38qq4E6mGysB7nNOiaHU+tQ9uE/jQTM=' 'sha256-GCXjizCbYicGuiV/2MLhZmB5V7ZRyrs33DEs+TOHHaw='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Devoirs — AlgoEntraîne</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
 <style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
@@ -129,8 +129,59 @@ ol,ul{padding-left:24px}li{margin:7px 0}li::marker{color:var(--a);font-weight:65
  .sommaire a{padding:6px;font-size:13px}
 }
 </style>
-</head><body data-page="mesDevoirs"><header class="site-top">
+<style data-source="preferences.css">
+.site-top #reglages{display:inline-grid;place-items:center;flex:none;background:#f0efff;color:#413abd;border:0;padding:8px;border-radius:11px;width:39px;height:39px;min-height:0;margin:0;order:2}
+.site-top:has(#end:not([hidden])) #reglages,body:has(#quit) #reglages{display:none}
+#prefs{background:white;color:#212449;padding:0;border:0;width:min(445px,94vw);max-height:92dvh;border-radius:22px;box-shadow:0 24px 80px #17173850}
+#prefs::backdrop{background:#13153688;backdrop-filter:blur(5px)}
+#prefs form{display:block;margin:0}
+.pref-titre{display:flex;align-items:center;padding:18px 23px;justify-content:space-between;color:white;background:var(--banniere)}
+#prefs h2{background:none;margin:0;color:white;padding:0;font-size:22px;animation:none}
+.pref-titre button,.mina button{font-size:23px;min-height:36px;width:36px;padding:0;line-height:1;border:none}
+.pref-options{padding:20px 23px}
+#prefs label{display:block;font-size:15px;font-weight:650;margin:15px 0 0}
+#prefs label:first-child{margin-top:0}
+#prefs select{display:block;background:#f8f9ff;color:#1f224a;font-size:16px;border:1px solid #ccd3eb;border-radius:10px;padding:9px;width:100%;margin:6px 0}
+.pref-options small{display:block;color:#525e80;font-size:13px;line-height:1.55}
+#prefs .pref-ligne{display:flex;align-items:center;justify-content:space-between;min-height:36px;margin:8px 0}
+.pref-ligne input{width:22px;height:22px;accent-color:#5041cb}
+#prefs .pref-ok{color:white;background:var(--a);font-weight:700;width:100%;margin-top:12px}
+html.calme *,html.calme ::before,html.calme ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.mina{position:relative;display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:6px 12px 6px 6px;min-height:83px;background:linear-gradient(100deg,#efedff,#fff 80%);border:1px solid #d7d6fa;border-radius:19px;color:#252553;margin:13px 0 17px;font:500 15px/1.46 system-ui,sans-serif;text-align:left;z-index:1}
+.mina img{object-fit:contain;flex:none;margin:-12px 0;filter:drop-shadow(0 4px 3px #39316924)}
+.mina strong{color:#483bc3;display:block;font-weight:800;margin-bottom:2px}
+.mina button{margin-left:auto;flex:none;color:#514b83;background:none}
+.mina.toast{pointer-events:none}.mina.toast button{pointer-events:auto}
+.mina.toast{position:fixed;z-index:500;bottom:12px;right:16px;max-width:min(410px,94vw);box-shadow:0 12px 55px #10104238;border-color:#acf1d8;margin:0}
+.mina.bravo{background:linear-gradient(110deg,#d8fff2,#fff)}
+@media(max-width:620px){.mina{font-size:13px;gap:6px;padding:10px 4px;min-height:80px;margin:12px 0}.mina img{width:68px;height:78px;margin:-9px 0}.mina.toast{right:3vw}.site-top{gap:7px}}
+
+@keyframes seance{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.calendrier7{color:#262752;margin-top:14px}
+.cal-corps{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}
+.hautCal,.liensCal,.legende{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:10px 0}
+.hautCal strong,.jourCal>strong{text-transform:capitalize}
+.calendrier7 button,.liensCal a{padding:8px 12px;font-size:14px;color:#43399d;border:1px solid #dce1f4;background:#fff;border-radius:10px;text-decoration:none;cursor:pointer}
+.grilleCal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calendrier7 .grilleCal small,#monEspace .grilleCal small{text-align:center;margin:5px 0;color:#626b8e;font-size:12px}
+:is(#monEspace,#app) .grilleCal button{border:1px solid transparent;min-height:38px;min-width:0;font-size:14px;position:relative;border-radius:10px;background:#f6f7ff;color:#262756;padding:6px 0 9px;transition:background .2s,transform .2s}
+:is(#monEspace,#app) .grilleCal button[aria-current=date]{border-color:#6157ed}
+:is(#monEspace,#app) .grilleCal button[aria-pressed=true]{background:#4e45c7;color:white;transform:scale(1.05)}
+.grilleCal button:is(.exam,.revision):after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;border-radius:50%;background:#21bdac}
+.grilleCal button.exam:after{background:#fc9a43}
+.legende{font-size:13px;justify-content:flex-start;color:#027767;gap:15px}
+.legende span+span{color:#ac5300}
+.jourCal{padding:16px;background:#f5f6ff;border-radius:15px;overflow-wrap:anywhere}
+.jourCal>*{animation:seance .3s both}
+.rendezVous{border-left:4px solid #1dc0a9;margin-top:12px;background:white;border-radius:6px 12px 12px 6px;padding:10px 13px;font-size:14px}
+.rendezVous.examen{border-color:#f9ae3f}
+.rendezVous :is(b,small,span){display:block}.rendezVous small{color:#5547c4;font-weight:700}.rendezVous span,.jourCal p{color:#526081;font-size:13px}
+@media(max-width:840px){.cal-corps{grid-template-columns:minmax(0,1fr);gap:7px}.liensCal{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.jourCal>*,.ligne-plan,.panneau{animation:none!important}}
+@media(max-width:1030px) and (min-width:961px){.site-top #navigation a{padding:8px}}
+</style></head><body data-page="mesDevoirs"><header class="site-top">
  <b>AlgoEntraîne</b>
+ <button id="reglages" aria-label="Paramètres" title="Paramètres"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h3m5 0h10"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="8.5" cy="19" r="2.5"/></svg></button>
  <button id="menuSite" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
  <nav id="navigation" aria-label="Navigation principale">
   <a id="maison" href="./">Accueil</a>
@@ -138,9 +189,173 @@ ol,ul{padding-left:24px}li{margin:7px 0}li::marker{color:var(--a);font-weight:65
   <a id="editeur" href="./?editeur=algo">Éditeur</a>
   <a id="mesDevoirs" href="devoirs.html">Devoirs</a>
   <a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a>
+  <a id="espace" href="profil.html">Mon espace</a>
  </nav>
 </header>
-<script data-source="navigation.js">
+<script data-source="stockage.js">
+// Les sessions Google sont limitées à l'onglet. Les anciens brouillons restent en mode invité.
+const stockage=(()=>{
+ let utilisateur=null;
+ try{
+  const u=JSON.parse(sessionStorage.getItem('algo.session'));
+  if(/^\d{8,40}$/.test(u?.id)&&u.fin>Date.now())utilisateur=u;
+ }catch{}
+ const prefix=utilisateur?'algo.'+utilisateur.id+'.':'';
+ const cle=k=>prefix+k;
+ return Object.freeze({prefix,utilisateur,getItem:k=>localStorage.getItem(cle(k)),setItem:(k,v)=>localStorage.setItem(cle(k),v),removeItem:k=>localStorage.removeItem(cle(k))});
+})();
+if(stockage.utilisateur){
+ const verifierSession=()=>{
+  try{
+   const utilisateur=JSON.parse(sessionStorage.getItem('algo.session'));
+   if(utilisateur?.id!==stockage.utilisateur.id||utilisateur.fin<Date.now())location.replace('profil.html');
+  }catch{location.replace('profil.html')}
+ };
+ addEventListener('pageshow',verifierSession);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifierSession()});
+ setTimeout(verifierSession,Math.max(0,stockage.utilisateur.fin-Date.now()+100));
+}
+</script><script data-source="preferences.js">
+(()=>{
+ const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:false,personnage:'mina'};
+ const pref=window.optionsAlgo={...defaut};
+ try{Object.assign(pref,JSON.parse(stockage.getItem('preferences7')))}catch{}
+ const doc=document.documentElement;
+ window.languesPDF={fr:'Français',en:'English',es:'Español',pt:'Português',de:'Deutsch',it:'Italiano'};
+ const vocabulaire={
+ 'Accueil':'Home','Cours':'Courses','Éditeur':'Editor','Devoirs':'Assignments','Bibliothèque':'Library','Paramètres':'Settings',
+ 'Espace de révision':'Study space','Que veux-tu travailler ?':'What would you like to study?',
+ 'Choisis une matière pour retrouver ses cours, ses exercices et ses corrigés.':'Choose a subject to find lessons, exercises and worked answers.',
+ 'Matière':'Subject','Voir le cours':'Open course','Éditeur de code':'Code editor','Algo, Python, Linux et web':'Algorithms, Python, Linux and web',
+ 'Devoirs et corrigés':'Assignments and solutions','Mathématiques et IA':'Math and AI','Ma bibliothèque':'My library',
+ 'Mes PDF et images':'My PDFs and images','Mon tuteur':'My tutor','Questions et astuces':'Questions and tips','Mon parcours':'My progress','Déverrouiller tous les niveaux pour réviser':'Unlock all levels to study',
+ 'Réviser':'Study','Révision rapide':'Quick review','Examens blancs':'Practice exams','Examen blanc':'Practice exam','Préparer une épreuve':'Prepare for a test','Activer la caméra et le micro':'Enable camera and microphone','Règles de l’épreuve':'Test rules','Nom et matricule':'Name and student ID',
+ 'Algorithmique':'Algorithms','Algorithme':'Algorithm','Anglais':'English','Hygiène numérique':'Digital safety','Algèbre linéaire':'Linear algebra','Probabilités':'Probability','Développement web':'Web development','Intelligence artificielle':'Artificial intelligence','Algèbre':'Algebra','Logique':'Logic','Autre':'Other',
+ 'Pratique libre':'Free practice','Choisis un langage, teste ton programme et vérifie le résultat.':'Choose a language, test your code and check the result.',
+ 'Entrées':'Inputs','Programme':'Program','Écris une valeur par ligne.':'Enter one value per line.','Exécuter le programme':'Run program','Résultat':'Output','En attente d’exécution.':'Waiting for a run.','← Accueil':'← Home','← Mes sujets':'← My assignments','Retour':'Back',
+ 'Place le curseur puis choisis un symbole. Le bouton « Plus » affiche les autres caractères.':'Place the cursor, then pick a symbol. Use “More” for extra characters.',
+ 'Plus':'More','Moins':'Less','Exercices guidés':'Guided exercises','Choisis un défi':'Choose a challenge','Tester mon code':'Check my code','Indice':'Hint','Solution commentée':'Worked solution','Exercice suivant':'Next exercise','Revenir au brouillon':'Return to draft','Lancer l’aperçu':'Run preview','Aperçu':'Preview','Code de départ':'Starter code','Mon projet':'My project',
+ 'Séquences et variables':'Sequences and variables','Boucles':'Loops','Tableaux':'Arrays','Fonctions et récursivité':'Functions and recursion','Algorithmes classiques':'Classic algorithms','Séquence':'Sequence','Entrées et calculs':'Input and calculations','Listes et dictionnaires':'Lists and dictionaries','Commandes et fichiers':'Commands and files','Structure HTML':'HTML structure','Mise en page CSS':'CSS layout','Interactions JavaScript':'JavaScript interactions',
+ 'Exercice ↓':'Exercise ↓','Sommaire':'Contents','La leçon':'Lesson','Vidéos et docs':'Videos and resources','Projet web ↓':'Web project ↓','Les points clés':'Key ideas','Exemple commenté':'Worked example','Le raisonnement étape par étape':'Step-by-step explanation','Piège à éviter':'Common pitfall','Pour aller plus loin':'Further reading','Cas pratique':'Case study',
+ 'Voir le corrigé pas à pas':'See step-by-step solution','Vérifier ma réponse':'Check my answer','Un indice':'Hint','Autre exercice du chapitre':'Another exercise','Une solution possible':'One possible solution','Comment résoudre l’exercice':'How to solve this exercise',
+ 'Mélanger':'Shuffle','⇄  Mélanger':'⇄  Shuffle','Ta réponse':'Your answer','· facultative':'· optional','Voir la réponse':'Show answer','Comparer ma réponse':'Compare my answer','À revoir':'Review','Je sais':'Got it','Réponse':'Answer','↻  Revoir la question':'↻  Show question','↻  Touche la carte pour la retourner':'↻  Tap to flip','Revoir les difficultés':'Review difficult cards','Recommencer':'Start over','Terminer':'Finish','← Précédente':'← Previous','Série terminée':'Session complete','Bilan':'Results',
+ 'Espace personnel':'Personal space','Classe tes PDF et tes images par matière et retrouve tes favoris.':'Organize your PDFs and images by subject and find your favorites.',
+ 'Ajouter des fichiers':'Add files','Mes documents':'My documents','Images':'Images','Tous':'All','Favoris':'Favorites','Plus récents':'Newest first','Nom de A à Z':'Name A to Z','Taille décroissante':'Largest first','Toutes les matières':'All subjects','Ton premier document':'Your first document','Choisir des fichiers':'Choose files','Ajouter à ma bibliothèque':'Save to my library','Cours pour tous':'Shared courses','Lire':'Read','Télécharger':'Download','Supprimer':'Delete','Traduire':'Translate','Langue du PDF':'PDF language','Aller':'Go','Original':'Original','← Fermer':'← Close','Résumé et flashcards':'Summary and flashcards','Voir le résumé et les flashcards':'Summary and flashcards','Résumé':'Summary',
+ 'Mes sujets':'My assignments','Fiches de cours':'Study guides','Choisir un devoir ↓':'Choose an assignment ↓','Commencer':'Start','Choisis un sujet et compare tes réponses au corrigé détaillé.':'Choose an assignment and compare your answers with the worked solutions.',
+ 'Générer un autre devoir':'Generate another assignment','Terminer et voir le corrigé':'Finish and see solution','Corrigé détaillé':'Worked solution','Reprendre le devoir':'Resume assignment','Espaces vectoriels':'Vector spaces','Calcul matriciel et suites':'Matrices and sequences','Logique mathématique':'Mathematical logic','Probabilité et logique':'Probability and logic','Initiation à l’intelligence artificielle':'Introduction to AI',
+ 'Préférences':'Preferences','Langue de l’interface':'Interface language','Traduction automatique des PDF':'Automatic PDF translation','Garder la version originale':'Keep original','Taille du code':'Code size','Afficher le personnage':'Show character','Personnage':'Character','Animations':'Animations','Voix du personnage':'Character voice','Enregistrer':'Save','Annuler':'Cancel',
+ 'Leçons et exercices restent dans leur langue d’origine.':'Lessons and exercises stay in their original language.',
+ 'À la lecture, les langues nécessaires sont téléchargées une fois (environ 15 à 45 Mo). Le texte reste sur cet appareil.':'When reading, language files are downloaded once (roughly 15–45 MB). Text stays on this device.',
+ 'Aide guidée · hors ligne':'Guided help · offline','IA de Chrome':'Chrome AI','Un exemple':'Example','Explique-moi':'Explain','Plan de révision':'Study plan','Entraînement · Licence 1':'Practice · Year 1','Rechercher un titre':'Search titles','Essaie de mémoire…':'Try from memory…','Pose ta question…':'Ask a question…',
+ 'Mon espace':'My space','Profil':'Profile','Planning':'Study plan','Calendrier':'Calendar','Invité':'Guest','Mon profil':'My profile','Enregistrer le profil':'Save profile','Mode invité':'Guest mode',
+ 'Choisir une photo':'Choose a photo','Photo locale · PNG, JPEG ou WebP jusqu’à 5 Mo':'Local photo · PNG, JPEG or WebP up to 5 MB','Prénom ou pseudo':'First name or nickname','Comment t’appeler ?':'Your name','Formation':'Study program','Ex. Licence 1 informatique':'E.g. First-year computer science','Objectif de la semaine':'Weekly goal','Ex. Réussir les exercices de boucles':'E.g. Master loop exercises','Ton personnage 3D':'Your 3D character',
+ 'Connexion':'Sign in','Continuer avec Google':'Continue with Google','Continuer en invité':'Continue as guest','Mode invité · Accès libre aux cours et aux outils.':'Guest mode · Free access to lessons and tools.','Connexion Google non activée. Tu peux utiliser le profil invité.':'Google sign-in is unavailable. Use the guest profile.','Les fichiers, notes et préférences restent dans ce navigateur. Sur un appareil partagé, utilise un profil de navigateur personnel.':'Files, scores and settings stay in this browser. On shared devices, use a personal browser profile.',
+ 'Ma progression':'My progress','Planifier mes révisions →':'Plan my studies →','Créer mon programme':'Create my study plan','Matières à réviser, séparées par des virgules':'Subjects, separated by commas','Priorité ou matière difficile':'Priority or difficult subject','Facultatif':'Optional','Premier jour':'First day','Heure de début':'Start time','Durée par jour':'Time per day','Nombre de jours':'Number of days','1 heure':'1 hour','2 heures':'2 hours','Le planificateur local espace les rappels, alterne les matières et donne plus de temps aux priorités. Une pause de 5 min sépare les blocs.':'The local planner spaces reviews, alternates subjects and allocates more time to priorities. Each session includes a 5-minute break.','Générer mon planning':'Generate my study plan','Mes séances':'My sessions','Imprimer / PDF':'Print / PDF','Jour':'Day','Heure':'Time','Matière et activité':'Subject and activity','Fait':'Done',
+ 'Aujourd’hui':'Today','Examens · janv. 2027':'Exams · Jan 2027','● Examens':'● Exams','● Révisions':'● Reviews','Planning →':'Study plan →','Prochaine séance →':'Next session →','Aucune séance ce jour. Crée ton programme dans Planning.':'No sessions today. Create your schedule in Study plan.',
+ '9 guides corrigés et 2 livres d’Exo7 à télécharger':'9 study guides and 2 Exo7 books to download','Lire le PDF':'Read PDF','+ Mes documents':'+ My documents','Voir les 11 cours':'See all 11 courses','Réduire la sélection':'Show less','Lancer l’aperçu':'Run preview','Aperçu mis à jour.':'Preview updated.','Relance l’aperçu pour voir tes modifications.':'Refresh the preview to see your changes.',
+ 'Conserve les originaux de tes documents.':'Keep your original files.'
+ };
+ const originals=new WeakMap();
+ const traduire=texte=>{
+  if(vocabulaire[texte]&&Object.hasOwn(vocabulaire,texte))return vocabulaire[texte];
+  return texte.replace(/^(\d+) \/ (\d+) séances terminées$/,'$1 / $2 sessions complete').replace(/^Carte (\d+) sur (\d+)$/,'Card $1 of $2').replace(/^(\d+) sur (\d+) maîtrisées · (\d+) à revoir$/,'$1 of $2 mastered · $3 to review').replace(/^Cours · Chapitre (\d+) sur (\d+)/,'Course · Chapter $1 of $2').replace(/^(\d+) fichiers?$/,'$1 files').replace(/^(\d+) chapitres à réviser librement. Les épreuves chronométrées nécessitent une caméra./,'$1 chapters to review. Timed tests require a camera.').replace(/^Flashcards · (\d+) cartes/,'Flashcards · $1 cards').replace(/^(\d+) min · (Commencer|Reprendre le devoir)$/,(s,n,t)=>n+' min · '+vocabulaire[t]);
+ };
+ function langue(racine){
+  if(!racine.isConnected)return;
+  const modifier=(e,attribut)=>{
+   const txt=attribut?e.getAttribute(attribut):e.data;
+   if(!txt?.trim())return;
+   const avant=originals.get(e);
+   const original=avant?.tr===txt?avant.fr:txt;
+   const tr=pref.interface==='en'?original.replace(original.trim(),()=>traduire(original.trim())):original;
+   if(txt===tr)return;
+   originals.set(e,{fr:original,tr});
+   if(attribut)e.setAttribute(attribut,tr);else e.data=tr;
+  };
+  const ignore='script,style,svg,pre,code,textarea,.editeur-colore,.symboles,.reponse,.moi,.enonce-carte,.compare-carte,.q,.s,#l h3,#docname,#pdfNom,#titre-cartes,.katex,[translate="no"]';
+  if(racine.nodeType===3){if(!racine.parentElement?.closest(ignore))modifier(racine);return}
+  if(racine.nodeType!==1||racine.closest(ignore))return;
+  const arbre=document.createTreeWalker(racine,NodeFilter.SHOW_TEXT);
+  while(arbre.nextNode())if(!arbre.currentNode.parentElement.closest(ignore))modifier(arbre.currentNode);
+  racine.querySelectorAll('[placeholder]').forEach(e=>modifier(e,'placeholder'));
+ }
+ let obs=new MutationObserver(ms=>{
+  for(const m of ms)for(const n of m.addedNodes)langue(n);
+ });
+ function appliquer(){
+  doc.lang=pref.interface;doc.classList.toggle('calme',!pref.animation);doc.style.setProperty('--taille-code',pref.taille+'px');
+  obs.disconnect();langue(document.body);
+  if(pref.interface==='en')obs.observe(document.body,{childList:true,subtree:true});
+ }
+ const btn=document.getElementById('reglages');
+ const boite=document.createElement('dialog');boite.id='prefs';
+ boite.innerHTML=`<form><div class="pref-titre"><h2>Paramètres</h2><button type="button" aria-label="Fermer">×</button></div>
+ <div class="pref-options"><label>Langue de l’interface<select name="interface"><option value="fr">Français</option><option value="en">English</option></select></label><small>Leçons et exercices restent dans leur langue d’origine.</small>
+ <label>Traduction automatique des PDF<select name="pdf"><option value="">Garder la version originale</option></select></label><small>À la lecture, les langues nécessaires sont téléchargées une fois (environ 15 à 45 Mo). Le texte reste sur cet appareil.</small>
+ <label>Taille du code<select name="taille"><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option></select></label>
+ <label class="pref-ligne">Animations<input type="checkbox" name="animation"></label>
+ <label>Personnage<select name="personnage"><option value="mina">Mina</option><option value="teo">Téo</option></select></label>
+ <label class="pref-ligne">Afficher le personnage<input type="checkbox" name="guide"></label>
+ <label class="pref-ligne">Voix du personnage<input type="checkbox" name="voix"></label>
+ <button class="pref-ok">Enregistrer</button></div></form>`;
+ document.body.append(boite);
+ const formulaire=boite.querySelector('form'),champs=formulaire.elements;
+ for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
+ boite.querySelector('.pref-titre button').onclick=()=>boite.close();
+ btn.onclick=()=>{
+  for(const cle of Object.keys(defaut)){
+   const e=champs[cle];if(e.type==='checkbox')e.checked=pref[cle];else e.value=pref[cle];
+  }
+  boite.showModal();
+ };
+ formulaire.onsubmit=e=>{
+  e.preventDefault();
+  for(const cle of Object.keys(defaut)){
+   const x=champs[cle];pref[cle]=x.type==='checkbox'?x.checked:x.value;
+  }
+  try{stockage.setItem('preferences7',JSON.stringify(pref))}catch{}
+  appliquer();boite.close();
+  if(!pref.guide||!pref.voix)window.speechSynthesis?.cancel();
+  document.querySelector('.mina')?.remove();
+  if(pref.guide)mina('bonjour');
+ };
+ appliquer();
+ const phrases={
+  bonjour:['Bienvenue ! Choisis une matière et on commence ensemble.','Quel plaisir de te revoir ! On fait un exercice ?','Te revoilà ! On révise quelques cartes ?'],
+  courage:['Essaie de redire la règle avec tes mots. Tu peux y arriver !','Un pas à la fois. Cherche un exemple avant de regarder le corrigé.','Fais une pause après cet exemple et prédis le résultat.'],
+  bravo:['Bravo ! Tu as réussi. Essaie maintenant sans indice.','Bien joué ! Pense à ce qui t’a permis de trouver la réponse.','Super travail ! Tu peux passer à la suite.']
+ };
+ const english={bonjour:['Welcome! Choose a subject and let’s begin.','Welcome back! Shall we try an exercise?'],courage:['Keep going! Try to explain this in your own words.'],bravo:['Well done! Can you do it again without a hint?']};
+ let compte=0,timer;
+ window.mina=(type,zone)=>{
+  clearTimeout(timer);document.querySelector('.mina')?.remove();
+  if(!pref.guide||document.querySelector('#end:not([hidden])'))return;
+  const en=pref.interface==='en',liste=(en?english:phrases)[type];
+  const texte=liste[compte++%liste.length],b=document.createElement('aside');
+  const garcon=pref.personnage==="teo";
+  b.className='mina '+type;b.setAttribute('role','status');
+  const image=pref.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches?type:'repos';
+  b.innerHTML=`<img src="mina/${garcon?"teo-":""}${image}.webp" width="88" height="98" alt=""><div><strong>${garcon?"Téo":"Mina"}</strong><span></span></div><button aria-label="Fermer">×</button>`;
+  b.querySelector('span').textContent=texte;
+  b.querySelector('button').onclick=()=>{b.remove();if(pref.voix)window.speechSynthesis?.cancel()};
+  const ancre=document.querySelector('#accueil .hero,#lecon .bandeau,.lecture-longue .bandeau');
+  if(zone)zone.querySelector('.interieur-cartes')?.append(b);
+  else if(type!=='bravo'&&ancre)ancre.after(b);
+  else{b.classList.add('toast');document.body.append(b)}
+  if(pref.voix&&'speechSynthesis' in window){
+   const son=new SpeechSynthesisUtterance(texte);son.lang=en?'en-US':'fr-FR';son.rate=1;
+   speechSynthesis.cancel();speechSynthesis.speak(son);
+  }
+  if(b.classList.contains('toast'))timer=setTimeout(()=>b.remove(),4600);
+ };
+ addEventListener('DOMContentLoaded',()=>{
+  if(pref.interface==='en')langue(document.body);
+  try{compte=Number(stockage.getItem('visitesAlgo')||0);stockage.setItem('visitesAlgo',compte+1)}catch{}
+  if(document.querySelector('#accueil'))mina('bonjour');
+  if(document.querySelector('.lecture-longue'))mina('courage');
+ });
+})();
+</script><script data-source="navigation.js">
 (()=>{
  const menu=document.getElementById('menuSite'),nav=document.getElementById('navigation');
  const fermer=()=>menu.setAttribute('aria-expanded','false');
@@ -157,7 +372,75 @@ function dessinPage(nom){
  if(nom==='code')return '<img class="art-page" src="illustration.svg" alt="">';
  return `<svg class="art-page" viewBox="0 0 360 224" aria-hidden="true"><use href="univers.svg#${nom}"/></svg>`;
 }
-</script><main id="a"></main><script src="symboles.js"></script><script src="qcm.js"></script><script>
+</script><main id="a"></main><script src="symboles.js"></script><script src="qcm.js"></script><script data-source="variantes.js">
+// Chaque ligne associe un type d'exercice à une démarche de résolution.
+const variantes={
+Espaces:[
+ ['Coordonnées dans une base','Dans ℝ², u=(1,1), v=(1,−1). Justifie que (u,v) est une base. Écris (5,1) dans cette base et vérifie.','Le déterminant vaut −2, donc les deux vecteurs sont indépendants dans un espace de dimension 2.','Cherche a et b avec a+b=5 et a−b=1. En additionnant, 2a=6. Ainsi a=3 puis b=2.','Contrôle dans la base usuelle. 3(1,1)+2(1,−1)=(5,1). Les coordonnées demandées sont (3,2).'],
+ ['Noyau et image','Pour f(x,y,z)=(x−y,y−z), détermine le noyau, une base de l’image et le rang. Vérifie le théorème du rang.','Dans le noyau, x=y=z. Tous les vecteurs s’écrivent t(1,1,1), donc la dimension vaut 1.','Les images de (1,0,0) et de (0,0,1) sont (1,0) et (0,−1). Elles engendrent ℝ² et en forment une base.','Le rang vaut 2. La somme 1+2=3 redonne la dimension de départ.'],
+ ['Projection sur une droite','On pose p(x,y)=((x+y)/2,(x+y)/2). Calcule p(4,2), vérifie p∘p=p et trouve la direction de projection.','La moyenne de 4 et 2 vaut 3, donc p(4,2)=(3,3).','Sur (a,a), la moyenne reste a. Toute image est donc fixée par p.','L’image est la droite x=y. La direction est le noyau x+y=0, engendré par (1,−1).'],
+ ['Polynômes annulateurs','Dans ℝ₂[X], trouve une base des polynômes vérifiant P(1)=0. Décompose X²−1 dans cette base.','La condition impose a+b+c=0 pour P=aX²+bX+c.','Donc P=a(X²−1)+b(X−1). Ces deux polynômes sont indépendants car leurs degrés diffèrent.','La dimension est 2. Dans cette base X²−1 a pour coordonnées (1,0).'],
+ ['Somme de plans','Dans ℝ³, F est le plan x+y=0 et G le plan z=0. Trouve F∩G, puis la dimension de F+G. La somme est-elle directe ?','Les deux conditions réunies donnent (t,−t,0), d’où une intersection de dimension 1.','Chaque plan est de dimension 2. La formule de Grassmann donne 2+2−1=3.','La somme remplit ℝ³ mais l’intersection contient (1,−1,0). La somme n’est donc pas directe.'],
+ ['Base orthonormée','Applique Gram-Schmidt à u=(1,1) et v=(1,0). Vérifie les normes et l’orthogonalité.','La norme de u vaut √2, donc e₁=(1,1)/√2.','Retire la projection de v sur e₁. Il reste (1,0)−(1/2,1/2)=(1/2,−1/2).','Normalise ce reste en (1,−1)/√2. Son produit scalaire avec e₁ vaut 0 et les deux normes valent 1.'],
+ ['Matrice d’une application','Soit f(x,y)=(x+y,2x−y). Écris sa matrice dans la base usuelle, puis représente f(2,3) de deux façons.','Les colonnes sont f(1,0)=(1,2) et f(0,1)=(1,−1).','Le produit par la colonne (2,3) donne (2+3,4−3)=(5,1).','On retrouve (5,1) en remplaçant directement x et y dans la formule.'],
+ ['Linéarité ou translation','Compare f(x,y)=(x+1,y) et g(x,y)=(x−y,3x). Laquelle est linéaire ? Justifie pour des vecteurs quelconques.','Une application linéaire envoie zéro sur zéro. Or f(0,0)=(1,0).','Pour u=(x,y) et v=(a,b), g(u+v)=(x−y+a−b,3x+3a)=g(u)+g(v).','Enfin g(tu)=(t(x−y),3tx)=t g(u). Les deux propriétés prouvent la linéarité de g.'],
+ ['Deux formes linéaires','Sur ℝ³, on impose x+y=3 et y+z=5. Paramètre les solutions, puis explique pourquoi elles forment une droite affine.','Choisis y=t. Il reste x=3−t et z=5−t.','Les solutions sont (3,0,5)+t(−1,1,−1). La direction a une dimension.','L’origine ne vérifie pas les deux contraintes. Cette droite est décalée par rapport au sous-espace directeur.']
+],
+Matrices:[
+ ['Élimination de Gauss','Résous 2x+y=7 et x−y=2 par opérations sur les lignes. Vérifie avec le système initial.','Place x−y=2 en première ligne, puis retire deux fois cette ligne de 2x+y=7.','Il reste 3y=3. Alors y=1 et x=2+y=3.','Contrôle. 2×3+1=7 et 3−1=2. Les deux pivots non nuls garantissent l’unicité.'],
+ ['Commutativité','Soient A=[[1,1],[0,1]] et B=[[2,0],[0,1]]. Calcule AB et BA. Que prouve cet exemple ?','Multiplier à droite par B double la première colonne. AB=[[2,1],[0,1]].','Multiplier à gauche par B double la première ligne. BA=[[2,2],[0,1]].','La case (1,2) change. Un seul contre-exemple suffit à réfuter la commutativité générale.'],
+ ['Valeurs propres','Détermine les valeurs propres et deux directions propres de [[3,1],[0,2]]. Peut-on diagonaliser ?','Le déterminant de A−λI est (3−λ)(2−λ). Il s’annule en 3 et 2.','Pour 3, y=0. Pour 2, x+y=0. Prends donc (1,0) puis (1,−1).','Les deux vecteurs forment une base. Dans cette base la matrice est diagonale avec 3 et 2.'],
+ ['Chaîne de Markov','Chaque jour, 80 % des abonnés restent actifs et 30 % des inactifs reviennent. Sur 100 personnes, 70 sont actives. Trouve le lendemain et la répartition stable.','Le lendemain, 0,8×70+0,3×30=65 personnes actives et 35 inactives en moyenne.','À l’équilibre la proportion x satisfait x=0,8x+0,3(1−x).','Donc 0,5x=0,3. La proportion stable est 60 % d’actifs et 40 % d’inactifs.'],
+ ['Rang selon un paramètre','Pour A=[[1,2],[2,t]], discute le rang suivant t. Résous ensuite A(x,y)=(3,6) dans le cas singulier.','Le déterminant vaut t−4. Si t≠4, le rang vaut 2.','Pour t=4, la deuxième ligne est le double de la première, non nulle. Le rang est 1.','La seconde équation répète la première. Les solutions sont (3−2s,s) avec s réel.'],
+ ['Graphe et chemins','Trois sommets 1,2,3 sont liés par 1–2 et 2–3. Construis la matrice d’adjacence, puis compte les marches de longueur 2 entre 1 et 3 et de 2 à 2.','Chaque arête donne deux 1 symétriques. A=[[0,1,0],[1,0,1],[0,1,0]].','A²=[[1,0,1],[0,2,0],[1,0,1]] en multipliant lignes et colonnes.','Une marche relie 1 à 3 via 2. Deux reviennent à 2, par 1 ou par 3.'],
+ ['Rotation du plan','La rotation R envoie (x,y) sur (−y,x). Donne sa matrice et l’image de (3,−2). Trouve sa transformation inverse.','Les images de la base usuelle donnent les colonnes (0,1) et (−1,0).','Donc R(3,−2)=(2,3). La norme reste √13.','La rotation inverse envoie (a,b) sur (b,−a). Appliquée à (2,3), elle rend (3,−2).'],
+ ['Décomposition symétrique','Écris A=[[2,4],[0,6]] comme somme d’une matrice symétrique et d’une antisymétrique. Justifie l’unicité.','Si A=S+K, alors Aᵀ=S−K. Additionne les deux équations pour isoler S.','S=(A+Aᵀ)/2=[[2,2],[2,6]]. Puis K=(A−Aᵀ)/2=[[0,2],[−2,0]].','Ces formules sont imposées. La somme redonne A et les transposées ont les signes attendus.'],
+ ['Interpolation','Trouve le polynôme P(x)=ax²+bx+c passant par (0,2), (1,4), (2,8). Donne la matrice du système et prédis P(3).','La matrice des coefficients est [[0,0,1],[1,1,1],[4,2,1]].','On obtient c=2, a+b=2 et 4a+2b=6. La dernière équation moins deux fois la précédente donne 2a=2.','Ainsi a=b=1. On vérifie P(2)=8 et on obtient P(3)=9+3+2=14.']
+],
+Logique:[
+ ['Quantificateurs','Compare « pour tout réel x, il existe y réel tel que y>x » et la proposition où on inverse les quantificateurs. Donne leur négation.','La première est vraie en prenant y=x+1. Sa négation dit qu’un réel x majore tous les y.','La seconde impose un y plus grand que tous les x, impossible en choisissant x=y.','Sa négation affirme que pour tout y il existe x tel que y≤x. Le choix x=y convient.'],
+ ['Diagnostic d’un raisonnement','Si la batterie est vide, le téléphone s’éteint. Le téléphone est éteint. Peut-on en déduire que la batterie est vide ? Propose une déduction valide.','Pose P pour batterie vide et Q pour téléphone éteint. Les données sont P⇒Q et Q.','P peut être faux alors que Q est vrai, par exemple après un arrêt manuel.','Une conclusion valide est ¬Q⇒¬P. Si le téléphone est allumé, sa batterie ne peut pas être vide selon la règle.'],
+ ['Loi de De Morgan','Simplifie ¬(P ∨ (Q ∧ ¬R)). Trouve une affectation qui rend cette formule vraie.','La négation du ou donne ¬P ∧ ¬(Q ∧ ¬R).','La négation du et donne finalement ¬P ∧ (¬Q ∨ R).','Avec P faux, Q vrai et R vrai, les deux membres de la conjonction sont vrais.'],
+ ['Inclusion d’ensembles','Démontre A∖(B∪C)=(A∖B)∩(A∖C) en raisonnant sur un élément.','Prends x à gauche. Il appartient à A et n’appartient ni à B ni à C.','Il appartient donc à A∖B et à A∖C, d’où la première inclusion.','Inversement ces deux appartenances imposent x∈A et x∉B∪C. Les deux inclusions donnent l’égalité.'],
+ ['Preuve par l’absurde','Prouve qu’il n’existe pas de plus petit réel strictement positif. Explique pourquoi la preuve échoue pour les entiers.','Suppose qu’un plus petit réel positif a existe.','Alors a/2 est strictement positif et inférieur à a, ce qui contredit la minimalité.','Dans les entiers, 1/2 n’est pas entier. Le raisonnement ne produit donc pas de contradiction pour a=1.'],
+ ['Disjonction de cas','Montre que pour tout entier n le produit n(n+1) est pair. La réciproque « n doit être pair » est-elle valable ?','Si n est pair, n=2k et le produit est 2k(n+1).','Si n est impair, n+1 est pair et contient le facteur 2. Ces cas couvrent tous les entiers.','Pour n=3, le produit vaut 12. Il est pair malgré n impair.'],
+ ['Fonction et bijection','Étudie l’injectivité et la surjectivité de x↦x² de ℝ vers ℝ, puis de [0,+∞[ vers [0,+∞[.','Sur ℝ, 1 et −1 ont la même image. Et −1 n’a aucun antécédent.','Sur les réels positifs, x²=y² impose x=y. Chaque y positif possède l’antécédent √y.','La restriction est bijective avec la racine carrée comme inverse.'],
+ ['Satisfaisabilité','Les trois contraintes P∨Q, ¬P∨R et ¬R peuvent-elles être simultanément vraies ? Déduis toutes les solutions.','¬R impose R faux. La deuxième clause impose alors ¬P vrai.','P faux force Q vrai dans la première clause.','Le triplet (faux,vrai,faux) satisfait tout. Chaque valeur étant imposée, la solution est unique.'],
+ ['Ordre partiel','Sur les diviseurs positifs de 12, étudie la divisibilité. Donne le plus petit, le plus grand et deux éléments incomparables.','Chaque entier divise lui-même. Deux entiers positifs se divisant mutuellement sont égaux.','Si a divise b et b divise c, alors c est un multiple de a. La relation est donc un ordre.','1 divise tous les éléments et tous divisent 12. Les nombres 3 et 4 sont incomparables.']
+],
+Probabilité:[
+ ['Jeu équitable','Un dé équilibré rapporte 10 points sur 6, 2 points sur 5 et rien sinon. Quel coût rend la partie équitable ? Que vaut la variance du gain brut ?','Les probabilités sont 1/6, 1/6 et 4/6. La moyenne est (10+2)/6=2 points.','Une mise de 2 ramène le gain net moyen à zéro.','Le second moment est 104/6. En retirant le carré de la moyenne, la variance vaut 40/3.'],
+ ['Attente géométrique','À chaque tentative indépendante, la réussite a une probabilité de 1/4. Calcule la probabilité de réussir pour la première fois au troisième essai, puis en trois essais au plus.','Un échec a pour probabilité 3/4. Le chemin échec, échec, réussite vaut (3/4)²×1/4=9/64.','Le complément de réussir au plus tard au troisième essai est trois échecs.','La réponse est donc 1−27/64=37/64. La première situation est incluse dans la deuxième.'],
+ ['Code sans répétition','Un code possède quatre chiffres distincts, zéro compris en tête. Combien de codes peut-on former ? Quelle proportion se termine par un chiffre pair ?','Les positions sont ordonnées. On a 10×9×8×7=5 040 codes.','Pour finir par un chiffre pair, réserve le dernier chiffre parmi 0,2,4,6,8.','Il reste 9×8×7 choix. On a 2 520 possibilités, soit la moitié.'],
+ ['Fiabilité d’un réseau','Deux composants indépendants ont des fiabilités 0,9 et 0,8. Compare une installation en série avec une installation en parallèle.','En série, il faut les deux succès, donc 0,9×0,8=0,72.','En parallèle, l’échec impose les deux pannes. Leur probabilité est 0,1×0,2=0,02.','La fiabilité parallèle vaut 0,98, soit 26 points de pourcentage supplémentaires.'],
+ ['Indépendance deux à deux','On lance deux pièces équilibrées indépendantes. A est « première face », B « deuxième face » et C « résultats identiques ». Compare indépendance deux à deux et indépendance mutuelle.','Les quatre résultats sont équiprobables. Chaque événement a probabilité 1/2.','Chaque intersection de deux événements contient seulement le résultat face-face, donc 1/4. Ils sont indépendants deux à deux.','L’intersection triple vaut également 1/4, différent de 1/8. Ils ne sont pas mutuellement indépendants.'],
+ ['Somme de dés','Deux dés indépendants équilibrés donnent une somme S. Calcule P(S=8), puis la probabilité que le premier dé vaille 3 sachant que S=8.','Les 36 paires ordonnées sont équiprobables.','La somme 8 correspond à (2,6), (3,5), (4,4), (5,3), (6,2). Donc P(S=8)=5/36.','Dans ces cinq cas, seul (3,5) commence par 3. La probabilité conditionnelle est 1/5.'],
+ ['Moyenne d’échantillon','Des mesures indépendantes ont une moyenne de 50 et un écart-type de 6. Trouve la moyenne et l’écart-type de la moyenne de 36 mesures. Borne la probabilité d’un écart d’au moins 3.','La linéarité donne une espérance de 50. Les variances indépendantes s’additionnent.','La variance de la moyenne est 36×36/36²=1. L’écart-type est donc 1.','Par Bienaymé-Tchebychev, la probabilité cherchée est au plus 1/9. Cette borne ne requiert pas une loi normale.'],
+ ['Probabilités totales','La ligne A produit 60 % des pièces avec 2 % de défauts, B le reste avec 5 %. Pour 10 000 pièces, calcule le nombre moyen de défauts de chaque ligne et leur taux global.','A produit 6 000 pièces. On attend 6 000×0,02=120 défauts.','B en produit 4 000, dont 4 000×0,05=200 défauts en moyenne.','Le taux global est 320/10 000=3,2 %. La moyenne des taux doit tenir compte des volumes.'],
+ ['Probabilité et logique','Sur 40 élèves, 25 étudient Python, 18 Linux et 10 les deux. Combien n’étudient ni l’un ni l’autre ? Traduis « uniquement Linux » puis calcule sa probabilité.','L’union contient 25+18−10=33 élèves. On retire une fois le double comptage.','Le complément contient 40−33=7 élèves.','Linux sans Python se traduit par L∩¬P. On compte 18−10=8 élèves, soit 1/5.']
+],
+IA:[
+ ['Évaluer un classifieur','Parmi 100 messages, 20 sont indésirables. Le filtre en signale 25 dont 15 à juste titre. Construis la matrice de confusion et calcule précision et rappel.','Il y a 15 vrais positifs, 10 faux positifs, 5 faux négatifs et 70 vrais négatifs.','La précision parmi les messages signalés vaut 15/25=60 %.','Le rappel parmi les indésirables vaut 15/20=75 %. Les dénominateurs répondent à des questions différentes.'],
+ ['Recherche à coût uniforme','Chemins dirigés S→A coût 2, S→B coût 5, A→B coût 1, A→G coût 6, B→G coût 2. Donne les étapes de la recherche du chemin le moins cher.','Après S, la frontière contient A à 2 et B à 5.','Depuis A, améliore B à 3 et propose G à 8. Le prochain sommet est B.','Depuis B, G tombe à 5. Le chemin retenu est S→A→B→G.'],
+ ['Fuite de données','On veut prédire les abandons dès septembre. Le fichier contient les notes de juin et les absences d’août. Que garder ? Comment évaluer sur une nouvelle promotion ?','Au moment de prédire, les futures notes de juin sont indisponibles. Il faut les retirer.','Les absences déjà connues peuvent servir si leur collecte est légitime et pertinente.','Entraîne sur les promotions passées et réserve la suivante au test final, sans l’utiliser pour les réglages.'],
+ ['Perceptron','Un perceptron a les poids (1,−2), un biais 1 et renvoie 1 si son score est positif ou nul. Classe (2,2) puis ajuste les poids si la cible vaut 1 avec un pas de 0,5.','Le score 2−4+1=−1 donne la classe 0. L’erreur cible−sortie vaut 1.','Ajoute 0,5×1×(2,2) aux poids. On obtient (2,−1) et un biais de 1,5.','Le nouveau score est 4−2+1,5=3,5. Le point est maintenant bien classé.'],
+ ['Regroupement k-means','Sur la droite, classe 1,2,4,9,10 avec les centres 1 et 10. Mets à jour les centres et vérifie si les groupes changent.','Le milieu initial 5,5 sépare {1,2,4} et {9,10}.','Les moyennes sont 7/3 et 9,5.','Le nouveau milieu vaut environ 5,92. Aucun point ne change de groupe, la partition est stable.'],
+ ['Chaînage avant','Faits initiaux A et B. Règles A∧B→C, C→D, D∧E→F. Trouve les faits déductibles. Que change l’ajout de E ?','A et B déclenchent la première règle et produisent C.','C permet de déduire D. Il manque E pour obtenir F.','Après ajout de E, D et E sont vrais. F devient déductible. Sans E, F était indéterminé.'],
+ ['Choix du modèle','Trois modèles ont les scores entraînement/validation suivants. A 99/70, B 88/86, C 65/63. Quel modèle retenir et comment le confirmer ?','A présente un écart de 29 points, signe possible de surapprentissage.','C réussit peu sur les deux ensembles. B maximise la validation avec un écart de 2 points.','Choisis B selon ce critère, puis mesure sa performance une fois sur un jeu de test indépendant.'],
+ ['Arbre de décision','Un nœud contient 4 exemples positifs et 4 négatifs. Une séparation crée deux groupes de 4, l’un à 3 positifs, l’autre à 1 positif. Calcule la réduction d’impureté de Gini.','À la racine, 1−(1/2)²−(1/2)²=0,5.','Chaque groupe a une impureté 1−(3/4)²−(1/4)²=0,375.','La moyenne pondérée est 0,375. La diminution est 0,125. Les groupes sont plus homogènes.'],
+ ['Régression et erreur','Pour les observations (1,3),(2,5),(3,8), évalue le modèle y=2x+1 avec l’erreur absolue moyenne puis l’erreur quadratique moyenne. Compare au modèle constant 5.','Les prédictions 3,5,7 donnent les écarts absolus 0,0,1. Les deux erreurs moyennes valent 1/3.','Avec 5, les écarts absolus sont 2,0,3. Leur moyenne vaut 5/3.','Les carrés donnent (4+0+9)/3=13/3. Sur ces données, le modèle affine gagne pour les deux critères.']
+]};
+function devoirVarie(n,s){
+ const variante=s.numero%4;
+ if(!variante)return G[n]();
+ const groupes=variantes[n],cycle=Math.floor(s.numero/4);
+ return [0,1,2].map((j)=>{
+  const k=(variante-1+cycle*(j+1))%3;
+  const [titre,question,...etapes]=groupes[3*k+j];
+  return [titre,[6,7,7][j],[[question,E(...etapes)]]];
+ });
+}
+</script><script>
 const Q=[["Qui a organisé l’appel à l’atelier de Dartmouth (1956) et proposé le terme « IA » ?", "John McCarthy", "Alan Turing", "Garry Kasparov", "Joseph Weizenbaum"], ["Le test de Turing évalue si une machine :", "peut se faire passer pour un humain en conversation", "calcule plus vite qu’un humain", "possède une conscience", "gagne aux échecs"], ["Une IA faible est une IA qui :", "est spécialisée dans des tâches précises", "fait tout ce que fait un humain", "fonctionne sans données", "se trompe toujours"], ["En 2016, AlphaGo a battu un champion :", "de go", "d’échecs", "de dames", "de poker"], ["Les capteurs d’un agent servent à :", "percevoir l’environnement", "agir sur l’environnement", "fixer le but", "mesurer le coût"], ["Pour une voiture autonome, un actionneur est :", "le volant", "la caméra", "le GPS", "la route"], ["Un agent rationnel :", "choisit la meilleure action selon ce qu’il perçoit", "ne se trompe jamais", "agit au hasard", "est conscient"], ["L’état initial d’un problème est :", "la situation de départ", "la condition de réussite", "le coût d’une action", "la liste des actions"], ["BFS range les états à explorer dans :", "une file", "une pile", "un arbre trié", "une matrice"], ["DFS explore d’abord :", "le plus profondément possible", "niveau par niveau", "au hasard", "depuis le but"], ["Quand toutes les actions ont le même coût, BFS garantit :", "le chemin avec le moins d’actions", "la mémoire minimale", "le calcul le plus rapide", "aucune solution"], ["Un système expert comprend une base de règles, une base de faits et :", "un moteur d’inférence", "un réseau de neurones", "une récompense", "un jeu de test"], ["Le chaînage avant part :", "des faits vers les conclusions", "du but vers les faits", "d’une récompense", "des erreurs"], ["La table de vérité de 4 propositions a :", "16 lignes", "4 lignes", "8 lignes", "12 lignes"], ["Le modus tollens : si A ⇒ B est vraie et B fausse, alors :", "A est fausse", "A est vraie", "B est vraie", "on ne sait rien"], ["L’apprentissage supervisé utilise des données :", "étiquetées", "sans étiquette", "sans valeurs", "uniquement fausses"], ["Prédire le prix d’une maison est un problème de :", "régression", "classification", "regroupement", "chaînage"], ["L’apprentissage par renforcement repose sur :", "des récompenses", "des règles écrites", "un tri", "des doublons"], ["L’exactitude d’un modèle est :", "la proportion de prédictions correctes", "le nombre de données", "la valeur de k", "sa vitesse"], ["Le surapprentissage signifie que le modèle :", "retient les exemples et généralise mal", "apprend trop lentement", "n’a pas de données", "est toujours exact"]];
 let seed,t;const R=n=>(seed=seed*48271%2147483647)%n,pick=a=>a[R(a.length)],some=(a,n)=>{a=[...a];return Array.from({length:n},()=>a.splice(R(a.length),1)[0])},num=x=>String(+x.toFixed(3)).replace('.',',');
 const M=m=>'<table class="m">'+m.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
@@ -199,7 +482,7 @@ const v=S.slice(0,3).filter(z=>E_[z[1]][2]=="validé").length;
 return[["Recherche dans un graphe",4,[["Voici les liaisons (non orientées) d’un graphe : "+par.slice(1).map((x,i)=>L[x]+"–"+L[i+1]).join(", ")+".<ol><li>Appliquer BFS depuis A (voisins pris par ordre alphabétique) et donner l’ordre de visite.</li><li>Donner le chemin trouvé de A à G.</li></ol>",E("BFS utilise une file : premier entré, premier sorti. Départ : file = [A].",...ord.map((n,k)=>`Étape ${k+1} : on sort ${L[n]}, on ajoute ses voisins non découverts : ${nb[n].filter(j=>ord.indexOf(j)>k&&par[j]===n).map(j=>L[j]).join(", ")||"aucun"}. File : [${ord.slice(k+1).filter(j=>ord.indexOf(par[j])<=k).map(j=>L[j]).join(", ")}]`),"<b>Ordre : "+ord.map(i=>L[i]).join(", ")+"</b>","On remonte les parents depuis G : <b>"+path.map(i=>L[i]).join(" → ")+"</b>")]]],
 ["k plus proches voisins",4,[["Chaque étudiant est décrit par (heures de travail ; note de TD) :<br>"+E_.map((c,i)=>`E${i+1} (${c[0]} ; ${c[1]}) : ${c[2]}`).join("<br>")+`<ol><li>Calculer la distance euclidienne entre N (${N[0]} ; ${N[1]}) et chaque étudiant.</li><li>Prédire la classe de N avec k = 1.</li><li>Même question avec k = 3.</li></ol>`,E(`Formule : d = √((h − ${N[0]})² + (note − ${N[1]})²).`,...E_.map((c,i)=>{const q=(c[0]-N[0])**2+(c[1]-N[1])**2;return`E${i+1} : √((${c[0]}−${N[0]})² + (${c[1]}−${N[1]})²) = √${q} ≈ ${num(Math.sqrt(q))} (${c[2]})`}),`Classement : ${S.map(z=>'E'+(z[1]+1)).join(', ')}.`,`k=1 : le plus proche est E${S[0][1]+1}, donc N est <b>${E_[S[0][1]][2]}</b>.`,`k=3 : ${S.slice(0,3).map(z=>'E'+(z[1]+1)+' '+E_[z[1]][2]).join(', ')}. Vote majoritaire : <b>${v>1?"validé":"ajourné"}</b>.`)]]],
 ["Cours",2,some([["Distinguer IA faible et IA forte, avec un exemple.",E("IA faible : spécialisée dans des tâches précises.","Exemple : assistant vocal, filtre anti-spam.","IA forte : capable de toute tâche intellectuelle humaine.","Elle n’existe pas aujourd’hui.")],["Distinguer apprentissage supervisé et non supervisé.",E("Supervisé : données étiquetées (entrée et réponse attendue).","Exemples : classification (spam ou non), régression (prix d’une maison).","Non supervisé : données sans étiquette ; le modèle cherche une structure.","Exemple : regrouper des clients semblables.")],["Expliquer le chaînage avant et le chaînage arrière.",E("Chaînage avant : on part des faits connus.","On applique chaque règle dont les conditions sont vraies et on ajoute sa conclusion aux faits, jusqu’au but ou au blocage.","Chaînage arrière : on part du but.","On cherche une règle qui le conclut, puis on prouve ses conditions une par une.")],["Qu’est-ce que le surapprentissage ?",E("Le modèle mémorise les exemples d’entraînement, bruit compris.","Signe : très bon score en entraînement, faible sur des données nouvelles.","Remèdes : plus de données, modèle plus simple, validation croisée.")]],2)]]}};
-const A=document.getElementById("a"),get=k=>{try{return JSON.parse(localStorage[k])}catch{}},put=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}},D={Espaces:["Espaces vectoriels",120],IA:["Initiation à l’intelligence artificielle",120],Logique:["Logique mathématique",90],Matrices:["Calcul matriciel et suites",120],"Probabilité":["Probabilité et logique",150]};
+const A=document.getElementById("a"),get=k=>{try{return JSON.parse(stockage.getItem(k))}catch{}},put=(k,v)=>{try{stockage.setItem(k,JSON.stringify(v))}catch{}},D={Espaces:["Espaces vectoriels",120],IA:["Initiation à l’intelligence artificielle",120],Logique:["Logique mathématique",90],Matrices:["Calcul matriciel et suites",120],"Probabilité":["Probabilité et logique",150]};
 const vignettes={
  Espaces:'M4 19V4m0 15h16M4 19 19 4m-7 0h7v7M4 8h7v11',
  IA:'M6 6h12v12H6zM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3M10 10h4v4h-4z',
@@ -216,11 +499,11 @@ function home(){
  <span class="kicker">Entraînement · Licence 1</span><h1>Devoirs et corrigés</h1>
  <p>Choisis un sujet et compare tes réponses au corrigé détaillé.</p>
  <div class="outils-titre"><a class="couleur" href="#sujets">Choisir un devoir ↓</a><a href="#fiches">${picto('livre')} Fiches de cours</a></div></div></div>
- <div id="sujets" class="rubrique"><h2>Mes sujets</h2><span>5 devoirs · 20 points chacun</span></div>
+ <div id="sujets" class="rubrique"><h2>Mes sujets</h2><span>5 matières · 20 points par sujet</span></div>
  <div class="sujets">${Object.entries(D).map(([n,d])=>{
-  const ancien=get('dv2'+n),reprendre=ancien&&Object.values(ancien.r||{}).some(v=>String(v).trim());
+  const ancien=get('dv2'+n),reprendre=ancien&&!ancien.termine;
   return `<button class="carte" data-sujet="${n}"><span class="icone">${picto(n)}</span>
-  <span class="description"><b>${d[0]}</b><small>${d[1]} min · ${reprendre?'Reprendre le devoir':'Commencer'}</small></span>${picto('suite')}</button>`
+  <span class="description"><b>${d[0]}</b><small>${d[1]} min · ${reprendre?'Reprendre le devoir':ancien?.termine?'Nouveau sujet':'Commencer'}</small></span>${picto('suite')}</button>`
  }).join('')}</div>
  <div id="fiches" class="rubrique"><h2>Fiches de cours</h2></div>
  <div class="fiches"><a href="cours-espaces-vectoriels.html">${picto('livre')} Espaces vectoriels ${picto('suite')}</a>
@@ -243,11 +526,17 @@ Q("Événements",`P(A) = ${f(pa)}, P(B) = ${f(pb)}, P(A∩B) = ${f(pi)}. Calcule
 Q("Loi normale",`X suit une loi normale de moyenne ${mu} et d’écart-type ${sg}. Calculer P(X < ${x1}) et P(${x1} < X < ${x2}). Utiliser la table.`,L(`On centre et réduit : Z = (X − ${mu})/${sg}.`,`Pour ${x1} : z₁ = ${f(z1)}. Pour ${x2} : z₂ = ${f(z2)}.`,`P(X < ${x1}) = Φ(${f(z1)}) = 1 − Φ(${f(-z1)}) = 1 − ${f(Phi(-z1))} ≈ <b>${f(Phi(z1))}</b>.`,`Table : Φ(${f(z2)}) ≈ ${f(Phi(z2))}.`,`P(${x1} < X < ${x2}) = Φ(z₂) − Φ(z₁) ≈ <b>${f(Phi(z2)-Phi(z1))}</b>.`)),
 Q("Approximation de Poisson",`Une usine produit ${f(100*p)} % d’articles défectueux. Dans un échantillon indépendant de ${n} articles, calculer avec l’approximation de Poisson P(X = 3) et P(X ≥ 2).`,L(`X suit la loi binomiale B(${n} ; ${f(p)}).`,`n ≥ 30 et p ≤ 0,1 : on approche par la loi de Poisson de λ = np = ${f(l)}.`,`P(X=3) = e^(−${f(l)}) × ${f(l)}³ / 6 ≈ <b>${f(P(3))}</b>.`,`P(X=0) ≈ ${f(P(0))} et P(X=1) ≈ ${f(P(1))}.`,`P(X≥2) = 1 − P(0) − P(1) ≈ <b>${f(1-P(0)-P(1))}</b>.`))];
 return[...some(all,2),...some(OLD(),2).map(e=>[e[0],4,e[2]])]};
-function go(n,neuf){clearInterval(t);let S=get("dv2"+n);if(neuf||!S)S={s:1+Math.floor(Math.random()*2e9),r:{}};put("dv2"+n,S);seed=S.s;
-let ex=[],sol=[],i=0;if(n=="IA"){ex.push(["Questions à choix multiples",10,some(Q,20).map((q,j)=>{const o=some(q.slice(1),4);sol[j]=o.indexOf(q[1]);return[q[0]+o.map((x,z)=>`<label><input type="radio" name="q${j}" value="${z}"> ${x}</label>`).join(""),q[1]+"<p>"+explicationsIA[Q.indexOf(q)]+"</p>",1]})])}ex.push(...G[n]());
-A.innerHTML=`<div class="bandeau compact">${dessinPage('copie')}<div><span class="kicker">Devoir · ${D[n][1]} min · 20 points</span>
+function go(n,neuf){clearInterval(t);let S=get("dv2"+n);if(neuf||!S||S.termine){
+
+ S={s:1+Math.floor(Math.random()*2e9),r:{},numero:S?(S.numero||0)+1:0};
+}
+S.numero=S.numero||0;put("dv2"+n,S);seed=S.s;
+let ex=[],sol=[],i=0;if(n=="IA"&&S.numero%4===0){ex.push(["Questions à choix multiples",10,some(Q,20).map((q,j)=>{const o=some(q.slice(1),4);sol[j]=o.indexOf(q[1]);return[q[0]+o.map((x,z)=>`<label><input type="radio" name="q${j}" value="${z}"> ${x}</label>`).join(""),q[1]+"<p>"+explicationsIA[Q.indexOf(q)]+"</p>",1]})])}ex.push(...devoirVarie(n,S));
+A.innerHTML=`<div class="bandeau compact">${dessinPage('copie')}<div><span class="kicker">Sujet ${S.numero+1} · ${D[n][1]} min · 20 points</span>
 <h1>${D[n][0]}</h1><p>${n==="Probabilité"?"Calculatrice autorisée.":"Calculatrice et documents interdits."}</p></div></div>
-<div class="suivi"><button onclick="home()">← Mes sujets</button><span id="c"></span></div>`+ex.map(([titre,pts,l],j)=>`<section class="partie"><span class="chap-num">Exercice ${j+1}</span><h2>${titre}<em>${pts} pts</em></h2>`+l.map(([e,c,qcm],k)=>`<div class="q"><b>${k+1}.</b> ${e}</div>`+(qcm?"":`<textarea data-n="${i++}" aria-label="Exercice ${j+1}, réponse ${k+1}" placeholder="Ta réponse"></textarea>`)+`<div class="s" hidden><b>Corrigé :</b> ${c}</div>`).join("")+'</section>').join("")+`<p id="r"></p><div class="suiteDevoir"><button class="principal" id="f">Terminer et voir le corrigé</button><button onclick="if(confirm('Remplacer ce devoir et ses réponses par un nouveau sujet ?'))go('${n}',1)">Générer un autre devoir</button><button onclick="home()">Retour</button></div>`;scrollTo(0,0);
+<div class="suivi"><button data-accueil>← Mes sujets</button><span id="c"></span></div>`+ex.map(([titre,pts,l],j)=>`<section class="partie"><span class="chap-num">Exercice ${j+1}</span><h2>${titre}<em>${pts} pts</em></h2>`+l.map(([e,c,qcm],k)=>`<div class="q"><b>${k+1}.</b> ${e}</div>`+(qcm?"":`<textarea data-n="${i++}" aria-label="Exercice ${j+1}, réponse ${k+1}" placeholder="Ta réponse"></textarea>`)+`<div class="s" hidden><b>Corrigé :</b> ${c}</div>`).join("")+'</section>').join("")+`<p id="r"></p><div class="suiteDevoir"><button class="principal" id="f">Terminer et voir le corrigé</button><button id="autreSujet">Générer un autre devoir</button><button data-accueil>Retour</button></div>`;scrollTo(0,0);
+A.querySelectorAll('[data-accueil]').forEach(b=>b.onclick=home);
+document.getElementById("autreSujet").onclick=()=>{if(S.termine||!Object.keys(S.r).length||confirm("Remplacer ce devoir et ses réponses ?"))go(n,1)};
 A.querySelectorAll("textarea").forEach(x=>{x.value=S.r[x.dataset.n]||"";symboles(x);x.oninput=()=>{S.r[x.dataset.n]=x.value;put("dv2"+n,S)}});
 A.querySelectorAll('input[type=radio]').forEach(r=>{
    r.checked=S.r[r.name]===r.value;
@@ -262,7 +551,8 @@ const end=Date.now()+D[n][1]*60000,c=document.getElementById("c"),fin=()=>{clear
   });
   A.querySelectorAll("input[type=radio]").forEach(r=>r.disabled=true);
   document.getElementById("f").hidden=true;
+  S.termine=true;put("dv2"+n,S);
   c.textContent="Corrigé détaillé";
   A.querySelector(".q").scrollIntoView({block:"center"});
-  if(n=="IA")document.getElementById("r").textContent="QCM : "+sol.filter((s,j)=>A.querySelector(`[name=q${j}]:checked`)?.value==s).length/2+" / 10. Compare tes réponses rédigées aux étapes du corrigé."},tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));c.textContent=`${s/60|0}:${String(s%60).padStart(2,"0")}`;if(!s)fin()};t=setInterval(tick,1000);tick();document.getElementById("f").onclick=fin}
+  if(sol.length)document.getElementById("r").textContent="QCM : "+sol.filter((s,j)=>A.querySelector(`[name=q${j}]:checked`)?.value==s).length/2+" / 10. Compare tes réponses rédigées aux étapes du corrigé."},tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));c.textContent=`${s/60|0}:${String(s%60).padStart(2,"0")}`;if(!s)fin()};t=setInterval(tick,1000);tick();document.getElementById("f").onclick=fin}
 home()</script></body></html>

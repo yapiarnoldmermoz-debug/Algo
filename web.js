@@ -82,7 +82,7 @@ function projetWeb(i){
  <textarea id="sourceWeb" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
  <div class="liensFiche"><button id="apercu" class="p">Lancer l’aperçu</button><button id="origine">Code de départ</button></div>
  <small id="enregistre" role="status"></small>
- <iframe id="rendu" title="Aperçu du carnet de révision" sandbox="allow-scripts"></iframe>
+ <iframe id="rendu" title="Aperçu du carnet de révision"></iframe>
  <small>Le carnet fonctionne ici en local. Son contenu est remis à zéro à chaque lancement.</small>`;
  const edit=$('#sourceWeb'),cle='carnetWeb'+i,statut=$('#enregistre');
  edit.value=sources[i];symboles(edit,'web');
@@ -92,10 +92,10 @@ function projetWeb(i){
  };
  peindre(edit.value);
  try{
-  const saved=localStorage.getItem(cle);
+  const saved=stockage.getItem(cle);
   if(saved!==null&&saved!==edit.value){edit.value=saved;statut.textContent='Brouillon retrouvé. Lance l’aperçu pour le tester.'}
  }catch{}
- edit.oninput=()=>{try{localStorage.setItem(cle,edit.value);statut.textContent='Brouillon enregistré.'}catch{statut.textContent='Enregistrement indisponible.'}};
+ edit.oninput=()=>{try{stockage.setItem(cle,edit.value);statut.textContent='Brouillon enregistré.'}catch{statut.textContent='Enregistrement indisponible.'}};
  $('#apercu').onclick=()=>{peindre(edit.value);statut.textContent='Aperçu actualisé.';$('#rendu').scrollIntoView({block:'nearest'})};
  $('#origine').onclick=()=>{
   if(edit.value!==sources[i]&&!confirm('Remplacer ton code par le code de départ ?'))return;

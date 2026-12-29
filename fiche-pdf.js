@@ -88,7 +88,32 @@ const etudierPDF=(()=>{
    cartes.push({q,r,source:'Page '+e.page});
    if(cartes.length>=18)break;
   }
-  return {resume:extrait.map(({page,txt})=>({page,txt})),cartes};
+  const resume=extrait.map(e=>{
+   const sujet=e.txt.match(/^(.{4,57}?)\s+(?:est|sont|désigne|permet|signifie|sert|consiste|utilise|is|are)\s/i)?.[1];
+   const mots=[...e.txt.matchAll(/\p{L}{4,}/gu)].map(x=>x[0]).filter(m=>e.mots.includes(sansAccents(m))).sort((a,b)=>poids(sansAccents(b))-poids(sansAccents(a)));
+   const voisins=phrases.filter(v=>v.page===e.page&&!extrait.includes(v)&&Math.abs(v.ordre-e.ordre)<=2);
+   const suite=voisins.find(v=>v.ordre===e.ordre+1&&(/^(?:elle|il|ce |cette|on |par exemple|ainsi|pour|si |cela|elles|donc|exemple|it |this )/i.test(v.txt)||v.mots.some(m=>e.mots.includes(m))))||voisins.find(v=>v.mots.filter(m=>e.mots.includes(m)).length>=2);
+   const complement=explicationSimple(e.txt);
+   const titre=sujet&&!/[,;=]/.test(sujet)?sujet:[...new Set(mots)].slice(0,2).join(' · ');
+   return {page:e.page,txt:e.txt,titre,contexte:suite?.txt,complement};
+  });
+  return {resume,cartes};
+ }
+ function explicationSimple(t){
+  const exemples=[
+   [/\bcondition\b.*\b(vrai|faux|test)\b/i,'Pour note ≥ 10, une note de 12 donne vrai. Avec 8, le même test donne faux.'],
+   [/\bboucle\b.*(itération|répèt|fois|instructions)/i,'Imagine trois passages. Note la valeur du compteur avant et après chacun et vérifie à quel moment la boucle s’arrête.'],
+   [/\bpile\b.*(dernier|lifo|empil)/i,'Comme une pile d’assiettes. Si tu déposes A puis B, tu retires B en premier.'],
+   [/\bfile\b.*(premier|fifo)/i,'À une caisse, A arrive avant B et passe en premier. La file respecte cet ordre.'],
+   [/matrice (?:unité|identité)/i,'La matrice identité joue le rôle de 1 pour un produit. Multiplier par elle laisse la matrice inchangée si les tailles sont compatibles.'],
+   [/matrice nulle/i,'Dans une matrice nulle à deux lignes et trois colonnes, les six cases contiennent 0.'],
+   [/(produit|multiplication).*(matrice|AB)/i,'Une matrice 2 × 3 peut multiplier une matrice 3 × 4. Les deux 3 coïncident et le résultat est de taille 2 × 4.'],
+   [/matrice.*inversible/i,'L’inverse permet d’annuler l’effet de la matrice. Vérifie en retrouvant l’identité par multiplication.'],
+   [/probabilité conditionnelle/i,'Restreins d’abord le groupe aux cas qui vérifient la condition. Compte ensuite les cas favorables dans ce groupe.'],
+   [/contraposée/i,'Si un objet est un carré, il a quatre côtés. Par contraposée, un objet qui n’a pas quatre côtés ne peut pas être un carré.'],
+   [/variable.*(valeur|mémoris|stock)/i,'Si tu donnes la valeur 4 à x puis que tu ajoutes 1 à x, sa nouvelle valeur est 5.']
+  ];
+  return exemples.find(([mot])=>mot.test(t))?.[1];
  }
  let moteur;
  async function ocr(){
@@ -126,7 +151,7 @@ const etudierPDF=(()=>{
   }finally{canvas.width=canvas.height=0}
  }
 
- return function etudier(item){
+ function etudier(item){
   const fen=document.createElement('dialog');fen.className='etude';fen.setAttribute('aria-labelledby','pdfNom');
   fen.innerHTML=`<div class="entete-cartes"><div><span>Résumé et flashcards</span><h2 id="pdfNom"></h2></div>
    <button class="fermer-cartes" aria-label="Fermer la fiche" autofocus>×</button></div>
@@ -165,13 +190,27 @@ const etudierPDF=(()=>{
    const bouton=element('button','Réviser les flashcards ('+fiche.cartes.length+')');bouton.className='fort';
    bouton.onclick=()=>reviserCartes(item.n,fiche.cartes,key);
    element('h3','Résumé');
-   element('small','Extraits sélectionnés dans le document. Touche un numéro de page pour vérifier le passage.');
+   element('small','Idées principales du document, avec leur contexte quand il est disponible. Touche le numéro pour retrouver le passage.');
+   const titres=[...new Set(fiche.resume.map(v=>v.titre).filter(Boolean))];
+   if(titres.length)element('p','À retenir · '+titres.slice(0,4).join(' / ')).className='synthesePDF';
    if(fiche.manque)element('p',fiche.manque+' page(s) sans texte exploitable. Tu peux activer la lecture des scans ci-dessous.').className='oubliPDF';
    for(const passage of fiche.resume){
     const ligne=element('div','');ligne.className='lignePDF';
     const page=element('button','p. '+passage.page,ligne);
     page.onclick=()=>{fen.close();read(item,passage.page)};
-    element('p',passage.txt,ligne);
+    const texte=element('div','',ligne);
+    if(passage.titre)element('b',passage.titre,texte);
+    element('p',passage.txt,texte);
+    if(passage.contexte)element('p',passage.contexte,texte);
+    if(passage.complement){
+     const aide=element('aside','',texte);
+     element('b','Exemple du tuteur',aide);element('p',passage.complement,aide);
+    }
+   }
+   element('h3','Vérifie ta compréhension');
+   for(const carte of fiche.cartes.slice(0,3)){
+    const d=element('details','');d.className='bilanPDF';
+    element('summary',carte.q,d);element('p',carte.r+' · '+carte.source,d);
    }
    opt.open=false;
   }
@@ -227,7 +266,7 @@ const etudierPDF=(()=>{
      return;
     }
     montrer(fiche);
-    try{localStorage.removeItem('flash6/'+key)}catch{}
+    try{stockage.removeItem('flash6/'+key)}catch{}
     // Mettre à jour l'enregistrement existant, sans déplacer le fichier ni modifier ses favoris.
     update(store=>{
      const requete=store.get(item.id);
@@ -247,4 +286,6 @@ const etudierPDF=(()=>{
   if(item.fiche)montrer(item.fiche);
   else analyser(1,null,false);
  };
+
+ return Object.assign(etudier,{texte:textePage,ocr,scanner});
 })();

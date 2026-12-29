@@ -1,0 +1,8 @@
+Bergamot Translator – @browsermt/bergamot-translator 0.4.9
+Licence MPL 2.0 (voir LICENSE.txt).
+Sources du projet et distribution utilisée sans modification
+https://github.com/browsermt/bergamot-translator
+https://www.npmjs.com/package/@browsermt/bergamot-translator/v/0.4.9
+Le fichier modeles.json reprend les entrées nécessaires du catalogue
+https://bergamot.s3.amazonaws.com/models/index.json
+Les modèles sont téléchargés directement depuis Bergamot à la première traduction.

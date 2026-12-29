@@ -62,7 +62,7 @@ function afficherCas(c,i){
   b.setAttribute('aria-pressed','false');
   b.onclick=()=>{
    for(const btn of choix.children)btn.setAttribute('aria-pressed',btn===b);
-   b.classList.toggle('juste',v===opts[0]);
+   b.classList.toggle('juste',v===opts[0]);if(v===opts[0])window.mina?.('bravo');
    $('#expCas').textContent=v===opts[0]?'Bravo ! '+exp:'À revoir. La bonne réponse est « '+opts[0]+' ». '+exp;
   };choix.append(b);
  }
@@ -98,6 +98,98 @@ const videoCours={
  'alg2':[['Exo7 · Sous-espace vectoriel','yyO3GMjLXHU','ev']],
  'alg3':[['Exo7 · Applications linéaires en dimension finie','UW_GIbUl9n4','matlin']]
 };
+const autresLiens={
+ "algo": [
+  [
+   "Algorithmes et exemples",
+   "https://fr.wikipedia.org/wiki/Algorithme"
+  ],
+  [
+   "Visualgo · Voir les tris en action (anglais)",
+   "https://visualgo.net/en/sorting"
+  ]
+ ],
+ "py": [
+  [
+   "Python · Entrées et sorties",
+   "https://docs.python.org/fr/3/tutorial/inputoutput.html"
+  ],
+  [
+   "Python · Comprendre les erreurs",
+   "https://docs.python.org/fr/3/tutorial/errors.html"
+  ]
+ ],
+ "web": [
+  [
+   "MDN · Répertoire des éléments HTML",
+   "https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements"
+  ],
+  [
+   "MDN · Guide JavaScript",
+   "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide"
+  ]
+ ],
+ "ia": [
+  [
+   "Google · Classification",
+   "https://developers.google.com/machine-learning/crash-course/classification?hl=fr"
+  ],
+  [
+   "Scikit-learn · Premiers pas (anglais)",
+   "https://scikit-learn.org/stable/getting_started.html"
+  ]
+ ],
+ "hyg": [
+  [
+   "CNIL · Sécuriser ses données",
+   "https://www.cnil.fr/fr/guide-de-la-securite-des-donnees-personnelles"
+  ],
+  [
+   "CNIL · Sauvegarder ses données",
+   "https://www.cnil.fr/fr/securite-sauvegarder"
+  ]
+ ],
+ "proba": [
+  [
+   "Loi binomiale et exemples",
+   "https://fr.wikipedia.org/wiki/Loi_binomiale"
+  ],
+  [
+   "Exemples de dénombrement",
+   "https://fr.wikipedia.org/wiki/D%C3%A9nombrement"
+  ]
+ ],
+ "alg": [
+  [
+   "Exo7 · Systèmes linéaires",
+   "https://exo7.emath.fr/cours/ch_syslin.pdf"
+  ],
+  [
+   "Exo7 · Algèbre, première année",
+   "https://exo7.emath.fr/cours/livre-algebre-1.pdf"
+  ]
+ ],
+ "en": [
+  [
+   "British Council · Compréhension écrite A2",
+   "https://learnenglish.britishcouncil.org/skills/reading/a2-reading"
+  ],
+  [
+   "British Council · Compréhension orale B1",
+   "https://learnenglish.britishcouncil.org/skills/listening/b1-listening"
+  ]
+ ],
+ "lx": [
+  [
+   "LinuxCommand · Le terminal (anglais)",
+   "https://linuxcommand.org/lc3_learning_the_shell.php"
+  ],
+  [
+   "LinuxCommand · Scripts (anglais)",
+   "https://linuxcommand.org/lc3_writing_shell_scripts.php"
+  ]
+ ]
+};
 function sourcesCours(c,i){
  const mdn='https://developer.mozilla.org/fr/docs/Learn_web_development/Core/';
  const docs=c==='web'?[
@@ -108,6 +200,7 @@ function sourcesCours(c,i){
  const lien=(titre,url)=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${esc(titre)} ↗</a>`;
  const videos=videoCours[c+i]||[];
  return '<h3>Pour aller plus loin</h3>'+docs.map(x=>lien(...x)).join('')+
+ autresLiens[c].map(x=>lien(...x)).join('')+lien('Guides à télécharger','bibliotheque.html?cours='+c)+
  videos.map(([nom,id,page])=>lien('▷ YouTube · '+nom,'https://www.youtube.com/watch?v='+id)+lien(c==='web'?'Fiche vidéo · '+nom:'Support PDF · '+nom,c==='web'?'https://grafikart.fr/tutoriels/'+page:'https://exo7.emath.fr/cours/ch_'+page+'.pdf')).join('')+
  '<small>Liens externes à ouvrir avec une connexion. '+(videos.length?'Fais une pause avant chaque résultat et essaie de le prévoir.':'Lis un exemple, ferme la page puis refais-le de mémoire.')+'</small>';
 }

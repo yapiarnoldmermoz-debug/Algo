@@ -207,6 +207,7 @@ function atelier(c,i){
   const x=draw(i)[0],code=!!x.c||x.kind==='web'||x.kind==='sh';
   zone.innerHTML=`<h3>Exercice d’application · ${esc(x.t)}</h3><p class="enonce">${esc(x.d)}</p>
   ${x.c?`<p>Exemple d’entrée · <code>${esc(x.c[0][0])}</code></p>`:''}
+  ${aideExercice(x,c,i)}
   <label for="essai">${code?'Écris ton programme':'Ta réponse'} · Entraînement sans note</label>
   <textarea id="essai" rows="${code?7:3}" spellcheck="false" autocapitalize="off" aria-label="Réponse à l’exercice"></textarea>
   <button id="verifier" class="p">Vérifier ma réponse</button> <button id="aider">${icone('tuteur')} Un indice</button><pre role="status" hidden id="verdict"></pre>

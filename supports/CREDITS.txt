@@ -1,0 +1,15 @@
+Les neuf guides de révision reprennent les chapitres, exemples et exercices corrigés d’AlgoEntraîne.
+
+Ces deux ouvrages Exo7 sont distribués sans modification, à des fins pédagogiques non commerciales. Les crédits complets figurent dans chaque ouvrage.
+
+• algebre-1.pdf — Collectif Exo7, Algèbre, cours de mathématiques première année.
+https://exo7.emath.fr/cours/livre-algebre-1.pdf
+Creative Commons BY-NC-SA 3.0 FR
+https://creativecommons.org/licenses/by-nc-sa/3.0/fr/
+
+• python-lycee.pdf — Arnaud Bodin, Python au lycée, tome 1, Exo7.
+https://exo7.emath.fr/cours/livre-python1.pdf
+Creative Commons BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr
+
+La réutilisation de ces ouvrages nécessite l’attribution, un usage non commercial et le partage des adaptations sous la même licence.

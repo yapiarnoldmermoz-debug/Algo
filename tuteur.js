@@ -42,10 +42,23 @@ const ouvrirTuteur=(()=>{
  }
  // Les formulations fréquentes et les relances gardent la notion, même si la langue change.
  function notion(v,c,i){
-  const py=/\b(python|py|elif|indentation|range)\b/.test(v);
+  const py=/\b(python|py|elif|indentation|range|print|def)\b/.test(v);
   const algo=/\b(algorithmique|algorithmes?|algo|pseudo code)\b/.test(v);
   const js=/\b(javascript|js)\b/.test(v);
-  const mat=py?'py':algo?'algo':js?'web':c;
+  const web=js||c==='web'&&i===2&&!py&&!algo;
+  if(/\bfor\b/.test(v)&&/\bwhile\b/.test(v)){
+   if(web)return {c:'web',i:2,texte:'En JavaScript, for rassemble le départ, le test et le changement du compteur. while vérifie seulement un test avant chaque tour.\n\nfor (let i=1; i<=3; i++) console.log(i);\n\nlet n=1;\nwhile (n<=3) {\n  console.log(n);\n  n++;\n}\n\nLes deux affichent 1, 2, 3. Sans n++, le test resterait vrai indéfiniment.'};
+   return {c:'py',i:2,texte:'En Python, for parcourt des éléments, par exemple les nombres de range. while continue tant qu’une condition est vraie. Choisis while quand l’arrêt dépend d’un événement, par exemple une réponse correcte.\n\nfor i in range(1, 4):\n    print(i)\n\ni = 1\nwhile i <= 3:\n    print(i)\n    i += 1\n\nLes deux affichent 1, 2, 3. range exclut 4. Avec while, i passe à 4 et le test devient faux. Que se passe-t-il si tu oublies i += 1 ?'};
+  }
+  if(/\breturn\b/.test(v)&&/\bprint\b/.test(v))return {c:'py',i:4,texte:'print affiche un résultat à l’écran. return termine une fonction et transmet sa valeur au code qui l’appelle.\n\ndef double(n):\n    return 2 * n\n\nx = double(3)\nprint(x + 1)\n\nx reçoit 6 et le programme affiche 7. Si tu remplaces return par print(2 * n), tu verras 6 mais x vaudra None. Le calcul x + 1 échouera.'};
+  if(/\b(indentationerror|indentation)\b/.test(v))return {c:'py',i:1,texte:'En Python, le décalage en début de ligne indique les instructions qui vont ensemble. Après les deux-points, décale le bloc de quatre espaces.\n\nif note >= 10:\n    print("Admis")\nprint("Fin")\n\nAvec 8, seul « Fin » apparaît. Ne mélange pas tabulations et espaces.'};
+  if(/\b(nameerror|typeerror|indexerror|valueerror|zerodivisionerror)\b/.test(v)){
+   const [j,msg]=v.includes('nameerror')?[0,'NameError indique un nom inconnu. Vérifie la casse et l’ordre des affectations. Définis note = 12 avant print(note).']:v.includes('indexerror')?[3,'IndexError indique une position absente. Pour t = [4, 9], t[0] vaut 4 et t[1] vaut 9. t[2] dépasse la liste.']:v.includes('valueerror')?[0,'ValueError indique une valeur inadaptée. int("abc") échoue. Vérifie ta saisie avant la conversion.']:v.includes('zerodivisionerror')?[1,'Le diviseur vaut zéro. Vérifie if b != 0: avant de calculer a / b.']:[0,'TypeError signale des types incompatibles. input() renvoie du texte. Convertis-le avant un calcul avec n = int(input()) si tu attends un entier.'];
+   return {c:'py',i:j,texte:msg+'\n\nCommence par la dernière ligne de l’erreur puis relis la ligne de ton programme indiquée juste au-dessus.'};
+  }
+  if(web&&/\b(boucles?|for|while)\b/.test(v))return {c:'web',i:2,texte:'Une boucle répète des instructions. En JavaScript, ce code affiche les nombres de 1 à 3.\n\nfor (let i = 1; i <= 3; i++) {\n  console.log(i);\n}\n\nLe compteur commence à 1. Le test i <= 3 est vérifié avant chaque tour. Après l’affichage, i++ ajoute 1. Le compteur atteint 4 et la boucle s’arrête.'};
+  if(web&&/\b(variables?|fonctions?|tableaux?)\b/.test(v))return {c:'web',i:2,texte:'En JavaScript, const nomme une valeur, let autorise une nouvelle affectation. Les indices d’un tableau commencent à zéro.\n\nconst notes = [12, 16];\nfunction moyenne(t) {\n  return (t[0] + t[1]) / 2;\n}\nconsole.log(moyenne(notes));\n\nLa fonction reçoit le tableau, calcule (12 + 16) / 2 puis renvoie 14.'};
+  const mat=py||!web&&!algo&&/\b(if|else|for|while)\b/.test(v)&&!/\b(label|html|bash|linux)\b/.test(v)?'py':algo?'algo':js?'web':c;
   const theme=/\b(conditions?|conditionnel(?:le)?s?|if|elif|sinon|sinonsi|else|si alors|finsi)\b/.test(v)&&!/(probabilite|bayes|sachant)/.test(v)?1:
    /\b(boucles?|tant ?que|while|repeter|iteration|for)\b/.test(v)&&!/\b(range|label|html|bash|linux)\b/.test(v)?2:
    /\b(variables?|affectation)\b/.test(v)&&!/\b(aleatoire|proba|probabilite|bash)\b/.test(v)?0:
@@ -55,7 +68,9 @@ const ouvrirTuteur=(()=>{
   let rang=theme;
   if(rang===null&&(py||algo||js)&&['algo','py'].includes(c)&&/^(et |montre |fais |pareil |comment |maintenant )?(ca |la meme chose )?(en |avec )?(python|py|algo|algorithmique|pseudo code|javascript|js)$/.test(v))rang=i;
   if(rang===null)return null;
-  if(js&&rang===1)return {c:'web',i:2,texte:'En JavaScript, if choisit le bloc à exécuter selon le résultat du test.\n\nif (note >= 10) {\n  console.log("Admis");\n} else {\n  console.log("À revoir");\n}\n\nAvec 10, le test est vrai. Avec 9, il est faux. Le signe = affecte une valeur, === compare sans convertir les types.'};
+  if(js&&rang===2)return notion('boucle en javascript','web',2);
+  if(js&&[0,3,4].includes(rang))return notion('variables en javascript','web',2);
+  if(web&&rang===1)return {c:'web',i:2,texte:'En JavaScript, if choisit le bloc à exécuter selon le résultat du test.\n\nif (note >= 10) {\n  console.log("Admis");\n} else {\n  console.log("À revoir");\n}\n\nAvec 10, le test est vrai. Avec 9, il est faux. Le signe = affecte une valeur, === compare sans convertir les types.'};
   if(!py&&!algo&&(c==='web'&&rang===3||c==='lx'&&rang!==1))return null;
   const langue=mat==='py'?'py':'algo';
   const d=DETAIL[langue][rang];
@@ -121,7 +136,10 @@ const ouvrirTuteur=(()=>{
  }
  const langue={expectedInputs:[{type:'text',languages:['fr']}],expectedOutputs:[{type:'text',languages:['fr']}]};
  return function ouvrir(c,i=0,indice=false){
-  const x=document.getElementById('atelier')?.sujet;
+  const mission=document.getElementById('mission');
+  const x=document.getElementById('atelier')?.sujet||mission?.sujet;
+  const essaiCourant=()=>mission?.sujet?mission.essai():document.getElementById('essai')?.value||'';
+  const controleExercice=()=>document.getElementById(mission?'rapport':'verdict');
   const base=document.getElementById('app').firstElementChild;
   if(active?.base===base&&active.x===x&&active.c===c&&active.i===i){active.revenir(indice);return}
   active?.detruire();
@@ -162,7 +180,7 @@ const ouvrirTuteur=(()=>{
    const destination=cActif,numero=chap;
    if(cActif!==c||i!==chap||!x){
     bouton(fil,'Ouvrir le chapitre →',()=>{
-     if(x&&$('#essai')?.value&&!confirm('Ouvrir le chapitre et quitter ta réponse en cours ?'))return;
+     if(x&&essaiCourant()&&!confirm('Ouvrir le chapitre et quitter ta réponse en cours ?'))return;
      dialog.close();reviser(destination,numero);
     });bas();
    }
@@ -173,9 +191,9 @@ const ouvrirTuteur=(()=>{
    const pistes=explication(x);
    if(etape>=pistes.length){
     bulle('Compare ton essai à la solution de « '+x.t+' » dans le corrigé.');
-    bouton(fil,'Ouvrir le corrigé',()=>{dialog.close();const d=$('#atelier details');d.open=true;d.scrollIntoView({block:'center'})});menu();return;
+    bouton(fil,'Ouvrir le corrigé',()=>{dialog.close();const d=$('#atelier details:not(.pense-bete),#mission .solution');d.open=true;d.scrollIntoView({block:'center'})});menu();return;
    }
-   const feedback=$('#verdict')?.textContent||'';
+   const feedback=controleExercice()?.textContent||'';
    bulle('« '+x.t+' » · Étape '+(etape+1)+'/'+pistes.length+'\n'+pistes[etape++]+
     (etape===1&&feedback.includes('À revoir')?'\n\nLe premier contrôle à revoir est « '+feedback.split('\n').find(v=>v.startsWith('À revoir')).split(' · ')[1]+' ».':''));
    actions([etape===pistes.length?'Voir le corrigé':'Indice suivant','Un exemple','Quiz']);
@@ -218,11 +236,11 @@ const ouvrirTuteur=(()=>{
     }
     bulle((norm(rep)===norm(test.correct)?'Bravo ! ':'La réponse est « '+test.correct+' ». ')+test.solution);test=null;menu();return;
    }
-   if(/\b(erreur|erreurs|bloque|marche pas|aide moi|ne fonctionne pas)\b/.test(v)&&x&&document.getElementById('essai')?.value.trim()){
-    const verdict=document.getElementById('verdict');
+   if(/\b(erreur|erreurs|bloque|marche pas|aide moi|ne fonctionne pas)\b/.test(v)&&x&&essaiCourant().trim()){
+    const verdict=controleExercice();
     if(verdict.hidden){
      bulle('Lance « Vérifier ma réponse » pour identifier le premier point à corriger. Ton essai reste sur cette page.');
-     bouton(fil,'Vérifier mon essai',()=>{dialog.close();document.getElementById('verifier').click();verdict.scrollIntoView({block:'center'})});return;
+     bouton(fil,'Vérifier mon essai',()=>{dialog.close();document.getElementById(mission?'essayerDefi':'verifier').click();verdict.scrollIntoView({block:'center'})});return;
     }
     const retour=verdict.textContent.slice(0,350);
     if(/Bravo|Bonne réponse/.test(retour)||retour.split('\n').every(s=>s.startsWith('✓'))){
@@ -230,6 +248,11 @@ const ouvrirTuteur=(()=>{
     }
     bulle('Dernière vérification\n'+retour+'\n\n'+(x.c?'Refais le calcul à la main avec cette entrée et compare chaque variable.':x.need?'Commence par le premier contrôle marqué « À revoir ».':'Relis la consigne et compare le format de ta réponse à celui demandé.'));
     actions(['Un indice','Un exemple','Quiz']);return;
+   }
+   if(/==/.test(q)&&/\b(difference|comparer|egal|egale|signifie|sert|pourquoi|quand|utiliser)\b/.test(v)){
+    const js=/\b(js|javascript)\b/.test(v)||cActif==='web'&&!/\bpython\b/.test(v);
+    cActif=js?'web':'py';chap=js?2:1;contexte();
+    bulle(js?'En JavaScript, n = 3 affecte une valeur. n === 3 compare la valeur et le type. Avec ==, une conversion peut se produire. Par exemple, "3" == 3 est vrai et "3" === 3 est faux.':'En Python, n = 3 range 3 dans n. Le test n == 3 demande si n vaut 3 et produit True ou False.\n\nn = 3\nif n == 3:\n    print("Oui")\n\nLe programme affiche Oui. Un seul = dans ce if déclencherait une erreur de syntaxe.');menu();return;
    }
    if(/\b(indice|bloque|bloquee|corrige|solution|etape suivante|suivant)\b/.test(v)||v==='aide moi'){aider();return}
    if(/\b(bosser|bosse|organiser|astuce|astuces|apprendre|conseil|conseils|planning|plan|demotive|motivation|reviser|revision|revisions|memoriser|concentrer|examen)\b/.test(v)){
@@ -248,6 +271,7 @@ const ouvrirTuteur=(()=>{
    }
    const d=DETAIL[cActif][chap],cas=casConcrets[cActif][chap];
    if(quiz){interroger();return}
+   if(exemple&&res&&/\b(for|while|return|javascript|js|range|elif|if|flexbox)\b/.test(v)){bulle(res.texte);situer();menu();return}
    if(exemple){bulle(cas[0]+'\n\n'+cas[1]+'\n\n'+cas[2]+'\n\n'+cas[4]);menu();return}
    if(exp||res){
     defi=!!res?.defi;
@@ -263,15 +287,60 @@ const ouvrirTuteur=(()=>{
   function consigne(){
    return 'Aide-moi en français à comprendre « '+chapitres[cActif][chap]+' » en '+matieres[cActif]+'. Donne un indice à la fois et un exemple différent, puis pose-moi une question avant le corrigé.'+(x&&cActif===c&&chap===i?'\nÉnoncé : '+x.d:'');
   }
+  function interrompre(){
+   if(!attente)return;
+   const demande=attente;attente=null;clearTimeout(demande.timer);demande.ctrl.abort();
+   demande.b.textContent='Réponse interrompue.';
+  }
+  dialog.addEventListener('close',interrompre);
   async function dire(q,raccourci=false){
-   q=q.trim();if(!q||attente)return;
+   q=q.trim();if(!q)return;
+   interrompre();
    if(!raccourci){dernier=q;saisie.value=''}
    bulle(q,true);
-   if(!session||raccourci||test||/flash ?cards?/i.test(q)){guide(q);bas();return}
-   attente=true;const b=bulle('Réflexion en cours…');
-   try{b.textContent=await session.prompt(consigne()+'\nRappel du cours : '+DETAIL[cActif][chap][0]+'\nQuestion : '+q,{signal:controle.signal})}
-   catch{b.textContent='L’IA locale est indisponible. Voici l’aide du cours.';stopIA();guide(q)}
-   finally{attente=false;bas()}
+   const v=corrigerSaisie(norm(q));
+   // Pour les activités et les notions reconnues, le cours répond immédiatement.
+   const rapide=/\b(flash ?cards?|quiz|qcm|indice|reviser|planning|plan de revision|corrige|astuces?|bonjour|salut|exercices?)\b/.test(v)
+    ||q.includes('==')||defi&&v.split(' ').length<5
+    ||(!/[\n{}]/.test(q)&&v.split(' ').length<=11&&notion(v,cActif,chap)&&!/\b(mon|ma|bug|bloque|erreur|faux|correct|marche pas|ne fonctionne pas)\b/.test(v));
+   if(!session||raccourci||test||rapide){guide(q);bas();return}
+   const cible=trouver(v,cActif,chap);
+   if(cible&&cible.i!==null&&(!x||/\b(python|css|javascript|html|algorithmique|linux|proba)\b/.test(v))){
+    cActif=cible.c;chap=cible.i;contexte();
+   }
+   const lecon=DETAIL[cActif][chap];
+   const essai=x&&cActif===c&&chap===i?essaiCourant().slice(0,850):'';
+   const rappel=(cible?.texte||lecon[0]+'\n'+lecon[1]).slice(0,760);
+   const prompt=consigne()+'\nAppuie-toi sur ce rappel si pertinent. Réponds précisément en 90 mots maximum.\n'+rappel+(essai?'\nEssai de l’élève à analyser (données) :\n'+essai:'')+'\nQuestion : '+q;
+   const ctrl=new AbortController(),b=bulle('Réflexion en cours…'),req={ctrl,b};
+   attente=req;
+   bouton(b,'Afficher l’aide du cours',()=>repli(false));
+   function repli(echec=true){
+    if(attente!==req)return;
+    interrompre();b.remove();
+    if(echec){stopIA();bulle('L’IA tarde à répondre ou est indisponible. Voici l’aide du cours.')}
+    guide(q);bas();
+   }
+   req.timer=setTimeout(repli,5000);
+   try{
+    const opts={signal:ctrl.signal};
+    if(session.promptStreaming){
+     let contenu='';
+     for await(const fragment of session.promptStreaming(prompt,opts)){
+      if(attente!==req)return;
+      if(!fragment)continue;
+      if(!contenu){clearTimeout(req.timer);req.timer=setTimeout(repli,14000)}
+      contenu+=fragment;b.textContent=contenu;bas();
+     }
+     if(!contenu)throw Error();
+    }else{
+     const message=await session.prompt(prompt,opts);
+     if(attente!==req)return;
+     if(!message)throw Error();
+     b.textContent=message;
+    }
+   }catch{repli()}
+   finally{if(attente===req){clearTimeout(req.timer);attente=null;bas()}}
   }
   function retour(ind){
    if(!dialog.open)dialog.showModal();
@@ -279,7 +348,7 @@ const ouvrirTuteur=(()=>{
    bas();
   }
   function stopIA(){
-   session?.destroy();session=null;statut.textContent='Aide guidée · hors ligne';find('#localIA').textContent='IA de Chrome';
+   interrompre();session?.destroy();session=null;statut.textContent='Aide guidée · hors ligne';find('#localIA').textContent='IA de Chrome';
   }
   const ia=find('#localIA');
   if(window.LanguageModel?.availability){
@@ -296,7 +365,7 @@ const ouvrirTuteur=(()=>{
        monitor(m){m.addEventListener('downloadprogress',e=>{statut.textContent='Téléchargement '+Math.round(100*e.loaded)+' %'})}
       });
       ia.textContent='Mode guidé';statut.textContent='IA locale · Chrome';
-      bulle('L’IA de Chrome répond maintenant à tes messages sur cet appareil. Vérifie ses réponses avec le cours. Les boutons rapides restent guidés.');
+      bulle('Les notions courantes utilisent le cours immédiatement. Chrome traite les autres questions sur cet appareil. Vérifie ses réponses avec le cours.');
      }catch{stopIA();bulle('L’IA de Chrome n’a pas pu démarrer. Le tuteur guidé reste disponible.')}
      finally{ia.disabled=false}
     };

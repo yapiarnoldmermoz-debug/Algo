@@ -34,7 +34,7 @@ function home(){
  <p>Choisis une matière pour retrouver ses cours, ses exercices et ses corrigés.</p>
  <div id="ancre"><div id="flottant">${selection(C)}<button id="revision">${icone('livre')} Voir le cours</button></div></div></div></div>
  <nav class="raccourcis" aria-label="Outils">
- <button id="libre"><i>${icone('code')}</i><span>Éditeur de code<small>Algo, Python et Linux</small></span>${icone('fleche')}</button>
+ <button id="libre"><i>${icone('code')}</i><span>Éditeur de code<small>Algo, Python, Linux et web</small></span>${icone('fleche')}</button>
  <a href="devoirs.html"><i>${icone('crayon')}</i><span>Devoirs et corrigés<small>Mathématiques et IA</small></span>${icone('fleche')}</a>
  <a href="bibliotheque.html"><i>${icone('dossier')}</i><span>Ma bibliothèque<small>Mes PDF et images</small></span>${icone('fleche')}</a>
  <button class="coach" id="mentor"><i>${icone('tuteur')}</i><span>Mon tuteur<small>Questions et astuces</small></span>${icone('fleche')}</button></nav>
@@ -48,7 +48,7 @@ function home(){
  <button data-x>Examen blanc <small>${C==='lx'?'2 scripts, 2 commandes et 4 questions · 45 min':'3 exercices et 20 questions · 60 min'} · Record ${score('x')} %</small></button>
  ${['alg','proba'].includes(C)?['s1','s2'].map((i,k)=>`<button data-s="${i}">Sujet de mathématiques ${k+1}<small>Logique ${k?'sans':'avec'} table de vérité, vecteurs et matrices · 2 h · Record ${score(i)} %</small></button>`).join(''):''}
  <button id="grand" ${gagnes<list.length?'disabled':''}>Grand devoir de synthèse<small>${gagnes<list.length?`Réussis tous les niveaux pour y accéder (${gagnes}/${list.length}).`:'Badge à partir de 70 % · Record '+score('g')+' %'}</small></button></div></div>
- <aside><section class="box"><h3>${icone('flash')} Révision rapide</h3><p>${matieres[C]} · Sans caméra</p><button id="flashMatiere">${icone('cartes')} Flashcards · ${libres*4} cartes</button><div id="rapide"></div></section>
+ <aside><section class="box"><h3>${icone('flash')} Révision rapide</h3><p>${matieres[C]} · Sans caméra</p><button id="flashMatiere">${icone('cartes')} Flashcards · ${libres*4} cartes</button><a class="plan-lien" href="profil.html#planning">Planifier mes révisions →</a><div id="rapide"></div></section>
  <section class="box" id="preparer"><h3>${icone('cible')} Préparer une épreuve</h3>
  <p>Active la caméra avant de lancer un niveau ou un examen blanc.</p>
  <label for="nm">Nom et matricule</label><input id="nm" maxlength="80" autocomplete="off" placeholder="Facultatif">
@@ -57,12 +57,12 @@ function home(){
  <p>Si la détection est active, une alerte apparaît après 3 secondes de regard détourné. Après 10 secondes, un écart est compté. L’épreuve s’arrête au 11ᵉ écart ou après 30 secondes sans visage. Copier et coller sont désactivés.</p></details></section>
  <div id="avancement"></div>
  <details><summary>Mes badges · ${badges.filter(v=>v[1]).length}/${badges.length}</summary><div class="badges">${badges.map(([b,ok])=>`<span class="${ok?'on':''}">${b}</span>`).join('')}</div></details></aside></div>
- <details id="calendrier"><summary>Calendrier des examens · Janvier 2027</summary>${programme()}</details></div>`;
+ <details id="calendrier"><summary>Mon calendrier et mes examens</summary><div id="agenda7"></div></details></div>`;
  placerChoix();
  $("#flashMatiere").onclick=()=>cartesDuCours(C);
  $("#mentor").onclick=()=>ouvrirTuteur(C,0);
  $("#matiere").onchange=e=>{C=e.target.value;home();scrollTo(0,0);$("#matiere").focus({preventScroll:true})};
- $("#libre").onclick=()=>libre(['lx','py'].includes(C)?C:'algo');
+ $("#libre").onclick=()=>libre(['lx','py','web'].includes(C)?C:'algo');
  $("#revision").onclick=()=>reviser(C);
  document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>reviser(C,+b.dataset.lesson));
  $("#nm").value=db.name||'';$("#nm").oninput=e=>{db.name=e.target.value;save()};
@@ -78,7 +78,7 @@ function home(){
  $("#free").onchange=update;update();
  $("[data-x]").onclick=()=>start('x');$("#grand").onclick=()=>start('g');
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));
- panneau();progres();agenda();
+ panneau();progres();calendrierAlgo($("#agenda7"));
 }
 function reviser(c,i=0){
  C=c;
@@ -111,6 +111,7 @@ function reviser(c,i=0){
  $('#flashCours').onclick=()=>cartesDuCours(c,i);
  $('#liensCours').onclick=()=>$('#references').scrollIntoView({block:'center'});
  $('#discuter').onclick=()=>ouvrirTuteur(c,i);
+ window.mina?.('courage');
  afficherCas(c,i);
  if(c==='web')projetWeb(i);
  atelier(c,i);$("#exercice").onclick=()=>$("#atelier").scrollIntoView({block:"start"});scrollTo(0,0);
@@ -118,7 +119,7 @@ function reviser(c,i=0){
 
 $("#maison").onclick=e=>{e.preventDefault();home();scrollTo(0,0)};
 $("#cours").onclick=e=>{e.preventDefault();reviser(C)};
-$("#editeur").onclick=e=>{e.preventDefault();libre(['lx','py'].includes(C)?C:'algo')};
+$("#editeur").onclick=e=>{e.preventDefault();libre(['lx','py','web'].includes(C)?C:'algo')};
 
 // L'ancre conserve sa hauteur quand les deux commandes quittent la bannière.
 function placerChoix(){

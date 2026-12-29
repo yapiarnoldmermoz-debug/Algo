@@ -1,14 +1,18 @@
 // Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v6';
+const version=prefix+'v7';
 const root=self.registration.scope;
-const essentiel=['index.html','commun.css','devoirs.html','bibliotheque.html',
+const essentiel=['index.html','bac.html','profil.html','commun.css','devoirs.html','bibliotheque.html',
   'cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];
-const outils=['moteurs/bash.js','moteurs/python.js','moteurs/katex.css','moteurs/katex.js',
-  'pdf.min.mjs','pdf.worker.min.mjs','illustration.svg','univers.svg','manifest.json','icon-192.png','icon-512.png'];
+const outils=['mina/teo-bonjour.webp','mina/teo-courage.webp','mina/teo-repos.webp','mina/teo-bravo.webp',
+  'moteurs/bash.js','moteurs/python.js','moteurs/katex.css','moteurs/katex.js',
+  'pdf.min.mjs','pdf.worker.min.mjs','illustration.svg','univers.svg','mina/repos.webp','mina/bonjour.webp','mina/bravo.webp','mina/courage.webp','manifest.json','icon-192.png','icon-512.png'];
 const url=path=>new URL(path,root).href;
 // Le moteur de lecture des scans est mis en cache uniquement à la première utilisation.
-const scans=['ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-lstm.wasm.js','ocr/fra.traineddata.gz'];
+const scans=['langues/translator.js','langues/modeles.json','langues/worker/translator-worker.js',
+ 'langues/worker/bergamot-translator-worker.js','langues/worker/bergamot-translator-worker.wasm',
+ ...['alg','algo','py','web','proba','lx','en','hyg','ia','algebre-1','python-lycee'].map(s=>'supports/'+s+'.pdf'),
+ 'ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-lstm.wasm.js','ocr/fra.traineddata.gz'];
 const autorises=new Set([...essentiel,...outils,...scans].map(url));
 const ouvrir=()=>caches.open(version);
 const demande=path=>new Request(url(path),{cache:'reload'});
@@ -35,7 +39,7 @@ self.addEventListener('fetch',event=>{
   const key=u.href===root?url('index.html'):u.href;
   if(!autorises.has(key))return;
   const local=ouvrir().then(c=>c.match(key)).catch(()=>undefined);
-  if(req.mode==='navigate'){
+  if(req.mode==='navigate'&&key!==url("bac.html")){
     // Si le réseau se fige, rouvrir rapidement la dernière copie valide.
     const reseau=fetch(req,{cache:'no-cache'}).catch(()=>null);
     event.waitUntil(reseau.then(async res=>{

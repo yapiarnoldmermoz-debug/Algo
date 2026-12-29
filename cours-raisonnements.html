@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-GsYijduBv0Nobqxx2forzoExmnzpFfB+TdsjV87+csM=' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-oaI/5iFE7dkn91VbYkIBQQo3sHrMg6Tn7BRxDxWSRew=' 'sha256-OzjHEid1KoFhpGmFukrGxWeNE7kt6gjkYGld11h6PRY=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -144,18 +144,87 @@ dialog.jeu-cartes,dialog.etude{background:white;color:var(--ink);border:0;width:
 .jeu-cartes progress,.etude progress{appearance:none;display:block;width:100%;height:7px;border:none;border-radius:9px;overflow:hidden;background:#e7eaf5;margin:12px 0 18px;accent-color:var(--a)}
 .jeu-cartes progress::-webkit-progress-bar,.etude progress::-webkit-progress-bar{background:#e7eaf5}
 .jeu-cartes progress::-webkit-progress-value,.etude progress::-webkit-progress-value{background:var(--a)}
-.face-carte{border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:safe center;gap:12px;min-height:min(218px,34dvh);max-height:42vh;overflow:auto;background:#f2f2ff;border:1px solid #dbddfa;font-size:18px;font-weight:600;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.face-carte small{font-size:12px;font-weight:750;color:#5148be}
-.face-carte.verso{background:#e7faf3;border-color:#b6eddb;font-size:16px;font-weight:500}
-.face-carte.verso small{color:#0e6951}
-.chiffres-cartes{text-align:center;color:var(--mut);font-size:14px;padding:17px 0}
+.chiffres-cartes{text-align:center;color:var(--mut);font-size:13px;padding:14px 0 0}
 .choix-cartes button{min-height:44px;flex:auto}
 .choix-cartes .fort,.etude .fort{background:var(--a);color:#fff;border-color:var(--a)}
 .choix-cartes .revoir{background:#fff3d8;color:#714208;border-color:#ffda90}
 .choix-cartes .succes{background:#0b785e;border-color:#0b785e;color:white}
-@media(max-width:580px){.interieur-cartes,.entete-cartes{padding:16px}.face-carte{padding:16px;font-size:16px}.choix-cartes button{padding:8px 11px}}
+@media(max-width:580px){.interieur-cartes,.entete-cartes{padding:16px}.choix-cartes button{padding:8px 11px}}
+.jeu-cartes [hidden]{display:none!important}
+.jeu-cartes .scene-carte{perspective:1200px;margin:0 2px 18px;position:relative}
+.scene-carte:before,.scene-carte:after{content:"";position:absolute;inset:6px 8px -5px;border-radius:21px;background:#c9c6ff}
+.scene-carte:before{inset:9px 18px -10px;background:#e4e3ff}
+.jeu-cartes button.face-carte{isolation:auto;display:block;position:relative;z-index:1;border:0;background:none;text-align:left;margin:0;width:100%;height:clamp(184px,30vh,283px);padding:0;border-radius:20px;transition:transform .5s cubic-bezier(.19,.77,.24,1);transform-style:preserve-3d;box-shadow:none;opacity:1;animation:none!important;transform:rotateY(0)}
+.jeu-cartes button.face-carte.tournee{transform:rotateY(180deg)}
+.jeu-cartes button.face-carte.repos{transition:none}
+.face-carte :is(.recto,.verso){position:absolute;inset:0;border-radius:20px;padding:19px 22px;background:radial-gradient(circle at 107% -18%,#ffffff17 25%,transparent 25.4% 32%,#ffffff12 32.3% 33%,transparent 33.4%),linear-gradient(125deg,#2b2769,#5446d7);color:white;display:flex;flex-direction:column;align-items:stretch;gap:11px;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:rotateY(0deg);font:500 17px/1.5 system-ui,sans-serif}
+.face-carte .verso{transform:rotateY(180deg);background:radial-gradient(circle at 105% -23%,#ffffff20 28%,transparent 28.4%),linear-gradient(130deg,#0b4b55,#087269)}
+.face-carte small{font-weight:700;letter-spacing:.02em;font-size:13px;color:#ffdf8b;line-height:1.35}
+.face-carte .verso small{color:#a0ffdf}
+.face-carte .enonce-carte{display:block;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;margin:auto 0}
+.face-carte .geste{font-size:12px;color:#ffffffde}
+.jeu-cartes .saisie-carte{display:block;font-size:14px;font-weight:700;line-height:1.4;margin:18px 0 11px}
+.saisie-carte span{font-weight:400;color:var(--mut)}
+.jeu-cartes .saisie-carte textarea,.compare-carte{font:16px/1.45 system-ui,sans-serif;max-height:18vh;min-height:0;display:block;background:#f9faff;color:#1f2545;margin:5px 0 0;border-radius:12px;border:1px solid #d3d9ee;padding:10px 12px;width:100%;resize:vertical}
+.jeu-cartes .compare-carte{margin:18px 0 12px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere}
+.compare-carte b{display:block;font-size:13px;color:#4934b4;margin-bottom:6px}
+.compare-carte.identique b{color:#046552}
+.jeu-cartes .choix-cartes{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.jeu-cartes button.face-carte{transition:none}}
+@media(max-height:690px){.jeu-cartes .entete-cartes,.interieur-cartes{padding:11px 15px}.jeu-cartes progress{margin:7px 0 11px}.jeu-cartes button.face-carte{height:175px}.face-carte :is(.recto,.verso){font-size:16px;gap:7px;padding:14px}}
+</style><style data-source="preferences.css">
+.site-top #reglages{display:inline-grid;place-items:center;flex:none;background:#f0efff;color:#413abd;border:0;padding:8px;border-radius:11px;width:39px;height:39px;min-height:0;margin:0;order:2}
+.site-top:has(#end:not([hidden])) #reglages,body:has(#quit) #reglages{display:none}
+#prefs{background:white;color:#212449;padding:0;border:0;width:min(445px,94vw);max-height:92dvh;border-radius:22px;box-shadow:0 24px 80px #17173850}
+#prefs::backdrop{background:#13153688;backdrop-filter:blur(5px)}
+#prefs form{display:block;margin:0}
+.pref-titre{display:flex;align-items:center;padding:18px 23px;justify-content:space-between;color:white;background:var(--banniere)}
+#prefs h2{background:none;margin:0;color:white;padding:0;font-size:22px;animation:none}
+.pref-titre button,.mina button{font-size:23px;min-height:36px;width:36px;padding:0;line-height:1;border:none}
+.pref-options{padding:20px 23px}
+#prefs label{display:block;font-size:15px;font-weight:650;margin:15px 0 0}
+#prefs label:first-child{margin-top:0}
+#prefs select{display:block;background:#f8f9ff;color:#1f224a;font-size:16px;border:1px solid #ccd3eb;border-radius:10px;padding:9px;width:100%;margin:6px 0}
+.pref-options small{display:block;color:#525e80;font-size:13px;line-height:1.55}
+#prefs .pref-ligne{display:flex;align-items:center;justify-content:space-between;min-height:36px;margin:8px 0}
+.pref-ligne input{width:22px;height:22px;accent-color:#5041cb}
+#prefs .pref-ok{color:white;background:var(--a);font-weight:700;width:100%;margin-top:12px}
+html.calme *,html.calme ::before,html.calme ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.mina{position:relative;display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:6px 12px 6px 6px;min-height:83px;background:linear-gradient(100deg,#efedff,#fff 80%);border:1px solid #d7d6fa;border-radius:19px;color:#252553;margin:13px 0 17px;font:500 15px/1.46 system-ui,sans-serif;text-align:left;z-index:1}
+.mina img{object-fit:contain;flex:none;margin:-12px 0;filter:drop-shadow(0 4px 3px #39316924)}
+.mina strong{color:#483bc3;display:block;font-weight:800;margin-bottom:2px}
+.mina button{margin-left:auto;flex:none;color:#514b83;background:none}
+.mina.toast{pointer-events:none}.mina.toast button{pointer-events:auto}
+.mina.toast{position:fixed;z-index:500;bottom:12px;right:16px;max-width:min(410px,94vw);box-shadow:0 12px 55px #10104238;border-color:#acf1d8;margin:0}
+.mina.bravo{background:linear-gradient(110deg,#d8fff2,#fff)}
+@media(max-width:620px){.mina{font-size:13px;gap:6px;padding:10px 4px;min-height:80px;margin:12px 0}.mina img{width:68px;height:78px;margin:-9px 0}.mina.toast{right:3vw}.site-top{gap:7px}}
+
+@keyframes seance{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.calendrier7{color:#262752;margin-top:14px}
+.cal-corps{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}
+.hautCal,.liensCal,.legende{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:10px 0}
+.hautCal strong,.jourCal>strong{text-transform:capitalize}
+.calendrier7 button,.liensCal a{padding:8px 12px;font-size:14px;color:#43399d;border:1px solid #dce1f4;background:#fff;border-radius:10px;text-decoration:none;cursor:pointer}
+.grilleCal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calendrier7 .grilleCal small,#monEspace .grilleCal small{text-align:center;margin:5px 0;color:#626b8e;font-size:12px}
+:is(#monEspace,#app) .grilleCal button{border:1px solid transparent;min-height:38px;min-width:0;font-size:14px;position:relative;border-radius:10px;background:#f6f7ff;color:#262756;padding:6px 0 9px;transition:background .2s,transform .2s}
+:is(#monEspace,#app) .grilleCal button[aria-current=date]{border-color:#6157ed}
+:is(#monEspace,#app) .grilleCal button[aria-pressed=true]{background:#4e45c7;color:white;transform:scale(1.05)}
+.grilleCal button:is(.exam,.revision):after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;border-radius:50%;background:#21bdac}
+.grilleCal button.exam:after{background:#fc9a43}
+.legende{font-size:13px;justify-content:flex-start;color:#027767;gap:15px}
+.legende span+span{color:#ac5300}
+.jourCal{padding:16px;background:#f5f6ff;border-radius:15px;overflow-wrap:anywhere}
+.jourCal>*{animation:seance .3s both}
+.rendezVous{border-left:4px solid #1dc0a9;margin-top:12px;background:white;border-radius:6px 12px 12px 6px;padding:10px 13px;font-size:14px}
+.rendezVous.examen{border-color:#f9ae3f}
+.rendezVous :is(b,small,span){display:block}.rendezVous small{color:#5547c4;font-weight:700}.rendezVous span,.jourCal p{color:#526081;font-size:13px}
+@media(max-width:840px){.cal-corps{grid-template-columns:minmax(0,1fr);gap:7px}.liensCal{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.jourCal>*,.ligne-plan,.panneau{animation:none!important}}
+@media(max-width:1030px) and (min-width:961px){.site-top #navigation a{padding:8px}}
 </style></head><body data-page="cours"><header class="site-top">
  <b>AlgoEntraîne</b>
+ <button id="reglages" aria-label="Paramètres" title="Paramètres"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h3m5 0h10"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="8.5" cy="19" r="2.5"/></svg></button>
  <button id="menuSite" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
  <nav id="navigation" aria-label="Navigation principale">
   <a id="maison" href="./">Accueil</a>
@@ -163,38 +232,43 @@ dialog.jeu-cartes,dialog.etude{background:white;color:var(--ink);border:0;width:
   <a id="editeur" href="./?editeur=algo">Éditeur</a>
   <a id="mesDevoirs" href="devoirs.html">Devoirs</a>
   <a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a>
+  <a id="espace" href="profil.html">Mon espace</a>
  </nav>
 </header><script data-source="flashcards.js">
-// Les questions et les réponses sont affichées comme du texte, y compris pour les PDF.
+// Les deux faces et la saisie sont construites en texte brut, même pour un PDF.
 function reviserCartes(titre,cartes,cle){
  if(!cartes.length)return;
  const boite=document.createElement('dialog');
- boite.className='jeu-cartes';
- boite.setAttribute('aria-labelledby','titre-cartes');
+ boite.className='jeu-cartes';boite.setAttribute('aria-labelledby','titre-cartes');
  boite.innerHTML=`<div class="entete-cartes"><div><span>Flashcards</span><h2 id="titre-cartes"></h2></div>
  <button aria-label="Fermer les flashcards" class="fermer-cartes" autofocus>×</button></div>
  <div class="interieur-cartes">
- <div class="stats-cartes"><b></b><button class="melanger">Mélanger</button></div>
+ <div class="stats-cartes"><b></b><button class="melanger">⇄  Mélanger</button></div>
  <progress aria-label="Progression"></progress>
- <div class="face-carte" aria-live="polite"><small></small><div></div></div>
- <div class="chiffres-cartes"></div>
- <div class="choix-cartes"></div></div>`;
+ <div class="scene-carte">
+ <button class="face-carte" aria-pressed="false" type="button">
+ <span class="recto"><small></small><span class="enonce-carte"></span><span class="geste">↻  Touche la carte pour la retourner</span></span>
+ <span class="verso"><small>Réponse</small><span class="enonce-carte"></span><span class="geste">↻  Revoir la question</span></span>
+ </button></div>
+ <label class="saisie-carte">Ta réponse <span>· facultative</span><textarea rows="2" maxlength="3000" placeholder="Essaie de mémoire…"></textarea></label>
+ <div class="compare-carte" aria-live="polite" hidden></div>
+ <div class="choix-cartes"></div><div class="chiffres-cartes"></div></div>`;
  document.body.append(boite);
- const el=s=>boite.querySelector(s),face=el('.face-carte'),zone=el('.choix-cartes');
+ const el=s=>boite.querySelector(s),face=el('.face-carte'),zone=el('.choix-cartes'),champ=el('textarea'),bilan=el('.compare-carte');
  el('h2').textContent=titre;
  el('.fermer-cartes').onclick=()=>boite.close();
  boite.onclose=()=>boite.remove();
- const ident='flash6/'+cle;
- const tout=cartes.map((_,i)=>i);
+ const ident='flash6/'+cle,tout=cartes.map((_,i)=>i),saisies={};
  let note={},ordre=[...tout],pos=0;
  try{
-  const memo=JSON.parse(localStorage.getItem(ident));
+  const memo=JSON.parse(stockage.getItem(ident));
   if(memo&&typeof memo==='object'&&!Array.isArray(memo))note=memo;
  }catch{}
- function etat(k){return note[cartes[k].id??k]}
+ const etat=k=>note[cartes[k].id??k];
  function retenir(ok){
   note[cartes[ordre[pos]].id??ordre[pos]]=ok;
-  try{localStorage.setItem(ident,JSON.stringify(note))}catch{}
+  try{stockage.setItem(ident,JSON.stringify(note))}catch{}
+  if(ok&&pos===ordre.length-1)window.mina?.('bravo',boite);
   pos++;rendre();
  }
  function bouton(nom,action,style=''){
@@ -202,32 +276,60 @@ function reviserCartes(titre,cartes,cle){
   b.onclick=action;b.className=style;zone.append(b);
  }
  function serie(indices){pos=0;ordre=[...indices];rendre()}
- function rendre(reponse=false){
+ const net=s=>s.trim().replace(/\s+/g,' ').replace(/[.。]$/,'').normalize('NFC');
+ function tourner(retourne){
+  if(pos>=ordre.length)return;
+  const carte=cartes[ordre[pos]];
+  face.classList.toggle('tournee',retourne);face.setAttribute('aria-pressed',String(retourne));
+  el('.recto').setAttribute('aria-hidden',String(retourne));el('.verso').setAttribute('aria-hidden',String(!retourne));
+  el('.saisie-carte').hidden=retourne;
+  bilan.hidden=!retourne||!champ.value.trim();bilan.replaceChildren();
+  zone.replaceChildren();
+  if(retourne){
+   const texte=champ.value.trim();
+   if(texte){
+    const eq=net(texte)===net(carte.r);
+    const titre=document.createElement('b');
+    titre.textContent=eq?'Réponse identique au corrigé !':'Ta réponse · compare avec le verso';
+    bilan.classList.toggle('identique',eq);bilan.append(titre,document.createTextNode(texte));
+   }
+   bouton('À revoir',()=>retenir(false),'revoir');bouton('Je sais',()=>retenir(true),'succes');
+  }else{
+   if(pos>0)bouton('← Précédente',()=>{pos--;rendre()});
+   bouton(champ.value.trim()?'Comparer ma réponse':'Voir la réponse',()=>tourner(true),'fort');
+   const difficiles=tout.filter(i=>etat(i)===false);
+   if(!pos&&difficiles.length&&ordre.length>difficiles.length)bouton('À revoir ('+difficiles.length+')',()=>serie(difficiles));
+  }
+  if(boite.open&&document.activeElement!==face)face.focus({preventScroll:true});
+ }
+ function rendre(){
   const fin=pos>=ordre.length,connues=tout.filter(i=>etat(i)===true),difficiles=tout.filter(i=>etat(i)===false);
   const carte=cartes[ordre[pos]];
   el('progress').max=ordre.length;el('progress').value=pos;
   el('.stats-cartes b').textContent=fin?'Série terminée':'Carte '+(pos+1)+' sur '+ordre.length;
   el('.melanger').hidden=fin||ordre.length<2;
   el('.chiffres-cartes').textContent=connues.length+' sur '+cartes.length+' maîtrisées · '+difficiles.length+' à revoir';
-  face.classList.toggle('verso',reponse||fin);
-  face.querySelector('small').textContent=fin?'Bilan':(carte.source?carte.source+' · ':'')+(reponse?'Réponse':'Question');
-  face.querySelector('div').textContent=fin?(difficiles.length?'Reprends les cartes qui te posent encore problème.':connues.length===cartes.length?'Bravo, tu maîtrises cette série !':'Poursuis avec les autres cartes.'):(reponse?carte.r:carte.q);
-  face.scrollTop=0;zone.replaceChildren();
+  face.classList.add('repos');face.classList.remove('tournee');face.disabled=fin;
+  el('.recto').setAttribute('aria-hidden','false');el('.verso').setAttribute('aria-hidden','true');
+  el('.recto small').textContent=fin?'Bilan':(carte.source?carte.source+' · ':'')+'Question';
+  el('.recto .enonce-carte').textContent=fin?(difficiles.length?'Reprends les cartes qui te posent encore problème.':connues.length===cartes.length?'Bravo, tu maîtrises cette série !':'Poursuis avec les autres cartes.'):carte.q;
+  el('.verso .enonce-carte').textContent=fin?'':carte.r;
+  el('.recto .geste').hidden=fin;
+  for(const v of boite.querySelectorAll('.enonce-carte'))v.scrollTop=0;
+  bilan.hidden=el('.saisie-carte').hidden=true;
+  champ.value=saisies[ordre[pos]]||'';
+  void face.offsetHeight;face.classList.remove('repos');
   if(fin){
-   if(difficiles.length)bouton('Revoir les difficultés',()=>serie(difficiles),'fort');
-   bouton('Recommencer',()=>serie(tout),difficiles.length?'':'fort');
-   bouton('Terminer',()=>boite.close());
-  }else if(reponse){
-   bouton('À revoir',()=>retenir(false),'revoir');
-   bouton('Je sais',()=>retenir(true),'succes');
-   bouton('Question',()=>rendre(false));
-  }else{
-   if(pos>0)bouton('← Précédente',()=>{pos--;rendre()});
-   bouton('Voir la réponse',()=>rendre(true),'fort');
-   if(!pos&&difficiles.length&&ordre.length>difficiles.length)bouton('À revoir ('+difficiles.length+')',()=>serie(difficiles));
-  }
-  if(boite.open)zone.querySelector('button.fort,button.succes')?.focus({preventScroll:true});
+   zone.replaceChildren();
+   if(difficiles.length)bouton('Revoir les difficultés',()=>{for(const i of difficiles)delete saisies[i];serie(difficiles)},'fort');
+   bouton('Recommencer',()=>{for(const i of tout)delete saisies[i];serie(tout)},difficiles.length?'':'fort');
+   bouton('Terminer',()=>boite.close());zone.firstChild.focus({preventScroll:true});
+  }else tourner(false);
+  boite.scrollTop=0;
  }
+ champ.oninput=()=>{saisies[ordre[pos]]=champ.value;zone.querySelector('.fort').textContent=champ.value.trim()?'Comparer ma réponse':'Voir la réponse'};
+ champ.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))tourner(true)};
+ face.onclick=()=>tourner(!face.classList.contains('tournee'));
  el('.melanger').onclick=()=>{
   const liste=[...ordre];
   for(let i=liste.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[liste[j],liste[i]]=[liste[i],liste[j]]}
@@ -237,6 +339,169 @@ function reviserCartes(titre,cartes,cle){
  if(suite.length&&suite.length<tout.length)ordre=[...suite,...tout.filter(i=>etat(i)!==undefined)];
  rendre();boite.showModal();
 }
+</script><script data-source="stockage.js">
+// Les sessions Google sont limitées à l'onglet. Les anciens brouillons restent en mode invité.
+const stockage=(()=>{
+ let utilisateur=null;
+ try{
+  const u=JSON.parse(sessionStorage.getItem('algo.session'));
+  if(/^\d{8,40}$/.test(u?.id)&&u.fin>Date.now())utilisateur=u;
+ }catch{}
+ const prefix=utilisateur?'algo.'+utilisateur.id+'.':'';
+ const cle=k=>prefix+k;
+ return Object.freeze({prefix,utilisateur,getItem:k=>localStorage.getItem(cle(k)),setItem:(k,v)=>localStorage.setItem(cle(k),v),removeItem:k=>localStorage.removeItem(cle(k))});
+})();
+if(stockage.utilisateur){
+ const verifierSession=()=>{
+  try{
+   const utilisateur=JSON.parse(sessionStorage.getItem('algo.session'));
+   if(utilisateur?.id!==stockage.utilisateur.id||utilisateur.fin<Date.now())location.replace('profil.html');
+  }catch{location.replace('profil.html')}
+ };
+ addEventListener('pageshow',verifierSession);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifierSession()});
+ setTimeout(verifierSession,Math.max(0,stockage.utilisateur.fin-Date.now()+100));
+}
+</script><script data-source="preferences.js">
+(()=>{
+ const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:false,personnage:'mina'};
+ const pref=window.optionsAlgo={...defaut};
+ try{Object.assign(pref,JSON.parse(stockage.getItem('preferences7')))}catch{}
+ const doc=document.documentElement;
+ window.languesPDF={fr:'Français',en:'English',es:'Español',pt:'Português',de:'Deutsch',it:'Italiano'};
+ const vocabulaire={
+ 'Accueil':'Home','Cours':'Courses','Éditeur':'Editor','Devoirs':'Assignments','Bibliothèque':'Library','Paramètres':'Settings',
+ 'Espace de révision':'Study space','Que veux-tu travailler ?':'What would you like to study?',
+ 'Choisis une matière pour retrouver ses cours, ses exercices et ses corrigés.':'Choose a subject to find lessons, exercises and worked answers.',
+ 'Matière':'Subject','Voir le cours':'Open course','Éditeur de code':'Code editor','Algo, Python, Linux et web':'Algorithms, Python, Linux and web',
+ 'Devoirs et corrigés':'Assignments and solutions','Mathématiques et IA':'Math and AI','Ma bibliothèque':'My library',
+ 'Mes PDF et images':'My PDFs and images','Mon tuteur':'My tutor','Questions et astuces':'Questions and tips','Mon parcours':'My progress','Déverrouiller tous les niveaux pour réviser':'Unlock all levels to study',
+ 'Réviser':'Study','Révision rapide':'Quick review','Examens blancs':'Practice exams','Examen blanc':'Practice exam','Préparer une épreuve':'Prepare for a test','Activer la caméra et le micro':'Enable camera and microphone','Règles de l’épreuve':'Test rules','Nom et matricule':'Name and student ID',
+ 'Algorithmique':'Algorithms','Algorithme':'Algorithm','Anglais':'English','Hygiène numérique':'Digital safety','Algèbre linéaire':'Linear algebra','Probabilités':'Probability','Développement web':'Web development','Intelligence artificielle':'Artificial intelligence','Algèbre':'Algebra','Logique':'Logic','Autre':'Other',
+ 'Pratique libre':'Free practice','Choisis un langage, teste ton programme et vérifie le résultat.':'Choose a language, test your code and check the result.',
+ 'Entrées':'Inputs','Programme':'Program','Écris une valeur par ligne.':'Enter one value per line.','Exécuter le programme':'Run program','Résultat':'Output','En attente d’exécution.':'Waiting for a run.','← Accueil':'← Home','← Mes sujets':'← My assignments','Retour':'Back',
+ 'Place le curseur puis choisis un symbole. Le bouton « Plus » affiche les autres caractères.':'Place the cursor, then pick a symbol. Use “More” for extra characters.',
+ 'Plus':'More','Moins':'Less','Exercices guidés':'Guided exercises','Choisis un défi':'Choose a challenge','Tester mon code':'Check my code','Indice':'Hint','Solution commentée':'Worked solution','Exercice suivant':'Next exercise','Revenir au brouillon':'Return to draft','Lancer l’aperçu':'Run preview','Aperçu':'Preview','Code de départ':'Starter code','Mon projet':'My project',
+ 'Séquences et variables':'Sequences and variables','Boucles':'Loops','Tableaux':'Arrays','Fonctions et récursivité':'Functions and recursion','Algorithmes classiques':'Classic algorithms','Séquence':'Sequence','Entrées et calculs':'Input and calculations','Listes et dictionnaires':'Lists and dictionaries','Commandes et fichiers':'Commands and files','Structure HTML':'HTML structure','Mise en page CSS':'CSS layout','Interactions JavaScript':'JavaScript interactions',
+ 'Exercice ↓':'Exercise ↓','Sommaire':'Contents','La leçon':'Lesson','Vidéos et docs':'Videos and resources','Projet web ↓':'Web project ↓','Les points clés':'Key ideas','Exemple commenté':'Worked example','Le raisonnement étape par étape':'Step-by-step explanation','Piège à éviter':'Common pitfall','Pour aller plus loin':'Further reading','Cas pratique':'Case study',
+ 'Voir le corrigé pas à pas':'See step-by-step solution','Vérifier ma réponse':'Check my answer','Un indice':'Hint','Autre exercice du chapitre':'Another exercise','Une solution possible':'One possible solution','Comment résoudre l’exercice':'How to solve this exercise',
+ 'Mélanger':'Shuffle','⇄  Mélanger':'⇄  Shuffle','Ta réponse':'Your answer','· facultative':'· optional','Voir la réponse':'Show answer','Comparer ma réponse':'Compare my answer','À revoir':'Review','Je sais':'Got it','Réponse':'Answer','↻  Revoir la question':'↻  Show question','↻  Touche la carte pour la retourner':'↻  Tap to flip','Revoir les difficultés':'Review difficult cards','Recommencer':'Start over','Terminer':'Finish','← Précédente':'← Previous','Série terminée':'Session complete','Bilan':'Results',
+ 'Espace personnel':'Personal space','Classe tes PDF et tes images par matière et retrouve tes favoris.':'Organize your PDFs and images by subject and find your favorites.',
+ 'Ajouter des fichiers':'Add files','Mes documents':'My documents','Images':'Images','Tous':'All','Favoris':'Favorites','Plus récents':'Newest first','Nom de A à Z':'Name A to Z','Taille décroissante':'Largest first','Toutes les matières':'All subjects','Ton premier document':'Your first document','Choisir des fichiers':'Choose files','Ajouter à ma bibliothèque':'Save to my library','Cours pour tous':'Shared courses','Lire':'Read','Télécharger':'Download','Supprimer':'Delete','Traduire':'Translate','Langue du PDF':'PDF language','Aller':'Go','Original':'Original','← Fermer':'← Close','Résumé et flashcards':'Summary and flashcards','Voir le résumé et les flashcards':'Summary and flashcards','Résumé':'Summary',
+ 'Mes sujets':'My assignments','Fiches de cours':'Study guides','Choisir un devoir ↓':'Choose an assignment ↓','Commencer':'Start','Choisis un sujet et compare tes réponses au corrigé détaillé.':'Choose an assignment and compare your answers with the worked solutions.',
+ 'Générer un autre devoir':'Generate another assignment','Terminer et voir le corrigé':'Finish and see solution','Corrigé détaillé':'Worked solution','Reprendre le devoir':'Resume assignment','Espaces vectoriels':'Vector spaces','Calcul matriciel et suites':'Matrices and sequences','Logique mathématique':'Mathematical logic','Probabilité et logique':'Probability and logic','Initiation à l’intelligence artificielle':'Introduction to AI',
+ 'Préférences':'Preferences','Langue de l’interface':'Interface language','Traduction automatique des PDF':'Automatic PDF translation','Garder la version originale':'Keep original','Taille du code':'Code size','Afficher le personnage':'Show character','Personnage':'Character','Animations':'Animations','Voix du personnage':'Character voice','Enregistrer':'Save','Annuler':'Cancel',
+ 'Leçons et exercices restent dans leur langue d’origine.':'Lessons and exercises stay in their original language.',
+ 'À la lecture, les langues nécessaires sont téléchargées une fois (environ 15 à 45 Mo). Le texte reste sur cet appareil.':'When reading, language files are downloaded once (roughly 15–45 MB). Text stays on this device.',
+ 'Aide guidée · hors ligne':'Guided help · offline','IA de Chrome':'Chrome AI','Un exemple':'Example','Explique-moi':'Explain','Plan de révision':'Study plan','Entraînement · Licence 1':'Practice · Year 1','Rechercher un titre':'Search titles','Essaie de mémoire…':'Try from memory…','Pose ta question…':'Ask a question…',
+ 'Mon espace':'My space','Profil':'Profile','Planning':'Study plan','Calendrier':'Calendar','Invité':'Guest','Mon profil':'My profile','Enregistrer le profil':'Save profile','Mode invité':'Guest mode',
+ 'Choisir une photo':'Choose a photo','Photo locale · PNG, JPEG ou WebP jusqu’à 5 Mo':'Local photo · PNG, JPEG or WebP up to 5 MB','Prénom ou pseudo':'First name or nickname','Comment t’appeler ?':'Your name','Formation':'Study program','Ex. Licence 1 informatique':'E.g. First-year computer science','Objectif de la semaine':'Weekly goal','Ex. Réussir les exercices de boucles':'E.g. Master loop exercises','Ton personnage 3D':'Your 3D character',
+ 'Connexion':'Sign in','Continuer avec Google':'Continue with Google','Continuer en invité':'Continue as guest','Mode invité · Accès libre aux cours et aux outils.':'Guest mode · Free access to lessons and tools.','Connexion Google non activée. Tu peux utiliser le profil invité.':'Google sign-in is unavailable. Use the guest profile.','Les fichiers, notes et préférences restent dans ce navigateur. Sur un appareil partagé, utilise un profil de navigateur personnel.':'Files, scores and settings stay in this browser. On shared devices, use a personal browser profile.',
+ 'Ma progression':'My progress','Planifier mes révisions →':'Plan my studies →','Créer mon programme':'Create my study plan','Matières à réviser, séparées par des virgules':'Subjects, separated by commas','Priorité ou matière difficile':'Priority or difficult subject','Facultatif':'Optional','Premier jour':'First day','Heure de début':'Start time','Durée par jour':'Time per day','Nombre de jours':'Number of days','1 heure':'1 hour','2 heures':'2 hours','Le planificateur local espace les rappels, alterne les matières et donne plus de temps aux priorités. Une pause de 5 min sépare les blocs.':'The local planner spaces reviews, alternates subjects and allocates more time to priorities. Each session includes a 5-minute break.','Générer mon planning':'Generate my study plan','Mes séances':'My sessions','Imprimer / PDF':'Print / PDF','Jour':'Day','Heure':'Time','Matière et activité':'Subject and activity','Fait':'Done',
+ 'Aujourd’hui':'Today','Examens · janv. 2027':'Exams · Jan 2027','● Examens':'● Exams','● Révisions':'● Reviews','Planning →':'Study plan →','Prochaine séance →':'Next session →','Aucune séance ce jour. Crée ton programme dans Planning.':'No sessions today. Create your schedule in Study plan.',
+ '9 guides corrigés et 2 livres d’Exo7 à télécharger':'9 study guides and 2 Exo7 books to download','Lire le PDF':'Read PDF','+ Mes documents':'+ My documents','Voir les 11 cours':'See all 11 courses','Réduire la sélection':'Show less','Lancer l’aperçu':'Run preview','Aperçu mis à jour.':'Preview updated.','Relance l’aperçu pour voir tes modifications.':'Refresh the preview to see your changes.',
+ 'Conserve les originaux de tes documents.':'Keep your original files.'
+ };
+ const originals=new WeakMap();
+ const traduire=texte=>{
+  if(vocabulaire[texte]&&Object.hasOwn(vocabulaire,texte))return vocabulaire[texte];
+  return texte.replace(/^(\d+) \/ (\d+) séances terminées$/,'$1 / $2 sessions complete').replace(/^Carte (\d+) sur (\d+)$/,'Card $1 of $2').replace(/^(\d+) sur (\d+) maîtrisées · (\d+) à revoir$/,'$1 of $2 mastered · $3 to review').replace(/^Cours · Chapitre (\d+) sur (\d+)/,'Course · Chapter $1 of $2').replace(/^(\d+) fichiers?$/,'$1 files').replace(/^(\d+) chapitres à réviser librement. Les épreuves chronométrées nécessitent une caméra./,'$1 chapters to review. Timed tests require a camera.').replace(/^Flashcards · (\d+) cartes/,'Flashcards · $1 cards').replace(/^(\d+) min · (Commencer|Reprendre le devoir)$/,(s,n,t)=>n+' min · '+vocabulaire[t]);
+ };
+ function langue(racine){
+  if(!racine.isConnected)return;
+  const modifier=(e,attribut)=>{
+   const txt=attribut?e.getAttribute(attribut):e.data;
+   if(!txt?.trim())return;
+   const avant=originals.get(e);
+   const original=avant?.tr===txt?avant.fr:txt;
+   const tr=pref.interface==='en'?original.replace(original.trim(),()=>traduire(original.trim())):original;
+   if(txt===tr)return;
+   originals.set(e,{fr:original,tr});
+   if(attribut)e.setAttribute(attribut,tr);else e.data=tr;
+  };
+  const ignore='script,style,svg,pre,code,textarea,.editeur-colore,.symboles,.reponse,.moi,.enonce-carte,.compare-carte,.q,.s,#l h3,#docname,#pdfNom,#titre-cartes,.katex,[translate="no"]';
+  if(racine.nodeType===3){if(!racine.parentElement?.closest(ignore))modifier(racine);return}
+  if(racine.nodeType!==1||racine.closest(ignore))return;
+  const arbre=document.createTreeWalker(racine,NodeFilter.SHOW_TEXT);
+  while(arbre.nextNode())if(!arbre.currentNode.parentElement.closest(ignore))modifier(arbre.currentNode);
+  racine.querySelectorAll('[placeholder]').forEach(e=>modifier(e,'placeholder'));
+ }
+ let obs=new MutationObserver(ms=>{
+  for(const m of ms)for(const n of m.addedNodes)langue(n);
+ });
+ function appliquer(){
+  doc.lang=pref.interface;doc.classList.toggle('calme',!pref.animation);doc.style.setProperty('--taille-code',pref.taille+'px');
+  obs.disconnect();langue(document.body);
+  if(pref.interface==='en')obs.observe(document.body,{childList:true,subtree:true});
+ }
+ const btn=document.getElementById('reglages');
+ const boite=document.createElement('dialog');boite.id='prefs';
+ boite.innerHTML=`<form><div class="pref-titre"><h2>Paramètres</h2><button type="button" aria-label="Fermer">×</button></div>
+ <div class="pref-options"><label>Langue de l’interface<select name="interface"><option value="fr">Français</option><option value="en">English</option></select></label><small>Leçons et exercices restent dans leur langue d’origine.</small>
+ <label>Traduction automatique des PDF<select name="pdf"><option value="">Garder la version originale</option></select></label><small>À la lecture, les langues nécessaires sont téléchargées une fois (environ 15 à 45 Mo). Le texte reste sur cet appareil.</small>
+ <label>Taille du code<select name="taille"><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option></select></label>
+ <label class="pref-ligne">Animations<input type="checkbox" name="animation"></label>
+ <label>Personnage<select name="personnage"><option value="mina">Mina</option><option value="teo">Téo</option></select></label>
+ <label class="pref-ligne">Afficher le personnage<input type="checkbox" name="guide"></label>
+ <label class="pref-ligne">Voix du personnage<input type="checkbox" name="voix"></label>
+ <button class="pref-ok">Enregistrer</button></div></form>`;
+ document.body.append(boite);
+ const formulaire=boite.querySelector('form'),champs=formulaire.elements;
+ for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
+ boite.querySelector('.pref-titre button').onclick=()=>boite.close();
+ btn.onclick=()=>{
+  for(const cle of Object.keys(defaut)){
+   const e=champs[cle];if(e.type==='checkbox')e.checked=pref[cle];else e.value=pref[cle];
+  }
+  boite.showModal();
+ };
+ formulaire.onsubmit=e=>{
+  e.preventDefault();
+  for(const cle of Object.keys(defaut)){
+   const x=champs[cle];pref[cle]=x.type==='checkbox'?x.checked:x.value;
+  }
+  try{stockage.setItem('preferences7',JSON.stringify(pref))}catch{}
+  appliquer();boite.close();
+  if(!pref.guide||!pref.voix)window.speechSynthesis?.cancel();
+  document.querySelector('.mina')?.remove();
+  if(pref.guide)mina('bonjour');
+ };
+ appliquer();
+ const phrases={
+  bonjour:['Bienvenue ! Choisis une matière et on commence ensemble.','Quel plaisir de te revoir ! On fait un exercice ?','Te revoilà ! On révise quelques cartes ?'],
+  courage:['Essaie de redire la règle avec tes mots. Tu peux y arriver !','Un pas à la fois. Cherche un exemple avant de regarder le corrigé.','Fais une pause après cet exemple et prédis le résultat.'],
+  bravo:['Bravo ! Tu as réussi. Essaie maintenant sans indice.','Bien joué ! Pense à ce qui t’a permis de trouver la réponse.','Super travail ! Tu peux passer à la suite.']
+ };
+ const english={bonjour:['Welcome! Choose a subject and let’s begin.','Welcome back! Shall we try an exercise?'],courage:['Keep going! Try to explain this in your own words.'],bravo:['Well done! Can you do it again without a hint?']};
+ let compte=0,timer;
+ window.mina=(type,zone)=>{
+  clearTimeout(timer);document.querySelector('.mina')?.remove();
+  if(!pref.guide||document.querySelector('#end:not([hidden])'))return;
+  const en=pref.interface==='en',liste=(en?english:phrases)[type];
+  const texte=liste[compte++%liste.length],b=document.createElement('aside');
+  const garcon=pref.personnage==="teo";
+  b.className='mina '+type;b.setAttribute('role','status');
+  const image=pref.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches?type:'repos';
+  b.innerHTML=`<img src="mina/${garcon?"teo-":""}${image}.webp" width="88" height="98" alt=""><div><strong>${garcon?"Téo":"Mina"}</strong><span></span></div><button aria-label="Fermer">×</button>`;
+  b.querySelector('span').textContent=texte;
+  b.querySelector('button').onclick=()=>{b.remove();if(pref.voix)window.speechSynthesis?.cancel()};
+  const ancre=document.querySelector('#accueil .hero,#lecon .bandeau,.lecture-longue .bandeau');
+  if(zone)zone.querySelector('.interieur-cartes')?.append(b);
+  else if(type!=='bravo'&&ancre)ancre.after(b);
+  else{b.classList.add('toast');document.body.append(b)}
+  if(pref.voix&&'speechSynthesis' in window){
+   const son=new SpeechSynthesisUtterance(texte);son.lang=en?'en-US':'fr-FR';son.rate=1;
+   speechSynthesis.cancel();speechSynthesis.speak(son);
+  }
+  if(b.classList.contains('toast'))timer=setTimeout(()=>b.remove(),4600);
+ };
+ addEventListener('DOMContentLoaded',()=>{
+  if(pref.interface==='en')langue(document.body);
+  try{compte=Number(stockage.getItem('visitesAlgo')||0);stockage.setItem('visitesAlgo',compte+1)}catch{}
+  if(document.querySelector('#accueil'))mina('bonjour');
+  if(document.querySelector('.lecture-longue'))mina('courage');
+ });
+})();
 </script><script data-source="navigation.js">
 (()=>{
  const menu=document.getElementById('menuSite'),nav=document.getElementById('navigation');

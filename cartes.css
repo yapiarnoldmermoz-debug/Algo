@@ -14,13 +14,31 @@ dialog.jeu-cartes,dialog.etude{background:white;color:var(--ink);border:0;width:
 .jeu-cartes progress,.etude progress{appearance:none;display:block;width:100%;height:7px;border:none;border-radius:9px;overflow:hidden;background:#e7eaf5;margin:12px 0 18px;accent-color:var(--a)}
 .jeu-cartes progress::-webkit-progress-bar,.etude progress::-webkit-progress-bar{background:#e7eaf5}
 .jeu-cartes progress::-webkit-progress-value,.etude progress::-webkit-progress-value{background:var(--a)}
-.face-carte{border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:safe center;gap:12px;min-height:min(218px,34dvh);max-height:42vh;overflow:auto;background:#f2f2ff;border:1px solid #dbddfa;font-size:18px;font-weight:600;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.face-carte small{font-size:12px;font-weight:750;color:#5148be}
-.face-carte.verso{background:#e7faf3;border-color:#b6eddb;font-size:16px;font-weight:500}
-.face-carte.verso small{color:#0e6951}
-.chiffres-cartes{text-align:center;color:var(--mut);font-size:14px;padding:17px 0}
+.chiffres-cartes{text-align:center;color:var(--mut);font-size:13px;padding:14px 0 0}
 .choix-cartes button{min-height:44px;flex:auto}
 .choix-cartes .fort,.etude .fort{background:var(--a);color:#fff;border-color:var(--a)}
 .choix-cartes .revoir{background:#fff3d8;color:#714208;border-color:#ffda90}
 .choix-cartes .succes{background:#0b785e;border-color:#0b785e;color:white}
-@media(max-width:580px){.interieur-cartes,.entete-cartes{padding:16px}.face-carte{padding:16px;font-size:16px}.choix-cartes button{padding:8px 11px}}
+@media(max-width:580px){.interieur-cartes,.entete-cartes{padding:16px}.choix-cartes button{padding:8px 11px}}
+.jeu-cartes [hidden]{display:none!important}
+.jeu-cartes .scene-carte{perspective:1200px;margin:0 2px 18px;position:relative}
+.scene-carte:before,.scene-carte:after{content:"";position:absolute;inset:6px 8px -5px;border-radius:21px;background:#c9c6ff}
+.scene-carte:before{inset:9px 18px -10px;background:#e4e3ff}
+.jeu-cartes button.face-carte{isolation:auto;display:block;position:relative;z-index:1;border:0;background:none;text-align:left;margin:0;width:100%;height:clamp(184px,30vh,283px);padding:0;border-radius:20px;transition:transform .5s cubic-bezier(.19,.77,.24,1);transform-style:preserve-3d;box-shadow:none;opacity:1;animation:none!important;transform:rotateY(0)}
+.jeu-cartes button.face-carte.tournee{transform:rotateY(180deg)}
+.jeu-cartes button.face-carte.repos{transition:none}
+.face-carte :is(.recto,.verso){position:absolute;inset:0;border-radius:20px;padding:19px 22px;background:radial-gradient(circle at 107% -18%,#ffffff17 25%,transparent 25.4% 32%,#ffffff12 32.3% 33%,transparent 33.4%),linear-gradient(125deg,#2b2769,#5446d7);color:white;display:flex;flex-direction:column;align-items:stretch;gap:11px;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:rotateY(0deg);font:500 17px/1.5 system-ui,sans-serif}
+.face-carte .verso{transform:rotateY(180deg);background:radial-gradient(circle at 105% -23%,#ffffff20 28%,transparent 28.4%),linear-gradient(130deg,#0b4b55,#087269)}
+.face-carte small{font-weight:700;letter-spacing:.02em;font-size:13px;color:#ffdf8b;line-height:1.35}
+.face-carte .verso small{color:#a0ffdf}
+.face-carte .enonce-carte{display:block;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;margin:auto 0}
+.face-carte .geste{font-size:12px;color:#ffffffde}
+.jeu-cartes .saisie-carte{display:block;font-size:14px;font-weight:700;line-height:1.4;margin:18px 0 11px}
+.saisie-carte span{font-weight:400;color:var(--mut)}
+.jeu-cartes .saisie-carte textarea,.compare-carte{font:16px/1.45 system-ui,sans-serif;max-height:18vh;min-height:0;display:block;background:#f9faff;color:#1f2545;margin:5px 0 0;border-radius:12px;border:1px solid #d3d9ee;padding:10px 12px;width:100%;resize:vertical}
+.jeu-cartes .compare-carte{margin:18px 0 12px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere}
+.compare-carte b{display:block;font-size:13px;color:#4934b4;margin-bottom:6px}
+.compare-carte.identique b{color:#046552}
+.jeu-cartes .choix-cartes{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.jeu-cartes button.face-carte{transition:none}}
+@media(max-height:690px){.jeu-cartes .entete-cartes,.interieur-cartes{padding:11px 15px}.jeu-cartes progress{margin:7px 0 11px}.jeu-cartes button.face-carte{height:175px}.face-carte :is(.recto,.verso){font-size:16px;gap:7px;padding:14px}}

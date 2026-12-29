@@ -1,15 +1,48 @@
 (()=>{
- const menu=document.getElementById('menuSite'),nav=document.getElementById('navigation');
- const fermer=()=>menu.setAttribute('aria-expanded','false');
- menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
- document.addEventListener('click',e=>{if(!menu.contains(e.target))fermer()});
+ const nav=document.getElementById('navigation'),focus=document.getElementById('concentrer');
+ const racines=[...nav.querySelectorAll('button.racine10')];
+ const fermer=()=>racines.forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true});
+ for(const b of racines)b.onclick=()=>{
+  const ouvrir=b.nextElementSibling.hidden;fermer();
+  if(ouvrir){b.setAttribute('aria-expanded','true');b.nextElementSibling.hidden=false}
+ };
+ document.addEventListener('click',e=>{if(!e.target.closest('#navigation button'))fermer()});
+ document.addEventListener('focusin',e=>{if(!nav.contains(e.target))fermer()});
+ function concentrer(actif){
+  document.body.classList.toggle('concentration',actif);
+  focus.setAttribute('aria-pressed',String(actif));
+  focus.title=actif?'Quitter le mode concentration':'Mode concentration';
+  focus.setAttribute('aria-label',focus.title);
+  if(actif)window.speechSynthesis?.cancel();
+  window.dispatchEvent(new Event('resize'));
+ }
+ focus.onclick=()=>concentrer(!document.body.classList.contains('concentration'));
  document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){fermer();menu.focus()}
+  if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
+  const ouvert=racines.find(b=>!b.nextElementSibling.hidden);
+  if(ouvert){fermer();ouvert.focus()}
+  else if(document.body.classList.contains('concentration'))concentrer(false);
  });
- document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&e.target!==menu)fermer()});
- const page=document.body.dataset.page;
- if(page)document.getElementById(page)?.setAttribute('aria-current','page');
+ function ajuster(){
+  const page=document.body.dataset.page;
+  const lecture=document.querySelector('#lecon,.lecture-longue'),code=document.querySelector('.atelier-code');
+  const actif=lecture||document.querySelector('#accueil:not(.portail)')||page==='mesFichiers'?'apprendre':
+      code||page==='mesDevoirs'?'pratiquer':page==='entraide'?'explorer':page==='espace'?'espace':'maison';
+  for(const b of nav.querySelectorAll('.racine10')){
+   const courant=b.id||b.getAttribute('aria-controls').slice(6);
+   if(courant===actif)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  }
+  focus.hidden=!(lecture||code);
+  if(focus.hidden&&document.body.classList.contains('concentration'))concentrer(false);
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  ajuster();
+  const app=document.getElementById('app');
+  if(app)new MutationObserver(ajuster).observe(app,{childList:true});
+ });
+ addEventListener('pageshow',fermer);
 })();
+
 function dessinPage(nom){
  if(nom==='code')return '<img class="art-page" src="illustration.svg" alt="">';
  return `<svg class="art-page" viewBox="0 0 360 224" aria-hidden="true"><use href="univers.svg#${nom}"/></svg>`;

@@ -1,28 +1,28 @@
-#perso{background:white;border:1px solid #dce2f3;border-radius:20px;margin:15px 0;padding:clamp(13px,3vw,26px)}
+#perso{background:var(--carte-nuit,white);border:1px solid var(--trait-nuit,#dce2f3);border-radius:20px;margin:15px 0;padding:clamp(13px,3vw,26px)}
 #perso [hidden],#perso[hidden],.editionPerso [hidden]{display:none!important}
-#perso h2,#perso h3{margin:0;color:#252751}
-#perso p{color:#475574;margin:8px 0;font-size:.92rem}
-#perso small{display:block;color:#526183;margin:9px 0;line-height:1.5}
+#perso h2,#perso h3{margin:0;color:var(--texte-nuit,#252751)}
+#perso p{color:var(--second-nuit,#475574);margin:8px 0;font-size:.92rem}
+#perso small{display:block;color:var(--second-nuit,#526183);margin:9px 0;line-height:1.5}
 #perso label,.editionPerso label{display:block;font-size:.92rem;font-weight:600;margin:9px 0}
-#perso input:not([type=checkbox]),#perso textarea,.editionPerso input,.editionPerso select{display:block;max-width:100%;min-width:0;width:100%;border-radius:11px;border:1px solid #b9c3e4;background:#fbfcff;color:#1d2d56;font:1rem/1.45 system-ui;padding:9px;margin:5px 0 9px}
+#perso input:not([type=checkbox]),#perso textarea,.editionPerso input,.editionPerso select{display:block;max-width:100%;min-width:0;width:100%;border-radius:11px;border:1px solid var(--trait-nuit,#b9c3e4);background:var(--carte-nuit,#fbfcff);color:var(--texte-nuit,#1d2d56);font:1rem/1.45 system-ui;padding:9px;margin:5px 0 9px}
 #perso input[type=checkbox]{accent-color:#473fbb;width:18px;height:18px;vertical-align:middle}
 #perso button,.editionPerso button{min-width:0;max-width:100%;margin:3px 0;white-space:normal;overflow-wrap:anywhere}
 #perso .primary,.editionPerso .primary,#perso #creerMatiere{background:#4943c7;color:white}
 #perso .mEntete,#choixPerso,.ajoutPerso,.pdfPerso,.choixLecture,.ongletsRevision{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #perso .mEntete{justify-content:space-between}
-#choixPerso{margin:12px 0;padding:14px;background:#f0f3ff;border-radius:15px}
+#choixPerso{margin:12px 0;padding:14px;background:var(--surface-nuit,#f0f3ff);border-radius:15px}
 #perso [aria-pressed=true]{background:#222856;color:white}
 #fichiersPerso{margin:12px 0}
-.pdfPerso{border-top:1px solid #e5e9f9;padding:9px 0;font-size:.91rem}
+.pdfPerso{border-top:1px solid var(--trait-nuit,#e5e9f9);padding:9px 0;font-size:.91rem}
 .pdfPerso label{flex:1 1 174px;min-width:0;overflow-wrap:anywhere}
-#travail{padding-top:15px;border-top:2px solid #eef0fb}
+#travail{padding-top:15px;border-top:2px solid var(--trait-nuit,#eef0fb)}
 #perso .choixLecture label{flex:1 1 108px}
 #perso .choixLecture label:last-child{flex:1 1 180px}
-#perso article{margin:10px 0;padding:13px;background:#f4f6ff;border:1px solid #e5e8ff;border-radius:14px;overflow-wrap:anywhere}
-#perso .refPerso{color:#423abb;font-weight:650;font-size:.83rem;border:0;background:none;padding:6px;display:block;text-align:left;text-decoration:underline}
-#perso .avertissement{background:#fff4d7;color:#6c450b;border-radius:12px;padding:12px}
+#perso article{margin:10px 0;padding:13px;background:var(--surface-nuit,#f4f6ff);border:1px solid var(--trait-nuit,#e5e8ff);border-radius:14px;overflow-wrap:anywhere}
+#perso .refPerso{color:var(--lien-nuit,#423abb);font-weight:650;font-size:.83rem;border:0;background:none;padding:6px;display:block;text-align:left;text-decoration:underline}
+#perso .avertissement{background:var(--or-nuit,#fff4d7);color:var(--miel-nuit,#6c450b);border-radius:12px;padding:12px}
 #perso details{padding:11px 0}
-#perso summary{cursor:pointer;color:#403995;font-weight:650}
+#perso summary{cursor:pointer;color:var(--lien-nuit,#403995);font-weight:650}
 #perso .ongletsRevision{margin:8px 0}
 #resultatPerso{scroll-margin-top:88px}
 #perso h4{margin:7px 0}

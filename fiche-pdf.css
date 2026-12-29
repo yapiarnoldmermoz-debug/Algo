@@ -1,4 +1,4 @@
-article .creerFiche{margin-top:9px;width:100%;background:#eeedff;color:#3e38ab;border-color:#e3dfff;font-size:14px}
+article .creerFiche{margin-top:9px;width:100%;background:var(--pale-nuit,#eeedff);color:var(--lien-nuit,#3e38ab);border-color:var(--trait-nuit,#e3dfff);font-size:14px}
 dialog.etude{width:min(630px,95vw)}
 .etude .entete-cartes{position:sticky;top:0;z-index:1}
 .contenuPDF{padding:20px 23px}
@@ -8,22 +8,22 @@ dialog.etude{width:min(630px,95vw)}
 .resultatPDF small,.optionsPDF small{display:block;line-height:1.55;font-size:14px;margin-bottom:13px}
 .lignePDF{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .lignePDF p{font-size:15px;line-height:1.65}
-.lignePDF button{padding:6px 9px;background:#f3f2ff;color:#453eba;white-space:nowrap;min-height:36px;font-size:13px;flex:none}
-.oubliPDF{padding:10px 14px;font-size:14px;background:#fff3d6;margin:12px 0;border-radius:11px}
-.optionsPDF{background:#f2f4fb;padding:14px 17px;border-radius:14px}
-.optionsPDF summary{font-weight:650;color:#37368c;font-size:15px}
+.lignePDF button{padding:6px 9px;background:var(--pale-nuit,#f3f2ff);color:var(--lien-nuit,#453eba);white-space:nowrap;min-height:36px;font-size:13px;flex:none}
+.oubliPDF{padding:10px 14px;font-size:14px;background:var(--or-nuit,#fff3d6);margin:12px 0;border-radius:11px}
+.optionsPDF{background:var(--surface-nuit,#f2f4fb);padding:14px 17px;border-radius:14px}
+.optionsPDF summary{font-weight:650;color:var(--lien-nuit,#37368c);font-size:15px}
 .plage{display:flex;gap:14px;margin:12px 0}
 .plage label{flex:1;min-width:0;font-size:14px}
-.plage input{display:block;background:#fff;border:1px solid var(--line);border-radius:9px;width:100%;padding:8px;margin:5px 0}
+.plage input{display:block;background:var(--carte-nuit,#fff);border:1px solid var(--line);border-radius:9px;width:100%;padding:8px;margin:5px 0}
 .scan{display:flex;align-items:baseline;gap:7px;margin:4px 0 7px;font-size:14px}
 .scan input{width:17px;height:17px;flex:none}
 @media(max-width:520px){.contenuPDF{padding:15px}.lignePDF{gap:8px}.lignePDF p{font-size:14px}.optionsPDF{padding:12px}}
-.lignePDF aside,.synthesePDF,.bilanPDF{margin:9px 0;padding:13px;background:#f3f3ff;border-radius:12px;font-size:14px}
-.lignePDF aside{background:#eaf9f4;color:#0a5145}
-.lignePDF p{margin:6px 0}.lignePDF b{display:block;color:#3b3895}
-.lignePDF aside b{color:#056553;font-size:13px}
-.bilanPDF summary{cursor:pointer;color:#4339aa;font-weight:600}
-#lectureTrad{padding:0;width:min(760px,96vw);border:0;border-radius:18px;max-height:93dvh;overflow:auto;color:#24264a}
+.lignePDF aside,.synthesePDF,.bilanPDF{margin:9px 0;padding:13px;background:var(--surface-nuit,#f3f3ff);border-radius:12px;font-size:14px}
+.lignePDF aside{background:var(--eau-nuit,#eaf9f4);color:var(--menthe-nuit,#0a5145)}
+.lignePDF p{margin:6px 0}.lignePDF b{display:block;color:var(--lien-nuit,#3b3895)}
+.lignePDF aside b{color:var(--menthe-nuit,#056553);font-size:13px}
+.bilanPDF summary{cursor:pointer;color:var(--lien-nuit,#4339aa);font-weight:600}
+#lectureTrad{padding:0;width:min(760px,96vw);border:0;border-radius:18px;max-height:93dvh;overflow:auto;color:var(--texte-nuit,#24264a)}
 #lectureTrad::backdrop{background:#16174299;backdrop-filter:blur(3px)}
 #lectureTrad .entete-cartes{position:sticky;top:0}
 .trad-corps{padding:18px}
@@ -32,23 +32,23 @@ dialog.etude{width:min(630px,95vw)}
 .langues select{width:100%;display:block;max-width:100%;min-width:0;padding:10px 6px;border:1px solid var(--line);margin:6px 0;border-radius:9px;font-size:16px}
 .commandesTrad{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
 .commandesTrad button{padding:7px 10px;font-size:14px;min-height:40px}
-#traduire,#toutTrad{background:var(--a);color:white}#statutTrad{color:#554aa2;font-size:14px}
-#texteTrad section{border-top:1px solid #d8def5;break-before:page;padding:12px 0}
+#traduire,#toutTrad{background:var(--a);color:white}#statutTrad{color:var(--second-nuit,#554aa2);font-size:14px}
+#texteTrad section{border-top:1px solid var(--trait-nuit,#d8def5);break-before:page;padding:12px 0}
 #texteTrad p{font-size:17px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{body:has(#lectureTrad[open])>:not(#lectureTrad),#lectureTrad .entete-cartes,.trad-corps>:not(#texteTrad){display:none!important}body:has(#lectureTrad[open]),#lectureTrad[open]{position:static;overflow:visible;height:auto;max-height:none;width:100%;max-width:100%}#lectureTrad::backdrop{display:none}#texteTrad section:first-child{break-before:auto}}
 
-#partages{margin:20px 0 26px;padding:16px 18px;border-radius:19px;border:1px solid #dcddff;background:linear-gradient(120deg,#efedff,#eef8ff);scroll-margin-top:80px}
-#partages summary{color:#302e82;cursor:pointer;font-weight:800;line-height:1.5;font-size:18px}
-#partages summary small{display:block;font-weight:500;margin-left:20px;color:#55588d;font-size:14px}
+#partages{margin:20px 0 26px;padding:16px 18px;border-radius:19px;border:1px solid var(--trait-nuit,#dcddff);background:linear-gradient(120deg,var(--pale-nuit,#efedff),var(--surface-nuit,#eef8ff));scroll-margin-top:80px}
+#partages summary{color:var(--lien-nuit,#302e82);cursor:pointer;font-weight:800;line-height:1.5;font-size:18px}
+#partages summary small{display:block;font-weight:500;margin-left:20px;color:var(--second-nuit,#55588d);font-size:14px}
 #partages select{margin:14px 0;max-width:320px;width:100%}
 #guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,268px),1fr));gap:14px}
-.guide-public{display:flex;flex-direction:column;border:1px solid #e1e2f5;background:white;padding:18px;border-radius:15px}
+.guide-public{display:flex;flex-direction:column;border:1px solid var(--trait-nuit,#e1e2f5);background:var(--carte-nuit,white);padding:18px;border-radius:15px}
 .guide-public small,.guide-public>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.guide-public small{color:#554ac9;font-weight:700;font-size:12px;letter-spacing:.04em}
-.guide-public:nth-child(3n+2) small{color:#08766d}
-.guide-public:nth-child(3n) small{color:#984506}
+.guide-public small{color:var(--lien-nuit,#554ac9);font-weight:700;font-size:12px;letter-spacing:.04em}
+.guide-public:nth-child(3n+2) small{color:var(--menthe-nuit,#08766d)}
+.guide-public:nth-child(3n) small{color:var(--miel-nuit,#984506)}
 .guide-public h3{margin:10px 0 4px;font-size:19px}
-.guide-public p{margin:0 0 15px;font-size:14px;line-height:1.5;flex-grow:1;color:#525a7b}
+.guide-public p{margin:0 0 15px;font-size:14px;line-height:1.5;flex-grow:1;color:var(--second-nuit,#525a7b)}
 .guide-public button{padding:9px 11px;font-size:14px}
 .guide-public button:first-child{background:#5047cb;color:white}
 #suiteGuides{margin:16px auto 0;display:block}

@@ -1,0 +1,20 @@
+/* Les palettes sombres ne touchent ni aux pages de PDF, ni au code des élèves. */
+:root.nuit{
+ color-scheme:dark;
+ --bg:#101525;--card:#1b2338;--ink:#f0f3ff;--mut:#c1cade;--line:#35425d;
+ --accent10:#beb9ff;--pale10:#343260;--second10:#81e4d6;--vert10:#173e43;
+ --carte-nuit:var(--card);--surface-nuit:#242f49;--trait-nuit:#40506e;
+ --texte-nuit:var(--ink);--second-nuit:var(--mut);--lien-nuit:var(--accent10);
+ --eau-nuit:#16383f;--menthe-nuit:#84ead6;--pale-nuit:var(--pale10);
+ --or-nuit:#473422;--miel-nuit:#ffcf81;--rose-nuit:#472b3a;--alerte-nuit:#ffacb0
+}
+:root.nuit[data-couleur=bleu]{--accent10:#a6ccff;--pale10:#213d67}
+:root.nuit[data-couleur=lagon]{--accent10:#81e4d6;--pale10:#183f46;--second10:#c2beff;--vert10:#343260}
+.nuit :is(input,textarea,select)::placeholder{color:#afbad1;opacity:1}
+.nuit :is(input,textarea,select):not(.editeur-colore *){color:var(--ink);background-color:#141d30;border-color:var(--trait-nuit)}
+.nuit :is(input,textarea,select,button,a,summary):focus-visible{outline-color:#ffcc7d}
+.nuit .site-top #chercherSite:hover{background:var(--surface-nuit)}
+.nuit .distinction{background:hsl(var(--teinte) 26% 19%);border-color:hsl(var(--teinte) 32% 34%)}
+.nuit #variables b.change{background:var(--eau-nuit);border-color:var(--menthe-nuit)}
+.nuit ::selection{color:#fff;background:#6153c4}
+.nuit #demarrage{background:var(--card)!important;color:var(--ink)!important}

@@ -1,10 +1,18 @@
 (()=>{
- const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:false,personnage:'mina'};
+ const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:false,personnage:'mina',theme:'auto',couleur:'violet',tableau:true};
  const pref=window.optionsAlgo={...defaut};
  try{Object.assign(pref,JSON.parse(stockage.getItem('preferences7')))}catch{}
  const doc=document.documentElement;
  window.languesPDF={fr:'Français',en:'English',es:'Español',pt:'Português',de:'Deutsch',it:'Italiano'};
+ const systeme=matchMedia('(prefers-color-scheme: dark)');
+ function apparence(theme,couleur){
+  doc.classList.toggle('nuit',theme==='sombre'||theme==='auto'&&systeme.matches);
+  doc.dataset.couleur=['bleu','lagon'].includes(couleur)?couleur:'violet';
+ }
+ const reinitialiser=()=>apparence(pref.theme,pref.couleur);
+ systeme.addEventListener?.('change',reinitialiser);
  const vocabulaire={
+ 'Afficher mes révisions sur l’accueil':'Show my studies on the home page','Apprendre':'Learn','Pratiquer':'Practice','Explorer':'Explore','Mon espace':'My space','Quitter':'Exit','Thème':'Theme','Comme mon appareil':'Match my device','Clair':'Light','Sombre':'Dark','Couleur principale':'Accent color','Violet':'Purple','Bleu':'Blue','Lagon':'Teal','Tous les cours':'All courses',
  'Accueil':'Home','Cours':'Courses','Éditeur':'Editor','Devoirs':'Assignments','Bibliothèque':'Library','Paramètres':'Settings',
  'Espace de révision':'Study space','Que veux-tu travailler ?':'What would you like to study?',
  'Choisis une matière pour retrouver ses cours, ses exercices et ses corrigés.':'Choose a subject to find lessons, exercises and worked answers.',
@@ -65,6 +73,7 @@
   for(const m of ms)for(const n of m.addedNodes)langue(n);
  });
  function appliquer(){
+  reinitialiser();
   doc.lang=pref.interface;doc.classList.toggle('calme',!pref.animation);doc.style.setProperty('--taille-code',pref.taille+'px');
   obs.disconnect();langue(document.body);
   if(pref.interface==='en')obs.observe(document.body,{childList:true,subtree:true});
@@ -72,16 +81,24 @@
  const btn=document.getElementById('reglages');
  const boite=document.createElement('dialog');boite.id='prefs';
  boite.innerHTML=`<form><div class="pref-titre"><h2>Paramètres</h2><button type="button" aria-label="Fermer">×</button></div>
- <div class="pref-options"><label>Langue de l’interface<select name="interface"><option value="fr">Français</option><option value="en">English</option></select></label><small>Leçons et exercices restent dans leur langue d’origine.</small>
+ <div class="pref-options">
+ <div class="aspect10">
+ <label>Thème<select name="theme"><option value="auto">Comme mon appareil</option><option value="clair">Clair</option><option value="sombre">Sombre</option></select></label>
+ <label>Couleur principale<select name="couleur"><option value="violet">Violet</option><option value="bleu">Bleu</option><option value="lagon">Lagon</option></select></label>
+ </div>
+ <label class="pref-ligne">Afficher mes révisions sur l’accueil<input type="checkbox" name="tableau"></label>
+ <label>Langue de l’interface<select name="interface"><option value="fr">Français</option><option value="en">English</option></select></label><small>Leçons et exercices restent dans leur langue d’origine.</small>
  <label>Traduction automatique des PDF<select name="pdf"><option value="">Garder la version originale</option></select></label><small>À la lecture, les langues nécessaires sont téléchargées une fois (environ 15 à 45 Mo). Le texte reste sur cet appareil.</small>
  <label>Taille du code<select name="taille"><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option></select></label>
  <label class="pref-ligne">Animations<input type="checkbox" name="animation"></label>
  <label>Personnage<select name="personnage"><option value="mina">Mina</option><option value="teo">Téo</option></select></label>
  <label class="pref-ligne">Afficher le personnage<input type="checkbox" name="guide"></label>
  <label class="pref-ligne">Voix du personnage<input type="checkbox" name="voix"></label>
- <button class="pref-ok">Enregistrer</button></div></form>`;
+ </div><div class="bouton-pref"><button class="pref-ok">Enregistrer</button></div></form>`;
  document.body.append(boite);
  const formulaire=boite.querySelector('form'),champs=formulaire.elements;
+ champs.theme.onchange=champs.couleur.onchange=()=>apparence(champs.theme.value,champs.couleur.value);
+ boite.addEventListener('close',reinitialiser);
  for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
  boite.querySelector('.pref-titre button').onclick=()=>boite.close();
  btn.onclick=()=>{
@@ -112,7 +129,7 @@
  window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
  window.mina=(type,zone)=>{
   clearTimeout(timer);document.querySelector('.mina')?.remove();
-  if(!pref.guide||document.querySelector('#end:not([hidden])'))return;
+  if(document.body.classList.contains('concentration')||!pref.guide||document.querySelector('#end:not([hidden])'))return;
   const en=pref.interface==='en',liste=(en?english:phrases)[type];
   const premier=type==='bonjour'&&document.querySelector('.portail.debut');
   const texte=premier?(en?'Welcome! Let’s choose your study path.':compte?'Quel plaisir de te revoir ! On reprend ensemble ?':'Bienvenue ! Je suis là pour t’aider à réviser.'):liste[compte++%liste.length],b=document.createElement('aside');

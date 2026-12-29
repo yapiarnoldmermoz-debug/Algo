@@ -130,6 +130,7 @@ const parcoursScolaire=(()=>{
    <div class="suivi9">${collectionBadges()}
    <details id="calendrier"><summary>Mon calendrier et mes examens</summary><div id="agenda7"></div></details></div>
    </div>`;
+  tableauDuJour(zone,liste);
   if(guide)zone.querySelector('.tete-parcours').append(guide);
   const direct=zone.querySelector('[data-chapitre]');
   if(direct)direct.onclick=()=>{try{stockage.setItem('matiereLiee',code(liste)+'.'+direct.dataset.chapitre)}catch{}};
@@ -182,5 +183,9 @@ const parcoursScolaire=(()=>{
   garder(chemin(e.state.etudes));rendre(true);
  });
  $('#prefs').addEventListener('close',()=>{if($('#accueil.portail'))rendre()});
+ const actualiser=()=>{if($("#accueil.portail"))tableauDuJour($("#app"),actuel)};
+ addEventListener("pageshow",e=>{if(e.persisted)actualiser()});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualiser()});
+ document.addEventListener("close",e=>{if(e.target.id==="espacement")actualiser()},true);
  return {demarrer,retour:()=>aller(actuel)};
 })();

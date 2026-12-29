@@ -5,13 +5,13 @@
 #lecon .fiche pre{font-size:15px;line-height:1.65}
 #lecon .bandeau h1{font-size:clamp(26px,3vw,38px)}
 .lecture nav{max-height:calc(100vh - 110px);overflow:auto}
-.lecture nav button span{background:#efefff;color:#3c37ad}
+.lecture nav button span{background:var(--pale-nuit,#efefff);color:var(--lien-nuit,#3c37ad)}
 .lecture nav button[aria-current] span{background:var(--a);color:#fff}
 #app .atelier-code{padding:0;border:0;background:transparent}
-.atelier-code>.bar,#app>.bar:has([data-k]){gap:7px;background:#e9edf8;border-radius:14px;margin-bottom:16px;padding:6px;display:flex;flex-wrap:wrap}
+.atelier-code>.bar,#app>.bar:has([data-k]){gap:7px;background:var(--surface-nuit,#e9edf8);border-radius:14px;margin-bottom:16px;padding:6px;display:flex;flex-wrap:wrap}
 .atelier-code .bar [data-g],#app>.bar [data-k]{background:transparent;border:0;color:var(--mut);padding:9px 16px}
-.atelier-code .bar [data-g].p,#app>.bar [data-k].p{background:#fff;color:var(--a);box-shadow:0 2px 5px #25227410}
-.edition>div,.work>section,#app:has(#quit) .choix{padding:22px;border:1px solid var(--line);border-radius:18px;background:white}
+.atelier-code .bar [data-g].p,#app>.bar [data-k].p{background:var(--carte-nuit,#fff);color:var(--lien-nuit,var(--a));box-shadow:0 2px 5px #25227410}
+.edition>div,.work>section,#app:has(#quit) .choix{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--carte-nuit,white)}
 .edition label{font-size:17px;letter-spacing:-.02em;margin-bottom:8px;display:block;font-weight:700}
 .edition .symboles{margin:14px 0 10px}.edition textarea{width:100%}
 .edition #inp{margin-bottom:3px}.edition #go{margin:6px 0 18px;padding:13px}
@@ -36,8 +36,8 @@
 }
 
 
-#flashMatiere{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#eeedff;border:1px solid #d5d0fc;color:#3c37ae;margin:12px 0}
-#flashMatiere:hover{background:#e3e0ff}
+#flashMatiere{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--pale-nuit,#eeedff);border:1px solid var(--trait-nuit,#d5d0fc);color:var(--lien-nuit,#3c37ae);margin:12px 0}
+#flashMatiere:hover{background:var(--pale-nuit,#e3e0ff)}
 #filTut{position:relative}
 #filTut button{margin-right:6px;max-width:100%;text-align:left;white-space:normal;padding:9px 11px;font-size:14px}
 #filTut .reponse{box-shadow:0 2px 4px #35276905}
@@ -52,16 +52,16 @@
  #lecon .bandeau .outils-titre #retour{display:inline-flex;font-size:12px;flex:0 0 auto}
 }
 @media(max-width:385px){#lecon .bandeau .outils-titre svg{display:none}}
-.defis{margin:12px 0 16px;background:white;padding:14px 20px;border:1px solid var(--line);border-radius:16px}
+.defis{margin:12px 0 16px;background:var(--carte-nuit,white);padding:14px 20px;border:1px solid var(--line);border-radius:16px}
 .defis label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700}
-.defis select{flex:1;width:100%;min-width:min(215px,100%);padding:10px;background:#f7f8ff;border:1px solid #c9d1e8;border-radius:11px;color:var(--ink)}
+.defis select{flex:1;width:100%;min-width:min(215px,100%);padding:10px;background:var(--surface-nuit,#f7f8ff);border:1px solid var(--trait-nuit,#c9d1e8);border-radius:11px;color:var(--ink)}
 #mission h3{margin-bottom:4px}#mission p{margin:8px 0;white-space:pre-wrap}
-.pense-bete{margin:12px 0;background:#f4f3ff;padding:12px 16px;border:1px solid #dfdcff;border-radius:12px}
-.pense-bete summary,.solution summary{color:#4338ae;font-weight:700;cursor:pointer}
+.pense-bete{margin:12px 0;background:var(--surface-nuit,#f4f3ff);padding:12px 16px;border:1px solid var(--trait-nuit,#dfdcff);border-radius:12px}
+.pense-bete summary,.solution summary{color:var(--lien-nuit,#4338ae);font-weight:700;cursor:pointer}
 .pense-bete[open] summary{margin-bottom:9px}
 .pense-bete pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .langWeb textarea{height:340px}.ongletsWeb{display:flex;gap:5px;flex-wrap:wrap}
 .ongletsWeb button{padding:7px 10px}
-#vueWeb{margin-top:14px;border-radius:14px;border:1px solid var(--line);width:100%;height:365px;background:white}
+#vueWeb{margin-top:14px;border-radius:14px;border:1px solid var(--line);width:100%;height:365px;background:var(--carte-nuit,white)}
 @media(max-width:660px){.atelier-code>.bar:has([data-g]){display:grid;grid-template-columns:1fr 1fr}.atelier-code .bar [data-g]{padding:6px;font-size:14px}.defis{padding:12px}.ongletsWeb button{font-size:13px;padding:6px 9px}}
-.plan-lien{display:block;color:#453eaf;font-size:15px;font-weight:650;margin:10px auto 15px;text-align:center}
+.plan-lien{display:block;color:var(--lien-nuit,#453eaf);font-size:15px;font-weight:650;margin:10px auto 15px;text-align:center}

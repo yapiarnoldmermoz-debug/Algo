@@ -1,13 +1,13 @@
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-.site-top{display:flex;align-items:center;min-height:66px;gap:12px;position:sticky;top:0;z-index:12;padding:12px max(22px,calc((100% - 1136px)/2));background:white;color:var(--ink);border-bottom:1px solid var(--line)}
-.site-top b{display:flex;align-items:center;gap:10px;letter-spacing:-.75px;margin-right:auto;font-size:20px;font-weight:750;color:#20214c}
+.site-top{display:flex;align-items:center;min-height:66px;gap:12px;position:sticky;top:0;z-index:12;padding:12px max(22px,calc((100% - 1136px)/2));background:var(--carte-nuit,white);color:var(--ink);border-bottom:1px solid var(--line)}
+.site-top b{display:flex;align-items:center;gap:10px;letter-spacing:-.75px;margin-right:auto;font-size:20px;font-weight:750;color:var(--texte-nuit,#20214c)}
 .site-top b:before{content:"</>";display:block;width:37px;text-align:center;border-radius:10px;font:bold 17px/37px monospace;color:#fff;background:var(--a);margin:0}
 .site-top #navigation{display:flex;align-items:center;gap:6px;min-height:0;max-width:none;margin:0;padding:0}
-.site-top #navigation a,#menuSite{color:#495672;line-height:1.45;font:600 14px/1.45 system-ui,sans-serif;text-decoration:none;border:0;border-radius:10px;padding:9px 13px;white-space:nowrap}
-.site-top #navigation a:is(:hover,[aria-current=page]),body:has(#accueil) #navigation #maison,body:has(#lecon) #navigation #cours,body:has(.atelier-code) #navigation #editeur{background:#efefff;color:var(--a)}
-#menuSite{display:none;align-items:center;gap:6px;min-height:38px;padding:8px 10px;color:#3e3aa5;background:#efefff}
+.site-top #navigation a,#menuSite{color:var(--second-nuit,#495672);line-height:1.45;font:600 14px/1.45 system-ui,sans-serif;text-decoration:none;border:0;border-radius:10px;padding:9px 13px;white-space:nowrap}
+.site-top #navigation a:is(:hover,[aria-current=page]),body:has(#accueil) #navigation #maison,body:has(#lecon) #navigation #cours,body:has(.atelier-code) #navigation #editeur{background:var(--pale-nuit,#efefff);color:var(--lien-nuit,var(--a))}
+#menuSite{display:none;align-items:center;gap:6px;min-height:38px;padding:8px 10px;color:var(--lien-nuit,#3e3aa5);background:var(--pale-nuit,#efefff)}
 .site-top:has(#end:not([hidden])) :is(#menuSite,#navigation),body:has(#quit) .site-top :is(#menuSite,#navigation){display:none}
 body:has(#v:not([hidden])) .site-top{position:relative}
 body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65px}
@@ -26,7 +26,7 @@ body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65
 .bandeau .outils-titre a:hover,.bandeau .outils-titre button:hover:not(:disabled){background:#ffffff32;color:white}
 .bandeau .outils-titre .couleur,.bandeau #exercice,.bandeau #aideCode{background:var(--miel);border-color:var(--miel);color:#1d2246}
 .bandeau .outils-titre .couleur:hover,.bandeau #exercice:hover,.bandeau #aideCode:hover{background:#ffe09d;border-color:#ffe09d;color:#1d2246}
-.bandeau .outils-titre select{background:white;color:#20214c;font-size:16px;max-width:100%}
+.bandeau .outils-titre select{background:var(--carte-nuit,white);color:var(--texte-nuit,#20214c);font-size:16px;max-width:100%}
 .bandeau .matiere{font-size:0;gap:0;min-width:0}
 .bandeau.compact{min-height:116px;padding:18px 28px;margin-bottom:17px}
 .bandeau.compact h1{font-size:clamp(22px,2.5vw,31px);margin:5px 0}
@@ -35,7 +35,7 @@ body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65
  .site-top{gap:9px;min-height:60px;padding:10px 16px}
  .site-top #navigation{display:none}
  .site-top #menuSite{display:flex;order:3}
- .site-top #menuSite[aria-expanded=true]+#navigation{display:flex;align-items:stretch;flex-direction:column;position:absolute;right:12px;top:calc(100% + 6px);width:min(245px,90vw);padding:10px;background:#fff;border:1px solid var(--line);box-shadow:0 15px 40px #22265125;border-radius:16px}
+ .site-top #menuSite[aria-expanded=true]+#navigation{display:flex;align-items:stretch;flex-direction:column;position:absolute;right:12px;top:calc(100% + 6px);width:min(245px,90vw);padding:10px;background:var(--carte-nuit,#fff);border:1px solid var(--line);box-shadow:0 15px 40px #22265125;border-radius:16px}
  .site-top #navigation a{padding:12px}
  .bandeau{padding:24px 27px}
 }

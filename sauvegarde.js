@@ -21,7 +21,12 @@
  const options=v=>{
   objet(v);const tenues={};
   for(const c of ['mina','teo'])if(v.tenues?.[c])tenues[c]=selection(v.tenues[c],['classique','azur','rose']);
-  return {interface:selection(v.interface,['fr','en']),pdf:selection(v.pdf,['',...Object.keys(languesPDF)]),taille:selection(v.taille,['14','16','18','20']),guide:bool(v.guide),voix:bool(v.voix),animation:bool(v.animation),personnage:selection(v.personnage,['mina','teo']),tenues};
+  const resultat={interface:selection(v.interface,['fr','en']),pdf:selection(v.pdf,['',...Object.keys(languesPDF)]),taille:selection(v.taille,['14','16','18','20']),guide:bool(v.guide),voix:bool(v.voix),animation:bool(v.animation),personnage:selection(v.personnage,['mina','teo']),tenues};
+  // Conserver le format et l’ordre des champs des sauvegardes antérieures.
+  if(Object.hasOwn(v,'theme'))resultat.theme=selection(v.theme,['auto','clair','sombre']);
+  if(Object.hasOwn(v,'couleur'))resultat.couleur=selection(v.couleur,['violet','bleu','lagon']);
+  if(Object.hasOwn(v,'tableau'))resultat.tableau=bool(v.tableau);
+  return resultat;
  };
  function resultats(a){
   objet(a);
@@ -46,6 +51,7 @@
  const jeu=/^chercheur\.v1\.[a-zA-Z0-9.-]{1,110}$/,indice=/^jeu3d\.[a-zA-Z0-9.-]{1,110}$/;
  function progres(k,v){
   if(k==='ae')return resultats(v);
+  if(k==='lecture10'){const x=lectureLocale.valider(v);valider(x);return x}
   if(k==='preferences7')return options(v);
   if(k==='revisions8')return rappels(v);
   if(k==='parcoursScolaire1')return parcours(v);
@@ -74,7 +80,7 @@
  }
  function prendre(){
   const dossier={ae:resultats(lire('ae',{})),preferences7:options(optionsAlgo),revisions8:rappels(lire('revisions8',[]))};
-  for(const k of ['parcoursScolaire1','thermodynamique-gaz-1','bilanDevoirs8',...mat.map(c=>'flash6/cours/'+c)]){
+  for(const k of ['parcoursScolaire1','lecture10','thermodynamique-gaz-1','bilanDevoirs8',...mat.map(c=>'flash6/cours/'+c)]){
    const v=k==='parcoursScolaire1'?stockage.getItem(k):lire(k,null);
    if(v!==null)dossier[k]=progres(k,v);
   }

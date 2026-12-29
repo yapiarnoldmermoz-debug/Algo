@@ -12,23 +12,23 @@
 #flottant.fixe select,#flottant.fixe #revision{min-height:41px;height:43px;padding:7px 13px}
 html:has(.fixe){scroll-padding-top:155px}
 .raccourcis{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.raccourcis>*{padding:16px 14px;gap:10px}.raccourcis .coach i{background:#f3e7ff;color:#8432bf}
+.raccourcis>*{padding:16px 14px;gap:10px}.raccourcis .coach i{background:var(--pale-nuit,#f3e7ff);color:var(--lien-nuit,#8432bf)}
 .liensFiche,.fiche div.liensFiche{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-#discuter,#aider,#aideCode{background:#f4ecff;color:#6328a0}
+#discuter,#aider,#aideCode{background:var(--pale-nuit,#f4ecff);color:var(--lien-nuit,#6328a0)}
 .fiche button svg{margin-right:4px}.fiche h3{margin:28px 0 10px}.fiche h4{margin:20px 0 6px}
-#cas,#projet,#references{border-radius:16px;padding:clamp(13px,2vw,24px);margin:23px 0;background:#f2f5fc;scroll-margin-top:87px}
+#cas,#projet,#references{border-radius:16px;padding:clamp(13px,2vw,24px);margin:23px 0;background:var(--surface-nuit,#f2f5fc);scroll-margin-top:87px}
 #cas h3,#projet h3,#references h3{margin-top:4px}
-#cas{background:#effaf7;border:1px solid #cfede6}
-#cas .kicker{color:#106759}
+#cas{background:var(--eau-nuit,#effaf7);border:1px solid var(--trait-nuit,#cfede6)}
+#cas .kicker{color:var(--menthe-nuit,#106759)}
 .fiche .optionsCas{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 .optionsCas button{font-size:15px;text-align:left}
-.optionsCas button[aria-pressed=true]{border-color:#993b2b;background:#ffede6;color:#902f1f}
-.optionsCas button.juste[aria-pressed=true]{border-color:#118260;background:#d2faea;color:#115842}
+.optionsCas button[aria-pressed=true]{border-color:#993b2b;background:var(--or-nuit,#ffede6);color:var(--alerte-nuit,#902f1f)}
+.optionsCas button.juste[aria-pressed=true]{border-color:#118260;background:var(--eau-nuit,#d2faea);color:var(--menthe-nuit,#115842)}
 #expCas:not(:empty){margin:13px 0 0}
-#projet{border:1px solid #dbdef8;background:#f5f5ff}
+#projet{border:1px solid var(--trait-nuit,#dbdef8);background:var(--surface-nuit,#f5f5ff)}
 #atelier,#projet,#cas{overflow-wrap:anywhere}
 #sourceWeb{height:265px;padding:14px;font:16px/1.6 monospace;background:#1d2143;color:#f9faff;resize:vertical;white-space:pre;width:100%;tab-size:2}
-#rendu{margin-top:12px;background:white;border:1px solid #ced4e6;display:block;height:265px;width:100%;border-radius:12px}
+#rendu{margin-top:12px;background:var(--carte-nuit,white);border:1px solid var(--trait-nuit,#ced4e6);display:block;height:265px;width:100%;border-radius:12px}
 #references a{display:block;margin-top:8px;font-weight:600;font-size:15px}
 #references small{margin:9px 0}
 .concepts details{border:1px solid var(--line);margin:10px 0}
@@ -53,7 +53,7 @@ html:has(.fixe){scroll-padding-top:155px}
 
 
 body:has(#tuteur[open]){overflow:hidden}
-#tuteur{position:fixed;width:min(490px,95vw);height:min(720px,94vh);height:min(720px,94dvh);margin:0 auto;top:50%;bottom:auto;transform:translateY(-50%);padding:0;overflow:hidden;border:1px solid #dadeef;border-radius:22px;box-shadow:0 28px 95px #12133238;color:var(--ink);background:#fff}
+#tuteur{position:fixed;width:min(490px,95vw);height:min(720px,94vh);height:min(720px,94dvh);margin:0 auto;top:50%;bottom:auto;transform:translateY(-50%);padding:0;overflow:hidden;border:1px solid var(--trait-nuit,#dadeef);border-radius:22px;box-shadow:0 28px 95px #12133238;color:var(--ink);background:var(--carte-nuit,#fff)}
 #tuteur[open]{display:flex;flex-direction:column}
 #tuteur::backdrop{background:#14162c72;backdrop-filter:blur(3px)}
 #tuteur *{min-width:0}
@@ -63,19 +63,19 @@ body:has(#tuteur[open]){overflow:hidden}
 .enteteTut>div{flex:1;line-height:1.3;font-size:17px}
 #chapTut{color:#e2e3ff;line-height:1.35}
 #fermerTut{font-size:24px;padding:1px;width:38px;height:38px;color:white;background:#454689;border:0}
-#outilsTut{background:#f1f2ff;gap:5px;flex-wrap:wrap;padding:8px 12px}
-#outilsTut span{margin-right:auto;font-size:12px;font-weight:600;color:#465586}
-#outilsTut button{padding:6px 9px;font-size:12px;color:#3f399e}
-#filTut{flex:1;overflow:auto;padding:14px;overscroll-behavior:contain;background:#f8f9fd;line-height:1.55}
+#outilsTut{background:var(--pale-nuit,#f1f2ff);gap:5px;flex-wrap:wrap;padding:8px 12px}
+#outilsTut span{margin-right:auto;font-size:12px;font-weight:600;color:var(--second-nuit,#465586)}
+#outilsTut button{padding:6px 9px;font-size:12px;color:var(--lien-nuit,#3f399e)}
+#filTut{flex:1;overflow:auto;padding:14px;overscroll-behavior:contain;background:var(--surface-nuit,#f8f9fd);line-height:1.55}
 #filTut div{max-width:96%;white-space:pre-wrap;border-radius:16px;margin-bottom:10px;padding:12px 14px;overflow-wrap:anywhere}
 #filTut .moi{margin-left:auto;width:fit-content;background:#4842c7;color:white;border-bottom-right-radius:3px}
-#filTut .reponse{border:1px solid var(--line);border-bottom-left-radius:3px;background:white}
+#filTut .reponse{border:1px solid var(--line);border-bottom-left-radius:3px;background:var(--carte-nuit,white)}
 #filTut a{display:block;margin:6px;font-size:14px}
-#filTut button{margin-bottom:10px;color:#393391}
-#filTut textarea,#messageTut{background:white;color:#1f2846;border:1px solid #c9d1e4;border-radius:12px;width:100%;padding:10px;font:16px/1.35 system-ui;min-height:52px;max-height:165px}
+#filTut button{margin-bottom:10px;color:var(--lien-nuit,#393391)}
+#filTut textarea,#messageTut{background:var(--carte-nuit,white);color:var(--texte-nuit,#1f2846);border:1px solid var(--trait-nuit,#c9d1e4);border-radius:12px;width:100%;padding:10px;font:16px/1.35 system-ui;min-height:52px;max-height:165px}
 #filTut textarea{margin:10px 0}
-#ideesTut{flex-wrap:wrap;gap:5px;padding:10px 12px 4px;border-top:1px solid #e7ebf6}
-#ideesTut button{font-size:13px;padding:8px 10px;background:#f5f4ff;border-color:#e2e0ff;border-radius:18px;color:#3b3599}
+#ideesTut{flex-wrap:wrap;gap:5px;padding:10px 12px 4px;border-top:1px solid var(--trait-nuit,#e7ebf6)}
+#ideesTut button{font-size:13px;padding:8px 10px;background:var(--surface-nuit,#f5f4ff);border-color:var(--trait-nuit,#e2e0ff);border-radius:18px;color:var(--lien-nuit,#3b3599)}
 #questionTut{padding:9px 12px 13px}
 #questionTut button{padding:12px 14px}
 #messageTut{resize:none}

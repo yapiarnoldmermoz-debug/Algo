@@ -119,13 +119,10 @@ function reviser(c,i=0){
  afficherCas(c,i);
  if(c==='web')projetWeb(i);
  atelier(c,i);$("#exercice").onclick=()=>$("#atelier").scrollIntoView({block:"start"});scrollTo(0,0);
+ lectureLocale.suivre($("#lecon"),c,i);
 }
 
 $("#maison").onclick=e=>{e.preventDefault();parcoursScolaire.retour()};
-$("#cours").onclick=e=>{
- if($('#accueil.portail'))return;
- e.preventDefault();reviser(C);
-};
 $("#editeur").onclick=e=>{e.preventDefault();libre(['lx','py','web'].includes(C)?C:'algo')};
 
 // L'ancre conserve sa hauteur quand les deux commandes quittent la bannière.

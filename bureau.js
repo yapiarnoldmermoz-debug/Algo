@@ -47,6 +47,8 @@ function home(){
  <section class="box" id="preparer"><h3>${icone('cible')} Préparer une épreuve</h3>
  <p>Active la caméra avant de lancer un niveau ou un examen blanc.</p>
  <label for="nm">Nom et matricule</label><input id="nm" maxlength="80" autocomplete="off" placeholder="Facultatif">
+ <label class="nom13"><input id="memoriser13" type="checkbox"> Mémoriser ce nom sur cet appareil</label>
+ <small id="etatNom13" role="status"></small>
  <video id="cam" autoplay muted playsinline></video><button id="on">Activer la caméra et le micro</button><button id="stopCam" hidden>Couper la caméra et le micro</button><span role="status" id="st"></span>
  <details><summary>Règles de l’épreuve</summary><p>Reste en plein écran. Un changement de fenêtre ou un bruit prolongé peut compter comme incident. Le sixième incident met fin à l’épreuve.</p>
  <p>Si la détection est active, une alerte apparaît après 3 secondes de regard détourné. Après 10 secondes, un écart est compté. L’épreuve s’arrête au 11ᵉ écart ou après 30 secondes sans visage. Copier et coller sont désactivés.</p></details></section>
@@ -61,7 +63,13 @@ function home(){
  $("#libre").onclick=()=>libre(['lx','py','web'].includes(C)?C:'algo');
  $("#revision").onclick=()=>reviser(C);
  document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>reviser(C,+b.dataset.lesson));
- $("#nm").value=db.name||'';$("#nm").oninput=e=>{db.name=e.target.value;save()};
+ const memoriser=$("#memoriser13"),nom=$("#nm");
+ memoriser.checked=retenirIdentite;nom.value=db.name||'';
+ function identiteEpreuve(){
+  retenirIdentite=memoriser.checked;db.name=nom.value;
+  $("#etatNom13").textContent=save()?retenirIdentite?'Nom conservé dans ce navigateur.':'Nom limité à cette page.':'Accès au stockage refusé. Vérifie les données du navigateur.';
+ }
+ nom.oninput=memoriser.onchange=identiteEpreuve;
  $("#on").onclick=media;$("#stopCam").onclick=stopMedia;
  if(stream){$("#cam").srcObject=stream;$("#cam").classList.add("active");$("#stopCam").hidden=false}
  const levels=[...document.querySelectorAll('[data-l]')];

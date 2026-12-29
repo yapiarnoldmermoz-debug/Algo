@@ -141,5 +141,6 @@ const revisionsPerso=(()=>{
   finally{if(travail===job)liberer()}
  }
  $('localPerso').onclick=()=>generer('local');$('genererIA').onclick=()=>generer('serveur');$('chromePerso').onclick=()=>generer('chrome');
+ addEventListener('pagehide',effacer);
  return {effacer};
 })();

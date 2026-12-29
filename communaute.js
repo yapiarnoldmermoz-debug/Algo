@@ -50,7 +50,11 @@
   history.replaceState(null,'',location.pathname+'#binome');
  }
  const fil=id('filDuo'),saisie=id('questionDuo'),envoi=id('saisieDuo').querySelector('[type=submit]');
- let pair,canal,pret=false,limite,photo=null,attente=false;
+ let pair,canal,pret=false,limite,photo=null,attente=false,inactivite;
+ function presence(){
+  clearTimeout(inactivite);
+  inactivite=setTimeout(()=>{if(pret)terminer('Session fermée après 30 minutes sans message.')},1800000);
+ }
  const alea=()=>'ae'+Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
  const afficherPJ=data=>{
   photo=data;id('apercuPJ').hidden=!photo;
@@ -65,6 +69,12 @@
  }catch{}
  function terminer(msg){
   clearTimeout(limite);
+  clearTimeout(inactivite);
+  // Effacer aussi l'affichage si le pair se déconnecte ou si le réseau tombe.
+  const sessionOuverte=pret;
+  fil.replaceChildren();fil.hidden=true;
+  if(sessionOuverte){saisie.value='';afficherPJ(null)}
+  id('accepter').onclick=id('refuser').onclick=null;
   const ancien=pair;canal=null;pair=null;pret=false;attente=false;
   ancien?.destroy();envoi.disabled=true;
   id('lancement').hidden=false;
@@ -77,12 +87,18 @@
   const a=document.createElement('article'),b=document.createElement('b');b.textContent=moi?'Moi':'Binôme';
   if(moi)a.className='moi';
   a.append(b,document.createTextNode(q));
-  if(img){const image=new Image();image.src=img;image.alt='Énoncé en photo';a.append(image)}
+  if(img){
+   const image=new Image();image.loading='lazy';image.decoding='async';
+   image.src=img;image.alt='Énoncé en photo';a.append(image);
+   // Limiter la mémoire des photos décodées en conservant les messages texte.
+   const images=fil.querySelectorAll('article img');
+   if(images.length>=6)images[0].replaceWith(document.createTextNode(' · Ancienne photo retirée'));
+  }
   fil.append(a);if(fil.children.length>40)fil.firstElementChild.remove();
   fil.scrollTop=fil.scrollHeight;
  }
  function acces(){
-  clearTimeout(limite);pret=true;id('accord').hidden=true;id('invitation').hidden=true;
+  clearTimeout(limite);pret=true;presence();id('lienDuo').value='';id('accord').hidden=true;id('invitation').hidden=true;
   envoi.disabled=false;fil.hidden=false;statut('Binôme connecté · Discussion temporaire');
  }
  function lier(c,hote){
@@ -96,19 +112,22 @@
    id('accepter').onclick=()=>{if(c===canal&&c.open){c.send({accord:true});acces()}};
    id('refuser').onclick=()=>terminer('Demande refusée. Le lien a expiré.');
   });
-  let recu='',nombre=0,debut=0;
+  let recu='',nombre=0,debut=0,messages=0;
   c.on('data',data=>{
    if(canal!==c||!data||typeof data!=='object')return;
    if(!pret){if(!hote&&data.accord===true)acces();return}
-   if(Date.now()-debut>10000){debut=Date.now();nombre=0}
+   if(Date.now()-debut>10000){debut=Date.now();nombre=0;messages=0}
    if(++nombre>500){terminer('Trop de données reçues. Session fermée.');return}
    if(typeof data.bloc==='string'){
-    if(data.bloc.length>12000||recu.length>1100000){terminer('Image trop lourde.');return}
+    if(data.bloc.length>12000||recu.length+data.bloc.length>1100000){terminer('Image trop lourde.');return}
     recu+=data.bloc;return;
    }
    const img=recu;recu='';
    if(typeof data.texte!=='string'||data.texte.length>1800||img&&!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(img))return;
-   if(data.texte||img)ajouter(data.texte,img,false);
+   if(data.texte||img){
+    if(++messages>26){terminer('Trop de messages reçus. Session fermée.');return}
+    presence();ajouter(data.texte,img,false);
+   }
   });
  }
  function lancer(hote){
@@ -153,7 +172,7 @@
     if(i%96000===0)await new Promise(r=>setTimeout(r,25));
    }
    if(c!==canal||!c.open)return;
-   c.send({texte});ajouter(texte,piece,true);
+   c.send({texte});presence();ajouter(texte,piece,true);
    if(saisie.value.trim()===texte)saisie.value='';if(piece===photo)afficherPJ(null);
   }catch{terminer('Transmission interrompue.')}
   finally{attente=false;envoi.disabled=!pret}

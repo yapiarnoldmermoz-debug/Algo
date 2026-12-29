@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-ZrDrpZHEP3HVfvGAzN54qAPivu1tEtNyhLSkb4La3yo=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-mjFQWyogFTPffFyD0hZvYZ0QcvAvwkdugKLpu1WdMdw=' 'sha256-O6ukDBRNncFhG40WR9O8aww/EP2ZxFiMIiYe6DmaVUo=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-ZrDrpZHEP3HVfvGAzN54qAPivu1tEtNyhLSkb4La3yo=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-8hfMag/0WgIBWi3z7pKCfL7Egcj4InrG66qLgUHw2Yc=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -400,6 +400,34 @@ body.concentration .bandeau>div{max-width:none;width:auto}
  #jour10 small{font-size:12px}
  #jour10 span{gap:2px}
 }
+.nom13{display:flex;align-items:center;gap:.65rem;font-size:.9rem;cursor:pointer;margin:.5rem 0}
+.nom13 input[type=checkbox]{width:1.2rem;height:1.2rem;padding:0;margin:0;accent-color:var(--accent10)}
+#etatNom13{font-size:.86rem;line-height:1.45}
+/* Le carnet ne prend de la place que pendant la consultation. */
+#carnet13{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 80px #0d164445;width:min(94vw,610px);padding:clamp(14px,4vw,26px);max-height:90vh;max-height:90dvh;overscroll-behavior:contain;line-height:1.5;overflow-y:auto}
+#carnet13::backdrop{background:#1017339e;backdrop-filter:blur(4px)}
+#carnet13 :is(h2,h3){margin:0;color:var(--ink);letter-spacing:-.03em;line-height:1.2}
+#carnet13 h2{font-size:1.5rem;background:none;padding:0;animation:none}
+#carnet13 #matiere13{line-height:1.35;display:inline}
+#carnet13 h3{font-size:1.06rem}
+#carnet13 :is(.rang13,.tempo13){display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#carnet13 .rang13{justify-content:space-between}
+#carnet13 .rang13>div{flex:1;min-width:min(160px,100%)}
+#carnet13 button{min-height:42px;padding:9px 12px}
+#carnet13 small,#carnet13 .prive13,#liste13{color:var(--mut);font-size:.88rem}
+#carnet13 .prive13{margin:6px 0 18px}
+#carnet13 .ecriture13{padding:14px;border-radius:15px;border:1px solid var(--line);background:var(--bg)}
+#carnet13 :is(input,textarea){width:100%;display:block;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--card)}
+#carnet13 :is(#favori13[aria-pressed=true],#lancer13){background:var(--accent10);color:white}
+#carnet13 .tempo13{padding:13px 0;margin:12px 0;border-block:1px solid var(--line)}
+#carnet13 .tempo13 label{font-size:.93rem;font-weight:600;margin:0}
+#temps13{width:auto;padding:9px}
+#compteur13{font-variant-numeric:tabular-nums;flex:auto;text-align:center;font-size:1.18rem}
+#carnet13 #fermer13{font-size:1.35rem;padding:0;width:42px;border-radius:50%}
+#liste13{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+#liste13 button{text-align:left;padding:11px 14px}
+#liste13 small{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+@media(max-width:560px){#carnet13 .tempo13 label{flex:1 1 35%}#lancer13{flex:1 1 65%}#carnet13 .tempo13{gap:6px}}
 </style><style data-source="nuit.css">
 /* Les palettes sombres ne touchent ni aux pages de PDF, ni au code des élèves. */
 :root.nuit{
@@ -427,9 +455,9 @@ body.concentration .bandeau>div{max-width:none;width:auto}
  <button id="reglages" aria-label="Paramètres" title="Paramètres"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h3m5 0h10"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="8.5" cy="19" r="2.5"/></svg></button>
  <nav id="navigation" aria-label="Navigation principale">
 <a class="racine10" id="maison" href="./"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-6H9v6H3z"/></svg><span>Accueil</span></a>
-<div class="groupe10"><button type="button" class="racine10" aria-controls="liens-apprendre" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C10 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-8-1-10 1zm0 0v14"/></svg><span>Apprendre</span></button><div class="sous10" id="liens-apprendre" hidden><a id="cours" href="./?catalogue=1">Tous les cours</a><a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a><a id="navMatieres" href="bibliotheque.html#matieres">Mes matières</a><a id="navTutor" href="./?outil=mentor">Mon tuteur</a></div></div>
+<div class="groupe10"><button type="button" class="racine10" aria-controls="liens-apprendre" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C10 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-8-1-10 1zm0 0v14"/></svg><span>Apprendre</span></button><div class="sous10" id="liens-apprendre" hidden><a id="cours" href="./?catalogue=1">Tous les cours</a><a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a><a id="navMatieres" href="bibliotheque.html#matieres">Mes matières</a><a id="navCarnet" href="./?outil=carnet">Mon carnet</a><a id="navTutor" href="./?outil=mentor">Mon tuteur</a></div></div>
 <div class="groupe10"><button type="button" class="racine10" aria-controls="liens-pratiquer" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5M3 21l5-1L21 7l-4-4L4 16Z"/></svg><span>Pratiquer</span></button><div class="sous10" id="liens-pratiquer" hidden><a id="mesDevoirs" href="devoirs.html">Devoirs et corrigés</a><a id="editeur" href="./?editeur=algo">Éditeur de code</a><a id="navVisu" href="./?outil=voirVisu">Visualiseur</a><a id="navRappel" href="./?outil=reviser8">Révision espacée</a></div></div>
-<div class="groupe10"><button type="button" class="racine10" aria-controls="liens-explorer" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-5-4-2.3 5.7L8 16l2.3-5.7Z"/></svg><span>Explorer</span></button><div class="sous10" id="liens-explorer" hidden><a id="navJeu" href="parcours.html">Parcours du chercheur</a><a id="entraide" href="communaute.html">Communauté</a><a id="navPhoto" href="./?outil=aidePhoto">Aide par photo</a></div></div>
+<div class="groupe10"><button type="button" class="racine10" aria-controls="liens-explorer" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-5-4-2.3 5.7L8 16l2.3-5.7Z"/></svg><span>Explorer</span></button><div class="sous10" id="liens-explorer" hidden><a id="navJeu" href="parcours.html">Parcours du chercheur</a><a id="navVent" href="iles-du-vent/index.html">Îles du Vent</a><a id="entraide" href="communaute.html">Communauté</a><a id="navPhoto" href="./?outil=aidePhoto">Aide par photo</a></div></div>
 <a class="racine10" id="espace" href="profil.html"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z"/></svg><span>Mon espace</span></a>
  </nav>
 <button id="concentrer" title="Mode concentration" aria-label="Mode concentration" aria-pressed="false" hidden><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5m5-3h8"/></svg><span>Quitter</span></button>
@@ -778,6 +806,7 @@ const lectureLocale=(()=>{
  }
  function suivre(zone,code,i){
   if(!zone||!reference(code,i))return;
+  window.carnetAlgo?.attacher(zone,code,i);
   clearTimeout(temps);
   const reprise=lire(),url=new URL(location.href),actif=lecture={zone,code,i,attente:true};
   const restaurer=url.searchParams.has('reprendre')&&reprise?.code===code&&reprise.i===i;
@@ -810,6 +839,141 @@ const lectureLocale=(()=>{
   if(entree)suivre(document.querySelector('.lecture-longue'),entree[0],0);
  });
  return {lire,valider,reference,suivre};
+})();
+</script><script data-source="carnet.js">
+// Seules les références vérifiées du catalogue peuvent produire un lien de cours.
+window.carnetAlgo=(()=>{
+ const lien=document.getElementById('navCarnet'),nom='carnet.v1',chrono='minuteur.v1';
+ const en=typeof optionsAlgo!=='undefined'&&optionsAlgo.interface==='en',txt=(a,b)=>en?b:a;
+ lien.textContent=txt('Mon carnet','Notebook');
+ let courant,dialogue;
+ function lire(cle){try{return JSON.parse(stockage.getItem(cle))}catch{return null}}
+ function entree(code,i){
+  if(typeof code!=='string')return;
+  const ref=lectureLocale.reference(code,i);
+  if(ref)return {code,i,ref,cle:code+':'+i};
+ }
+ function liste(){
+  const brut=lire(nom),resultat=new Map();
+  if(Array.isArray(brut))for(const r of brut.slice(0,500)){
+   const e=entree(r?.code,r?.i);
+   if(e&&typeof r.note==='string')resultat.set(e.cle,{code:e.code,i:e.i,note:r.note.slice(0,5000),favori:r.favori===true});
+  }
+  return resultat;
+ }
+ function attacher(zone,code,i){
+  courant={zone,...entree(code,i)};
+  const outils=zone.querySelector('.outils-titre');
+  if(!outils||outils.querySelector('.ouvrir13'))return;
+  const b=document.createElement('button');
+  b.type='button';b.className='ouvrir13';b.textContent=lien.textContent;
+  b.onclick=()=>ouvrir(courant);outils.append(b);
+ }
+ function ouvrir(selection){
+  if(dialogue?.open)return;
+  const d=dialogue=document.createElement('dialog');
+  d.id='carnet13';d.setAttribute('aria-labelledby','titre13');
+  d.innerHTML=`<div class="rang13"><h2 id="titre13">${lien.textContent}</h2><button type="button" id="fermer13" aria-label="${txt('Fermer','Close')}">×</button></div>
+  <p class="prive13">${txt('Sur ce navigateur uniquement. Les autres personnes qui utilisent ce profil peuvent lire tes notes.','On this browser only. Others using this profile can see your notes.')}</p>
+  <div class="ecriture13" hidden>
+    <div class="rang13"><div><small id="matiere13"></small><br><strong id="chapitre13"></strong></div><button type="button" id="favori13"></button></div>
+    <textarea id="note13" rows="4" maxlength="5000" aria-label="${txt('Note du chapitre','Chapter notes')}" placeholder="${txt('Ce que je retiens, mes questions…','Key points, questions…')}"></textarea>
+    <div class="rang13"><small role="status" id="etat13"></small><a id="lire13">${txt('Lire le cours','Open lesson')} →</a></div>
+  </div>
+  <div class="tempo13"><label for="temps13">${txt('Minuteur','Timer')}</label>
+   <select id="temps13"><option value="5">5 min</option><option value="10">10 min</option><option value="25" selected>25 min</option><option value="45">45 min</option></select>
+   <strong id="compteur13" role="timer"></strong>
+   <button type="button" id="lancer13"></button><button type="button" id="reset13" aria-label="${txt('Réinitialiser','Reset')}">↺</button></div>
+  <div class="rang13"><h3>${txt('Notes et favoris','Notes and bookmarks')}</h3><button type="button" id="export13">${txt('Exporter .txt','Save .txt')}</button></div>
+  <input type="search" id="filtrer13" placeholder="${txt('Rechercher dans le carnet','Search notebook')}" aria-label="${txt('Rechercher dans le carnet','Search notebook')}">
+  <div id="liste13"></div>`;
+  document.body.append(d);
+  const q=id=>d.querySelector('#'+id+'13'),zone=d.querySelector('.ecriture13');
+  q('fermer').onclick=()=>d.close();
+  let fiche,favori=false;
+  function afficher(e){
+   if(!e)return;
+   zone.hidden=false;fiche=e;
+   const r=liste().get(e.cle);
+   q('matiere').textContent=e.ref[0];q('chapitre').textContent=e.ref[1];
+   q('note').value=r?.note||'';q('etat').textContent=txt('Enregistrement automatique','Autosave');
+   q('lire').href=e.ref[2];
+   q('lire').hidden=courant?.zone.isConnected&&courant.cle===e.cle;
+   favori=!!r?.favori;bouton();d.scrollTop=0;
+  }
+  function bouton(){
+   q('favori').textContent=favori?txt('★ Favori','★ Saved'):txt('☆ Favori','☆ Save');
+   q('favori').setAttribute('aria-pressed',String(favori));
+  }
+  function sauver(){
+   const {code,i,cle}=fiche,note=q('note').value;
+   try{
+    const donnees=liste();donnees.delete(cle);
+    if(favori||note.trim())donnees.set(cle,{code,i,note,favori});
+    if(donnees.size)stockage.setItem(nom,JSON.stringify([...donnees.values()]));
+    else stockage.removeItem(nom);
+    q('etat').textContent=txt('Enregistré ici','Saved locally');remplir();
+   }catch{q('etat').textContent=txt('Échec de sauvegarde. Copie ta note avant de fermer.','Save failed. Copy this note before closing.')}
+  }
+  q('favori').onclick=()=>{favori=!favori;bouton();sauver()};
+  q('note').oninput=sauver;
+  const normaliser=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+  function remplir(){
+   const cont=q('liste'),recherche=normaliser(q('filtrer').value.trim());
+   const fiches=[...liste().values()].reverse().sort((a,b)=>Number(b.favori)-Number(a.favori));
+   q('export').hidden=q('filtrer').hidden=!fiches.length;
+   cont.replaceChildren();
+   for(const r of fiches){
+    const e=entree(r.code,r.i),titre=e.ref.slice(0,2).join(' · ');
+    if(!normaliser(titre+' '+r.note).includes(recherche))continue;
+    const b=document.createElement('button'),texte=document.createElement('small');
+    b.type='button';b.textContent=(r.favori?'★ ':'')+titre;
+    if(r.note){texte.textContent=r.note.slice(0,110);b.append(texte)}
+    b.onclick=()=>{afficher(e);q('note').focus({preventScroll:true})};cont.append(b);
+   }
+   if(!cont.childElementCount)cont.textContent=fiches.length?txt('Aucun résultat.','No results.'):txt('Dans un chapitre, ouvre Mon carnet pour écrire une note ou ajouter un favori.','Open the notebook from a lesson to write a note or add a bookmark.');
+  }
+  q('filtrer').oninput=remplir;
+  q('export').onclick=()=>{
+   const lignes=[...liste().values()].map(r=>{
+    const [matiere,titre]=entree(r.code,r.i).ref;
+    return (r.favori?'★ ':'')+matiere+' · '+titre+'\n'+r.note;
+   });
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([lignes.join('\n\n')],{type:'text/plain;charset=utf-8'}));
+   a.download='AlgoEntraine-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  // Une échéance absolue garde l'heure correcte même si l'onglet est suspendu.
+  const t=lire(chrono),choix=q('temps');
+  if([5,10,25,45].includes(t?.min))choix.value=t.min;
+  const duree=()=>60000*Number(choix.value);
+  let fin=Number.isFinite(t?.fin)&&t.fin<=Date.now()+duree()?t.fin:0;
+  let reste=Number.isFinite(t?.reste)&&t.reste>=0&&t.reste<=duree()?t.reste:duree();
+  const garder=()=>{try{stockage.setItem(chrono,JSON.stringify({fin,reste,min:+choix.value}))}catch{}};
+  function tic(){
+   if(fin){
+    reste=Math.max(0,fin-Date.now());
+    if(!reste){fin=0;garder()}
+   }
+   const s=Math.ceil(reste/1000);
+   choix.disabled=!!fin;
+   q('compteur').textContent=s?String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):txt('Terminé','Done');
+   q('lancer').textContent=fin?'Pause':reste&&reste<duree()?txt('Reprendre','Resume'):txt('Démarrer','Start');
+  }
+  q('lancer').onclick=()=>{tic();fin=fin?0:Date.now()+(reste||duree());garder();tic()};
+  choix.onchange=q('reset').onclick=()=>{fin=0;reste=duree();garder();tic()};
+  tic();const horloge=setInterval(tic,500);
+  d.onclose=()=>{clearInterval(horloge);d.remove()};
+  afficher(selection);remplir();d.showModal();
+ }
+ lien.onclick=e=>{e.preventDefault();ouvrir(courant?.zone.isConnected?courant:null)};
+ document.addEventListener('DOMContentLoaded',()=>{
+  const u=new URL(location.href);
+  if(u.searchParams.get('outil')==='carnet'){
+   u.searchParams.delete('outil');history.replaceState(history.state,'',u);lien.click();
+  }
+ });
+ return {attacher};
 })();
 </script><script data-source="navigation.js">
 (()=>{
@@ -874,6 +1038,8 @@ function dessinPage(nom){
   const pages=[
    ['Tous les cours','Catalogue','./?catalogue=1'],['Mes matières','Bibliothèque','bibliotheque.html#matieres','pdf resume flashcards quiz'],
    ['Parcours du chercheur','Jeu 3D','parcours.html','laboratoire salle serveur'],
+   ['Îles du Vent','Jeu 3D','iles-du-vent/index.html','course obstacles cristaux'],
+   ['Mon carnet','Révisions','./?outil=carnet','favoris notes minuteur concentration'],
    ['Mon planning','Mon espace','profil.html#planning'],['Calendrier','Mon espace','profil.html#calendrier','examens'],
    ['Ma sauvegarde','Mon espace','profil.html#sauvegarde','exporter importer progression'],
    ['Devoirs et corrigés','Entraînement','devoirs.html','exercices'],

@@ -86,3 +86,31 @@ body.concentration .bandeau>div{max-width:none;width:auto}
  #jour10 small{font-size:12px}
  #jour10 span{gap:2px}
 }
+.nom13{display:flex;align-items:center;gap:.65rem;font-size:.9rem;cursor:pointer;margin:.5rem 0}
+.nom13 input[type=checkbox]{width:1.2rem;height:1.2rem;padding:0;margin:0;accent-color:var(--accent10)}
+#etatNom13{font-size:.86rem;line-height:1.45}
+/* Le carnet ne prend de la place que pendant la consultation. */
+#carnet13{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 80px #0d164445;width:min(94vw,610px);padding:clamp(14px,4vw,26px);max-height:90vh;max-height:90dvh;overscroll-behavior:contain;line-height:1.5;overflow-y:auto}
+#carnet13::backdrop{background:#1017339e;backdrop-filter:blur(4px)}
+#carnet13 :is(h2,h3){margin:0;color:var(--ink);letter-spacing:-.03em;line-height:1.2}
+#carnet13 h2{font-size:1.5rem;background:none;padding:0;animation:none}
+#carnet13 #matiere13{line-height:1.35;display:inline}
+#carnet13 h3{font-size:1.06rem}
+#carnet13 :is(.rang13,.tempo13){display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#carnet13 .rang13{justify-content:space-between}
+#carnet13 .rang13>div{flex:1;min-width:min(160px,100%)}
+#carnet13 button{min-height:42px;padding:9px 12px}
+#carnet13 small,#carnet13 .prive13,#liste13{color:var(--mut);font-size:.88rem}
+#carnet13 .prive13{margin:6px 0 18px}
+#carnet13 .ecriture13{padding:14px;border-radius:15px;border:1px solid var(--line);background:var(--bg)}
+#carnet13 :is(input,textarea){width:100%;display:block;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--card)}
+#carnet13 :is(#favori13[aria-pressed=true],#lancer13){background:var(--accent10);color:white}
+#carnet13 .tempo13{padding:13px 0;margin:12px 0;border-block:1px solid var(--line)}
+#carnet13 .tempo13 label{font-size:.93rem;font-weight:600;margin:0}
+#temps13{width:auto;padding:9px}
+#compteur13{font-variant-numeric:tabular-nums;flex:auto;text-align:center;font-size:1.18rem}
+#carnet13 #fermer13{font-size:1.35rem;padding:0;width:42px;border-radius:50%}
+#liste13{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+#liste13 button{text-align:left;padding:11px 14px}
+#liste13 small{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+@media(max-width:560px){#carnet13 .tempo13 label{flex:1 1 35%}#lancer13{flex:1 1 65%}#carnet13 .tempo13{gap:6px}}

@@ -60,6 +60,8 @@ function dessinPage(nom){
   const pages=[
    ['Tous les cours','Catalogue','./?catalogue=1'],['Mes matières','Bibliothèque','bibliotheque.html#matieres','pdf resume flashcards quiz'],
    ['Parcours du chercheur','Jeu 3D','parcours.html','laboratoire salle serveur'],
+   ['Îles du Vent','Jeu 3D','iles-du-vent/index.html','course obstacles cristaux'],
+   ['Mon carnet','Révisions','./?outil=carnet','favoris notes minuteur concentration'],
    ['Mon planning','Mon espace','profil.html#planning'],['Calendrier','Mon espace','profil.html#calendrier','examens'],
    ['Ma sauvegarde','Mon espace','profil.html#sauvegarde','exporter importer progression'],
    ['Devoirs et corrigés','Entraînement','devoirs.html','exercices'],

@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-z40DyImOfCj2uYBBkQdNrS5XIjTKT+HzQn/eEMuWJCg=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-7avimRKxwgP0F3SvS2zgUPmUgwNcq2kvXtwbbmBTE04='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-z40DyImOfCj2uYBBkQdNrS5XIjTKT+HzQn/eEMuWJCg=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-7avimRKxwgP0F3SvS2zgUPmUgwNcq2kvXtwbbmBTE04='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Parcours du chercheur · AlgoEntraîne</title>
 <link rel="icon" href="icon-192.png"><style data-source="jeu.css">
 *{box-sizing:border-box}
@@ -118,6 +118,22 @@ dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
 @media(max-width:365px){#agir{padding:7px 9px}#planJeu svg{display:none}}
 @media(max-height:490px){#modeSimple p{display:none}#modeSimple{padding:8px}#modeSimple h2{margin:2px;font-size:18px}}
 @media(max-width:930px){.rappel{display:none}}
+/* L’interface reste en dehors du rendu WebGL et des captures. */
+#reglagesJeu13{background:#edf4fa;padding:10px 16px;border-radius:16px}
+#reglagesJeu13 input{accent-color:#136363;padding:4px 0;margin:4px 0 15px}
+#reglagesJeu13 label{margin:0;color:#233858}
+#photo13{margin:8px 0;background:#145964}
+.sans-interface :is(header,footer,#viseur,#scoreJeu,.objectif,#joystick,#aideJeu){display:none!important}
+.sans-interface:before{background:none}
+@media(min-width:900px){
+ #aventure{--nuit:#081c2bd9;--bord:1px solid #c1fbff44;--vert:#8affdc}
+ .titre,.objectif,.commande,.rappel{box-shadow:0 4px 18px #0002,inset 0 1px #ffffff13;backdrop-filter:blur(13px);border-radius:14px}
+ .titre h1{font-size:15px;font-weight:730}
+ #lieu{letter-spacing:.04em;font-weight:640}
+ #agir{border-color:#fff0bd;box-shadow:0 5px 19px #061a2b45,inset 0 1px #fff5;min-width:128px}
+ #viseur{width:5px;height:5px;box-shadow:0 0 0 2px #05233796,0 0 0 6px #ffffff42,0 0 5px #081420}
+ .objectif{background:linear-gradient(105deg,#0c2639f2,#132438ce);font-size:14px}
+}
 </style></head>
 <body>
 <main id="aventure">
@@ -163,6 +179,11 @@ dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
  <p>La position et les points sont conservés dans ce navigateur pour chaque parcours.</p>
  <p><b>Sur téléphone</b> · Touche le sol pour avancer ou pousse le joystick dans la direction voulue. Fais glisser le doigt hors du joystick pour regarder. Touche un écran ou le bouton Mission.</p>
  <p><b>Sur ordinateur</b> · Utilise ZQSD, WASD ou les flèches. Fais glisser la souris pour orienter la vue. Clique sur un ordinateur ou appuie sur E pour interagir. La touche P ouvre le plan et R te replace à l’entrée.</p>
+ <div id="reglagesJeu13">
+ <label for="sens13">Sensibilité du regard</label><input id="sens13" type="range" min="40" max="180" step="10" value="100">
+ <button id="photo13" hidden>Enregistrer une photo de la salle</button>
+ </div>
+ <p>Sur PC, maintiens Maj pour accélérer et utilise H pour masquer ou réafficher les commandes. Échap rétablit aussi l’interface. La capture enregistre uniquement le décor 3D sur ton appareil.</p>
  <p>Le bouton Qualité change le rendu. Si la fréquence d’affichage reste basse, la qualité diminue automatiquement.</p>
  <p id="fluidite">Avance quelques secondes pour mesurer la fréquence d’affichage.</p>
  <p>Le jeu utilise le parcours scolaire enregistré depuis l’accueil. Les questions viennent des exercices existants.</p>
@@ -617,7 +638,7 @@ function sourcesCours(c,i){
  '<small>Liens externes à ouvrir avec une connexion. '+(videos.length?'Fais une pause avant chaque résultat et essaie de le prévoir.':'Lis un exemple, ferme la page puis refais-le de mémoire.')+'</small>';
 }
 </script>
-<script src="jeu/progression.js"></script><script src="jeu/missions.js"></script><script src="jeu/moteur.js"></script><script data-source="salles.js">
+<script src="jeu/progression.js"></script><script src="jeu/missions.js"></script><script src="jeu/moteur.js?v=13"></script><script data-source="salles.js">
 // Les déplacements directs et la 3D partagent les mêmes verrous et la même sauvegarde.
 const sallesJeu=(()=>{
  const id=k=>document.getElementById(k),plan=id('planSalles'),liste=id('destinations');
@@ -680,5 +701,5 @@ const sallesJeu=(()=>{
  }
  return {numero,connecter,sans3D,situer,aller,limites};
 })();
-</script><script src="jeu/experience.js?v=9"></script>
+</script><script src="jeu/atelier-pc.js?v=13"></script><script src="jeu/rendu-pc.js?v=13"></script><script src="jeu/experience.js?v=13"></script>
 </body></html>

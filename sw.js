@@ -1,6 +1,6 @@
 // Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v12';
+const version=prefix+'v13';
 const root=self.registration.scope;
 const essentiel=['index.html','bac.html','profil.html','commun.css','devoirs.html','bibliotheque.html',
   'cours-thermodynamique.html','cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];
@@ -9,8 +9,9 @@ const outils=['communaute.html','mina/teo-bonjour.webp','mina/teo-courage.webp',
   'pdf.min.mjs','pdf.worker.min.mjs','illustration.svg','univers.svg','mina/repos.webp','mina/bonjour.webp','mina/bravo.webp','mina/courage.webp','manifest.json','icon-192.png','icon-512.png'];
 const url=path=>new URL(path,root).href;
 // Le moteur de lecture des scans est mis en cache uniquement à la première utilisation.
+const jeu=['parcours.html','jeu/moteur.js?v=13','jeu/atelier-pc.js?v=13','jeu/rendu-pc.js?v=13','jeu/experience.js?v=13','jeu/missions.js','jeu/progression.js','jeu/informatique.glb','jeu/labo.glb'];
 const scans=['moteurs/peerjs.min.js',...['azur-','rose-','teo-azur-','teo-rose-'].flatMap(t=>['bonjour','bravo','courage','repos'].map(a=>'mina/'+t+a+'.webp')),
- 'parcours.html','jeu/moteur.js','jeu/experience.js?v=9','jeu/missions.js','jeu/progression.js','jeu/informatique.glb','jeu/labo.glb',
+ ...jeu,'iles-du-vent/index.html',
  'langues/translator.js','langues/modeles.json','langues/worker/translator-worker.js',
  'langues/worker/bergamot-translator-worker.js','langues/worker/bergamot-translator-worker.wasm',
  ...['alg','algo','py','web','proba','lx','en','hyg','ia','algebre-1','python-lycee','analyse-1','python2'].map(s=>'supports/'+s+'.pdf'),
@@ -23,11 +24,20 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   await cache.addAll(essentiel.map(demande));
   // Une ressource facultative indisponible ne doit pas bloquer l’accueil.
   await Promise.allSettled(outils.map(path=>cache.add(demande(path))));
+  // Remettre les salles à disposition hors connexion si le jeu a déjà été ouvert.
+  if(await caches.match(url('parcours.html')))await cache.addAll(jeu.map(demande)).catch(()=>{});
   await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   for(const key of await caches.keys()){
-    if(key.startsWith(prefix)&&key!==version)await caches.delete(key);
+    if(!key.startsWith(prefix)||key===version)continue;
+    const ancien=await caches.open(key);
+    if(!await ancien.match(url('index.html')))continue;
+    // Ne retirer que les fichiers du site si plusieurs projets partagent l’origine.
+    const fichiers=await ancien.keys();
+    const ici=fichiers.filter(r=>r.url.startsWith(root));
+    if(ici.length===fichiers.length)await caches.delete(key);
+    else await Promise.all(ici.map(r=>ancien.delete(r)));
   }
   await clients.claim();
 })()));

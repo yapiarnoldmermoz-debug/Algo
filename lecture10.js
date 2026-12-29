@@ -34,6 +34,7 @@ const lectureLocale=(()=>{
  }
  function suivre(zone,code,i){
   if(!zone||!reference(code,i))return;
+  window.carnetAlgo?.attacher(zone,code,i);
   clearTimeout(temps);
   const reprise=lire(),url=new URL(location.href),actif=lecture={zone,code,i,attente:true};
   const restaurer=url.searchParams.has('reprendre')&&reprise?.code===code&&reprise.i===i;

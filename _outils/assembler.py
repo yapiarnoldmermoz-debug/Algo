@@ -39,6 +39,8 @@ def politique(markup,page):
         cadres.append(google)
         style.append(google)
         connexion.extend([google,"https://openidconnect.googleapis.com/v1/userinfo"])
+    if page.name not in {"index.html","profil.html"}:
+        cadres=["'none'"]
     rules=["default-src 'self'", "base-uri 'none'", "object-src 'none'", "form-action 'self'",
            "img-src 'self' data: blob:", "font-src 'self' data:", "worker-src 'self' blob:",
            "media-src 'self' blob:", "script-src-attr 'none'", "script-src "+" ".join(js),

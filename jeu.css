@@ -115,3 +115,19 @@ dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
 @media(max-width:365px){#agir{padding:7px 9px}#planJeu svg{display:none}}
 @media(max-height:490px){#modeSimple p{display:none}#modeSimple{padding:8px}#modeSimple h2{margin:2px;font-size:18px}}
 @media(max-width:930px){.rappel{display:none}}
+/* L’interface reste en dehors du rendu WebGL et des captures. */
+#reglagesJeu13{background:#edf4fa;padding:10px 16px;border-radius:16px}
+#reglagesJeu13 input{accent-color:#136363;padding:4px 0;margin:4px 0 15px}
+#reglagesJeu13 label{margin:0;color:#233858}
+#photo13{margin:8px 0;background:#145964}
+.sans-interface :is(header,footer,#viseur,#scoreJeu,.objectif,#joystick,#aideJeu){display:none!important}
+.sans-interface:before{background:none}
+@media(min-width:900px){
+ #aventure{--nuit:#081c2bd9;--bord:1px solid #c1fbff44;--vert:#8affdc}
+ .titre,.objectif,.commande,.rappel{box-shadow:0 4px 18px #0002,inset 0 1px #ffffff13;backdrop-filter:blur(13px);border-radius:14px}
+ .titre h1{font-size:15px;font-weight:730}
+ #lieu{letter-spacing:.04em;font-weight:640}
+ #agir{border-color:#fff0bd;box-shadow:0 5px 19px #061a2b45,inset 0 1px #fff5;min-width:128px}
+ #viseur{width:5px;height:5px;box-shadow:0 0 0 2px #05233796,0 0 0 6px #ffffff42,0 0 5px #081420}
+ .objectif{background:linear-gradient(105deg,#0c2639f2,#132438ce);font-size:14px}
+}

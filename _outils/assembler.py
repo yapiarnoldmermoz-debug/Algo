@@ -33,12 +33,12 @@ def politique(markup,page):
         js.append("'wasm-unsafe-eval'")
         connexion.append("https://bergamot.s3.amazonaws.com/models/")
         connexion.append("https://exlidjeemejqzwogdbyc.supabase.co")
-    if page.name=="profil.html" and "const clientGoogle='';" not in markup:
-        google="https://accounts.google.com"
-        js.append(google+"/gsi/client")
-        cadres.append(google)
-        style.append(google)
-        connexion.extend([google,"https://openidconnect.googleapis.com/v1/userinfo"])
+    if page.name=="profil.html":
+        google="https://accounts.google.com/gsi/"
+        js.append(google+"client")
+        cadres=[google]
+        style.append(google+"style")
+        connexion.extend([google,"https://www.googleapis.com/oauth2/v3/certs"])
     if page.name not in {"index.html","profil.html"}:
         cadres=["'none'"]
     rules=["default-src 'self'", "base-uri 'none'", "object-src 'none'", "form-action 'self'",

@@ -75,45 +75,6 @@
   }
   stats.append(liste);
  }
- // Identifiant OAuth public « Application Web ». Ne jamais mettre de secret dans ce site.
- const clientGoogle='';
- id('compte').textContent=compte?'Compte Google · '+compte.email:'Mode invité · Accès libre aux cours et aux outils.';
- id('invite').onclick=()=>{
-  try{sessionStorage.removeItem('algo.session')}catch{}
-  location.replace('./');
- };
- if(compte){
-  id('modeCompte').textContent='Google · '+compte.prenom;
-  id('google').hidden=true;id('invite').textContent='Se déconnecter et passer en invité';
- }else if(!clientGoogle){
-  id('google').disabled=true;id('statut').textContent='Connexion Google non activée. Tu peux utiliser le profil invité.';
- }else{
-  id('google').onclick=()=>{
-   const b=id('google');b.disabled=true;
-   const erreur=()=>{b.disabled=false;id('statut').textContent='Connexion non terminée. Tu peux réessayer.'};
-   const lancer=()=>{
-    const client=google.accounts.oauth2.initTokenClient({
-     client_id:clientGoogle,scope:'openid email profile',include_granted_scopes:false,error_callback:erreur,
-     callback:async reponse=>{
-      try{
-       if(reponse.error||!reponse.access_token)throw Error();
-       const r=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:'Bearer '+reponse.access_token},cache:'no-store',credentials:'omit',redirect:'error'});
-       if(!r.ok)throw Error();
-       const u=await r.json();
-       if(!u.email_verified||!/^\d{8,40}$/.test(u.sub))throw Error();
-       sessionStorage.setItem('algo.session',JSON.stringify({id:u.sub,email:u.email,prenom:u.given_name||'',fin:Date.now()+Math.min(3600,Number(reponse.expires_in)||3600)*1000}));
-       location.replace('profil.html');
-      }catch{erreur()}
-     }
-    });
-    client.requestAccessToken({prompt:'select_account'});
-   };
-   if(window.google?.accounts?.oauth2)return lancer();
-   const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onerror=erreur;
-   script.onload=()=>{b.disabled=false;id('statut').textContent='Google est prêt. Sélectionne à nouveau le bouton pour ouvrir la connexion.'};
-   document.head.append(script);
-  };
- }
  const domaines=['Algorithmique','Python','Linux','Développement web','Anglais','IA','Probabilités','Algèbre','Hygiène numérique'];
  const parcours=[
   ['Tracer une permutation sur papier','Comparer Pour et TantQue de mémoire','Écrire une boucle qui cherche le maximum','Vérifier les bornes avec une seule valeur','Résoudre un tri sans consulter le cours'],

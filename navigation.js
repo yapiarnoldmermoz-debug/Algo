@@ -1,5 +1,11 @@
 (()=>{
  const nav=document.getElementById('navigation'),focus=document.getElementById('concentrer');
+ if(stockage.utilisateur){
+  const espace=document.getElementById('espace');
+  espace.classList.add('compte-actif');
+  espace.title='Mon espace · Compte Google connecté';
+  espace.setAttribute('aria-label',espace.title);
+ }
  const racines=[...nav.querySelectorAll('button.racine10')];
  const fermer=()=>racines.forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true});
  for(const b of racines)b.onclick=()=>{
@@ -67,7 +73,7 @@ function dessinPage(nom){
    ['Devoirs et corrigés','Entraînement','devoirs.html','exercices'],
    ['Mes PDF privés','Bibliothèque','bibliotheque.html#prive'],['Cours pour tous','Bibliothèque','bibliotheque.html','livres pdf'],
    ['Communauté','Entraide','communaute.html','aide message binome'],
-   ['Mon profil','Mon espace','profil.html','avatar guide'],
+   ['Mon profil','Mon espace','profil.html','avatar guide connexion google gmail compte invité deconnexion'],
    ['Thermodynamique','Physique-Chimie · L1','cours-thermodynamique.html','gaz parfaits'],
    ['Récurrence et contraposée','Logique','cours-raisonnements.html'],['Espaces vectoriels','Algèbre · Cours détaillé','cours-espaces-vectoriels.html']
   ];

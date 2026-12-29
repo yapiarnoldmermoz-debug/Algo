@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-ZrDrpZHEP3HVfvGAzN54qAPivu1tEtNyhLSkb4La3yo=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-8hfMag/0WgIBWi3z7pKCfL7Egcj4InrG66qLgUHw2Yc=' 'sha256-4IKlex8JwE7xp4x2BybZynxLQmi/Hyg8gp+OCo2zT5o=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-r18TEUXw170fWJw3GjiE1PmgxDF3DNkryj4nDi+/O3k=' 'sha256-WSd0aPbGva/Fei9P1mS8+ctwos+nXDOVbQVskQ7leI0='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mon espace · AlgoEntraîne</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-bvufzFrsJFopG9ed9QyXBXDQR95Cu2PQ2p2HGWr9NJM=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-4IKlex8JwE7xp4x2BybZynxLQmi/Hyg8gp+OCo2zT5o=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-3SueYQGvNx1aq7i3rClGy4pl83IH1NI3g/10WhLT0E4=' 'sha256-5/ujakH/VqVGv4NZhL7OhlUkUfziRTZts8Sq4nTAswE=' 'sha256-WSd0aPbGva/Fei9P1mS8+ctwos+nXDOVbQVskQ7leI0=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src 'self' blob: https://accounts.google.com/gsi/ https://www.googleapis.com/oauth2/v3/certs"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mon espace · AlgoEntraîne</title>
 <link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
 <style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
@@ -194,6 +194,23 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
 #detailSauve{padding:12px;background:var(--surface-nuit,#eef2ff);border-radius:11px}
 #monEspace .transfert .fort{margin:0;width:auto}
 #statsProfil ul{padding-left:20px;margin:10px 0 0;font-size:.88rem}
+/* L’accès au compte précède le formulaire sur les petits écrans. */
+#monEspace #profil{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+#profil #connexion{grid-area:1 / 2;margin-bottom:0}
+#profil #identite{grid-area:1 / 1 / 3 / 2}
+#profil #progresCompte{grid-area:2 / 2}
+#connexion .entete-compte{display:flex;gap:10px;align-items:center}
+#connexion .entete-compte span{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:var(--pale-nuit,#eeeeff);color:var(--lien-nuit,#4e42c9)}
+#connexion.connecte .entete-compte span{background:#dcf8ef;color:#06684f}
+#monEspace #titreCompte{margin:0}
+#connexion #compte{margin:10px 0 14px;line-height:1.5}
+#google{display:flex;align-items:center;justify-content:center;min-height:40px;max-width:100%}
+#monEspace #statut:empty{display:none}
+#monEspace #connexion button{display:flex;width:100%;border-radius:24px;min-height:42px;margin-top:9px}
+#monEspace #connexion #retenterGoogle{background:var(--accent10);color:white}
+#monEspace #confidentialite{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:690px){#profil #connexion{margin-bottom:14px}#monEspace #connexion{padding:16px}}
+@media(max-width:370px){#monEspace #connexion{padding-inline:12px}}
 </style>
 <style data-source="lisibilite.css">
 /* Navigation commune, sans actions secondaires pendant une épreuve. */
@@ -238,7 +255,6 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
 #accueil #ouvrirParcours3d small{line-height:1.4}
 #monEspace .temps8 label{color:#9df8de;margin-top:0;font-size:12px}
 #monEspace #sauvegarde{max-width:640px;margin:0 auto}
-#monEspace #google:disabled{display:none}
 #monEspace .sous-menu a{display:grid;place-items:center;min-height:42px}
 #monEspace #statsProfil{font-size:.95rem}
 @media(max-width:710px){
@@ -392,6 +408,8 @@ body.concentration .bandeau>div{max-width:none;width:auto}
 #liste13 button{text-align:left;padding:11px 14px}
 #liste13 small{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
 @media(max-width:560px){#carnet13 .tempo13 label{flex:1 1 35%}#lancer13{flex:1 1 65%}#carnet13 .tempo13{gap:6px}}
+#navigation #espace.compte-actif{position:relative}
+#navigation #espace.compte-actif::after{content:"";position:absolute;top:5px;right:5px;background:#16b689;width:8px;height:8px;box-shadow:0 0 0 2px var(--card);border-radius:50%}
 </style><style data-source="nuit.css">
 /* Les palettes sombres ne touchent ni aux pages de PDF, ni au code des élèves. */
 :root.nuit{
@@ -427,28 +445,38 @@ body.concentration .bandeau>div{max-width:none;width:auto}
 <button id="concentrer" title="Mode concentration" aria-label="Mode concentration" aria-pressed="false" hidden><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5m5-3h8"/></svg><span>Quitter</span></button>
 </header>
 <script data-source="stockage.js">
-// Les sessions Google sont limitées à l'onglet. Les anciens brouillons restent en mode invité.
+// La session Google sélectionne les données locales de cet onglet.
+// Aucun droit côté serveur ne dépend de ces valeurs.
 const stockage=(()=>{
- let utilisateur=null;
- try{
-  const u=JSON.parse(sessionStorage.getItem('algo.session'));
-  if(/^\d{8,40}$/.test(u?.id)&&u.fin>Date.now())utilisateur=u;
- }catch{}
+ const session=()=>{
+  try{
+   const u=JSON.parse(sessionStorage.getItem('algo.session'));
+   if(!u)return null;
+   const maintenant=Date.now();
+   if(typeof u.id==='string'&&/^\d{8,40}$/.test(u.id)&&
+      typeof u.email==='string'&&u.email.length<=254&&u.email.includes('@')&&
+      typeof u.prenom==='string'&&Number.isSafeInteger(u.fin)&&u.fin>maintenant&&u.fin<=maintenant+3600000){
+    return Object.freeze({id:u.id,prenom:u.prenom.slice(0,35),email:u.email,fin:u.fin});
+   }
+   sessionStorage.removeItem('algo.session');
+  }catch{}
+  return null;
+ };
+ const utilisateur=session();
  const prefix=utilisateur?'algo.'+utilisateur.id+'.':'';
  const cle=k=>prefix+k;
+ // Éviter de réafficher un ancien profil après Retour, une suspension ou une déconnexion.
+ const actualiser=()=>{
+  const courant=session();
+  if(courant?.id===utilisateur?.id&&courant?.fin===utilisateur?.fin)return;
+  if(!courant)location.replace('profil.html');
+  else location.reload();
+ };
+ addEventListener('pageshow',e=>{if(e.persisted)actualiser()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)actualiser()});
+ if(utilisateur)setTimeout(actualiser,Math.max(0,utilisateur.fin-Date.now()+100));
  return Object.freeze({prefix,utilisateur,getItem:k=>localStorage.getItem(cle(k)),setItem:(k,v)=>localStorage.setItem(cle(k),v),removeItem:k=>localStorage.removeItem(cle(k))});
 })();
-if(stockage.utilisateur){
- const verifierSession=()=>{
-  try{
-   const utilisateur=JSON.parse(sessionStorage.getItem('algo.session'));
-   if(utilisateur?.id!==stockage.utilisateur.id||utilisateur.fin<Date.now())location.replace('profil.html');
-  }catch{location.replace('profil.html')}
- };
- addEventListener('pageshow',verifierSession);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifierSession()});
- setTimeout(verifierSession,Math.max(0,stockage.utilisateur.fin-Date.now()+100));
-}
 </script><script data-source="preferences.js">
 (()=>{
  const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:false,personnage:'mina',theme:'auto',couleur:'violet',tableau:true};
@@ -492,6 +520,20 @@ if(stockage.utilisateur){
  'Mon espace':'My space','Profil':'Profile','Planning':'Study plan','Calendrier':'Calendar','Invité':'Guest','Mon profil':'My profile','Enregistrer le profil':'Save profile','Mode invité':'Guest mode',
  'Choisir une photo':'Choose a photo','Photo locale · PNG, JPEG ou WebP jusqu’à 5 Mo':'Local photo · PNG, JPEG or WebP up to 5 MB','Prénom ou pseudo':'First name or nickname','Comment t’appeler ?':'Your name','Formation':'Study program','Ex. Licence 1 informatique':'E.g. First-year computer science','Objectif de la semaine':'Weekly goal','Ex. Réussir les exercices de boucles':'E.g. Master loop exercises','Ton personnage 3D':'Your 3D character',
  'Connexion':'Sign in','Continuer avec Google':'Continue with Google','Continuer en invité':'Continue as guest','Mode invité · Accès libre aux cours et aux outils.':'Guest mode · Free access to lessons and tools.','Connexion Google non activée. Tu peux utiliser le profil invité.':'Google sign-in is unavailable. Use the guest profile.','Les fichiers, notes et préférences restent dans ce navigateur. Sur un appareil partagé, utilise un profil de navigateur personnel.':'Files, scores and settings stay in this browser. On shared devices, use a personal browser profile.',
+ 'Compte Google':'Google account','Ouvre ton profil Google ou continue sans compte.':'Sign in with Google or continue without an account.',
+ 'Tu peux accéder aux cours et aux outils sans compte.':'You can use lessons and tools without an account.',
+ 'La connexion Google sera disponible après sa configuration.':'Google sign-in is waiting for activation.',
+ 'Se déconnecter et passer en invité':'Sign out and continue as guest','Réessayer avec Google':'Try Google again',
+ 'Tes progrès et tes PDF restent dans ce navigateur. Les profils Google et invité sont séparés.':'Progress and PDFs stay in this browser. Google and guest profiles are separate.',
+ 'Tes données restent dans ce navigateur. En te déconnectant, tu retrouves les fichiers et les progrès de l’invité.':'Your data stays in this browser. Sign out to access your guest files and progress.',
+ 'Hors connexion. Tu peux continuer en invité.':'You are offline. You can continue as a guest.',
+ 'Préparation de la connexion…':'Preparing sign-in…','Vérification du compte…':'Checking your account…',
+ 'Le navigateur bloque la déconnexion. Ferme cet onglet pour quitter ton profil.':'Your browser is blocking sign-out. Close this tab to end your session.',
+ 'Ouvre le site en HTTPS dans un navigateur récent pour te connecter.':'Open this site over HTTPS in a recent browser to sign in.',
+ 'Google met trop de temps à répondre. Vérifie ta connexion puis réessaie.':'Google took too long to respond. Check your connection and try again.',
+ 'Compte non vérifié. Vérifie ta connexion et l’heure de ton appareil puis réessaie.':'Account verification failed. Check your connection and device time, then try again.',
+ 'Le stockage de session est bloqué. Autorise-le pour utiliser ton compte.':'Session storage is blocked. Allow it to use your account.',
+ 'Impossible de charger Google. Vérifie ta connexion ou les réglages du navigateur.':'Unable to load Google. Check your connection or browser settings.',
  'Ma progression':'My progress','Planifier mes révisions →':'Plan my studies →','Créer mon programme':'Create my study plan','Matières à réviser, séparées par des virgules':'Subjects, separated by commas','Priorité ou matière difficile':'Priority or difficult subject','Facultatif':'Optional','Premier jour':'First day','Heure de début':'Start time','Durée par jour':'Time per day','Nombre de jours':'Number of days','1 heure':'1 hour','2 heures':'2 hours','Le planificateur local espace les rappels, alterne les matières et donne plus de temps aux priorités. Une pause de 5 min sépare les blocs.':'The local planner spaces reviews, alternates subjects and allocates more time to priorities. Each session includes a 5-minute break.','Générer mon planning':'Generate my study plan','Mes séances':'My sessions','Imprimer / PDF':'Print / PDF','Jour':'Day','Heure':'Time','Matière et activité':'Subject and activity','Fait':'Done',
  'Aujourd’hui':'Today','Examens · janv. 2027':'Exams · Jan 2027','● Examens':'● Exams','● Révisions':'● Reviews','Planning →':'Study plan →','Prochaine séance →':'Next session →','Aucune séance ce jour. Crée ton programme dans Planning.':'No sessions today. Create your schedule in Study plan.',
  '9 guides corrigés et 2 livres d’Exo7 à télécharger':'9 study guides and 2 Exo7 books to download','Lire le PDF':'Read PDF','+ Mes documents':'+ My documents','Voir les 11 cours':'See all 11 courses','Réduire la sélection':'Show less','Lancer l’aperçu':'Run preview','Aperçu mis à jour.':'Preview updated.','Relance l’aperçu pour voir tes modifications.':'Refresh the preview to see your changes.',
@@ -833,6 +875,12 @@ window.carnetAlgo=(()=>{
 </script><script data-source="navigation.js">
 (()=>{
  const nav=document.getElementById('navigation'),focus=document.getElementById('concentrer');
+ if(stockage.utilisateur){
+  const espace=document.getElementById('espace');
+  espace.classList.add('compte-actif');
+  espace.title='Mon espace · Compte Google connecté';
+  espace.setAttribute('aria-label',espace.title);
+ }
  const racines=[...nav.querySelectorAll('button.racine10')];
  const fermer=()=>racines.forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true});
  for(const b of racines)b.onclick=()=>{
@@ -900,7 +948,7 @@ function dessinPage(nom){
    ['Devoirs et corrigés','Entraînement','devoirs.html','exercices'],
    ['Mes PDF privés','Bibliothèque','bibliotheque.html#prive'],['Cours pour tous','Bibliothèque','bibliotheque.html','livres pdf'],
    ['Communauté','Entraide','communaute.html','aide message binome'],
-   ['Mon profil','Mon espace','profil.html','avatar guide'],
+   ['Mon profil','Mon espace','profil.html','avatar guide connexion google gmail compte invité deconnexion'],
    ['Thermodynamique','Physique-Chimie · L1','cours-thermodynamique.html','gaz parfaits'],
    ['Récurrence et contraposée','Logique','cours-raisonnements.html'],['Espaces vectoriels','Algèbre · Cours détaillé','cours-espaces-vectoriels.html']
   ];
@@ -949,6 +997,15 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
 <div class="bandeau compact"><div><span class="kicker" id="modeCompte">Mode invité</span><h1>Mon espace</h1></div><img id="portrait" src="mina/repos.webp" alt=""></div>
 <nav class="sous-menu"><a href="#profil">Profil</a><a href="#planning">Planning</a><a href="#calendrier">Calendrier</a><a href="#sauvegarde">Sauvegarde</a></nav>
 <section id="profil" class="colonnes">
+<section id="connexion" class="panneau" aria-labelledby="titreCompte">
+<div class="entete-compte"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6z"/><path d="m8.7 11.7 2.4 2.4 4.4-4.6"/></svg></span><h2 id="titreCompte">Connexion</h2></div>
+<p id="compte">Ouvre ton profil Google ou continue sans compte.</p>
+<div id="google" translate="no" hidden></div>
+<small id="statut" role="status" aria-live="polite"></small>
+<button id="retenterGoogle" type="button" hidden>Réessayer avec Google</button>
+<button id="invite" type="button">Continuer en invité</button>
+<small id="confidentialite">Tes progrès et tes PDF restent dans ce navigateur. Les profils Google et invité sont séparés.</small>
+</section>
 <form class="panneau" id="identite">
 <h2>Mon profil</h2><div class="avatars">
 <button type="button" data-avatar="mina" aria-label="Avatar Mina"><img src="mina/repos.webp" alt=""></button>
@@ -964,13 +1021,7 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
 <label>Surnom du personnage<input id="surnom" maxlength="18"></label></div></div>
 <button class="fort">Enregistrer le profil</button><p id="sauve" role="status"></p>
 </form>
-<div><section class="panneau"><h2>Connexion</h2><p id="compte"></p>
-<button id="google" type="button">Continuer avec Google</button>
-<small id="statut" role="status"></small><button id="invite" type="button">Continuer en invité</button>
-<small>Les fichiers, notes et préférences restent dans ce navigateur. Sur un appareil partagé, utilise un profil de navigateur personnel.</small>
-</section>
-<section class="panneau"><h2>Ma progression</h2><div id="statsProfil"></div><a class="fort" href="#planning">Planifier mes révisions →</a></section>
-</div>
+<section class="panneau" id="progresCompte"><h2>Ma progression</h2><div id="statsProfil"></div><a class="fort" href="#planning">Planifier mes révisions →</a></section>
 </section>
 <section class="panneau" id="sauvegarde" hidden>
 <h2>Ma sauvegarde</h2><p>Transfère tes points, résultats, badges, parcours, position de lecture, rappels de cours et réglages avec un fichier JSON.</p>
@@ -1202,6 +1253,141 @@ const orientation=(()=>{
  }
  return {cle,niveaux,texte,chemin,code,lire};
 })();
+</script><script data-source="connexion-google.js">
+// L'identifiant public vient d'un fichier publié avec le site, jamais du lien d'une invitation.
+(()=>{
+ const id=k=>document.getElementById(k),session=stockage.utilisateur;
+ const langue=document.documentElement.lang==='en'?'en':'fr';
+ const zone=id('google'),etat=id('statut'),invite=id('invite'),retenter=id('retenterGoogle');
+ let demande=0,controle,attente,validation=false,pret=false,actif=false;
+ function annuler(){
+  ++demande;clearTimeout(attente);controle?.abort();validation=false;
+ }
+ function message(texte,reessayer=false){
+  etat.textContent=texte;retenter.hidden=!reessayer;
+  zone.setAttribute('aria-busy',String(validation));
+ }
+ function echec(texte){
+  annuler();zone.replaceChildren();zone.hidden=true;pret=false;
+  message(texte,true);
+ }
+ invite.onclick=()=>{
+  annuler();
+  if(session){
+   try{
+    sessionStorage.removeItem('algo.session');
+    sessionStorage.removeItem(stockage.prefix+'brouillonPhoto');
+   }catch{
+    message('Le navigateur bloque la déconnexion. Ferme cet onglet pour quitter ton profil.');return;
+   }
+  }
+  location.replace('./');
+ };
+ if(session){
+  id('connexion').classList.add('connecte');
+  id('modeCompte').textContent='Google · '+(session.prenom||'Connecté');
+  id('titreCompte').textContent='Compte Google';
+  id('compte').textContent=session.email;
+  invite.textContent='Se déconnecter et passer en invité';
+  const fin=new Date(session.fin).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  message((langue==='en'?'Session in this tab until ':'Session dans cet onglet jusqu’à ')+fin+'.');
+  id('confidentialite').textContent='Tes données restent dans ce navigateur. En te déconnectant, tu retrouves les fichiers et les progrès de l’invité.';
+  return;
+ }
+ function lireConfiguration(v){
+  const client=v?.client_id;
+  return typeof client==='string'&&/^\d{5,30}(?:-[a-z0-9-]{5,150})?\.apps\.googleusercontent\.com$/.test(client)?client:'';
+ }
+ function chargerGoogle(signal){
+  if(window.google?.accounts?.id)return Promise.resolve(window.google.accounts.id);
+  return new Promise((ok,non)=>{
+   const script=document.createElement('script');
+   script.src='https://accounts.google.com/gsi/client?hl='+langue;
+   script.async=true;script.referrerPolicy='strict-origin-when-cross-origin';
+   const stopper=()=>{script.remove();non(Error())};
+   signal.addEventListener('abort',stopper,{once:true});
+   script.onload=()=>{
+    signal.removeEventListener('abort',stopper);
+    if(window.google?.accounts?.id)ok(window.google.accounts.id);else stopper();
+   };
+   script.onerror=stopper;document.head.append(script);
+  });
+ }
+ async function commencer(){
+  annuler();actif=true;
+  const essai=demande;
+  zone.replaceChildren();zone.hidden=true;pret=false;
+  if(!navigator.onLine)return echec('Hors connexion. Tu peux continuer en invité.');
+  if(!window.isSecureContext||!window.crypto?.subtle)return echec('Ouvre le site en HTTPS dans un navigateur récent pour te connecter.');
+  controle=new AbortController();
+  const signal=controle.signal;
+  attente=setTimeout(()=>{if(essai===demande)echec('Google met trop de temps à répondre. Vérifie ta connexion puis réessaie.')},15000);
+  message('Préparation de la connexion…');
+  try{
+   const config=await fetch('./google-client.json',{signal,cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!config.ok)throw Error();
+   const client=lireConfiguration(await config.json());
+   if(essai!==demande)return;
+   if(!client){
+    clearTimeout(attente);id('compte').textContent='Tu peux accéder aux cours et aux outils sans compte.';
+    message('La connexion Google sera disponible après sa configuration.');return;
+   }
+   // Ne demander Google que sur l'onglet Profil, une fois la configuration validée.
+   // Le bouton Google doit pouvoir identifier l’origine publiée. Masquer le chemin et les paramètres.
+   document.querySelector('meta[name="referrer"]').content='strict-origin';
+   id('compte').textContent='Ouvre ton profil Google ou continue sans compte.';
+   const [gis,{verifier}]=await Promise.all([chargerGoogle(signal),import('./compte/identite.mjs')]);
+   if(essai!==demande)return;
+   const nonce=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+   gis.initialize({client_id:client,nonce,auto_select:false,ux_mode:'popup',context:'signin',
+    callback:async reponse=>{
+     if(essai!==demande||validation)return;
+     clearTimeout(attente);validation=true;message('Vérification du compte…');
+     let profil;
+     try{profil=await verifier(reponse?.credential,client,nonce)}
+     catch{
+      if(essai===demande)echec('Compte non vérifié. Vérifie ta connexion et l’heure de ton appareil puis réessaie.');
+      return;
+     }
+     if(essai!==demande)return;
+     try{
+      sessionStorage.setItem('algo.session',JSON.stringify(profil));
+     }catch{
+      echec('Le stockage de session est bloqué. Autorise-le pour utiliser ton compte.');return;
+     }
+     annuler();location.replace('profil.html');
+    }
+   });
+   zone.hidden=false;
+   const largeur=Math.max(200,Math.min(400,Math.floor(zone.clientWidth)));
+   gis.renderButton(zone,{type:'standard',shape:'pill',size:'large',theme:'outline',text:'signin_with',locale:langue,width:largeur});
+   // Le SDK peut insérer le cadre après le retour de renderButton.
+   const afficher=()=>{
+    if(essai!==demande||validation)return;
+    if(!zone.querySelector('iframe')){setTimeout(afficher,150);return}
+    clearTimeout(attente);pret=true;message('');
+   };
+   afficher();
+  }catch{
+   if(essai===demande)echec('Impossible de charger Google. Vérifie ta connexion ou les réglages du navigateur.');
+  }
+ }
+ function verifierOnglet(){
+  const visible=!['#calendrier','#sauvegarde','#planning'].includes(location.hash);
+  if(visible&&!actif)commencer();
+  if(!visible&&actif){
+   annuler();actif=false;pret=false;zone.replaceChildren();zone.hidden=true;
+  }
+ }
+ retenter.onclick=commencer;
+ addEventListener('online',()=>{if(actif&&!pret&&!retenter.hidden)commencer()});
+ addEventListener('offline',()=>{if(actif)echec('Hors connexion. Tu peux continuer en invité.')});
+ addEventListener('hashchange',verifierOnglet);
+ addEventListener('pagehide',()=>{annuler();actif=false});
+ addEventListener('pageshow',e=>{if(e.persisted)verifierOnglet()});
+ // L'onglet est sélectionné par profil.js avant de mesurer la largeur du bouton.
+ document.addEventListener('DOMContentLoaded',verifierOnglet);
+})();
 </script><script data-source="profil.js">
 (()=>{
  const id=k=>document.getElementById(k);
@@ -1279,45 +1465,6 @@ const orientation=(()=>{
    liste.append(ligne);
   }
   stats.append(liste);
- }
- // Identifiant OAuth public « Application Web ». Ne jamais mettre de secret dans ce site.
- const clientGoogle='';
- id('compte').textContent=compte?'Compte Google · '+compte.email:'Mode invité · Accès libre aux cours et aux outils.';
- id('invite').onclick=()=>{
-  try{sessionStorage.removeItem('algo.session')}catch{}
-  location.replace('./');
- };
- if(compte){
-  id('modeCompte').textContent='Google · '+compte.prenom;
-  id('google').hidden=true;id('invite').textContent='Se déconnecter et passer en invité';
- }else if(!clientGoogle){
-  id('google').disabled=true;id('statut').textContent='Connexion Google non activée. Tu peux utiliser le profil invité.';
- }else{
-  id('google').onclick=()=>{
-   const b=id('google');b.disabled=true;
-   const erreur=()=>{b.disabled=false;id('statut').textContent='Connexion non terminée. Tu peux réessayer.'};
-   const lancer=()=>{
-    const client=google.accounts.oauth2.initTokenClient({
-     client_id:clientGoogle,scope:'openid email profile',include_granted_scopes:false,error_callback:erreur,
-     callback:async reponse=>{
-      try{
-       if(reponse.error||!reponse.access_token)throw Error();
-       const r=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:'Bearer '+reponse.access_token},cache:'no-store',credentials:'omit',redirect:'error'});
-       if(!r.ok)throw Error();
-       const u=await r.json();
-       if(!u.email_verified||!/^\d{8,40}$/.test(u.sub))throw Error();
-       sessionStorage.setItem('algo.session',JSON.stringify({id:u.sub,email:u.email,prenom:u.given_name||'',fin:Date.now()+Math.min(3600,Number(reponse.expires_in)||3600)*1000}));
-       location.replace('profil.html');
-      }catch{erreur()}
-     }
-    });
-    client.requestAccessToken({prompt:'select_account'});
-   };
-   if(window.google?.accounts?.oauth2)return lancer();
-   const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onerror=erreur;
-   script.onload=()=>{b.disabled=false;id('statut').textContent='Google est prêt. Sélectionne à nouveau le bouton pour ouvrir la connexion.'};
-   document.head.append(script);
-  };
  }
  const domaines=['Algorithmique','Python','Linux','Développement web','Anglais','IA','Probabilités','Algèbre','Hygiène numérique'];
  const parcours=[

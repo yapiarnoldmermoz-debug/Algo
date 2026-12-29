@@ -114,3 +114,5 @@ body.concentration .bandeau>div{max-width:none;width:auto}
 #liste13 button{text-align:left;padding:11px 14px}
 #liste13 small{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
 @media(max-width:560px){#carnet13 .tempo13 label{flex:1 1 35%}#lancer13{flex:1 1 65%}#carnet13 .tempo13{gap:6px}}
+#navigation #espace.compte-actif{position:relative}
+#navigation #espace.compte-actif::after{content:"";position:absolute;top:5px;right:5px;background:#16b689;width:8px;height:8px;box-shadow:0 0 0 2px var(--card);border-radius:50%}

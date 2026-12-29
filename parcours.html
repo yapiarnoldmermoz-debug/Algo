@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-z40DyImOfCj2uYBBkQdNrS5XIjTKT+HzQn/eEMuWJCg=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-7avimRKxwgP0F3SvS2zgUPmUgwNcq2kvXtwbbmBTE04='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-z40DyImOfCj2uYBBkQdNrS5XIjTKT+HzQn/eEMuWJCg=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-7avimRKxwgP0F3SvS2zgUPmUgwNcq2kvXtwbbmBTE04='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Parcours du chercheur · AlgoEntraîne</title>
 <link rel="icon" href="icon-192.png"><style data-source="jeu.css">
 *{box-sizing:border-box}
@@ -191,28 +191,38 @@ dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
  </div></dialog>
 </main>
 <script data-source="stockage.js">
-// Les sessions Google sont limitées à l'onglet. Les anciens brouillons restent en mode invité.
+// La session Google sélectionne les données locales de cet onglet.
+// Aucun droit côté serveur ne dépend de ces valeurs.
 const stockage=(()=>{
- let utilisateur=null;
- try{
-  const u=JSON.parse(sessionStorage.getItem('algo.session'));
-  if(/^\d{8,40}$/.test(u?.id)&&u.fin>Date.now())utilisateur=u;
- }catch{}
+ const session=()=>{
+  try{
+   const u=JSON.parse(sessionStorage.getItem('algo.session'));
+   if(!u)return null;
+   const maintenant=Date.now();
+   if(typeof u.id==='string'&&/^\d{8,40}$/.test(u.id)&&
+      typeof u.email==='string'&&u.email.length<=254&&u.email.includes('@')&&
+      typeof u.prenom==='string'&&Number.isSafeInteger(u.fin)&&u.fin>maintenant&&u.fin<=maintenant+3600000){
+    return Object.freeze({id:u.id,prenom:u.prenom.slice(0,35),email:u.email,fin:u.fin});
+   }
+   sessionStorage.removeItem('algo.session');
+  }catch{}
+  return null;
+ };
+ const utilisateur=session();
  const prefix=utilisateur?'algo.'+utilisateur.id+'.':'';
  const cle=k=>prefix+k;
+ // Éviter de réafficher un ancien profil après Retour, une suspension ou une déconnexion.
+ const actualiser=()=>{
+  const courant=session();
+  if(courant?.id===utilisateur?.id&&courant?.fin===utilisateur?.fin)return;
+  if(!courant)location.replace('profil.html');
+  else location.reload();
+ };
+ addEventListener('pageshow',e=>{if(e.persisted)actualiser()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)actualiser()});
+ if(utilisateur)setTimeout(actualiser,Math.max(0,utilisateur.fin-Date.now()+100));
  return Object.freeze({prefix,utilisateur,getItem:k=>localStorage.getItem(cle(k)),setItem:(k,v)=>localStorage.setItem(cle(k),v),removeItem:k=>localStorage.removeItem(cle(k))});
 })();
-if(stockage.utilisateur){
- const verifierSession=()=>{
-  try{
-   const utilisateur=JSON.parse(sessionStorage.getItem('algo.session'));
-   if(utilisateur?.id!==stockage.utilisateur.id||utilisateur.fin<Date.now())location.replace('profil.html');
-  }catch{location.replace('profil.html')}
- };
- addEventListener('pageshow',verifierSession);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifierSession()});
- setTimeout(verifierSession,Math.max(0,stockage.utilisateur.fin-Date.now()+100));
-}
 </script><script data-source="memoire.js">
 // Échéances civiles J+1, J+3, J+7. Une erreur repart du jour courant.
 const memoire=(()=>{

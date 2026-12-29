@@ -40,7 +40,6 @@
 #accueil #ouvrirParcours3d small{line-height:1.4}
 #monEspace .temps8 label{color:#9df8de;margin-top:0;font-size:12px}
 #monEspace #sauvegarde{max-width:640px;margin:0 auto}
-#monEspace #google:disabled{display:none}
 #monEspace .sous-menu a{display:grid;place-items:center;min-height:42px}
 #monEspace #statsProfil{font-size:.95rem}
 @media(max-width:710px){

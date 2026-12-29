@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-2/LzezaB7LEXsXMBWarobDPu+/yMuSqNikFIju67MxM=' 'sha256-OzjHEid1KoFhpGmFukrGxWeNE7kt6gjkYGld11h6PRY=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-2/LzezaB7LEXsXMBWarobDPu+/yMuSqNikFIju67MxM=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-hZ9Z9Ac9pfEa9Fiqv96Ce5pM37TmnLKP1+bUrFhyS0E=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -231,10 +231,91 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
 .compteurs>div{border-radius:11px;background:#ffffff19;padding:10px 0;border:1px solid #ffffff25}
 .compteurs b{display:block;color:white;font-size:clamp(1.18rem,4.5vw,1.9rem);line-height:1.25}
 .compteurs>div:last-child b{color:#ffda89}
+</style><style data-source="lisibilite.css">
+/* Navigation commune, sans actions secondaires pendant une épreuve. */
+.site-top #chercherSite{display:grid;order:1;place-items:center;min-height:0;flex:none;margin:0;padding:7px;width:39px;height:39px;border:0;border-radius:11px;background:#eff0ff;color:#4339b8}
+.site-top #chercherSite:hover{background:#dddeff}
+.site-top:has(#end:not([hidden])) #chercherSite,body:has(#quit) .site-top #chercherSite{display:none}
+.site-top:has(#end[hidden]) #info{display:none}
+.site-top #navigation a:focus-visible,.site-top button:focus-visible,.outils9>*:focus-visible,#rechercheSite a:focus-visible{outline:3px solid #7769f2;outline-offset:2px}
+@media(min-width:1091px) and (max-width:1200px){.site-top #navigation a{padding:9px 10px}.site-top{gap:7px}}
+@media(max-width:1090px){.site-top #navigation{max-height:calc(100dvh - 80px);overflow:auto}}
+@media(max-width:460px){.site-top{gap:6px;padding-inline:12px}.site-top #menuSite span{display:none}.site-top #menuSite{padding:9px;min-width:39px;justify-content:center}.site-top b{font-size:17px}}
+@media(max-width:340px){.site-top{padding-inline:9px;gap:4px}.site-top b{font-size:16px}.site-top b:before{width:31px;line-height:32px;font-size:15px}}
+#rechercheSite{color:#1c2348;width:min(94vw,590px);padding:0;background:white;border:none;border-radius:20px;max-height:88dvh;box-shadow:0 25px 70px #111e5460;overscroll-behavior:contain;overflow:auto;font:500 15px/1.45 system-ui,sans-serif}
+#rechercheSite::backdrop{background:#0d153f85}
+#rechercheSite .commande9{display:flex;gap:10px;align-items:center;padding:15px;border-bottom:1px solid #e4e7f3}
+#rechercheSite input{flex:1;min-width:0;margin:0;padding:12px;font:inherit;font-size:16px;border:1px solid #c8d1ed;border-radius:12px;background:white;color:inherit}
+#rechercheSite input:focus{outline:2px solid #675deb;outline-offset:1px}
+#rechercheSite button{display:grid;place-items:center;border:0;background:#f0f1ff;border-radius:12px;width:42px;min-height:42px;padding:0;color:#393797;font-size:24px;cursor:pointer}
+#rechercheSite p{font-weight:700;color:#505d80;font-size:13px;margin:12px 20px 4px}
+#rechercheSite .resultats9{overflow:auto;max-height:min(51dvh,445px);padding:5px 10px 12px}
+#rechercheSite a{display:grid;grid-template-columns:1fr 24px;gap:1px 12px;color:inherit;padding:10px 12px;border-radius:12px;text-decoration:none}
+#rechercheSite a:hover,#rechercheSite a:focus-visible{background:#f0f2ff}
+#rechercheSite a:after{content:"→";grid-area:1/2/3;align-self:center;color:#5541c3;font-size:20px}
+#rechercheSite small{grid-column:1;color:#536287;font-size:13px;margin:0}
+#accueil .outils9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;margin:10px 0 14px;padding:0}
+#accueil .outils9>*{display:flex;align-items:center;gap:11px;min-width:0;min-height:60px;cursor:pointer;border:1px solid #dce2f3;border-radius:14px;background:white;color:#20274d;font:650 15px/1.3 system-ui;text-align:left;text-decoration:none;padding:10px 14px;transition:background .18s,border-color .18s}
+#accueil .outils9>*:hover{border-color:#a19aea;background:#fcfbff}
+#accueil .outils9 i{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;background:#eeedff;color:#4f46c7}
+#accueil .outils9 :is(#mentor,#reviser8) i{background:#e0f7f4;color:#057266}
+#accueil .outils9 :is(#mesNotes,#aidePhoto) i{background:#fff1da;color:#99550e}
+#accueil aside .outils9{grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 14px}
+#accueil aside .outils9 button{flex-direction:column;padding:9px 4px;text-align:center;gap:5px;font-size:13px}
+#accueil aside .outils9 i{background:none;height:23px}
+#accueil .tableau{margin-top:20px}
+#accueil .suivi9{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#accueil .suivi9>details{margin:0;padding:14px 16px;border-radius:14px;background:white;border:1px solid #dce2f3;align-self:start}
+#accueil .suivi9>details[open]{grid-column:1/-1}
+#accueil .suivi9 summary{font-size:15px;line-height:1.45;color:#27326b}
+#accueil .suivi9 #calendrier>summary{padding:0}
+#accueil #ouvrirParcours3d{margin:0 0 14px;background:linear-gradient(106deg,#e9e8ff,#dff8f6);border:1px solid #d1d6f5;border-radius:14px}
+#accueil #ouvrirParcours3d .sceau-3d{background:#5145cb;padding:8px;color:#fff;border-radius:13px}
+#accueil #ouvrirParcours3d small{line-height:1.4}
+#monEspace .temps8 label{color:#9df8de;margin-top:0;font-size:12px}
+#monEspace #sauvegarde{max-width:640px;margin:0 auto}
+#monEspace #google:disabled{display:none}
+#monEspace .sous-menu a{display:grid;place-items:center;min-height:42px}
+#monEspace #statsProfil{font-size:.95rem}
+@media(max-width:710px){
+ #accueil .outils9{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 10px}
+ #accueil .outils9>*{font-size:13px;padding:8px;gap:7px;min-height:53px}
+ #accueil .outils9 i{width:30px;height:31px;border-radius:9px}
+ #accueil .outils9 i svg{width:19px;height:19px}
+ #accueil .suivi9{grid-template-columns:minmax(0,1fr);gap:8px}
+ #accueil .suivi9 summary{font-size:14px}
+ #accueil #ouvrirParcours3d{margin-bottom:10px}
+ #accueil #ouvrirParcours3d .sceau-3d svg{height:25px;width:25px}
+ #accueil .tableau{margin-top:15px}
+ #monEspace .sous-menu a{font-size:13px;padding:9px 1px}
+ #monEspace .sous-menu{gap:3px;margin:12px 0}
+ .atelier-code>.bandeau,.lecture-longue>.bandeau,body[data-page="mesDevoirs"] main>.bandeau,body[data-page="entraide"] .bandeau{min-height:0;padding:16px}
+ .atelier-code .bandeau p,.lecture-longue>.bandeau p,.atelier-code .bandeau .kicker{display:none}
+ .atelier-code>.bandeau .outils-titre{margin-top:13px}
+ .atelier-code .bandeau .art-page{height:60px;width:22%}
+ .atelier-code .edition>div:first-child>small{display:none}
+ .atelier-code>.bar{margin-bottom:10px}
+ .atelier-code .edition>.zone .symboles{margin-top:6px}
+ .atelier-code .edition textarea{scroll-margin:15px}
+ .site-top:has(#end[hidden]){flex-wrap:nowrap}
+}
+@media(max-width:380px){#monEspace .sous-menu{display:grid;grid-template-columns:1fr 1fr}#accueil .outils9>*{font-size:12px;gap:5px;padding:7px}}
+:is(.lecture nav,.sommaire,.plan-thermo) .deplier9{display:none}
+@media(max-width:810px){
+ body .plan9>button.deplier9{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:44px;background:transparent;border:0;color:#363292;width:100%;font:700 15px/1.4 system-ui;padding:9px 11px;text-align:left;text-transform:none;cursor:pointer}
+ body .plan9>button.deplier9:after{content:'+';font-size:21px;font-weight:500}
+ body .plan9>button.deplier9[aria-expanded=true]:after{content:'−'}
+ .plan9>.deplier9+.kicker,.plan9>.deplier9+strong,.plan9>.deplier9[aria-expanded=false]~*{display:none!important}
+ body .lecture nav.plan9,body .plan9.sommaire,body .plan9.plan-thermo{display:grid;padding:4px 7px;grid-template-columns:1fr;margin:12px 0 14px;position:static}
+}
+@media print{.deplier9{display:none!important}.plan9>.deplier9[aria-expanded=false]~a{display:flex!important}}
+body:has(#accueil:not(.portail)) .site-top #navigation #maison:not(:hover){background:transparent;color:#495672}
+body:has(#accueil:not(.portail)) .site-top #navigation #cours{background:#efefff;color:var(--a)}
 </style></head><body data-page="cours"><header class="site-top">
  <b>AlgoEntraîne</b>
+ <button id="chercherSite" title="Rechercher" aria-label="Rechercher un cours ou un outil" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button>
  <button id="reglages" aria-label="Paramètres" title="Paramètres"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h3m5 0h10"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="8.5" cy="19" r="2.5"/></svg></button>
- <button id="menuSite" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
+ <button id="menuSite" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>Menu</span></button>
  <nav id="navigation" aria-label="Navigation principale">
   <a id="maison" href="./">Accueil</a>
   <a id="cours" href="./?catalogue=1">Cours</a>
@@ -523,6 +604,18 @@ if(stockage.utilisateur){
   if(document.querySelector('.lecture-longue'))mina('courage');
  });
 })();
+</script><script data-source="rubriques.js">
+const matieres={algo:'Algorithmique',py:'Python',lx:'Linux',web:'Développement web',ia:'Intelligence artificielle',hyg:'Hygiène numérique',proba:'Probabilités',alg:'Algèbre linéaire',en:'Anglais'};
+const chapitres={
+ algo:['Séquences et variables','Conditions','Boucles','Tableaux','Fonctions et récursivité','Algorithmes classiques','Synthèse'],
+ py:['Entrées et calculs','Conditions','Boucles','Listes et dictionnaires','Fonctions et récursivité','Algorithmes classiques','Synthèse'],
+ lx:['Commandes et fichiers','Scripts Bash'],web:['Structure HTML','Mise en page CSS','Interactions JavaScript'],
+ ia:['Fondements de l’IA','Agents et recherche','Connaissances et raisonnement','Données et apprentissage'],
+ hyg:['Risques et hameçonnage','Identité et accès','Protection des données','Études de cas'],
+ proba:['Dénombrement','Événements et probabilités','Probabilités conditionnelles et Bayes','Variables aléatoires et lois'],
+ alg:['Matrices','Déterminants et systèmes','Espaces vectoriels','Applications linéaires'],
+ en:['Vocabulaire du matériel','Logiciels et programmation','Réseaux et bases de données','Sécurité et IA','Documentation et écriture','Grammaire et oral','Communication et méthode']
+};
 </script><script data-source="navigation.js">
 (()=>{
  const menu=document.getElementById('menuSite'),nav=document.getElementById('navigation');
@@ -540,6 +633,68 @@ function dessinPage(nom){
  if(nom==='code')return '<img class="art-page" src="illustration.svg" alt="">';
  return `<svg class="art-page" viewBox="0 0 360 224" aria-hidden="true"><use href="univers.svg#${nom}"/></svg>`;
 }
+
+// Les chapitres et les liens de recherche utilisent les mêmes titres que les cours.
+(()=>{
+ const ouvrir=document.getElementById('chercherSite');
+ ouvrir.onclick=()=>{
+  const d=document.createElement('dialog');
+  d.id='rechercheSite';d.setAttribute('aria-label','Rechercher dans AlgoEntraîne');
+  d.innerHTML=`<div class="commande9"><input type="search" aria-label="Cours ou outil" placeholder="Un cours, un outil…" autocomplete="off" maxlength="100"><button aria-label="Fermer">×</button></div><p role="status"></p><div class="resultats9"></div>`;
+  document.body.append(d);
+  const champ=d.querySelector('input'),resultat=d.querySelector('.resultats9'),statut=d.querySelector('p');
+  const pages=[
+   ['Tous les cours','Catalogue','./?catalogue=1'],['Mes matières','Bibliothèque','bibliotheque.html#matieres','pdf resume flashcards quiz'],
+   ['Parcours du chercheur','Jeu 3D','parcours.html','laboratoire salle serveur'],
+   ['Mon planning','Mon espace','profil.html#planning'],['Calendrier','Mon espace','profil.html#calendrier','examens'],
+   ['Ma sauvegarde','Mon espace','profil.html#sauvegarde','exporter importer progression'],
+   ['Devoirs et corrigés','Entraînement','devoirs.html','exercices'],
+   ['Mes PDF privés','Bibliothèque','bibliotheque.html#prive'],['Cours pour tous','Bibliothèque','bibliotheque.html','livres pdf'],
+   ['Communauté','Entraide','communaute.html','aide message binome'],
+   ['Mon profil','Mon espace','profil.html','avatar guide'],
+   ['Thermodynamique','Physique-Chimie · L1','cours-thermodynamique.html','gaz parfaits'],
+   ['Récurrence et contraposée','Logique','cours-raisonnements.html'],['Espaces vectoriels','Algèbre · Cours détaillé','cours-espaces-vectoriels.html']
+  ];
+  for(const c of ['py','algo','lx','web'])pages.push([matieres[c],'Éditeur de code','./?editeur='+c,'programmation']);
+  for(const [c,noms] of Object.entries(chapitres))noms.forEach((nom,i)=>{
+   if(nom!=='Synthèse')pages.push([nom,matieres[c]+' · Chapitre '+(i+1),'./?cours='+c+'&chapitre='+(i+1)]);
+  });
+  for(const [nom,outil] of [['Visualiseur','voirVisu'],['Mon tuteur','mentor'],['Révision espacée','reviser8'],['Aide par photo','aidePhoto']])
+   pages.push([nom,'Outils','./?outil='+outil]);
+  const normaliser=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  function afficher(){
+   const recherche=normaliser(champ.value),mots=recherche.split(/\s+/);
+   resultat.replaceChildren();
+   const liste=recherche?pages.filter(([nom,theme,,plus=''])=>{
+    const texte=normaliser(nom+' '+theme+' '+plus);
+    return mots.every(m=>texte.includes(m));
+   }):pages.slice(0,6);
+   statut.textContent=!recherche?'Accès rapide':!liste.length?'Aucun résultat. Essaie un mot plus court.':liste.length+' résultat'+(liste.length>1?'s':'');
+   for(const [nom,theme,url] of liste){
+    const a=document.createElement('a'),txt=document.createElement('strong'),detail=document.createElement('small');
+    txt.textContent=nom;detail.textContent=theme;a.href=url;
+    a.append(txt,detail);resultat.append(a);
+    a.onclick=()=>d.close();
+   }
+   resultat.scrollTop=0;
+  }
+  champ.oninput=afficher;
+  champ.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();resultat.firstElementChild?.click()}};
+  d.querySelector('button').onclick=()=>d.close();
+  d.onclose=()=>d.remove();afficher();d.showModal();champ.focus();
+ };
+})();
+function sommaireMobile(){
+ const nav=document.querySelector('.lecture nav,nav.plan-thermo,nav.sommaire');
+ if(!nav||nav.querySelector('.deplier9'))return;
+ const bouton=document.createElement('button');
+ bouton.type='button';bouton.className='deplier9';
+ bouton.textContent=nav.firstElementChild.textContent;
+ bouton.setAttribute('aria-expanded','false');
+ bouton.onclick=()=>bouton.setAttribute('aria-expanded',bouton.getAttribute('aria-expanded')==='true'?'false':'true');
+ nav.classList.add('plan9');nav.prepend(bouton);
+}
+document.addEventListener('DOMContentLoaded',sommaireMobile);
 </script><main class="lecture-longue"><div class="bandeau"><svg class="art-page" viewBox="0 0 360 224" aria-hidden="true"><use href="univers.svg#livre"/></svg><div><span class="kicker">Algèbre linéaire</span><h1>Espaces vectoriels</h1>
  <p>Des premiers vecteurs aux applications linéaires, suis les calculs étape par étape.</p><div class="outils-titre"><a class="couleur" href="devoirs.html">Voir les devoirs →</a><a href="./?cours=alg&chapitre=3">Voir la leçon</a><button id="flashLong">Flashcards</button></div></div></div>
  <div class="corps-cours"><nav aria-label="Sommaire du cours" class="sommaire"><strong>Sommaire</strong><a href="#partie-1"><span>1</span>Pourquoi les espaces vectoriels ?</a>

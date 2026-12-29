@@ -23,7 +23,12 @@
  let tout=false,attente=false;
  const parcours=classement($('arbre'),()=>{tout=false;filtre.value='';liste()});
  for(const nom of parcours.matieres)if(!subjects.includes(nom))for(const el of [$('m'),$('filter')])el.add(new Option(nom,nom));
- $('toutGuide').onclick=()=>parcours.effacer();
+ const saisie=$('chercherLivre'),panneau=$('choixLivre');
+ $('filtresLivre').onclick=()=>{
+  panneau.hidden=!panneau.hidden;$('filtresLivre').setAttribute('aria-expanded',String(!panneau.hidden));
+ };
+ $('toutGuide').onclick=()=>{saisie.value='';parcours.effacer()};
+ saisie.oninput=()=>{tout=false;liste()};
  const requete=new URLSearchParams(location.search),ouvrage=guides.find(g=>g[4]&&g[4]===requete.get('livre'));
  let pageInitiale=1;
  if(ouvrage){parcours.effacer();filtre.value=ouvrage[0];pageInitiale=Math.max(1,Math.min(ouvrage[2],parseInt(requete.get('page'),10)||1))}
@@ -44,22 +49,31 @@
   const categories=new Set(parcours.familles().flatMap(f=>f.matieres.filter(m=>!matiere||m===matiere).flatMap(m=>associer(m,f.liste))));
   const disponibles=guides.filter(g=>(!chemin.length||categories.has(g[0]))&&!(chemin[0]?.id==='lycee'&&g[0]==='py'&&!g[4]));
   for(const opt of filtre.options)opt.hidden=!!opt.value&&!disponibles.some(g=>g[0]===opt.value);
-  const choix=disponibles.filter(g=>!filtre.value||filtre.value===g[0]);
-  const etat=$('etatGuide');etat.textContent=choix.length?choix.length+' PDF · '+(chemin.map(e=>e.nom).join(' › ')||'Tous les parcours'):'Bientôt · Aucun PDF pour cette sélection.';
+  const mots=norm(saisie.value).split(/\s+/);
+  const choix=disponibles.filter(g=>(!filtre.value||filtre.value===g[0])&&mots.every(m=>norm([g[1],g[3],matieres.get(g[0])].join(' ')).includes(m)));
+  const etat=$('etatGuide'),limite=6;
+  const contexte=[...chemin.map(e=>e.nom),matieres.get(filtre.value)].filter(Boolean).join(' › ')||'Tous les parcours';
+  etat.textContent=(choix.length?choix.length+' PDF':saisie.value.trim()?'Aucun résultat':'Bientôt')+' · '+contexte;
+  $('filtresLivre').classList.toggle('filtreActif',!!(chemin.length||filtre.value));
+  $('toutGuide').hidden=!chemin.length&&!filtre.value&&!saisie.value;
   if(chemin.some(e=>e.id==='ssmt')&&chemin.some(e=>e.id==='s2')&&(!matiere||matiere.id==='thermo')){
    const a=document.createElement('a');a.href='cours-thermodynamique.html';a.textContent='Lire le cours interactif de thermodynamique →';etat.append(document.createElement('br'),a);
   }
-  grille.replaceChildren();suite.hidden=true;suite.textContent=tout?'Réduire la sélection':'Voir les '+choix.length+' cours';
+  grille.replaceChildren();suite.hidden=choix.length<=limite;suite.textContent=tout?'Réduire la sélection':'Voir les '+choix.length+' cours';
   for(const [k,nom,n,desc,id=k,original,licence] of choix){
    const card=document.createElement('div');card.className='guide-public';
+   card.hidden=!tout&&grille.children.length>=limite;
    card.innerHTML=`<small>${icon('book')} ${original?'LIVRE':'GUIDE'} · ${n} pages</small><h3>${nom}</h3><p>${desc}</p>
-    <div><button>Lire le PDF</button><button aria-label="Ajouter ${nom} à mes documents">+ Mes documents</button></div>`;
+    <div><button aria-label="Ajouter ${nom} à mes documents">+ Mes PDF</button></div>`;
    if(original)card.querySelector('p').insertAdjacentHTML('beforeend',`<br><a rel="noopener noreferrer" target="_blank" href="https://exo7.emath.fr/cours/livre-${original}.pdf">Source</a> · <a rel="noopener noreferrer" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/${k==='py'?'4.0/deed.fr':'3.0/fr/'}">CC BY-NC-SA ${licence}</a>`);
+   const couverture=document.createElement('button');couverture.className='ouvrirPDF';couverture.title='Lire '+nom;couverture.setAttribute('aria-label','Lire le PDF · '+nom);
+   couverture.innerHTML=icon('pdf')+'<span>Lire</span>';
+   card.prepend(couverture);
    card.querySelectorAll('button').forEach((b,i)=>b.onclick=async()=>{
     if(attente||viewer)return;
-    const titre=nom+'.pdf',ancien=b.textContent,info=$('infoGuide');info.textContent='';
+    const titre=nom+'.pdf',texte=i?b:b.querySelector('span'),ancien=texte.textContent,info=$('infoGuide');info.textContent='';
     if(i&&docs.some(d=>d.n===titre)){info.textContent='Tu as déjà un fichier de ce nom dans tes documents.';return}
-    attente=true;b.setAttribute('aria-busy','true');b.textContent='Ouverture…';
+    attente=true;b.setAttribute('aria-busy','true');texte.textContent=i?'Ajout…':'…';
     try{
      const res=await fetch('supports/'+id+'.pdf');
      if(!res.ok)throw Error();
@@ -69,14 +83,11 @@
       openAdd();$('m').value=matieres.get(k);await add([f]);
      }else if(!viewer&&!document.querySelector('dialog[open]')){const page=pageInitiale;pageInitiale=1;await read({f,n:titre},page)}
     }catch{info.textContent='Connexion nécessaire pour la première ouverture de ce cours.'}
-    finally{b.removeAttribute('aria-busy');b.textContent=ancien;attente=false}
+    finally{b.removeAttribute('aria-busy');texte.textContent=ancien;attente=false}
    });
    card.dataset.livre=id;
-   const couverture=document.createElement('button');couverture.className='ouvrirPDF';couverture.title='Lire '+nom;
-   couverture.innerHTML=icon('pdf')+' PDF <span>Ouvrir →</span>';
-   couverture.onclick=()=>card.querySelector(':scope > div > button').click();
    card.onclick=e=>{if(!e.target.closest('button,a'))couverture.click()};
-   card.prepend(couverture);grille.append(card);
+   grille.append(card);
   }
  }
  filtre.onchange=()=>{tout=false;liste()};suite.onclick=()=>{tout=!tout;liste();if(!tout)bloc.scrollIntoView({block:'start'})};liste();

@@ -1,15 +1,7 @@
-const chapitres={
- algo:['Séquences et variables','Conditions','Boucles','Tableaux','Fonctions et récursivité','Algorithmes classiques','Synthèse'],
- py:['Entrées et calculs','Conditions','Boucles','Listes et dictionnaires','Fonctions et récursivité','Algorithmes classiques','Synthèse'],
- lx:['Commandes et fichiers','Scripts Bash'],web:['Structure HTML','Mise en page CSS','Interactions JavaScript'],
- ia:['Fondements de l’IA','Agents et recherche','Connaissances et raisonnement','Données et apprentissage'],
- hyg:['Risques et hameçonnage','Identité et accès','Protection des données','Études de cas'],
- proba:['Dénombrement','Événements et probabilités','Probabilités conditionnelles et Bayes','Variables aléatoires et lois'],
- alg:['Matrices','Déterminants et systèmes','Espaces vectoriels','Applications linéaires'],
- en:['Vocabulaire du matériel','Logiciels et programmation','Réseaux et bases de données','Sécurité et IA','Documentation et écriture','Grammaire et oral','Communication et méthode']
-};
 const durees={algo:MIN,py:MIN,lx:[15,35],web:[30,35,40],ia:[30,35,40,40],hyg:[30,30,40,40],proba:[40,40,40,45],alg:[40,45,40,40],en:Array(7).fill(30)};
 const dessins={
+ photo:'M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z',
+ pas:'M3 4h18v16H3zM7 9l3 3-3 3m6 0h4',
  cartes:'M8 8h13v12H8zM3 15V3h13M12 12h5m-5 4h3',
  tuteur:'M21 11.5a8.6 8.6 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 21l1.3-5A8.4 8.4 0 0 1 3 11.5a9 8.5 0 0 1 18 0ZM8 10h8m-8 4h5',
  livre:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
@@ -23,14 +15,14 @@ const icone=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="2
 function selection(c){
  return `<label class="matiere">Matière <select aria-label="Matière" id="matiere">${Object.entries(matieres).map(([k,v])=>`<option value="${k}" ${k===c?'selected':''}>${v}</option>`).join('')}</select></label>`;
 }
-function raccourcis(){
- return `<nav class="raccourcis" aria-label="Outils">
- <button id="libre"><i>${icone('code')}</i><span>Éditeur de code<small>Algo, Python, Linux et web</small></span>${icone('fleche')}</button>
- <a href="devoirs.html"><i>${icone('crayon')}</i><span>Devoirs et corrigés<small>Mathématiques et IA</small></span>${icone('fleche')}</a>
- <a href="bibliotheque.html"><i>${icone('dossier')}</i><span>Ma bibliothèque<small>Cours et PDF privés</small></span>${icone('fleche')}</a>
- <button class="coach" id="mentor"><i>${icone('tuteur')}</i><span>Mon tuteur<small>Questions et astuces</small></span>${icone('fleche')}</button></nav>
- <div class="aide8"><button id="aidePhoto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>Aide par photo</button>
- <a href="communaute.html">${icone('tuteur')} Communauté</a></div>`;
+function raccourcis(accueil=false){
+ const outil=(id,logo,titre,lien='')=>{
+  const tag=lien?'a':'button';
+  return `<${tag} id="${id}" ${lien?'href="'+lien+'"':''}><i>${icone(logo)}</i><span>${titre}</span></${tag}>`;
+ };
+ const pratiques=outil('libre','code','Éditeur de code')+outil('mentor','tuteur','Mon tuteur')+outil('aidePhoto','photo','Aide par photo');
+ const etude=outil('mesNotes','dossier','Mes matières','bibliotheque.html#matieres')+outil('voirVisu','pas','Visualiseur')+outil('reviser8','cartes','Révision espacée<span id="nbRevisions">'+(memoire.nombre()?' · '+memoire.nombre():'')+'</span>');
+ return '<nav class="outils9" aria-label="Outils">'+pratiques+(accueil?etude:'')+'</nav>';
 }
 function home(){
  S=null;$("#info").textContent=db.name||"";$("#time").textContent="";$("#end").hidden=$("#mini").hidden=$("#wm").hidden=true;
@@ -41,7 +33,6 @@ function home(){
  <div class="hero"><div><span class="kicker">Espace de révision</span><h1>Que veux-tu travailler ?</h1>
  <p>Choisis une matière pour retrouver ses cours, ses exercices et ses corrigés.</p>
  <div id="ancre"><div id="flottant">${selection(C)}<button id="revision">${icone('livre')} Voir le cours</button></div></div></div></div>
- ${raccourcis()}
  <div class="tableau"><div><span class="kicker">Mon parcours</span><h2>${matieres[C]}</h2>
  <p class="muted">${libres} chapitres à réviser librement. Les épreuves chronométrées nécessitent une caméra.</p>
  <label class="ouvrir"><input id="free" type="checkbox"> Déverrouiller tous les niveaux pour réviser</label>
@@ -52,7 +43,7 @@ function home(){
  <button data-x>Examen blanc <small>${C==='lx'?'2 scripts, 2 commandes et 4 questions · 45 min':'3 exercices et 20 questions · 60 min'} · Record ${score('x')} %</small></button>
  ${['alg','proba'].includes(C)?['s1','s2'].map((i,k)=>`<button data-s="${i}">Sujet de mathématiques ${k+1}<small>Logique ${k?'sans':'avec'} table de vérité, vecteurs et matrices · 2 h · Record ${score(i)} %</small></button>`).join(''):''}
  <button id="grand" ${gagnes<list.length?'disabled':''}>Grand devoir de synthèse · ${C==='lx'?4:20} QCM<small>${gagnes<list.length?`Réussis tous les niveaux pour y accéder (${gagnes}/${list.length}).`:'Badge à partir de 70 % · Record '+score('g')+' %'}</small></button></div></div>
- <aside><section class="box"><h3>${icone('flash')} Révision rapide</h3><p>${matieres[C]} · Sans caméra</p><button id="flashMatiere">${icone('cartes')} Flashcards · ${libres*4} cartes</button><a class="plan-lien" href="profil.html#planning">Planifier mes révisions →</a><button id="revoir8">Révision espacée · ${memoire.nombre()}</button><div id="rapide"></div></section>
+ <aside>${raccourcis()}<section class="box"><h3>${icone('flash')} Révision rapide</h3><p>${matieres[C]} · Sans caméra</p><button id="flashMatiere">${icone('cartes')} Flashcards · ${libres*4} cartes</button><a class="plan-lien" href="profil.html#planning">Planifier mes révisions →</a><button id="revoir8">Révision espacée · ${memoire.nombre()}</button><div id="rapide"></div></section>
  <section class="box" id="preparer"><h3>${icone('cible')} Préparer une épreuve</h3>
  <p>Active la caméra avant de lancer un niveau ou un examen blanc.</p>
  <label for="nm">Nom et matricule</label><input id="nm" maxlength="80" autocomplete="off" placeholder="Facultatif">
@@ -114,6 +105,7 @@ function reviser(c,i=0){
  <section id="references">${sourcesCours(c,i)}</section>
  ${c==='algo'?`<details><summary>Les 12 structures du cours</summary>${structures()}</details>`:''}
  <div class="ligne"><button id="go">Voir les épreuves</button>${i+1<n?'<button class="p" id="suivant">Chapitre suivant →</button>':''}</div></article></div></div>`;
+ sommaireMobile();
  $("#retour").onclick=retourEspace;$("#go").onclick=()=>{home();$('.etapes').scrollIntoView()};
  $('#matiere').onchange=e=>reviser(e.target.value);
  document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>reviser(c,+b.dataset.ch));

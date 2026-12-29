@@ -24,3 +24,39 @@
 .offre8 input[type=checkbox]{width:auto;height:auto}
 .offre8 small{display:block;margin:10px 0}
 @media(max-width:500px){.bascule button{padding:10px 5px;font-size:.85rem}.classement label{flex-basis:115px}#partages .classement select{padding:8px 4px;font-size:.89rem}}
+#choixLivre[hidden],#toutGuide[hidden],#guides .guide-public[hidden]{display:none!important}
+#partages .ligneLivres,#partages .trouverLivre{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#partages .ligneLivres{flex-wrap:wrap}
+#partages .trouverLivre{margin-top:13px}
+#partages .trouverLivre input{flex:1;min-width:0;background:white;font-size:16px;color:#17264d;padding:12px;border-radius:12px;border:1px solid #cfd7f0}
+#partages #toutGuide{color:#4338b6;background:transparent;text-decoration:underline;border:0;font-size:.88rem;padding:4px}
+#partages #filtresLivre{display:inline-flex;gap:6px;align-items:center;min-height:45px}
+#partages #filtresLivre.filtreActif:after{content:'';background:#5146d8;width:7px;height:7px;border-radius:50%}
+#choixLivre{margin-top:15px}
+#partages .rangGuide{margin:5px 0 0}
+#partages #etatGuide{font-size:14px;margin:12px 0}
+#partages #etatGuide a{display:inline-block;padding:7px 0}
+#partages #suiteGuides{display:block;margin:15px auto 0}
+#partages #guides{grid-template-columns:repeat(auto-fit,minmax(min(100%,333px),1fr));gap:12px}
+#guides .guide-public{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:5px 15px;align-items:start;padding:16px}
+#guides .guide-public h3{margin:0;line-height:1.3;font-size:18px}
+#guides .guide-public p{margin:0;color:#48597b;font-size:14px}
+#guides .guide-public>div{margin-top:5px}
+#guides .guide-public>div button:last-child{background:#f1f2ff;border:0;color:#3d34a1;padding:7px 11px;min-height:37px;font-weight:650;font-size:13px}
+#guides .guide-public .ouvrirPDF{display:flex;flex-direction:column;grid-row:1/5;height:105px;width:100%;gap:14px;align-items:center;justify-content:center;margin:0;padding:6px;border-radius:5px 12px 12px 5px;box-shadow:0 4px 0 -1px #e1e3f7,0 6px 0 -1px #c6cce3}
+#guides .ouvrirPDF span{margin:0}
+#guides .guide-public h3,#guides .guide-public small{grid-column:2}
+@media(max-width:640px){
+ #partages{padding:14px 10px;margin-top:12px}
+ #partages .ligneLivres h2{font-size:18px}
+ #partages #toutGuide{font-size:12px;padding:0}
+ #partages #filtresLivre{padding:9px 10px;font-size:14px}
+ #guides .guide-public{grid-template-columns:64px minmax(0,1fr);padding:13px;gap:4px 12px}
+ #guides .guide-public h3{font-size:16px}
+ #guides .guide-public p{font-size:13px}
+ #guides .guide-public .ouvrirPDF{height:94px;border-left-width:5px}
+ #guides .guide-public small{font-size:11px;gap:5px}
+ #guides .guide-public small svg{display:none}
+ body .intro>div>p{display:none}
+ .bascule{margin:12px 0}
+}

@@ -124,12 +124,11 @@ const parcoursScolaire=(()=>{
    <div class="entete-outils"><h2>${texte('Mes outils','My tools')}</h2>
     <a href="?catalogue=1" id="catalogue">${icone('livre')} ${texte('Tous les cours','All courses')} →</a>
    </div>
-   ${raccourcis()}
-   <div class="aide8"><a href="bibliotheque.html#matieres">${icone("dossier")} Mes matières</a><button id="voirVisu">${icone("code")} Visualiseur</button><button id="reviser8">${icone("cartes")} Révision espacée<span id="nbRevisions">${memoire.nombre()?" · "+memoire.nombre():""}</span></button></div>
+   ${raccourcis(true)}
    <a id="ouvrirParcours3d" href="parcours.html"><span class="sceau-3d"><svg viewBox="0 0 32 32" stroke="currentColor" width="30" height="30" fill="none" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m16 2 13 7v14l-13 7-13-7V9zM3 9l13 7 13-7M16 16v14M10 6l13 7v7"/></svg></span>
     <span><strong>Parcours du chercheur</strong><small>${texte('Explore les salles et résous une mission en 3D.','Explore the rooms and complete a 3D mission.')}</small></span>${icone('fleche')}</a>
-   ${collectionBadges()}
-   <details id="calendrier"><summary>Mon calendrier et mes examens</summary><div id="agenda7"></div></details>
+   <div class="suivi9">${collectionBadges()}
+   <details id="calendrier"><summary>Mon calendrier et mes examens</summary><div id="agenda7"></div></details></div>
    </div>`;
   if(guide)zone.querySelector('.tete-parcours').append(guide);
   const direct=zone.querySelector('[data-chapitre]');
@@ -171,6 +170,12 @@ const parcoursScolaire=(()=>{
    if(history.state?.etudes!==code(actuel))history.replaceState({etudes:code(actuel)},'');
   }catch{}
   rendre();
+  const outil=param.get('outil');
+  if(['voirVisu','mentor','reviser8','aidePhoto'].includes(outil)){
+   const lien=new URL(location.href);lien.searchParams.delete('outil');
+   history.replaceState(history.state,'',lien);
+   document.getElementById(outil).click();
+  }
  }
  addEventListener('popstate',e=>{
   if(typeof e.state?.etudes!=='string'||S||$('#quit'))return;

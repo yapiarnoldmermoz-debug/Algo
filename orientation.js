@@ -1,4 +1,3 @@
-const matieres={algo:'Algorithmique',py:'Python',lx:'Linux',web:'Développement web',ia:'Intelligence artificielle',hyg:'Hygiène numérique',proba:'Probabilités',alg:'Algèbre linéaire',en:'Anglais'};
 const orientation=(()=>{
  const cle='parcoursScolaire1';
  const texte=(fr,en)=>optionsAlgo.interface==='en'?en:fr;

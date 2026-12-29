@@ -17,8 +17,7 @@
  try{
   renderer=new T.WebGLRenderer({canvas,antialias:!mobile,powerPreference:mobile?'low-power':'high-performance'});
  }catch{
-  id('chargement').querySelector('p').textContent='La 3D nécessite WebGL 2. Active l’accélération graphique ou ouvre le site dans Chrome. Le bouton Mission reste accessible.';
-  id('chargement').querySelector('progress').hidden=true;return;
+  sallesJeu.sans3D();return;
  }
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(68,1,.038,45);
  scene.background=new T.Color(0xbbd5f4);
@@ -450,7 +449,8 @@
  let angle=0,vertical=-.095,rotation=null,pouce=null,ouverture=0,volontaire=false,zonePorte=false,salle=-1;
  const pos=cam.position;
  let sauvegarde=0,sale=false;
- const numero=z=>z< -20?3:z< -13.5?2:z< -4?1:0;
+ const numero=sallesJeu.numero;
+ let cibleSol=null;
  function enregistrer(){
   if(!sale)return;
   progressionJeu.placer({x:pos.x,z:pos.z,angle,vertical});sale=false;sauvegarde=performance.now();
@@ -472,7 +472,14 @@
    pos.x=mem.x;pos.z=mem.z;angle=mem.angle;vertical=T.MathUtils.clamp(mem.vertical,-1.23,1.23);
   }
  }
- id('recentrer').onclick=()=>{bloquer();replacer();enregistrer()};
+ sallesJeu.connecter((n,z)=>{
+  bloquer();replacer();pos.z=z;
+  if(n>0){ouverture=1;volontaire=true;porte.position.x=-2.18}
+  for(const [i,p] of portes.entries()){
+   if(n>=i+2&&p.condition()){p.demande=true;p.ouverture=1;p.mobile.position.x=-2.22}
+  }
+  id('aideJeu').textContent='';enregistrer();
+ });
  function possible(x,z){
   const r=.258;
   if(Math.abs(x)>4.56||z>5.2||z< -22.62)return false;
@@ -487,12 +494,12 @@
   return true;
  }
  function bloquer(){
-  touches.clear();joystick.set(0,0);rotation=null;pouce=null;manche.style.transform='';
+  cibleSol=null;touches.clear();joystick.set(0,0);rotation=null;pouce=null;manche.style.transform='';
  }
  const pause=()=>document.hidden||document.querySelector('dialog[open]');
  function interagir(){
-  if(zonePorte===true){volontaire=true;conseil(salle?'Retourne dans la salle informatique.':'Avance pour entrer dans le laboratoire.')}
-  else if(zonePorte&&zonePorte.condition())zonePorte.demande=true;
+  if(zonePorte===true)traverser(0);
+  else if(zonePorte&&zonePorte.condition())traverser(portes.indexOf(zonePorte)+1);
   else if(salle===2)missionsChercheur.bilan('serveur');
   else if(salle===3)missionsChercheur.bilan('prix');
   else missionsChercheur();
@@ -501,18 +508,27 @@
  id('agir').onclick=interagir;
  addEventListener('blur',bloquer);
  addEventListener('visibilitychange',bloquer);
- document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{bloquer();canvas.focus({preventScroll:true})}));
+ // L'événement close peut arriver après une nouvelle pression sur une touche.
+ // Remettre les commandes à zéro dès l'ouverture, sans effacer cette pression.
+ document.querySelectorAll('dialog').forEach(d=>{
+  d.addEventListener('focusin',bloquer);
+  d.addEventListener('close',()=>{if(!pause())canvas.focus({preventScroll:true})});
+ });
  addEventListener('keydown',e=>{
   if(pause()||e.ctrlKey||e.metaKey||e.altKey)return;
   const k=e.key.toLowerCase();
   if(['z','q','w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();touches.add(k)}
   if(!e.repeat&&k==='e')interagir();
-  if(!e.repeat&&k==='r')replacer();
+  if(!e.repeat&&k==='r')sallesJeu.aller(0);
  });
  addEventListener('keyup',e=>touches.delete(e.key.toLowerCase()));
  function diriger(e){
   const b=manette.getBoundingClientRect(),r=b.width*.335;
-  joystick.set((e.clientX-b.left-b.width/2)/r,(e.clientY-b.top-b.height/2)/r).clampLength(0,1);
+  const x=(e.clientX-b.left-b.width/2)/r,y=(e.clientY-b.top-b.height/2)/r;
+  // Éviter la dérive latérale lors d’une poussée presque verticale.
+  joystick.set(Math.abs(x)<.18*Math.abs(y)?0:x,Math.abs(y)<.18*Math.abs(x)?0:y).clampLength(0,1);
+  if(joystick.length()<.09)joystick.set(0,0);
+  cibleSol=null;
   manche.style.transform='translate('+joystick.x*r+'px,'+joystick.y*r+'px)';
  }
  manette.onpointerdown=e=>{if(pouce!==null)return;pouce=e.pointerId;manette.setPointerCapture(pouce);diriger(e)};
@@ -529,19 +545,33 @@
   const dx=e.clientX-rotation.x,dy=e.clientY-rotation.y;
   rotation.x=e.clientX;rotation.y=e.clientY;rotation.dx+=Math.abs(dx);rotation.dy+=Math.abs(dy);
   const vitesse=e.pointerType==='touch'?.0056:.0036;
+  if(rotation.dx+rotation.dy>=11)cibleSol=null;
   changement=sale=true;angle-=dx*vitesse;vertical=T.MathUtils.clamp(vertical-dy*vitesse,-1.23,1.23);
  };
+ function traverser(i){
+  const z=sallesJeu.limites[i];
+  if(i&&!portes[i-1].condition()){conseil(portes[i-1].raison);return}
+  if(Math.abs(numero(pos.z)-i-.5)>.51)return;
+  sallesJeu.aller(pos.z>=z?i+1:i);
+ }
  function viser(x,y){
   const rect=canvas.getBoundingClientRect();
   rayon.setFromCamera(new T.Vector2((x-rect.left)*2/rect.width-1,1-(y-rect.top)*2/rect.height),cam);
   const [clic]=rayon.intersectObjects([...cibles,vantail,...portes.map(p=>p.face)],false);
-  if(!clic||clic.distance>10.5)return;
-  if(clic.object===vantail&&salle<2){volontaire=true;return}
+  if(!clic||clic.distance>10.5){
+   const direction=rayon.ray.direction;
+   if(direction.y>=-.01)return;
+   const distance=-rayon.ray.origin.y/direction.y;
+   if(distance>12)return;
+   const pt=rayon.ray.at(distance,new T.Vector3());
+   cibleSol={x:pt.x,z:pt.z};return;
+  }
+  if(clic.object===vantail&&salle<2){traverser(0);return}
   const sas=portes.find(p=>p.face===clic.object);
   if(sas){
    if(Math.abs(pos.z-sas.z)>9.6)return;
    if(!sas.condition()){conseil(sas.raison);return}
-   sas.demande=true;return;
+   traverser(portes.indexOf(sas)+1);return;
   }
   if(numero(clic.point.z)!==numero(pos.z))return;
   bloquer();enregistrer();
@@ -561,14 +591,40 @@
   if(!actif||pause()){changement=true;enregistrer();dernierePosition=temps;derniereMesure=0;images=0;bloquer();return}
   if(qualite===0&&temps-dernierRendu<30)return;
   dernierRendu=temps;
-  const dt=Math.min(.095,Math.max(.001,(temps-dernierePosition)*.001));dernierePosition=temps;
+  const dt=Math.min(.22,Math.max(.001,(temps-dernierePosition)*.001));dernierePosition=temps;
   const x=appui('arrowright','d')-appui('arrowleft','q','a')+joystick.x;
   const z=appui('arrowdown','s')-appui('arrowup','z','w')+joystick.y;
-  const pas=dt*3.1/Math.max(1,Math.hypot(x,z));
-  const dx=(x*Math.cos(angle)+z*Math.sin(angle))*pas,dz=(-x*Math.sin(angle)+z*Math.cos(angle))*pas;
-  if(dx||dz)changement=sale=true;
-  if(possible(pos.x+dx,pos.z))pos.x+=dx;
-  if(possible(pos.x,pos.z+dz))pos.z+=dz;
+  const pas=dt*3.35/Math.max(1,Math.hypot(x,z));
+  let dx=(x*Math.cos(angle)+z*Math.sin(angle))*pas,dz=(-x*Math.sin(angle)+z*Math.cos(angle))*pas;
+  if(x||z)cibleSol=null;
+  if(cibleSol){
+   const vx=cibleSol.x-pos.x,vz=cibleSol.z-pos.z,d=Math.hypot(vx,vz);
+   if(d<.055)cibleSol=null;
+   else{const k=Math.min(1,pas/d);dx=vx*k;dz=vz*k}
+  }
+  if(dx||dz){
+   const avantX=pos.x,avantZ=pos.z;
+   // Des sous-pas évitent de traverser une paroi après une image lente.
+   const nb=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.085));
+   for(let i=0;i<nb;i++){
+    let nx=pos.x+dx/nb;
+    for(const [j,seuil] of sallesJeu.limites.entries()){
+     const ecart=seuil-pos.z;
+     if((j===0||portes[j-1].condition())&&Math.abs(pos.x)<1.65&&Math.abs(ecart)<1.68&&
+        ecart*dz>0&&Math.abs(dx)<.68*Math.abs(dz)){
+      const correction=Math.abs(dz)/nb*1.24;
+      nx=Math.sign(pos.x)*Math.max(0,Math.abs(pos.x)-correction);
+     }
+    }
+    if(possible(nx,pos.z))pos.x=nx;
+    if(possible(pos.x,pos.z+dz/nb))pos.z+=dz/nb;
+   }
+   if(avantX!==pos.x||avantZ!==pos.z)changement=sale=true;
+   else if(cibleSol){
+    const attend=Math.abs(pos.z+4)<.65&&ouverture<1||portes.some(p=>p.condition()&&p.ouverture<1&&Math.abs(pos.z-p.z)<.65);
+    if(!attend){cibleSol=null;conseil('Passage bloqué. Utilise Salles pour changer de pièce.')}
+   }
+  }
   cam.rotation.set(vertical,angle,0,'YXZ');
   const distance=Math.abs(pos.z+4);
   if(distance<1.86&&Math.abs(pos.x)<1.68)volontaire=true;
@@ -577,11 +633,11 @@
    ouverture=Math.min(1,ouverture+dt*1.24);
    porte.position.x=-2.18*ouverture*ouverture*(3-2*ouverture);
   }
-  let passage=distance<2.9&&Math.abs(pos.x)<1.56&&ouverture<.96;
+  let passage=distance<2.65&&Math.abs(pos.x)<1.56&&(pos.z+4)*Math.cos(angle)>0;
   for(const p of portes){
    const libre=p.condition(),d=Math.abs(pos.z-p.z);
    if(libre!==p.libre){p.libre=libre;p.diode.material=mat(libre?menthe:'!#ffaf57');changement=true}
-   if(d<2.7&&Math.abs(pos.x)<1.68&&p.ouverture<.96)passage=p;
+   if(d<2.7&&Math.abs(pos.x)<1.68&&(pos.z-p.z)*Math.cos(angle)>0)passage=p;
    if(d<2.05&&Math.abs(pos.x)<1.68){
     if(libre)p.demande=true;
     else if(!p.avertie)conseil(p.raison);
@@ -595,11 +651,10 @@
   zonePorte=passage;
   if(salle!==numero(pos.z)){
    salle=numero(pos.z);
-   id('lieu').textContent=['01 · Salle informatique','02 · Laboratoire','03 · Salle serveur','04 · Coffre'][salle];
-   id('objectif').textContent=['Active un ordinateur',progres.ouvert()?'Traverse le laboratoire':'Résous une mission',progres.active()?'Rejoins le coffre':'Touche une baie','Touche le trophée'][salle];
+   sallesJeu.situer(salle);
    enregistrer();
   }
-  const action=passage===true||passage?.libre?'Porte':salle===2?'Serveur':salle===3?'Coffre':'Mission';
+  const action=passage===true||passage?.libre?'Traverser':salle===2?'Serveur':salle===3?'Coffre':'Mission';
   if(action!==id('agir').dataset.action){id('agir').dataset.action=action;id('agir').querySelector('span').textContent=action}
   if(sale&&temps-sauvegarde>800)enregistrer();
   // Le décor est statique. Au repos, aucun rendu WebGL ni estimation trompeuse de la fréquence.
@@ -620,11 +675,9 @@
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();actif=false;bloquer();conseil('Rendu 3D interrompu, rétablissement en cours…')});
  canvas.addEventListener('webglcontextrestored',()=>{definir(0);actif=true});
  id('chargement').hidden=true;
- if(tactile)conseil('Joystick pour avancer · Glisse pour regarder');
+ if(tactile)conseil('Pousse le joystick ou touche le sol pour avancer.');
  requestAnimationFrame(boucle);
 })().catch(erreur=>{
  console.error(erreur);
- const panneau=document.getElementById('chargement');panneau.hidden=false;
- panneau.querySelector('progress').hidden=true;
- panneau.querySelector('p').textContent='Chargement 3D interrompu. Actualise la page ou utilise le bouton Mission.';
+ sallesJeu.sans3D();
 });

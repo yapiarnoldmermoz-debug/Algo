@@ -222,11 +222,11 @@
  id('imprimer').onclick=()=>window.print();
  montrer();
  function onglet(){
-  const actif=['#planning','#calendrier'].includes(location.hash)?location.hash.slice(1):'profil';
-  for(const n of ['profil','planning','calendrier'])id(n).hidden=n!==actif;
+  const actif=['#planning','#calendrier','#sauvegarde'].includes(location.hash)?location.hash.slice(1):'profil';
+  for(const n of ['profil','planning','calendrier','sauvegarde'])id(n).hidden=n!==actif;
   for(const a of document.querySelectorAll('.sous-menu a'))a.setAttribute('aria-current',a.hash==='#'+actif?'page':'false');
   if(actif==='calendrier')calendrierAlgo(id('dates'));
-  if(location.hash==='#sauvegarde')requestAnimationFrame(()=>id('sauvegarde').scrollIntoView());else scrollTo(0,0);
+  scrollTo(0,0);
  }
  addEventListener('hashchange',onglet);onglet();
 })();

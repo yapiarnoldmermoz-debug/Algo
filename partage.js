@@ -9,7 +9,11 @@ function espaceLivres(publics){
 }
 $('ongletPrive').onclick=()=>espaceLivres(false);
 $('ongletPublic').onclick=()=>espaceLivres(true);
-espaceLivres(location.hash==='#matieres'?'perso':location.hash!=='#prive');
+function lireOnglet(){
+ espaceLivres(location.hash==='#matieres'?'perso':location.hash!=='#prive');
+ if(location.hash==='#matieres')window.rafraichirPerso?.();
+}
+lireOnglet();window.addEventListener('hashchange',lireOnglet);
 
 function proposerLivre(item){
  const d=document.createElement('dialog');

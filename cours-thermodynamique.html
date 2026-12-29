@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-z40DyImOfCj2uYBBkQdNrS5XIjTKT+HzQn/eEMuWJCg=' 'sha256-2/LzezaB7LEXsXMBWarobDPu+/yMuSqNikFIju67MxM=' 'sha256-OzjHEid1KoFhpGmFukrGxWeNE7kt6gjkYGld11h6PRY=' 'sha256-OuYfC3RgCp3XyxpWmhwU6fypSvc0hpnuIuUN1ZjQ6/I='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermodynamique · Les gaz parfaits | AlgoEntraîne</title>
+<link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
+<style data-source="theme.css">
+/* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
+:root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.site-top{display:flex;align-items:center;min-height:66px;gap:12px;position:sticky;top:0;z-index:12;padding:12px max(22px,calc((100% - 1136px)/2));background:white;color:var(--ink);border-bottom:1px solid var(--line)}
+.site-top b{display:flex;align-items:center;gap:10px;letter-spacing:-.75px;margin-right:auto;font-size:20px;font-weight:750;color:#20214c}
+.site-top b:before{content:"</>";display:block;width:37px;text-align:center;border-radius:10px;font:bold 17px/37px monospace;color:#fff;background:var(--a);margin:0}
+.site-top #navigation{display:flex;align-items:center;gap:6px;min-height:0;max-width:none;margin:0;padding:0}
+.site-top #navigation a,#menuSite{color:#495672;line-height:1.45;font:600 14px/1.45 system-ui,sans-serif;text-decoration:none;border:0;border-radius:10px;padding:9px 13px;white-space:nowrap}
+.site-top #navigation a:is(:hover,[aria-current=page]),body:has(#accueil) #navigation #maison,body:has(#lecon) #navigation #cours,body:has(.atelier-code) #navigation #editeur{background:#efefff;color:var(--a)}
+#menuSite{display:none;align-items:center;gap:6px;min-height:38px;padding:8px 10px;color:#3e3aa5;background:#efefff}
+.site-top:has(#end:not([hidden])) :is(#menuSite,#navigation),body:has(#quit) .site-top :is(#menuSite,#navigation){display:none}
+body:has(#v:not([hidden])) .site-top{position:relative}
+body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65px}
+.bandeau,.hero,.intro{background:var(--banniere);border-radius:23px;color:white}
+.bandeau{position:relative;padding:29px 38px;min-height:198px;display:flex;align-items:center;margin:0 0 22px;isolation:isolate;overflow:hidden}
+.intro>svg{animation:survol 5.5s ease-in-out infinite}
+.bandeau .art-page{position:absolute;top:0;right:2%;height:100%;width:35%;object-fit:contain;pointer-events:none;animation:survol 5.5s ease-in-out infinite}
+.bandeau .art-page{z-index:-1}
+@keyframes survol{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+.bandeau>div{max-width:67%}
+.bandeau .kicker,.intro .kicker,.hero .kicker{font-size:12px;font-weight:700;color:var(--menthe);letter-spacing:.14em;text-transform:uppercase}
+.bandeau h1,.intro h1,.hero h1{color:white;font-size:clamp(29px,3.3vw,42px);line-height:1.15;letter-spacing:-.045em;margin:6px 0 9px;font-weight:750}
+.bandeau p,.intro p,#accueil .hero p{color:#e7e7ff;line-height:1.5;font-size:15px;margin:8px 0 0}
+.bandeau .outils-titre{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px}
+.bandeau .outils-titre :is(a,button,select){padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:45px;border:1px solid #bfc2ff65;border-radius:11px;background:#ffffff12;font:600 14px/1.42 system-ui,sans-serif;color:white;text-decoration:none;margin:0}
+.bandeau .outils-titre a:hover,.bandeau .outils-titre button:hover:not(:disabled){background:#ffffff32;color:white}
+.bandeau .outils-titre .couleur,.bandeau #exercice,.bandeau #aideCode{background:var(--miel);border-color:var(--miel);color:#1d2246}
+.bandeau .outils-titre .couleur:hover,.bandeau #exercice:hover,.bandeau #aideCode:hover{background:#ffe09d;border-color:#ffe09d;color:#1d2246}
+.bandeau .outils-titre select{background:white;color:#20214c;font-size:16px;max-width:100%}
+.bandeau .matiere{font-size:0;gap:0;min-width:0}
+.bandeau.compact{min-height:116px;padding:18px 28px;margin-bottom:17px}
+.bandeau.compact h1{font-size:clamp(22px,2.5vw,31px);margin:5px 0}
+.bandeau.compact .art-page{width:25%}
+@media(max-width:1090px){
+ .site-top{gap:9px;min-height:60px;padding:10px 16px}
+ .site-top #navigation{display:none}
+ .site-top #menuSite{display:flex;order:3}
+ .site-top #menuSite[aria-expanded=true]+#navigation{display:flex;align-items:stretch;flex-direction:column;position:absolute;right:12px;top:calc(100% + 6px);width:min(245px,90vw);padding:10px;background:#fff;border:1px solid var(--line);box-shadow:0 15px 40px #22265125;border-radius:16px}
+ .site-top #navigation a{padding:12px}
+ .bandeau{padding:24px 27px}
+}
+@media(max-width:640px){
+ body main:not(#v){padding:14px 12px 50px}
+ .site-top{position:relative;padding:9px 14px;min-height:56px}
+ .site-top b{font-size:18px;gap:7px}
+ .site-top:has(#end:not([hidden])){position:sticky}
+ .site-top:has(#end:not([hidden])) b{display:none}
+ .site-top #info:not(:empty){max-width:16%}
+ .site-top:has(#end:not([hidden])) #info:not(:empty){max-width:38%}
+ .bandeau{padding:21px 18px;min-height:150px;margin-bottom:15px}
+ .bandeau>div{width:100%;max-width:none}
+ .bandeau .art-page{width:27%;height:86px;right:1%;top:6px}
+ .bandeau h1{font-size:clamp(23px,6.4vw,29px);max-width:76%}
+ .bandeau p{font-size:14px}
+ .bandeau .kicker{display:block;font-size:11px;max-width:76%;line-height:1.6}
+ .bandeau .outils-titre{gap:7px;margin-top:15px}
+ .bandeau .outils-titre :is(a,button){font-size:13px;padding:8px 11px;min-height:42px}
+ .bandeau.compact{padding:16px;min-height:94px}
+ .bandeau.compact .art-page{height:74px;top:8px}
+}
+@media(max-width:365px){.site-top b{font-size:16px}.site-top #info:not(:empty){max-width:12%}#menuSite{font-size:13px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.bandeau .art-page,.intro>svg{animation:none}}
+
+@media(max-width:640px){
+ .intro>svg{width:27%;height:82px;top:6px;right:1%}
+ .intro h1{max-width:78%;font-size:clamp(21px,6.15vw,26px)}
+ .intro p{max-width:100%;margin-top:13px}
+ .bandeau:not(.compact) p{margin-top:13px}
+}
+</style>
+<style data-source="preferences.css">
+.site-top #reglages{display:inline-grid;place-items:center;flex:none;background:#f0efff;color:#413abd;border:0;padding:8px;border-radius:11px;width:39px;height:39px;min-height:0;margin:0;order:2}
+.site-top:has(#end:not([hidden])) #reglages,body:has(#quit) #reglages{display:none}
+#prefs{background:white;color:#212449;padding:0;border:0;width:min(445px,94vw);max-height:92dvh;border-radius:22px;box-shadow:0 24px 80px #17173850}
+#prefs::backdrop{background:#13153688;backdrop-filter:blur(5px)}
+#prefs form{display:block;margin:0}
+.pref-titre{display:flex;align-items:center;padding:18px 23px;justify-content:space-between;color:white;background:var(--banniere)}
+#prefs h2{background:none;margin:0;color:white;padding:0;font-size:22px;animation:none}
+.pref-titre button,.mina button{font-size:23px;min-height:36px;width:36px;padding:0;line-height:1;border:none}
+.pref-options{padding:20px 23px}
+#prefs label{display:block;font-size:15px;font-weight:650;margin:15px 0 0}
+#prefs label:first-child{margin-top:0}
+#prefs select{display:block;background:#f8f9ff;color:#1f224a;font-size:16px;border:1px solid #ccd3eb;border-radius:10px;padding:9px;width:100%;margin:6px 0}
+.pref-options small{display:block;color:#525e80;font-size:13px;line-height:1.55}
+#prefs .pref-ligne{display:flex;align-items:center;justify-content:space-between;min-height:36px;margin:8px 0}
+.pref-ligne input{width:22px;height:22px;accent-color:#5041cb}
+#prefs .pref-ok{color:white;background:var(--a);font-weight:700;width:100%;margin-top:12px}
+html.calme *,html.calme ::before,html.calme ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.mina{position:relative;display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:6px 12px 6px 6px;min-height:83px;background:linear-gradient(100deg,#efedff,#fff 80%);border:1px solid #d7d6fa;border-radius:19px;color:#252553;margin:13px 0 17px;font:500 15px/1.46 system-ui,sans-serif;text-align:left;z-index:1}
+.mina img{object-fit:contain;flex:none;margin:-12px 0;filter:drop-shadow(0 4px 3px #39316924)}
+.mina strong{color:#483bc3;display:block;font-weight:800;margin-bottom:2px}
+.mina button{margin-left:auto;flex:none;color:#514b83;background:none}
+.mina.toast{pointer-events:none}.mina.toast button{pointer-events:auto}
+.mina.toast{position:fixed;z-index:500;bottom:12px;right:16px;max-width:min(410px,94vw);box-shadow:0 12px 55px #10104238;border-color:#acf1d8;margin:0}
+.mina.bravo{background:linear-gradient(110deg,#d8fff2,#fff)}
+@media(max-width:620px){.mina{font-size:13px;gap:6px;padding:10px 4px;min-height:80px;margin:12px 0}.mina img{width:68px;height:78px;margin:-9px 0}.mina.toast{right:3vw}.site-top{gap:7px}}
+
+@keyframes seance{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.calendrier7{color:#262752;margin-top:14px}
+.cal-corps{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}
+.hautCal,.liensCal,.legende{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:10px 0}
+.hautCal strong,.jourCal>strong{text-transform:capitalize}
+.calendrier7 button,.liensCal a{padding:8px 12px;font-size:14px;color:#43399d;border:1px solid #dce1f4;background:#fff;border-radius:10px;text-decoration:none;cursor:pointer}
+.grilleCal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calendrier7 .grilleCal small,#monEspace .grilleCal small{text-align:center;margin:5px 0;color:#626b8e;font-size:12px}
+:is(#monEspace,#app) .grilleCal button{border:1px solid transparent;min-height:38px;min-width:0;font-size:14px;position:relative;border-radius:10px;background:#f6f7ff;color:#262756;padding:6px 0 9px;transition:background .2s,transform .2s}
+:is(#monEspace,#app) .grilleCal button[aria-current=date]{border-color:#6157ed}
+:is(#monEspace,#app) .grilleCal button[aria-pressed=true]{background:#4e45c7;color:white;transform:scale(1.05)}
+.grilleCal button:is(.exam,.revision):after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;border-radius:50%;background:#21bdac}
+.grilleCal button.exam:after{background:#fc9a43}
+.legende{font-size:13px;justify-content:flex-start;color:#027767;gap:15px}
+.legende span+span{color:#ac5300}
+.jourCal{padding:16px;background:#f5f6ff;border-radius:15px;overflow-wrap:anywhere}
+.jourCal>*{animation:seance .3s both}
+.rendezVous{border-left:4px solid #1dc0a9;margin-top:12px;background:white;border-radius:6px 12px 12px 6px;padding:10px 13px;font-size:14px}
+.rendezVous.examen{border-color:#f9ae3f}
+.rendezVous :is(b,small,span){display:block}.rendezVous small{color:#5547c4;font-weight:700}.rendezVous span,.jourCal p{color:#526081;font-size:13px}
+@media(max-width:840px){.cal-corps{grid-template-columns:minmax(0,1fr);gap:7px}.liensCal{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.jourCal>*,.ligne-plan,.panneau{animation:none!important}}
+@media(max-width:1030px) and (min-width:961px){.site-top #navigation a{padding:8px}}
+.temps8{margin:0 0 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(112deg,#1c2555,#4141ab);padding:clamp(12px,2vw,21px);color:#fff;border-radius:18px}
+.temps8>div:first-child{flex:1 1 192px;min-width:0}
+.temps8 label{display:block;color:#9df8de;font-weight:750;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.temps8 label select{display:block;background:#fff;color:#172047;border:0;border-radius:8px;padding:5px 9px;font:600 .86rem system-ui;width:100%;max-width:340px;min-height:37px;margin:6px 0}
+.temps8 span{display:block;font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+.compteurs{flex:1 1 280px;max-width:405px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:clamp(10px,2.35vw,13px);text-align:center;font-variant-numeric:tabular-nums}
+.compteurs>div{border-radius:11px;background:#ffffff19;padding:10px 0;border:1px solid #ffffff25}
+.compteurs b{display:block;color:white;font-size:clamp(1.18rem,4.5vw,1.9rem);line-height:1.25}
+.compteurs>div:last-child b{color:#ffda89}
+</style>
+<style data-source="thermodynamique.css">
+#thermo{line-height:1.7;color:#262c50}
+#thermo .revenir{display:inline-block;margin-bottom:15px;color:#4039ad;font-size:15px;font-weight:650;text-decoration:none}
+#thermo .bandeau{margin-bottom:16px}
+#thermo .bandeau p{font-size:19px;line-height:1.3}
+.maquette{background:#fff3d8;border-left:4px solid #e29b22;color:#66430e;padding:12px 16px;border-radius:8px;font-size:14px;line-height:1.5;margin:14px 0 22px}
+.maquette b{margin-right:6px}
+.corps-thermo{display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:22px}
+.plan-thermo,.texte-thermo section{border:1px solid #dfe3f1;background:white;border-radius:19px;padding:clamp(18px,3.2vw,35px)}
+.plan-thermo{position:sticky;top:85px;padding:16px;display:grid;gap:3px;max-height:calc(100vh - 100px);overflow:auto}
+.plan-thermo strong{padding:6px 10px;color:#343560}
+.plan-thermo a{color:#42496c;font-size:14px;font-weight:600;border-radius:8px;padding:8px 10px;text-decoration:none}
+.plan-thermo a:hover,.plan-thermo a:focus-visible{background:#efeffe;color:#4a41bb}
+.texte-thermo section{margin:0 0 16px;scroll-margin-top:82px}
+.texte-thermo h2,.texte-thermo h3{line-height:1.28;color:#242452;font-weight:730;letter-spacing:-.03em}
+.texte-thermo h2{font-size:clamp(22px,2.6vw,29px);margin:6px 0 17px}
+.texte-thermo h3{font-size:19px;margin:23px 0 10px}
+.texte-thermo p{margin:10px 0 14px}
+.texte-thermo :is(p,ul,ol,aside):last-child{margin-bottom:0}
+.texte-thermo :is(ul,ol){padding-left:24px;margin:12px 0}
+.texte-thermo li{padding-left:4px;margin:7px 0}
+.texte-thermo li::marker{color:#5149c8;font-weight:bold}
+.texte-thermo .rubrique{font-size:12px;color:#5147c2;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.texte-thermo .ref{color:#585d7c;font-size:13px;display:inline-block;margin-top:13px}
+.symboles-gaz>div{display:flex;align-items:flex-start;gap:16px;padding:15px 0;border-bottom:1px solid #e4e5ef}
+.symboles-gaz dt{display:grid;place-items:center;flex:none;width:41px;height:41px;background:#edebff;border-radius:12px;font:italic bold 24px Georgia;color:#4a42bf}
+.symboles-gaz b{display:block}
+.texte-thermo dd{margin:0}
+.texte-thermo .vigilance{background:#fff5df;border-radius:14px;color:#5e4416;padding:16px 20px}
+.equation,.relation{background:#27265e;color:white;border-radius:14px;text-align:center;padding:18px;margin:18px 0}
+.equation strong{display:block;font-size:32px;letter-spacing:.05em;color:#85efd8}
+.relation{font-size:22px;font-weight:650;background:#efefff;color:#39339a}
+.cas-gaz dt{margin:14px 0 2px;color:#175e5c;font-weight:700}
+.labo{display:grid;grid-template-columns:2fr 3fr;padding:20px;align-items:center;background:#eeedff;gap:24px;border-radius:18px}
+.schema{color:#4e5280;font-weight:600;text-align:center}
+.schema svg{width:100%;max-height:230px;display:block}
+.labo .commandes-gaz{min-width:0}
+.labo .pression{font-size:14px;border-radius:12px;background:#29295e;color:white;line-height:1.4;padding:13px 17px}
+.labo .pression output{display:block;font-size:26px;color:#86f6db;font-weight:750}
+.labo label{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-weight:650;margin-top:10px}
+.labo input{accent-color:#5047c4;display:block;width:100%;margin:0;height:38px;cursor:pointer;padding:0}
+.labo button{color:#3f3697}
+#calculGaz{font-weight:650;font-variant-numeric:tabular-nums;color:#39378b}
+#resume{background:#e7fbf4;border-color:#c2efde}
+#resume .rubrique{color:#086650}
+#avancementGaz{color:#413ab0;font-weight:700;background:#efefff;padding:7px 14px;border-radius:12px}
+#entrainement article{border-top:1px solid #e1e3ef;padding-top:23px;margin-top:25px}
+#entrainement article h3{margin-top:4px}
+#entrainement small{color:#4b4a8d;font-weight:650}
+.champ-gaz{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.champ-gaz label{display:flex;background:white;align-items:center;gap:7px;border:1px solid #bcc2df;border-radius:11px;padding-right:12px;flex:1;min-width:140px;max-width:300px}
+.champ-gaz input{font-size:16px;width:100%;background:none;border:none;padding:9px;border-radius:10px}
+.champ-gaz button{background:#5146c8;border:none;color:white}
+#entrainement [role=status]{font-size:14px;color:#8f440b;margin-top:7px}
+#entrainement .juste{color:#096650}
+#entrainement details{margin-top:15px;background:#f2f4ff;padding:11px 15px;border-radius:12px}
+#entrainement summary{font-weight:650;font-size:15px;color:#403ba5}
+#sources p{font-size:15px}
+.texte-thermo footer{display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:820px){
+ .corps-thermo{display:block}.plan-thermo{position:static;max-height:none;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0;padding:10px}
+ .plan-thermo strong{grid-column:1/-1}.plan-thermo a{padding:6px;line-height:1.35}
+ #thermo .bandeau h1{font-size:clamp(20px,5.4vw,28px)}
+ #thermo .bandeau p{font-size:16px}.texte-thermo{font-size:15px}
+}
+@media(max-width:540px){
+ .labo{grid-template-columns:1fr;padding:12px;gap:12px}.schema svg{max-height:152px}
+ .labo label{font-size:14px}.labo .pression{text-align:center}.labo button{width:100%}
+ .symboles-gaz>div{gap:11px}.symboles-gaz dt{width:32px;height:32px;font-size:20px}
+ .equation,.relation{font-size:17px;padding:12px}
+ .champ-gaz button{flex:auto}.plan-thermo a{font-size:13px}
+}
+</style>
+</head>
+<body data-page="cours"><header class="site-top">
+ <b>AlgoEntraîne</b>
+ <button id="reglages" aria-label="Paramètres" title="Paramètres"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h3m5 0h10"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="8.5" cy="19" r="2.5"/></svg></button>
+ <button id="menuSite" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
+ <nav id="navigation" aria-label="Navigation principale">
+  <a id="maison" href="./">Accueil</a>
+  <a id="cours" href="./?catalogue=1">Cours</a>
+  <a id="editeur" href="./?editeur=algo">Éditeur</a>
+  <a id="mesDevoirs" href="devoirs.html">Devoirs</a>
+  <a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a>
+  <a id="entraide" href="communaute.html">Communauté</a>
+  <a id="espace" href="profil.html">Mon espace</a>
+ </nav>
+</header>
+<script data-source="stockage.js">
+// Les sessions Google sont limitées à l'onglet. Les anciens brouillons restent en mode invité.
+const stockage=(()=>{
+ let utilisateur=null;
+ try{
+  const u=JSON.parse(sessionStorage.getItem('algo.session'));
+  if(/^\d{8,40}$/.test(u?.id)&&u.fin>Date.now())utilisateur=u;
+ }catch{}
+ const prefix=utilisateur?'algo.'+utilisateur.id+'.':'';
+ const cle=k=>prefix+k;
+ return Object.freeze({prefix,utilisateur,getItem:k=>localStorage.getItem(cle(k)),setItem:(k,v)=>localStorage.setItem(cle(k),v),removeItem:k=>localStorage.removeItem(cle(k))});
+})();
+if(stockage.utilisateur){
+ const verifierSession=()=>{
+  try{
+   const utilisateur=JSON.parse(sessionStorage.getItem('algo.session'));
+   if(utilisateur?.id!==stockage.utilisateur.id||utilisateur.fin<Date.now())location.replace('profil.html');
+  }catch{location.replace('profil.html')}
+ };
+ addEventListener('pageshow',verifierSession);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifierSession()});
+ setTimeout(verifierSession,Math.max(0,stockage.utilisateur.fin-Date.now()+100));
+}
+</script><script data-source="memoire.js">
+// Échéances civiles J+1, J+3, J+7. Une erreur repart du jour courant.
+const memoire=(()=>{
+ const cle='revisions8',jour=()=>{
+  const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+ };
+ const lire=()=>{try{const l=JSON.parse(stockage.getItem(cle));if(Array.isArray(l))return l}catch{}return []};
+ const date=n=>new Date(n*86400000).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
+ function sauver(liste){
+  try{stockage.setItem(cle,JSON.stringify(liste.slice(-550)))}catch{return false}
+  const b=document.getElementById('nbRevisions');
+  if(b)b.textContent=nombre()?' · '+nombre():'';
+  return true;
+ }
+ function nombre(){return lire().filter(e=>e.echeance<=jour()).length}
+ function erreur(id,titre,q,r){
+  if(!q||!r)return;
+  const liste=lire(),precedent=liste.find(e=>e.id===id);
+  const x={id,titre:String(titre).slice(0,180),q:String(q).slice(0,2000),r:String(r).slice(0,2000),fautes:(precedent?.fautes||0)+1,etape:0,depart:jour(),echeance:jour()+1};
+  sauver([...liste.filter(e=>e.id!==id),x]);
+ }
+ function qcm(c,question){
+  for(const [k,banque] of [['b',BANK],['h',HARD]]){
+   const liste=banque[c]?.split('\n')||[];
+   const j=liste.findIndex(v=>v.split('~')[0]===question);
+   if(j<0)continue;
+   const [q,r]=liste[j].split('~');
+   erreur('q/'+c+'/'+k+'/'+j,matieres[c],q,r);return;
+  }
+ }
+ function oublierPDF(id){sauver(lire().filter(e=>!e.id.startsWith('pdf/'+id+'/')))}
+ function ouvrir(){
+  if(document.getElementById('espacement'))return;
+  const d=document.createElement('dialog');d.id='espacement';d.setAttribute('aria-labelledby','titreRappels');
+  d.innerHTML=`<header><h2 id="titreRappels">Révision espacée</h2><button aria-label="Fermer">×</button></header>
+   <div class="retours"><p>Après une erreur, retrouve la question à J+1, J+3 et J+7. Une nouvelle erreur relance le cycle. Prends le temps de répondre de mémoire.</p>
+   <div id="questionRetour"></div><p id="alerteRetour" role="status"></p>
+   <h3>Mes points faibles</h3><div id="pointsFaibles"></div></div>`;
+  document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();
+  function el(z,k,t=''){const x=document.createElement(k);x.textContent=t;z.append(x);return x}
+  const zone=d.querySelector('#questionRetour'),bilan=d.querySelector('#pointsFaibles'),note=d.querySelector('#alerteRetour');
+  function rendre(){
+   zone.replaceChildren();bilan.replaceChildren();
+   const liste=lire().sort((a,b)=>a.echeance-b.echeance),due=liste.filter(x=>x.echeance<=jour()),x=due[0];
+   if(!x){
+    el(zone,'strong',liste.length?'À jour ! Prochaine révision le '+date(liste[0].echeance)+'.':'Aucune révision en attente.');
+    el(zone,'p','Une réponse incorrecte à un QCM, un cas pratique ou une mission, et une carte marquée « À revoir » créent un rappel.');
+   }else{
+    el(zone,'small',due.length+' à revoir · '+x.titre+' · Passage '+(x.etape+1)+' / 3');
+    el(zone,'h4',x.q);
+    const reponse=el(zone,'textarea');reponse.placeholder='Essaie une réponse de mémoire';reponse.rows=2;reponse.setAttribute('aria-label','Ta réponse');
+    const bouton=el(zone,'button','Voir la réponse');
+    bouton.onclick=()=>{
+     bouton.remove();reponse.readOnly=true;el(zone,'p',x.r).className='solutionRetour';
+     for(const ok of [false,true]){
+      const b=el(zone,'button',ok?'J’ai réussi':'À revoir');if(ok)b.className='p';
+      b.onclick=()=>{
+       const tous=lire(),y=tous.find(t=>t.id===x.id);
+       if(!y||y.echeance>jour())return rendre();
+       if(!ok){y.fautes++;y.etape=0;y.depart=jour();y.echeance=jour()+1}
+       else{y.etape++;y.echeance=Math.max(jour()+1,y.depart+([1,3,7,8][y.etape]||1))}
+       note.textContent=sauver(tous.filter(t=>t.etape<3))?(y.etape===3?'Cycle terminé. Bravo !':'Prochain rappel le '+date(y.echeance)+'.'):'Stockage indisponible. La réponse n’a pas été conservée.';
+       rendre();
+      };
+     }
+    };
+   }
+   const groupes=new Map();
+   for(const a of liste){
+    const g=groupes.get(a.titre)||{erreurs:0,nb:0,date:a.echeance};
+    g.erreurs+=a.fautes;g.nb++;groupes.set(a.titre,g);
+   }
+   if(!groupes.size){el(bilan,'p','Les thèmes à retravailler apparaîtront ici.');return}
+   const table=el(bilan,'table'),tr=el(el(table,'thead'),'tr'),corps=el(table,'tbody');
+   for(const k of ['Thème','Erreurs','À revoir','Échéance'])el(tr,'th',k);
+   for(const [t,g] of [...groupes].sort((a,b)=>b[1].erreurs-a[1].erreurs)){
+    const ligne=el(corps,'tr');for(const info of [t,g.erreurs,g.nb,g.date<=jour()?'Aujourd’hui':date(g.date)])el(ligne,'td',info);
+   }
+  }
+  rendre();d.showModal();
+ }
+ return {erreur,ouvrir,nombre,qcm,oublierPDF};
+})();
+</script>
+<script data-source="preferences.js">
+(()=>{
+ const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:false,personnage:'mina'};
+ const pref=window.optionsAlgo={...defaut};
+ try{Object.assign(pref,JSON.parse(stockage.getItem('preferences7')))}catch{}
+ const doc=document.documentElement;
+ window.languesPDF={fr:'Français',en:'English',es:'Español',pt:'Português',de:'Deutsch',it:'Italiano'};
+ const vocabulaire={
+ 'Accueil':'Home','Cours':'Courses','Éditeur':'Editor','Devoirs':'Assignments','Bibliothèque':'Library','Paramètres':'Settings',
+ 'Espace de révision':'Study space','Que veux-tu travailler ?':'What would you like to study?',
+ 'Choisis une matière pour retrouver ses cours, ses exercices et ses corrigés.':'Choose a subject to find lessons, exercises and worked answers.',
+ 'Matière':'Subject','Voir le cours':'Open course','Éditeur de code':'Code editor','Algo, Python, Linux et web':'Algorithms, Python, Linux and web',
+ 'Devoirs et corrigés':'Assignments and solutions','Mathématiques et IA':'Math and AI','Ma bibliothèque':'My library',
+ 'Mes PDF et images':'My PDFs and images','Mon tuteur':'My tutor','Questions et astuces':'Questions and tips','Mon parcours':'My progress','Déverrouiller tous les niveaux pour réviser':'Unlock all levels to study',
+ 'Réviser':'Study','Révision rapide':'Quick review','Examens blancs':'Practice exams','Examen blanc':'Practice exam','Préparer une épreuve':'Prepare for a test','Activer la caméra et le micro':'Enable camera and microphone','Règles de l’épreuve':'Test rules','Nom et matricule':'Name and student ID',
+ 'Algorithmique':'Algorithms','Algorithme':'Algorithm','Anglais':'English','Hygiène numérique':'Digital safety','Algèbre linéaire':'Linear algebra','Probabilités':'Probability','Développement web':'Web development','Intelligence artificielle':'Artificial intelligence','Algèbre':'Algebra','Logique':'Logic','Autre':'Other',
+ 'Pratique libre':'Free practice','Choisis un langage, teste ton programme et vérifie le résultat.':'Choose a language, test your code and check the result.',
+ 'Entrées':'Inputs','Programme':'Program','Écris une valeur par ligne.':'Enter one value per line.','Exécuter le programme':'Run program','Résultat':'Output','En attente d’exécution.':'Waiting for a run.','← Accueil':'← Home','← Mes sujets':'← My assignments','Retour':'Back',
+ 'Place le curseur puis choisis un symbole. Le bouton « Plus » affiche les autres caractères.':'Place the cursor, then pick a symbol. Use “More” for extra characters.',
+ 'Plus':'More','Moins':'Less','Exercices guidés':'Guided exercises','Choisis un défi':'Choose a challenge','Tester mon code':'Check my code','Indice':'Hint','Solution commentée':'Worked solution','Exercice suivant':'Next exercise','Revenir au brouillon':'Return to draft','Lancer l’aperçu':'Run preview','Aperçu':'Preview','Code de départ':'Starter code','Mon projet':'My project',
+ 'Séquences et variables':'Sequences and variables','Boucles':'Loops','Tableaux':'Arrays','Fonctions et récursivité':'Functions and recursion','Algorithmes classiques':'Classic algorithms','Séquence':'Sequence','Entrées et calculs':'Input and calculations','Listes et dictionnaires':'Lists and dictionaries','Commandes et fichiers':'Commands and files','Structure HTML':'HTML structure','Mise en page CSS':'CSS layout','Interactions JavaScript':'JavaScript interactions',
+ 'Exercice ↓':'Exercise ↓','Sommaire':'Contents','La leçon':'Lesson','Vidéos et docs':'Videos and resources','Projet web ↓':'Web project ↓','Les points clés':'Key ideas','Exemple commenté':'Worked example','Le raisonnement étape par étape':'Step-by-step explanation','Piège à éviter':'Common pitfall','Pour aller plus loin':'Further reading','Cas pratique':'Case study',
+ 'Voir le corrigé pas à pas':'See step-by-step solution','Vérifier ma réponse':'Check my answer','Un indice':'Hint','Autre exercice du chapitre':'Another exercise','Une solution possible':'One possible solution','Comment résoudre l’exercice':'How to solve this exercise',
+ 'Mélanger':'Shuffle','⇄  Mélanger':'⇄  Shuffle','Ta réponse':'Your answer','· facultative':'· optional','Voir la réponse':'Show answer','Comparer ma réponse':'Compare my answer','À revoir':'Review','Je sais':'Got it','Réponse':'Answer','↻  Revoir la question':'↻  Show question','↻  Touche la carte pour la retourner':'↻  Tap to flip','Revoir les difficultés':'Review difficult cards','Recommencer':'Start over','Terminer':'Finish','← Précédente':'← Previous','Série terminée':'Session complete','Bilan':'Results',
+ 'Espace personnel':'Personal space','Classe tes PDF et tes images par matière et retrouve tes favoris.':'Organize your PDFs and images by subject and find your favorites.',
+ 'Ajouter des fichiers':'Add files','Mes documents':'My documents','Images':'Images','Tous':'All','Favoris':'Favorites','Plus récents':'Newest first','Nom de A à Z':'Name A to Z','Taille décroissante':'Largest first','Toutes les matières':'All subjects','Ton premier document':'Your first document','Choisir des fichiers':'Choose files','Ajouter à ma bibliothèque':'Save to my library','Cours pour tous':'Shared courses','Lire':'Read','Télécharger':'Download','Supprimer':'Delete','Traduire':'Translate','Langue du PDF':'PDF language','Aller':'Go','Original':'Original','← Fermer':'← Close','Résumé et flashcards':'Summary and flashcards','Voir le résumé et les flashcards':'Summary and flashcards','Résumé':'Summary',
+ 'Mes sujets':'My assignments','Fiches de cours':'Study guides','Choisir un devoir ↓':'Choose an assignment ↓','Commencer':'Start','Choisis un sujet et compare tes réponses au corrigé détaillé.':'Choose an assignment and compare your answers with the worked solutions.',
+ 'Générer un autre devoir':'Generate another assignment','Terminer et voir le corrigé':'Finish and see solution','Corrigé détaillé':'Worked solution','Reprendre le devoir':'Resume assignment','Espaces vectoriels':'Vector spaces','Calcul matriciel et suites':'Matrices and sequences','Logique mathématique':'Mathematical logic','Probabilité et logique':'Probability and logic','Initiation à l’intelligence artificielle':'Introduction to AI',
+ 'Préférences':'Preferences','Langue de l’interface':'Interface language','Traduction automatique des PDF':'Automatic PDF translation','Garder la version originale':'Keep original','Taille du code':'Code size','Afficher le personnage':'Show character','Personnage':'Character','Animations':'Animations','Voix du personnage':'Character voice','Enregistrer':'Save','Annuler':'Cancel',
+ 'Leçons et exercices restent dans leur langue d’origine.':'Lessons and exercises stay in their original language.',
+ 'À la lecture, les langues nécessaires sont téléchargées une fois (environ 15 à 45 Mo). Le texte reste sur cet appareil.':'When reading, language files are downloaded once (roughly 15–45 MB). Text stays on this device.',
+ 'Aide guidée · hors ligne':'Guided help · offline','IA de Chrome':'Chrome AI','Un exemple':'Example','Explique-moi':'Explain','Plan de révision':'Study plan','Entraînement · Licence 1':'Practice · Year 1','Rechercher un titre':'Search titles','Essaie de mémoire…':'Try from memory…','Pose ta question…':'Ask a question…',
+ 'Mon espace':'My space','Profil':'Profile','Planning':'Study plan','Calendrier':'Calendar','Invité':'Guest','Mon profil':'My profile','Enregistrer le profil':'Save profile','Mode invité':'Guest mode',
+ 'Choisir une photo':'Choose a photo','Photo locale · PNG, JPEG ou WebP jusqu’à 5 Mo':'Local photo · PNG, JPEG or WebP up to 5 MB','Prénom ou pseudo':'First name or nickname','Comment t’appeler ?':'Your name','Formation':'Study program','Ex. Licence 1 informatique':'E.g. First-year computer science','Objectif de la semaine':'Weekly goal','Ex. Réussir les exercices de boucles':'E.g. Master loop exercises','Ton personnage 3D':'Your 3D character',
+ 'Connexion':'Sign in','Continuer avec Google':'Continue with Google','Continuer en invité':'Continue as guest','Mode invité · Accès libre aux cours et aux outils.':'Guest mode · Free access to lessons and tools.','Connexion Google non activée. Tu peux utiliser le profil invité.':'Google sign-in is unavailable. Use the guest profile.','Les fichiers, notes et préférences restent dans ce navigateur. Sur un appareil partagé, utilise un profil de navigateur personnel.':'Files, scores and settings stay in this browser. On shared devices, use a personal browser profile.',
+ 'Ma progression':'My progress','Planifier mes révisions →':'Plan my studies →','Créer mon programme':'Create my study plan','Matières à réviser, séparées par des virgules':'Subjects, separated by commas','Priorité ou matière difficile':'Priority or difficult subject','Facultatif':'Optional','Premier jour':'First day','Heure de début':'Start time','Durée par jour':'Time per day','Nombre de jours':'Number of days','1 heure':'1 hour','2 heures':'2 hours','Le planificateur local espace les rappels, alterne les matières et donne plus de temps aux priorités. Une pause de 5 min sépare les blocs.':'The local planner spaces reviews, alternates subjects and allocates more time to priorities. Each session includes a 5-minute break.','Générer mon planning':'Generate my study plan','Mes séances':'My sessions','Imprimer / PDF':'Print / PDF','Jour':'Day','Heure':'Time','Matière et activité':'Subject and activity','Fait':'Done',
+ 'Aujourd’hui':'Today','Examens · janv. 2027':'Exams · Jan 2027','● Examens':'● Exams','● Révisions':'● Reviews','Planning →':'Study plan →','Prochaine séance →':'Next session →','Aucune séance ce jour. Crée ton programme dans Planning.':'No sessions today. Create your schedule in Study plan.',
+ '9 guides corrigés et 2 livres d’Exo7 à télécharger':'9 study guides and 2 Exo7 books to download','Lire le PDF':'Read PDF','+ Mes documents':'+ My documents','Voir les 11 cours':'See all 11 courses','Réduire la sélection':'Show less','Lancer l’aperçu':'Run preview','Aperçu mis à jour.':'Preview updated.','Relance l’aperçu pour voir tes modifications.':'Refresh the preview to see your changes.',
+ 'Conserve les originaux de tes documents.':'Keep your original files.'
+ };
+ const originals=new WeakMap();
+ const traduire=texte=>{
+  if(vocabulaire[texte]&&Object.hasOwn(vocabulaire,texte))return vocabulaire[texte];
+  return texte.replace(/^(\d+) \/ (\d+) séances terminées$/,'$1 / $2 sessions complete').replace(/^Carte (\d+) sur (\d+)$/,'Card $1 of $2').replace(/^(\d+) sur (\d+) maîtrisées · (\d+) à revoir$/,'$1 of $2 mastered · $3 to review').replace(/^Cours · Chapitre (\d+) sur (\d+)/,'Course · Chapter $1 of $2').replace(/^(\d+) fichiers?$/,'$1 files').replace(/^(\d+) chapitres à réviser librement. Les épreuves chronométrées nécessitent une caméra./,'$1 chapters to review. Timed tests require a camera.').replace(/^Flashcards · (\d+) cartes/,'Flashcards · $1 cards').replace(/^(\d+) min · (Commencer|Reprendre le devoir)$/,(s,n,t)=>n+' min · '+vocabulaire[t]);
+ };
+ function langue(racine){
+  if(!racine.isConnected)return;
+  const modifier=(e,attribut)=>{
+   const txt=attribut?e.getAttribute(attribut):e.data;
+   if(!txt?.trim())return;
+   const avant=originals.get(e);
+   const original=avant?.tr===txt?avant.fr:txt;
+   const tr=pref.interface==='en'?original.replace(original.trim(),()=>traduire(original.trim())):original;
+   if(txt===tr)return;
+   originals.set(e,{fr:original,tr});
+   if(attribut)e.setAttribute(attribut,tr);else e.data=tr;
+  };
+  const ignore='script,style,svg,pre,code,textarea,.editeur-colore,.symboles,.reponse,.moi,.enonce-carte,.compare-carte,.q,.s,#l h3,#docname,#pdfNom,#titre-cartes,.katex,[translate="no"]';
+  if(racine.nodeType===3){if(!racine.parentElement?.closest(ignore))modifier(racine);return}
+  if(racine.nodeType!==1||racine.closest(ignore))return;
+  const arbre=document.createTreeWalker(racine,NodeFilter.SHOW_TEXT);
+  while(arbre.nextNode())if(!arbre.currentNode.parentElement.closest(ignore))modifier(arbre.currentNode);
+  racine.querySelectorAll('[placeholder]').forEach(e=>modifier(e,'placeholder'));
+ }
+ let obs=new MutationObserver(ms=>{
+  for(const m of ms)for(const n of m.addedNodes)langue(n);
+ });
+ function appliquer(){
+  doc.lang=pref.interface;doc.classList.toggle('calme',!pref.animation);doc.style.setProperty('--taille-code',pref.taille+'px');
+  obs.disconnect();langue(document.body);
+  if(pref.interface==='en')obs.observe(document.body,{childList:true,subtree:true});
+ }
+ const btn=document.getElementById('reglages');
+ const boite=document.createElement('dialog');boite.id='prefs';
+ boite.innerHTML=`<form><div class="pref-titre"><h2>Paramètres</h2><button type="button" aria-label="Fermer">×</button></div>
+ <div class="pref-options"><label>Langue de l’interface<select name="interface"><option value="fr">Français</option><option value="en">English</option></select></label><small>Leçons et exercices restent dans leur langue d’origine.</small>
+ <label>Traduction automatique des PDF<select name="pdf"><option value="">Garder la version originale</option></select></label><small>À la lecture, les langues nécessaires sont téléchargées une fois (environ 15 à 45 Mo). Le texte reste sur cet appareil.</small>
+ <label>Taille du code<select name="taille"><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option></select></label>
+ <label class="pref-ligne">Animations<input type="checkbox" name="animation"></label>
+ <label>Personnage<select name="personnage"><option value="mina">Mina</option><option value="teo">Téo</option></select></label>
+ <label class="pref-ligne">Afficher le personnage<input type="checkbox" name="guide"></label>
+ <label class="pref-ligne">Voix du personnage<input type="checkbox" name="voix"></label>
+ <button class="pref-ok">Enregistrer</button></div></form>`;
+ document.body.append(boite);
+ const formulaire=boite.querySelector('form'),champs=formulaire.elements;
+ for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
+ boite.querySelector('.pref-titre button').onclick=()=>boite.close();
+ btn.onclick=()=>{
+  for(const cle of Object.keys(defaut)){
+   const e=champs[cle];if(e.type==='checkbox')e.checked=pref[cle];else e.value=pref[cle];
+  }
+  boite.showModal();
+ };
+ formulaire.onsubmit=e=>{
+  e.preventDefault();
+  for(const cle of Object.keys(defaut)){
+   const x=champs[cle];pref[cle]=x.type==='checkbox'?x.checked:x.value;
+  }
+  try{stockage.setItem('preferences7',JSON.stringify(pref))}catch{}
+  appliquer();boite.close();
+  if(!pref.guide||!pref.voix)window.speechSynthesis?.cancel();
+  document.querySelector('.mina')?.remove();
+  if(pref.guide)mina('bonjour');
+ };
+ appliquer();
+ const phrases={
+  bonjour:['Bienvenue ! Choisis une matière et on commence ensemble.','Quel plaisir de te revoir ! On fait un exercice ?','Te revoilà ! On révise quelques cartes ?'],
+  courage:['Essaie de redire la règle avec tes mots. Tu peux y arriver !','Un pas à la fois. Cherche un exemple avant de regarder le corrigé.','Fais une pause après cet exemple et prédis le résultat.'],
+  bravo:['Bravo ! Tu as réussi. Essaie maintenant sans indice.','Bien joué ! Pense à ce qui t’a permis de trouver la réponse.','Super travail ! Tu peux passer à la suite.']
+ };
+ const english={bonjour:['Welcome! Choose a subject and let’s begin.','Welcome back! Shall we try an exercise?'],courage:['Keep going! Try to explain this in your own words.'],bravo:['Well done! Can you do it again without a hint?']};
+ let compte=0,timer;
+ window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
+ window.mina=(type,zone)=>{
+  clearTimeout(timer);document.querySelector('.mina')?.remove();
+  if(!pref.guide||document.querySelector('#end:not([hidden])'))return;
+  const en=pref.interface==='en',liste=(en?english:phrases)[type];
+  const premier=type==='bonjour'&&document.querySelector('.portail.debut');
+  const texte=premier?(en?'Welcome! Let’s choose your study path.':compte?'Quel plaisir de te revoir ! On reprend ensemble ?':'Bienvenue ! Je suis là pour t’aider à réviser.'):liste[compte++%liste.length],b=document.createElement('aside');
+  const garcon=pref.personnage==="teo";
+  b.className='mina '+type;b.setAttribute('role','status');
+  const image=pref.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches?type:'repos';
+  b.innerHTML=`<img src="${imagePersonnage(pref.personnage,image)}" width="88" height="98" alt=""><div><strong>${garcon?"Téo":"Mina"}</strong><span></span></div><button aria-label="Fermer">×</button>`;
+  b.querySelector('span').textContent=texte;
+  const alias=pref.nomsGuides?.[pref.personnage];
+  if(typeof alias==='string'&&alias.trim())b.querySelector('strong').textContent=alias.slice(0,18);
+  const img=b.querySelector('img');
+  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(pref.personnage,'repos','classique')};
+  b.querySelector('button').onclick=()=>{b.remove();if(pref.voix)window.speechSynthesis?.cancel()};
+  const ancre=document.querySelector('#accueil .hero,#lecon .bandeau,.lecture-longue .bandeau');
+  if(zone)zone.querySelector('.interieur-cartes')?.append(b);
+  else if(type!=='bravo'&&ancre)ancre.after(b);
+  else{b.classList.add('toast');document.body.append(b)}
+  if(pref.voix&&'speechSynthesis' in window){
+   const son=new SpeechSynthesisUtterance(texte);son.lang=en?'en-US':'fr-FR';son.rate=1;
+   speechSynthesis.cancel();speechSynthesis.speak(son);
+  }
+  if(b.classList.contains('toast'))timer=setTimeout(()=>b.remove(),4600);
+ };
+ addEventListener('DOMContentLoaded',()=>{
+  if(pref.interface==='en')langue(document.body);
+  try{compte=Number(stockage.getItem('visitesAlgo')||0);stockage.setItem('visitesAlgo',compte+1)}catch{}
+  if(document.querySelector('#accueil'))mina('bonjour');
+  if(document.querySelector('.lecture-longue'))mina('courage');
+ });
+})();
+</script>
+<script data-source="navigation.js">
+(()=>{
+ const menu=document.getElementById('menuSite'),nav=document.getElementById('navigation');
+ const fermer=()=>menu.setAttribute('aria-expanded','false');
+ menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))fermer()});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){fermer();menu.focus()}
+ });
+ document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&e.target!==menu)fermer()});
+ const page=document.body.dataset.page;
+ if(page)document.getElementById(page)?.setAttribute('aria-current','page');
+})();
+function dessinPage(nom){
+ if(nom==='code')return '<img class="art-page" src="illustration.svg" alt="">';
+ return `<svg class="art-page" viewBox="0 0 360 224" aria-hidden="true"><use href="univers.svg#${nom}"/></svg>`;
+}
+</script>
+<main id="thermo" class="lecture-longue">
+<a class="revenir" href="./?parcours=universite.l1.ssmt.s2">← Retour aux matières</a>
+<div class="bandeau">
+<svg class="art-page" viewBox="0 0 320 208" aria-hidden="true">
+ <circle cx="158" cy="103" r="90" fill="#ffffff0d"/><ellipse cx="166" cy="183" rx="98" ry="10" fill="#15134360"/>
+ <g stroke-width="4" stroke-linejoin="round">
+ <path d="M81 47v109q0 14 16 14h100q16 0 16-14V47" stroke="#bebeff" fill="#a6a4ff33"/>
+ <path d="M90 91h114v64q0 7-9 7H99q-9 0-9-7Z" fill="#766ee7"/>
+ <path d="M136 27h22v49h-22z" fill="#ffd682"/>
+ <rect x="88" y="72" width="118" height="17" rx="6" fill="#fff0c9" stroke="#ffcf72"/>
+ <path d="M123 26h48" stroke="#ffcf72" stroke-linecap="round" stroke-width="12"/>
+ <path d="M222 144V56a10 10 0 0 1 20 0v88a19 19 0 1 1-20 0Z" fill="#fff" stroke="#cdccff"/>
+ <path d="M232 157V95" stroke="#f27563" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="232" cy="159" r="11" fill="#f27563"/></g>
+ <g fill="#77f4d1"><circle cx="117" cy="114" r="7"/><circle cx="145" cy="136" r="7"/><circle cx="183" cy="106" r="7"/></g>
+ <g fill="#ffdc83"><circle cx="109" cy="145" r="6"/><circle cx="149" cy="105" r="6"/><circle cx="184" cy="143" r="6"/><path d="m71 11 4 13 13 4-13 4-4 13-4-13-13-4 13-4zm203 85 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></g>
+</svg>
+<div><span class="kicker">L1 · Physique-Chimie (SSMT) · S2</span>
+<h1>Thermodynamique</h1><p>Chapitre 1 · Les gaz parfaits</p>
+<div class="outils-titre"><a class="couleur" href="#entrainement">Exercices ↓</a><a href="#resume">Résumé</a><a href="#sources">Sources</a></div>
+</div></div>
+<div class="maquette"><b>Programme UFHB · à vérifier</b> Le thème et sa place en début de semestre sont une proposition pédagogique. La maquette détaillée de la L1 SSMT reste à confirmer.</div>
+<div class="corps-thermo">
+<nav aria-label="Sommaire du chapitre" class="plan-thermo">
+ <strong>Dans ce chapitre</strong>
+ <a href="#debut">Objectifs</a><a href="#etat">1 · Décrire un gaz</a><a href="#loi">2 · Relier les grandeurs</a>
+ <a href="#piston">3 · Manipuler le piston</a><a href="#exemples">4 · Exemples résolus</a>
+ <a href="#resume">Résumé</a><a href="#entrainement">Exercices</a><a href="#sources">Sources et pages</a>
+</nav>
+<div class="texte-thermo">
+<section id="debut">
+ <span class="rubrique">Point de départ</span>
+ <h2>Pourquoi une seringue fermée résiste-t-elle ?</h2>
+ <p>Imagine une seringue sans aiguille dont l’embout est bouché. Tu enfonces lentement le piston. Le même air occupe moins de place. Si sa température reste constante, sa pression augmente. Quelle pression obtiendrais-tu en divisant le volume par deux ?</p>
+ <h3>À la fin du chapitre, tu sauras</h3>
+ <ul><li>identifier les quatre grandeurs qui décrivent un gaz parfait à l’équilibre,</li><li>passer des degrés Celsius aux kelvins et des litres aux mètres cubes,</li><li>calculer une grandeur inconnue et justifier le sens de sa variation.</li></ul>
+</section>
+<section id="etat">
+ <span class="rubrique">01 · Définitions</span><h2>Décrire un gaz à l’équilibre</h2>
+ <p>Le <b>système</b> étudié ici est le gaz contenu dans le cylindre. À l’équilibre, ses propriétés mesurables sont stables. On suppose la pression et la température uniformes dans le gaz.</p>
+ <dl class="symboles-gaz">
+ <div><dt>p</dt><dd><b>Pression absolue · Pa</b>Les particules heurtent les parois. La pression mesure la force perpendiculaire exercée par unité de surface. Pour une pression uniforme, p = F<sub>⊥</sub> / S. Ainsi, 1 Pa = 1 N/m².</dd></div>
+ <div><dt>V</dt><dd><b>Volume · m³</b>C’est l’espace occupé par le gaz. Dans la seringue, il dépend de la position du piston. Un litre vaut 0,001 m³.</dd></div>
+ <div><dt>T</dt><dd><b>Température absolue · K</b>Elle indique l’état thermique sur une échelle dont l’origine est le zéro absolu. Pour convertir une valeur en degrés Celsius, ajoute 273,15. Ainsi, 20 °C correspondent à 293,15 K.</dd></div>
+ <div><dt>n</dt><dd><b>Quantité de matière · mol</b>Elle compte les particules par groupes appelés moles. Une mole contient exactement 6,022 140 76 × 10²³ entités. Dans une seringue étanche sans réaction chimique, n reste constant.</dd></div>
+ </dl>
+ <aside class="vigilance"><b>Que mesure le manomètre ?</b> Si l’appareil indique la pression relative à l’air extérieur, ajoute la pression atmosphérique. Une lecture de 40 kPa au-dessus d’une atmosphère locale de 100 kPa donne 140 kPa absolus. Si la valeur est déjà absolue, garde-la telle quelle.</aside>
+ <a class="ref" href="#sources">Unités et mesures · [1] et [2]</a>
+</section>
+<section id="loi">
+ <span class="rubrique">02 · Formules</span><h2>L’équation des gaz parfaits</h2>
+ <p>Le <b>gaz parfait</b> est un modèle. On néglige le volume propre des particules et leurs interactions à distance. Il décrit mieux un gaz réel quand celui-ci est peu dense et loin de la liquéfaction. Pour un gaz très comprimé, les écarts peuvent devenir importants.</p>
+ <div class="equation"><strong>pV = nRT</strong><span>R ≈ 8,31 J·mol⁻¹·K⁻¹</span></div>
+ <p>R est la constante molaire des gaz. Avec cette valeur, utilise p en pascals, V en mètres cubes, n en moles et T en kelvins. Le produit Pa × m³ donne N × m, donc des joules. L’autre membre de l’équation a bien la même unité.</p>
+ <h3>Comparer deux états du même échantillon</h3>
+ <p>Divise les deux membres par T. Tu obtiens pV/T = nR. Si la quantité de gaz ne varie pas, le membre de droite garde la même valeur. On peut donc écrire</p>
+ <div class="relation">p₁V₁ / T₁ = p₂V₂ / T₂</div>
+ <p>Les indices 1 et 2 désignent l’état initial et l’état final. Utilise les mêmes unités de pression et de volume des deux côtés, toujours avec des températures en kelvins et des pressions absolues.</p>
+ <dl class="cas-gaz">
+ <div><dt>Température constante · isotherme</dt><dd>p₁V₁ = p₂V₂. Réduire le volume de moitié double la pression. Les particules frappent plus souvent chaque unité de surface.</dd></div>
+ <div><dt>Volume constant · isochore</dt><dd>p₁/T₁ = p₂/T₂. Quand le gaz chauffe, les chocs sur les parois deviennent plus intenses. La pression augmente.</dd></div>
+ <div><dt>Pression constante · isobare</dt><dd>V₁/T₁ = V₂/T₂. Si le piston peut se déplacer, le volume augmente proportionnellement à la température absolue.</dd></div>
+ </dl>
+ <a class="ref" href="#sources">Modèle, hypothèses et équations · [2]</a>
+</section>
+<section id="piston">
+ <span class="rubrique">03 · Simulation</span><h2>À toi de déplacer le piston</h2>
+ <p>On enferme 0,100 mol de gaz parfait. Laisse d’abord la température à 300 K et passe de 2,50 L à 1,25 L. Compare la pression à ta prédiction.</p>
+ <div class="labo">
+ <div class="schema">
+ <svg viewBox="0 0 200 245" aria-hidden="true">
+ <defs><clipPath id="interieur"><rect id="masqueGaz" x="33" y="135" width="134" height="85"/></clipPath></defs>
+ <rect x="32" y="45" width="136" height="175" rx="5" fill="white"/>
+ <g clip-path="url(#interieur)"><rect x="32" y="46" width="136" height="175" fill="#dcfcf7"/>
+ <g id="grains" fill="#138a7d"></g></g>
+ <g id="piece"><rect x="92" y="-160" width="16" height="285" fill="#aba7ee"/>
+ <rect x="32" y="121" width="136" height="14" rx="4" fill="#5449cc"/>
+ <rect x="66" y="94" width="68" height="12" rx="6" fill="#fbc367"/></g>
+ <path d="M32 43v177h136V43" fill="none" stroke="#373572" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M33 50h14M33 67h8M33 84h8M33 101h8M33 118h8M33 135h14M33 152h8M33 169h8M33 186h8M33 203h8" stroke="#69619c" stroke-width="2"/>
+ </svg><small>Schéma · quantité fixe</small>
+ </div>
+ <div class="commandes-gaz">
+ <div class="pression">Pression absolue <output id="pression" for="volume temperature">99,72 kPa</output></div>
+ <label for="volume">Volume <output id="valV" for="volume">2,50 L</output></label><input type="range" id="volume" min="1.25" max="5" step=".25" value="2.5">
+ <label for="temperature">Température <output id="valT" for="temperature">300 K</output></label><input type="range" id="temperature" min="250" max="450" step="10" value="300">
+ <button id="initial" type="button">Réinitialiser</button></div>
+ </div>
+ <p id="calculGaz">p = (0,100 × 8,31 × 300) / 2,50 = 99,72 kPa.</p>
+ <p>Le calcul fonctionne aussi en kPa et en litres, car 1 kPa × 1 L = 1 000 Pa × 0,001 m³ = 1 J. À température constante, la pression passe de 99,72 à 199,44 kPa si tu divises le volume initial par deux.</p>
+</section>
+<section id="exemples">
+ <span class="rubrique">04 · Méthode</span><h2>Deux exemples résolus</h2>
+ <h3>1. Quelle pression dans le réservoir ?</h3>
+ <p>Un récipient de 4,00 L contient 0,200 mol d’un gaz parfait à 26,85 °C. On cherche sa pression absolue.</p>
+ <ol>
+ <li><b>Convertir.</b> T = 26,85 + 273,15 = 300,00 K et V = 4,00 × 10⁻³ m³.</li>
+ <li><b>Isoler p.</b> Divise pV = nRT par V. Il vient p = nRT/V.</li>
+ <li><b>Remplacer.</b> nRT = 0,200 × 8,31 × 300 = 498,6 J. Alors p = 498,6 / 0,004 = 124 650 Pa.</li>
+ <li><b>Conclure.</b> En arrondissant à trois chiffres significatifs, <strong>p ≈ 125 kPa</strong>. Le produit de cette pression par 4 L vaut environ 500 J. Il est proche de 498,6 J.</li>
+ </ol>
+ <h3>2. Que se passe-t-il quand on comprime et qu’on chauffe ?</h3>
+ <p>Un cylindre étanche contient un gaz à 110 kPa absolus, 3,00 L et 300 K. On le porte à 360 K en réduisant son volume à 2,00 L.</p>
+ <ol>
+ <li><b>Prévoir.</b> Chauffer et comprimer font tous deux augmenter la pression. Le résultat doit donc dépasser 110 kPa.</li>
+ <li><b>Choisir la relation.</b> Ici, n ne change pas. Partons de p₁V₁/T₁ = p₂V₂/T₂.</li>
+ <li><b>Isoler p₂.</b> Multiplie les deux côtés par T₂/V₂. Alors p₂ = p₁ × (V₁/V₂) × (T₂/T₁).</li>
+ <li><b>Calculer.</b> p₂ = 110 × (3,00/2,00) × (360/300) = <strong>198 kPa</strong>. La compression apporte un facteur 1,5 et le chauffage un facteur 1,2. Ensemble, ils multiplient la pression par 1,8.</li>
+ </ol>
+</section>
+<section id="resume">
+ <span class="rubrique">Résumé</span><h2>Quelle formule choisir ?</h2>
+ <ul>
+ <li><b>Un état connu en partie</b> — utilise pV = nRT et isole l’inconnue avant de remplacer les lettres par les valeurs.</li>
+ <li><b>Deux états avec la même quantité de gaz</b> — utilise p₁V₁/T₁ = p₂V₂/T₂. Simplifie seulement les grandeurs restées constantes.</li>
+ <li><b>Une fuite ou un ajout de gaz</b> — calcule n = pV/(RT) dans chaque état pour comparer les quantités.</li>
+ </ul>
+ <p>Dernière vérification avant tout calcul numérique : pression absolue, température en kelvins, unités cohérentes et sens de variation plausible.</p>
+</section>
+<section id="entrainement">
+ <span class="rubrique">Entraînement</span><h2>Cinq exercices progressifs</h2>
+ <p>Pour chaque question, utilise le modèle du gaz parfait et R ≈ 8,31 J·mol⁻¹·K⁻¹. Écris le nombre dans l’unité indiquée. Tu peux aussi résoudre sur papier et ouvrir directement la correction.</p>
+ <output id="avancementGaz" aria-live="polite">0 / 5 réussis</output>
+ <article id="kelvins" data-reponse="310" data-unite="K" data-precision="0.01">
+ <small>01 · Facile</small><h3>Passer aux kelvins</h3>
+ <p>Un thermomètre affiche 36,85 °C. Quelle température en kelvins faut-il utiliser dans la loi des gaz parfaits ?</p>
+ <details><summary>Voir la réponse et la correction</summary>
+ <p><strong>310 K.</strong> Les deux échelles ont le même pas et des origines différentes. Pour une température, on ajoute 273,15 à la valeur Celsius.</p>
+ <p>36,85 + 273,15 = 310,00. Pour vérifier, retranche 273,15 à 310. Tu retrouves la lecture initiale.</p></details>
+ </article>
+ <article id="compression" data-reponse="160" data-unite="kPa" data-precision="0.1">
+ <small>02 · Facile</small><h3>Comprimer à température constante</h3>
+ <p>Un gaz occupe 1,50 L à 96,0 kPa absolus. Sans perdre de gaz et à température constante, on réduit le volume à 0,900 L. Calcule la pression finale.</p>
+ <details><summary>Voir la réponse et la correction</summary><ol>
+ <li>La température et la quantité de gaz restent fixes, donc p₁V₁ = p₂V₂.</li>
+ <li>Divise par V₂. On obtient p₂ = 96,0 × 1,50 / 0,900 = <strong>160 kPa</strong>.</li>
+ <li>Le volume a diminué et la pression a augmenté. Les deux produits pV valent 144 kPa·L.</li></ol></details>
+ </article>
+ <article id="quantite" data-reponse="0.2" data-unite="mol" data-precision="0.0005">
+ <small>03 · Intermédiaire</small><h3>Retrouver la quantité de gaz</h3>
+ <p>Dans une enceinte de 4,155 L à 26,85 °C, on mesure une pression absolue de 120 kPa. Quelle quantité de matière contient-elle ? Donne trois décimales.</p>
+ <details><summary>Voir la réponse et la correction</summary><ol>
+ <li>T = 300 K, p = 120 000 Pa et V = 0,004155 m³.</li>
+ <li>Isole n en divisant l’équation par RT. Le numérateur pV vaut 498,6 J. Le dénominateur RT vaut 2 493 J/mol.</li>
+ <li>Les joules se simplifient. On trouve n = 498,6 / 2 493 = <strong>0,200 mol</strong>.</li></ol></details>
+ </article>
+ <article id="manometre" data-reponse="2.1" data-unite="L" data-precision="0.005">
+ <small>04 · Avancé</small><h3>Interpréter un manomètre</h3>
+ <p>La pression atmosphérique vaut 100 kPa. Dans un cylindre fermé, le manomètre indique d’abord 50 kPa de pression relative à 26,85 °C pour 2,40 L. Après déplacement du piston, il indique 100 kPa de pression relative à 76,85 °C. Quel est le volume final ?</p>
+ <details><summary>Voir la réponse et la correction</summary><ol>
+ <li>Ajoute la pression extérieure aux deux lectures. Les pressions absolues sont 150 et 200 kPa. Le rapport des pressions vaut donc 150/200.</li>
+ <li>Les températures sont 300 et 350 K. La quantité de gaz est constante.</li>
+ <li>À partir de p₁V₁/T₁ = p₂V₂/T₂, isole V₂. On obtient V₂ = 2,40 × (150/200) × (350/300) = <strong>2,10 L</strong>.</li>
+ <li>La hausse relative de pression dépasse celle de la température. Le volume diminue malgré le chauffage.</li></ol></details>
+ </article>
+ <article id="fuite" data-reponse="20" data-unite="%" data-precision="0.05">
+ <small>05 · Difficile</small><h3>Détecter une fuite</h3>
+ <p>Un réservoir rigide passe de 150 kPa et 300 K à 128 kPa et 320 K après une fuite. Les pressions sont absolues. Quel pourcentage de la quantité initiale de gaz s’est échappé ?</p>
+ <details><summary>Voir la réponse et la correction</summary><ol>
+ <li>À volume fixe, un échauffement sans fuite ferait monter la pression à 150 × 320/300 = 160 kPa. La mesure de 128 kPa indique une perte de gaz.</li>
+ <li>Écris n₁ = p₁V/(RT₁) puis n₂ = p₂V/(RT₂). Dans leur rapport, seuls V et R se simplifient.</li>
+ <li>n₂/n₁ = (128/150) × (300/320) = 0,80. Il reste donc 80 % de la quantité initiale.</li>
+ <li>La part perdue vaut (1 − 0,80) × 100 = <strong>20 %</strong>. Comparer uniquement les deux pressions aurait ignoré le chauffage.</li></ol></details>
+ </article>
+</section>
+<section id="sources">
+ <span class="rubrique">Pour approfondir</span><h2>Sources et pages consultées</h2>
+ <p>Les liens ouvrent les PDF des éditeurs. Les repères entre parenthèses correspondent au compteur de pages du lecteur PDF.</p>
+ <h3>[1] Bureau international des poids et mesures</h3>
+ <p><a href="https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf#page=23" target="_blank" rel="noopener noreferrer">Le Système international d’unités (SI) ↗</a> · 9ᵉ édition, 2019, version 4.01 de juin 2026.</p>
+ <p>Pages 21–22 (PDF 23–24) pour la température Celsius et la mole, p. 26 (PDF 28) pour le pascal et le joule, p. 33 (PDF 35) pour le litre.</p>
+ <h3>[2] S. J. Ling, J. Sanny et W. Moebs · OpenStax, Rice University</h3>
+ <p><a href="https://assets.openstax.org/oscms-prodcms/media/documents/UniversityPhysicsVolume2-WEB.pdf#page=81" target="_blank" rel="noopener noreferrer" type="application/pdf">University Physics, Volume 2 ↗</a> · publié en 2016, PDF © 2021, en anglais, environ 62 Mo · <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+ <p>Page 6 (PDF 18) pour l’équilibre thermique, p. 69–73 et 75 (PDF 81–85 et 87) pour les pressions, le modèle, les équations 2.2 et 2.3 et leurs limites. Pages 78–79 et 82 (PDF 90–91 et 94) pour l’interprétation moléculaire, p. 110–111 et 125 (PDF 122–123 et 137) pour les systèmes et les transformations.</p>
+ <p>Les explications, les données numériques des problèmes et le schéma ont été créés pour cette leçon. Ces deux références scientifiques ne fixent pas le programme de l’UFHB.</p>
+</section>
+<footer><a href="#thermo">↑ Haut du cours</a><a href="./?parcours=universite.l1.ssmt.s2">← Mes matières</a></footer>
+</div></div>
+</main><script data-source="thermodynamique.js">
+(()=>{
+ const el=id=>document.getElementById(id);
+ const volume=el('volume'),temperature=el('temperature');
+ const nombre=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const particules=Array.from({length:16},(_,i)=>{
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('r',3.6);c.setAttribute('cx',55+(i%4)*29+Math.sin(i)*6);
+  el('grains').append(c);return c;
+ });
+ function actualiser(){
+  const v=Number(volume.value),t=Number(temperature.value),p=0.1*8.31*t/v;
+  const hauteur=34*v,limite=220-hauteur;
+  el('piece').setAttribute('transform','translate(0 '+(limite-135)+')');
+  el('masqueGaz').setAttribute('y',limite);
+  el('masqueGaz').setAttribute('height',hauteur);
+  particules.forEach((c,i)=>c.setAttribute('cy',limite+6+(hauteur-12)*(Math.floor(i/4)+.4+.28*Math.cos(i))/4));
+  el('valV').value=nombre(v)+' L';el('valT').value=t+' K';
+  el('pression').value=nombre(p)+' kPa';
+  el('calculGaz').textContent='p = (0,100 × 8,31 × '+t+') / '+nombre(v)+' ≈ '+nombre(p)+' kPa.';
+ }
+ volume.oninput=temperature.oninput=actualiser;
+ el('initial').onclick=()=>{volume.value='2.5';temperature.value='300';actualiser()};actualiser();
+ const questions=[...document.querySelectorAll('#entrainement article')];
+ const cle='thermodynamique-gaz-1';
+ let deja=[];
+ try{const ids=JSON.parse(stockage.getItem(cle));if(Array.isArray(ids))deja=ids}catch{}
+ const reussis=new Set(questions.filter(q=>deja.includes(q.id)).map(q=>q.id));
+ const score=()=>{el('avancementGaz').value=reussis.size+' / '+questions.length+' réussis'};
+ score();
+ for(const q of questions){
+  const {reponse,unite,precision}=q.dataset;
+  const form=document.createElement('form');
+  form.innerHTML=`<div class="champ-gaz"><label><input inputmode="decimal" autocomplete="off" maxlength="22" aria-label="Réponse en ${unite} pour ${q.querySelector('h3').textContent}" placeholder="Ta réponse"><b>${unite}</b></label>
+   <button>Vérifier</button></div><div role="status"></div>`;
+  const champ=form.querySelector('input'),info=form.querySelector('[role=status]');
+  if(reussis.has(q.id))info.textContent='Exercice déjà réussi.';
+  q.querySelector('details').before(form);
+  form.onsubmit=e=>{
+   e.preventDefault();
+   const essai=champ.value.trim().replace(',','.');
+   if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(essai)){info.textContent='Saisis seulement le nombre. Le point et la virgule sont acceptés.';return}
+   const correct=Math.abs(Number(essai)-Number(reponse))<=Number(precision)+1e-10;
+   info.classList.toggle('juste',correct);
+   if(!correct)memoire.erreur('gaz/'+q.id,'Thermodynamique',q.querySelector('p').textContent,reponse+' '+unite+' · '+q.querySelector('details').innerText);
+   info.textContent=correct?'Bravo, le résultat est juste ! Compare ta méthode à la correction.':'Réessaie. Vérifie les unités et les grandeurs qui restent constantes.';
+   if(correct&&!reussis.has(q.id)){
+    reussis.add(q.id);score();window.mina?.('bravo');
+    try{stockage.setItem(cle,JSON.stringify([...reussis]))}catch{}
+   }
+  };
+ }
+})();
+</script>
+</body></html>

@@ -1,0 +1,71 @@
+#thermo{line-height:1.7;color:#262c50}
+#thermo .revenir{display:inline-block;margin-bottom:15px;color:#4039ad;font-size:15px;font-weight:650;text-decoration:none}
+#thermo .bandeau{margin-bottom:16px}
+#thermo .bandeau p{font-size:19px;line-height:1.3}
+.maquette{background:#fff3d8;border-left:4px solid #e29b22;color:#66430e;padding:12px 16px;border-radius:8px;font-size:14px;line-height:1.5;margin:14px 0 22px}
+.maquette b{margin-right:6px}
+.corps-thermo{display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:22px}
+.plan-thermo,.texte-thermo section{border:1px solid #dfe3f1;background:white;border-radius:19px;padding:clamp(18px,3.2vw,35px)}
+.plan-thermo{position:sticky;top:85px;padding:16px;display:grid;gap:3px;max-height:calc(100vh - 100px);overflow:auto}
+.plan-thermo strong{padding:6px 10px;color:#343560}
+.plan-thermo a{color:#42496c;font-size:14px;font-weight:600;border-radius:8px;padding:8px 10px;text-decoration:none}
+.plan-thermo a:hover,.plan-thermo a:focus-visible{background:#efeffe;color:#4a41bb}
+.texte-thermo section{margin:0 0 16px;scroll-margin-top:82px}
+.texte-thermo h2,.texte-thermo h3{line-height:1.28;color:#242452;font-weight:730;letter-spacing:-.03em}
+.texte-thermo h2{font-size:clamp(22px,2.6vw,29px);margin:6px 0 17px}
+.texte-thermo h3{font-size:19px;margin:23px 0 10px}
+.texte-thermo p{margin:10px 0 14px}
+.texte-thermo :is(p,ul,ol,aside):last-child{margin-bottom:0}
+.texte-thermo :is(ul,ol){padding-left:24px;margin:12px 0}
+.texte-thermo li{padding-left:4px;margin:7px 0}
+.texte-thermo li::marker{color:#5149c8;font-weight:bold}
+.texte-thermo .rubrique{font-size:12px;color:#5147c2;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.texte-thermo .ref{color:#585d7c;font-size:13px;display:inline-block;margin-top:13px}
+.symboles-gaz>div{display:flex;align-items:flex-start;gap:16px;padding:15px 0;border-bottom:1px solid #e4e5ef}
+.symboles-gaz dt{display:grid;place-items:center;flex:none;width:41px;height:41px;background:#edebff;border-radius:12px;font:italic bold 24px Georgia;color:#4a42bf}
+.symboles-gaz b{display:block}
+.texte-thermo dd{margin:0}
+.texte-thermo .vigilance{background:#fff5df;border-radius:14px;color:#5e4416;padding:16px 20px}
+.equation,.relation{background:#27265e;color:white;border-radius:14px;text-align:center;padding:18px;margin:18px 0}
+.equation strong{display:block;font-size:32px;letter-spacing:.05em;color:#85efd8}
+.relation{font-size:22px;font-weight:650;background:#efefff;color:#39339a}
+.cas-gaz dt{margin:14px 0 2px;color:#175e5c;font-weight:700}
+.labo{display:grid;grid-template-columns:2fr 3fr;padding:20px;align-items:center;background:#eeedff;gap:24px;border-radius:18px}
+.schema{color:#4e5280;font-weight:600;text-align:center}
+.schema svg{width:100%;max-height:230px;display:block}
+.labo .commandes-gaz{min-width:0}
+.labo .pression{font-size:14px;border-radius:12px;background:#29295e;color:white;line-height:1.4;padding:13px 17px}
+.labo .pression output{display:block;font-size:26px;color:#86f6db;font-weight:750}
+.labo label{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-weight:650;margin-top:10px}
+.labo input{accent-color:#5047c4;display:block;width:100%;margin:0;height:38px;cursor:pointer;padding:0}
+.labo button{color:#3f3697}
+#calculGaz{font-weight:650;font-variant-numeric:tabular-nums;color:#39378b}
+#resume{background:#e7fbf4;border-color:#c2efde}
+#resume .rubrique{color:#086650}
+#avancementGaz{color:#413ab0;font-weight:700;background:#efefff;padding:7px 14px;border-radius:12px}
+#entrainement article{border-top:1px solid #e1e3ef;padding-top:23px;margin-top:25px}
+#entrainement article h3{margin-top:4px}
+#entrainement small{color:#4b4a8d;font-weight:650}
+.champ-gaz{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.champ-gaz label{display:flex;background:white;align-items:center;gap:7px;border:1px solid #bcc2df;border-radius:11px;padding-right:12px;flex:1;min-width:140px;max-width:300px}
+.champ-gaz input{font-size:16px;width:100%;background:none;border:none;padding:9px;border-radius:10px}
+.champ-gaz button{background:#5146c8;border:none;color:white}
+#entrainement [role=status]{font-size:14px;color:#8f440b;margin-top:7px}
+#entrainement .juste{color:#096650}
+#entrainement details{margin-top:15px;background:#f2f4ff;padding:11px 15px;border-radius:12px}
+#entrainement summary{font-weight:650;font-size:15px;color:#403ba5}
+#sources p{font-size:15px}
+.texte-thermo footer{display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:820px){
+ .corps-thermo{display:block}.plan-thermo{position:static;max-height:none;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0;padding:10px}
+ .plan-thermo strong{grid-column:1/-1}.plan-thermo a{padding:6px;line-height:1.35}
+ #thermo .bandeau h1{font-size:clamp(20px,5.4vw,28px)}
+ #thermo .bandeau p{font-size:16px}.texte-thermo{font-size:15px}
+}
+@media(max-width:540px){
+ .labo{grid-template-columns:1fr;padding:12px;gap:12px}.schema svg{max-height:152px}
+ .labo label{font-size:14px}.labo .pression{text-align:center}.labo button{width:100%}
+ .symboles-gaz>div{gap:11px}.symboles-gaz dt{width:32px;height:32px;font-size:20px}
+ .equation,.relation{font-size:17px;padding:12px}
+ .champ-gaz button{flex:auto}.plan-thermo a{font-size:13px}
+}

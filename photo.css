@@ -1,0 +1,19 @@
+#lireImage{width:min(520px,95vw);box-sizing:border-box;max-height:92dvh;overflow:auto;background:white;color:#192451;padding:20px;border:none;border-radius:22px;box-shadow:0 14px 70px #0c124637}
+#lireImage::backdrop{background:#11183c91;backdrop-filter:blur(3px)}
+#lireImage header,.actionsPhoto,.aide8{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#lireImage h2{font-size:1.25rem;margin:0}
+#lireImage p{font-size:.9rem;line-height:1.5;color:#444e77}
+#lireImage small{font-size:.82rem;color:#4f5b7a;display:block;margin:9px 0}
+#lireImage canvas{display:block;width:100%;height:auto;max-height:26vh;object-fit:contain;background:#f3f4ff;border-radius:9px}
+#lireImage canvas[hidden]{display:none}
+.actionsPhoto label{position:relative;overflow:hidden;flex:1;cursor:pointer;background:#efeeff;color:#302d91;padding:12px 7px;border-radius:12px;text-align:center;font-size:.9rem;font-weight:650}
+.actionsPhoto input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.actionsPhoto label:focus-within{outline:2px solid #5359bd}
+#lireImage textarea{width:100%;box-sizing:border-box;padding:9px;font:1rem system-ui;border-radius:11px;border:1px solid #aeb6de;margin-top:6px;resize:vertical}
+#lireImage>button{width:100%;margin-top:7px}
+#lireImage #utiliserPhoto{background:#4f46cf;color:white}
+.aide8{margin-top:14px;flex-wrap:wrap}
+#accueil .aide8>*{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#363090;text-align:center;gap:9px;font-weight:650;flex:1 1 190px;background:white;border:1px solid #d9def4;border-radius:14px;padding:12px 9px;font-size:.94rem}
+#accueil .aide8>*:hover{background:#ebedff}
+#outilsTut #photoTut{font-size:.8rem;padding:6px}
+#tuteur #outilsTut{flex-wrap:wrap}

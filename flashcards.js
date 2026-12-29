@@ -29,6 +29,11 @@ function reviserCartes(titre,cartes,cle){
  }catch{}
  const etat=k=>note[cartes[k].id??k];
  function retenir(ok){
+  const carte=cartes[ordre[pos]];
+  if(!ok&&typeof memoire!=='undefined'){
+   const id=carte.id??ordre[pos];
+   memoire.erreur((cle.startsWith('perso/')?'pdf/'+String(id).split('-')[0]+'/perso':cle)+'/'+id,carte.source||titre,carte.q,carte.r);
+  }
   note[cartes[ordre[pos]].id??ordre[pos]]=ok;
   try{stockage.setItem(ident,JSON.stringify(note))}catch{}
   if(ok&&pos===ordre.length-1)window.mina?.('bravo',boite);

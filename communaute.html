@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-2/LzezaB7LEXsXMBWarobDPu+/yMuSqNikFIju67MxM=' 'sha256-OzjHEid1KoFhpGmFukrGxWeNE7kt6gjkYGld11h6PRY=' 'sha256-h4m3GtpafDYKIvOHvHhECmFbdMrih89Qv6ikui49cfg=' 'sha256-HnsOAyH02Sco577v0zvrKfRGLRy4E7S6LqVQHi7CnJg=' 'sha256-fcpr7whvq9fgiL9hTYJXGr3XqmzAyvTZhcXxt0RV1tU=' 'sha256-vOxiImh3l/VKogDz5EnkGfiKVs27nLWZKYb9RyG+W4A=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob: https://api.github.com/repos/yapiarnoldmermoz-debug/Algo/issues https://0.peerjs.com/ wss://0.peerjs.com/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Communauté · AlgoEntraîne</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
+<style data-source="theme.css">
+/* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
+:root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.site-top{display:flex;align-items:center;min-height:66px;gap:12px;position:sticky;top:0;z-index:12;padding:12px max(22px,calc((100% - 1136px)/2));background:white;color:var(--ink);border-bottom:1px solid var(--line)}
+.site-top b{display:flex;align-items:center;gap:10px;letter-spacing:-.75px;margin-right:auto;font-size:20px;font-weight:750;color:#20214c}
+.site-top b:before{content:"</>";display:block;width:37px;text-align:center;border-radius:10px;font:bold 17px/37px monospace;color:#fff;background:var(--a);margin:0}
+.site-top #navigation{display:flex;align-items:center;gap:6px;min-height:0;max-width:none;margin:0;padding:0}
+.site-top #navigation a,#menuSite{color:#495672;line-height:1.45;font:600 14px/1.45 system-ui,sans-serif;text-decoration:none;border:0;border-radius:10px;padding:9px 13px;white-space:nowrap}
+.site-top #navigation a:is(:hover,[aria-current=page]),body:has(#accueil) #navigation #maison,body:has(#lecon) #navigation #cours,body:has(.atelier-code) #navigation #editeur{background:#efefff;color:var(--a)}
+#menuSite{display:none;align-items:center;gap:6px;min-height:38px;padding:8px 10px;color:#3e3aa5;background:#efefff}
+.site-top:has(#end:not([hidden])) :is(#menuSite,#navigation),body:has(#quit) .site-top :is(#menuSite,#navigation){display:none}
+body:has(#v:not([hidden])) .site-top{position:relative}
+body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65px}
+.bandeau,.hero,.intro{background:var(--banniere);border-radius:23px;color:white}
+.bandeau{position:relative;padding:29px 38px;min-height:198px;display:flex;align-items:center;margin:0 0 22px;isolation:isolate;overflow:hidden}
+.intro>svg{animation:survol 5.5s ease-in-out infinite}
+.bandeau .art-page{position:absolute;top:0;right:2%;height:100%;width:35%;object-fit:contain;pointer-events:none;animation:survol 5.5s ease-in-out infinite}
+.bandeau .art-page{z-index:-1}
+@keyframes survol{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+.bandeau>div{max-width:67%}
+.bandeau .kicker,.intro .kicker,.hero .kicker{font-size:12px;font-weight:700;color:var(--menthe);letter-spacing:.14em;text-transform:uppercase}
+.bandeau h1,.intro h1,.hero h1{color:white;font-size:clamp(29px,3.3vw,42px);line-height:1.15;letter-spacing:-.045em;margin:6px 0 9px;font-weight:750}
+.bandeau p,.intro p,#accueil .hero p{color:#e7e7ff;line-height:1.5;font-size:15px;margin:8px 0 0}
+.bandeau .outils-titre{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px}
+.bandeau .outils-titre :is(a,button,select){padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:45px;border:1px solid #bfc2ff65;border-radius:11px;background:#ffffff12;font:600 14px/1.42 system-ui,sans-serif;color:white;text-decoration:none;margin:0}
+.bandeau .outils-titre a:hover,.bandeau .outils-titre button:hover:not(:disabled){background:#ffffff32;color:white}
+.bandeau .outils-titre .couleur,.bandeau #exercice,.bandeau #aideCode{background:var(--miel);border-color:var(--miel);color:#1d2246}
+.bandeau .outils-titre .couleur:hover,.bandeau #exercice:hover,.bandeau #aideCode:hover{background:#ffe09d;border-color:#ffe09d;color:#1d2246}
+.bandeau .outils-titre select{background:white;color:#20214c;font-size:16px;max-width:100%}
+.bandeau .matiere{font-size:0;gap:0;min-width:0}
+.bandeau.compact{min-height:116px;padding:18px 28px;margin-bottom:17px}
+.bandeau.compact h1{font-size:clamp(22px,2.5vw,31px);margin:5px 0}
+.bandeau.compact .art-page{width:25%}
+@media(max-width:1090px){
+ .site-top{gap:9px;min-height:60px;padding:10px 16px}
+ .site-top #navigation{display:none}
+ .site-top #menuSite{display:flex;order:3}
+ .site-top #menuSite[aria-expanded=true]+#navigation{display:flex;align-items:stretch;flex-direction:column;position:absolute;right:12px;top:calc(100% + 6px);width:min(245px,90vw);padding:10px;background:#fff;border:1px solid var(--line);box-shadow:0 15px 40px #22265125;border-radius:16px}
+ .site-top #navigation a{padding:12px}
+ .bandeau{padding:24px 27px}
+}
+@media(max-width:640px){
+ body main:not(#v){padding:14px 12px 50px}
+ .site-top{position:relative;padding:9px 14px;min-height:56px}
+ .site-top b{font-size:18px;gap:7px}
+ .site-top:has(#end:not([hidden])){position:sticky}
+ .site-top:has(#end:not([hidden])) b{display:none}
+ .site-top #info:not(:empty){max-width:16%}
+ .site-top:has(#end:not([hidden])) #info:not(:empty){max-width:38%}
+ .bandeau{padding:21px 18px;min-height:150px;margin-bottom:15px}
+ .bandeau>div{width:100%;max-width:none}
+ .bandeau .art-page{width:27%;height:86px;right:1%;top:6px}
+ .bandeau h1{font-size:clamp(23px,6.4vw,29px);max-width:76%}
+ .bandeau p{font-size:14px}
+ .bandeau .kicker{display:block;font-size:11px;max-width:76%;line-height:1.6}
+ .bandeau .outils-titre{gap:7px;margin-top:15px}
+ .bandeau .outils-titre :is(a,button){font-size:13px;padding:8px 11px;min-height:42px}
+ .bandeau.compact{padding:16px;min-height:94px}
+ .bandeau.compact .art-page{height:74px;top:8px}
+}
+@media(max-width:365px){.site-top b{font-size:16px}.site-top #info:not(:empty){max-width:12%}#menuSite{font-size:13px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.bandeau .art-page,.intro>svg{animation:none}}
+
+@media(max-width:640px){
+ .intro>svg{width:27%;height:82px;top:6px;right:1%}
+ .intro h1{max-width:78%;font-size:clamp(21px,6.15vw,26px)}
+ .intro p{max-width:100%;margin-top:13px}
+ .bandeau:not(.compact) p{margin-top:13px}
+}
+</style><style data-source="preferences.css">
+.site-top #reglages{display:inline-grid;place-items:center;flex:none;background:#f0efff;color:#413abd;border:0;padding:8px;border-radius:11px;width:39px;height:39px;min-height:0;margin:0;order:2}
+.site-top:has(#end:not([hidden])) #reglages,body:has(#quit) #reglages{display:none}
+#prefs{background:white;color:#212449;padding:0;border:0;width:min(445px,94vw);max-height:92dvh;border-radius:22px;box-shadow:0 24px 80px #17173850}
+#prefs::backdrop{background:#13153688;backdrop-filter:blur(5px)}
+#prefs form{display:block;margin:0}
+.pref-titre{display:flex;align-items:center;padding:18px 23px;justify-content:space-between;color:white;background:var(--banniere)}
+#prefs h2{background:none;margin:0;color:white;padding:0;font-size:22px;animation:none}
+.pref-titre button,.mina button{font-size:23px;min-height:36px;width:36px;padding:0;line-height:1;border:none}
+.pref-options{padding:20px 23px}
+#prefs label{display:block;font-size:15px;font-weight:650;margin:15px 0 0}
+#prefs label:first-child{margin-top:0}
+#prefs select{display:block;background:#f8f9ff;color:#1f224a;font-size:16px;border:1px solid #ccd3eb;border-radius:10px;padding:9px;width:100%;margin:6px 0}
+.pref-options small{display:block;color:#525e80;font-size:13px;line-height:1.55}
+#prefs .pref-ligne{display:flex;align-items:center;justify-content:space-between;min-height:36px;margin:8px 0}
+.pref-ligne input{width:22px;height:22px;accent-color:#5041cb}
+#prefs .pref-ok{color:white;background:var(--a);font-weight:700;width:100%;margin-top:12px}
+html.calme *,html.calme ::before,html.calme ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.mina{position:relative;display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:6px 12px 6px 6px;min-height:83px;background:linear-gradient(100deg,#efedff,#fff 80%);border:1px solid #d7d6fa;border-radius:19px;color:#252553;margin:13px 0 17px;font:500 15px/1.46 system-ui,sans-serif;text-align:left;z-index:1}
+.mina img{object-fit:contain;flex:none;margin:-12px 0;filter:drop-shadow(0 4px 3px #39316924)}
+.mina strong{color:#483bc3;display:block;font-weight:800;margin-bottom:2px}
+.mina button{margin-left:auto;flex:none;color:#514b83;background:none}
+.mina.toast{pointer-events:none}.mina.toast button{pointer-events:auto}
+.mina.toast{position:fixed;z-index:500;bottom:12px;right:16px;max-width:min(410px,94vw);box-shadow:0 12px 55px #10104238;border-color:#acf1d8;margin:0}
+.mina.bravo{background:linear-gradient(110deg,#d8fff2,#fff)}
+@media(max-width:620px){.mina{font-size:13px;gap:6px;padding:10px 4px;min-height:80px;margin:12px 0}.mina img{width:68px;height:78px;margin:-9px 0}.mina.toast{right:3vw}.site-top{gap:7px}}
+
+@keyframes seance{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.calendrier7{color:#262752;margin-top:14px}
+.cal-corps{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}
+.hautCal,.liensCal,.legende{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:10px 0}
+.hautCal strong,.jourCal>strong{text-transform:capitalize}
+.calendrier7 button,.liensCal a{padding:8px 12px;font-size:14px;color:#43399d;border:1px solid #dce1f4;background:#fff;border-radius:10px;text-decoration:none;cursor:pointer}
+.grilleCal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calendrier7 .grilleCal small,#monEspace .grilleCal small{text-align:center;margin:5px 0;color:#626b8e;font-size:12px}
+:is(#monEspace,#app) .grilleCal button{border:1px solid transparent;min-height:38px;min-width:0;font-size:14px;position:relative;border-radius:10px;background:#f6f7ff;color:#262756;padding:6px 0 9px;transition:background .2s,transform .2s}
+:is(#monEspace,#app) .grilleCal button[aria-current=date]{border-color:#6157ed}
+:is(#monEspace,#app) .grilleCal button[aria-pressed=true]{background:#4e45c7;color:white;transform:scale(1.05)}
+.grilleCal button:is(.exam,.revision):after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;border-radius:50%;background:#21bdac}
+.grilleCal button.exam:after{background:#fc9a43}
+.legende{font-size:13px;justify-content:flex-start;color:#027767;gap:15px}
+.legende span+span{color:#ac5300}
+.jourCal{padding:16px;background:#f5f6ff;border-radius:15px;overflow-wrap:anywhere}
+.jourCal>*{animation:seance .3s both}
+.rendezVous{border-left:4px solid #1dc0a9;margin-top:12px;background:white;border-radius:6px 12px 12px 6px;padding:10px 13px;font-size:14px}
+.rendezVous.examen{border-color:#f9ae3f}
+.rendezVous :is(b,small,span){display:block}.rendezVous small{color:#5547c4;font-weight:700}.rendezVous span,.jourCal p{color:#526081;font-size:13px}
+@media(max-width:840px){.cal-corps{grid-template-columns:minmax(0,1fr);gap:7px}.liensCal{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.jourCal>*,.ligne-plan,.panneau{animation:none!important}}
+@media(max-width:1030px) and (min-width:961px){.site-top #navigation a{padding:8px}}
+.temps8{margin:0 0 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(112deg,#1c2555,#4141ab);padding:clamp(12px,2vw,21px);color:#fff;border-radius:18px}
+.temps8>div:first-child{flex:1 1 192px;min-width:0}
+.temps8 label{display:block;color:#9df8de;font-weight:750;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.temps8 label select{display:block;background:#fff;color:#172047;border:0;border-radius:8px;padding:5px 9px;font:600 .86rem system-ui;width:100%;max-width:340px;min-height:37px;margin:6px 0}
+.temps8 span{display:block;font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+.compteurs{flex:1 1 280px;max-width:405px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:clamp(10px,2.35vw,13px);text-align:center;font-variant-numeric:tabular-nums}
+.compteurs>div{border-radius:11px;background:#ffffff19;padding:10px 0;border:1px solid #ffffff25}
+.compteurs b{display:block;color:white;font-size:clamp(1.18rem,4.5vw,1.9rem);line-height:1.25}
+.compteurs>div:last-child b{color:#ffda89}
+</style><style data-source="catalogue.css">
+.bascule{display:flex;background:#e4e7f7;border-radius:14px;padding:5px;max-width:498px;margin:18px 0}
+.bascule button{flex:1;justify-content:center;background:none;border:none;color:#4e5775;font-weight:700}
+.bascule [aria-pressed=true]{background:white;box-shadow:0 3px 9px #16105414;color:#3d36b9}
+#partages h2{margin:0}
+#partages p{font-size:.92rem;color:#424b75}
+.classement,.rangGuide{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.classement label{display:block;font-weight:650;font-size:.84rem;flex:1 1 150px;min-width:0}
+.classement label[hidden],#suiteGuides[hidden],#partages[hidden],#prive[hidden]{display:none!important}
+#partages .classement select,#partages .rangGuide select{width:100%;margin:5px 0;max-width:none}
+#partages .rangGuide select{flex:1 1 150px;min-width:0;max-width:340px}
+.rangGuide{align-items:center;margin-top:6px}
+#guides .guide-public{cursor:pointer;transition:box-shadow .2s ease}
+#guides .guide-public:hover{box-shadow:0 8px 19px #29287b18}
+#guides .ouvrirPDF{background:linear-gradient(118deg,#232a6a,#6257d9);border:0;padding:15px;gap:10px;margin:0 0 14px;text-align:left;font-size:.82rem;font-weight:700;min-height:70px;border-left:7px solid #c4beff}
+#guides .ouvrirPDF svg{width:32px;height:32px}
+#guides .ouvrirPDF span{margin-left:auto}
+#guides .guide-public:nth-child(3n+2) .ouvrirPDF{background:linear-gradient(110deg,#115369,#09776d);border-left-color:#85e5cc}
+#guides .guide-public:nth-child(3n) .ouvrirPDF{background:linear-gradient(110deg,#713753,#a94b37);border-left-color:#ffba82}
+.ranger8{font-size:.91rem;color:#40389b;margin-top:9px}
+.ranger8 summary{cursor:pointer;padding:7px 0}
+.ranger8 select,.ranger8 button{margin:8px 0;width:100%}
+.offre8{max-height:90dvh;overflow:auto}
+.offre8 input:not([type=checkbox]){padding:9px;border:1px solid #c5c9ea;border-radius:10px;color:#19234d;display:block;width:100%;margin:5px 0 12px}
+.offre8 input[type=checkbox]{width:auto;height:auto}
+.offre8 small{display:block;margin:10px 0}
+@media(max-width:500px){.bascule button{padding:10px 5px;font-size:.85rem}.classement label{flex-basis:115px}#partages .classement select{padding:8px 4px;font-size:.89rem}}
+</style>
+<style data-source="photo.css">
+#lireImage{width:min(520px,95vw);box-sizing:border-box;max-height:92dvh;overflow:auto;background:white;color:#192451;padding:20px;border:none;border-radius:22px;box-shadow:0 14px 70px #0c124637}
+#lireImage::backdrop{background:#11183c91;backdrop-filter:blur(3px)}
+#lireImage header,.actionsPhoto,.aide8{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#lireImage h2{font-size:1.25rem;margin:0}
+#lireImage p{font-size:.9rem;line-height:1.5;color:#444e77}
+#lireImage small{font-size:.82rem;color:#4f5b7a;display:block;margin:9px 0}
+#lireImage canvas{display:block;width:100%;height:auto;max-height:26vh;object-fit:contain;background:#f3f4ff;border-radius:9px}
+#lireImage canvas[hidden]{display:none}
+.actionsPhoto label{position:relative;overflow:hidden;flex:1;cursor:pointer;background:#efeeff;color:#302d91;padding:12px 7px;border-radius:12px;text-align:center;font-size:.9rem;font-weight:650}
+.actionsPhoto input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.actionsPhoto label:focus-within{outline:2px solid #5359bd}
+#lireImage textarea{width:100%;box-sizing:border-box;padding:9px;font:1rem system-ui;border-radius:11px;border:1px solid #aeb6de;margin-top:6px;resize:vertical}
+#lireImage>button{width:100%;margin-top:7px}
+#lireImage #utiliserPhoto{background:#4f46cf;color:white}
+.aide8{margin-top:14px;flex-wrap:wrap}
+#accueil .aide8>*{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#363090;text-align:center;gap:9px;font-weight:650;flex:1 1 190px;background:white;border:1px solid #d9def4;border-radius:14px;padding:12px 9px;font-size:.94rem}
+#accueil .aide8>*:hover{background:#ebedff}
+#outilsTut #photoTut{font-size:.8rem;padding:6px}
+#tuteur #outilsTut{flex-wrap:wrap}
+</style><style data-source="communaute.css">
+#groupe{max-width:992px}#groupe [hidden]{display:none!important}
+#groupe .bandeau{min-height:205px}#groupe h2{color:#26295c;font-size:1.35rem;line-height:1.25;margin:0}
+.salon{background:white;border:1px solid #dce1f2;border-radius:20px;padding:clamp(15px,3vw,28px)}
+.salon p{color:#475273;font-size:.95rem;line-height:1.53}
+.salon summary{font-weight:650;cursor:pointer;color:#3e3ab1;padding:13px 0}
+.salon label,.salon small{display:block;margin:10px 0;font-size:.9rem;color:#3d4677;font-weight:650}
+.salon small{font-size:.84rem;font-weight:450}
+.salon input,.salon select,.salon textarea{width:100%;background:#fcfdff;margin-top:6px;padding:10px;border:1px solid #c2cbe5;border-radius:11px;font:400 1rem system-ui;color:#192353}
+.salon .plein{background:#4c43c8;color:white;border-color:transparent}
+.salon .plein:disabled{background:#ebedf8;color:#51577b;cursor:default}
+#niveauDuo,#salonActif{color:#4944ab;font-weight:650}
+.ligneDuo{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;align-items:center}
+#filDuo{display:flex;flex-direction:column;gap:8px;padding:13px;max-height:48dvh;min-height:100px;background:#f3f6fd;border-radius:15px;overflow:auto}
+#filDuo article{padding:10px 13px;border-radius:12px;max-width:88%;align-self:flex-start;background:white;color:#172344;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+#filDuo article.moi{align-self:flex-end;background:#4a42c2;color:white}
+#filDuo article b{display:block;font-size:.76rem;margin-bottom:3px}
+#filDuo img,#apercuPJ img{display:block;max-width:100%;max-height:46vh;object-fit:contain;margin:6px 0;border-radius:10px}
+#apercuPJ img{max-height:160px}
+#quitterDuo{margin-top:10px;color:#aa2b3e}
+#demandes a{display:block;background:#f3f5ff;border-radius:10px;padding:13px;margin-bottom:8px}
+.salon p:empty{display:none}
+</style>
+</head><body data-page="entraide"><header class="site-top">
+ <b>AlgoEntraîne</b>
+ <button id="reglages" aria-label="Paramètres" title="Paramètres"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h3m5 0h10"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="8.5" cy="19" r="2.5"/></svg></button>
+ <button id="menuSite" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
+ <nav id="navigation" aria-label="Navigation principale">
+  <a id="maison" href="./">Accueil</a>
+  <a id="cours" href="./?catalogue=1">Cours</a>
+  <a id="editeur" href="./?editeur=algo">Éditeur</a>
+  <a id="mesDevoirs" href="devoirs.html">Devoirs</a>
+  <a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a>
+  <a id="entraide" href="communaute.html">Communauté</a>
+  <a id="espace" href="profil.html">Mon espace</a>
+ </nav>
+</header>
+<script data-source="stockage.js">
+// Les sessions Google sont limitées à l'onglet. Les anciens brouillons restent en mode invité.
+const stockage=(()=>{
+ let utilisateur=null;
+ try{
+  const u=JSON.parse(sessionStorage.getItem('algo.session'));
+  if(/^\d{8,40}$/.test(u?.id)&&u.fin>Date.now())utilisateur=u;
+ }catch{}
+ const prefix=utilisateur?'algo.'+utilisateur.id+'.':'';
+ const cle=k=>prefix+k;
+ return Object.freeze({prefix,utilisateur,getItem:k=>localStorage.getItem(cle(k)),setItem:(k,v)=>localStorage.setItem(cle(k),v),removeItem:k=>localStorage.removeItem(cle(k))});
+})();
+if(stockage.utilisateur){
+ const verifierSession=()=>{
+  try{
+   const utilisateur=JSON.parse(sessionStorage.getItem('algo.session'));
+   if(utilisateur?.id!==stockage.utilisateur.id||utilisateur.fin<Date.now())location.replace('profil.html');
+  }catch{location.replace('profil.html')}
+ };
+ addEventListener('pageshow',verifierSession);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifierSession()});
+ setTimeout(verifierSession,Math.max(0,stockage.utilisateur.fin-Date.now()+100));
+}
+</script><script data-source="preferences.js">
+(()=>{
+ const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:false,personnage:'mina'};
+ const pref=window.optionsAlgo={...defaut};
+ try{Object.assign(pref,JSON.parse(stockage.getItem('preferences7')))}catch{}
+ const doc=document.documentElement;
+ window.languesPDF={fr:'Français',en:'English',es:'Español',pt:'Português',de:'Deutsch',it:'Italiano'};
+ const vocabulaire={
+ 'Accueil':'Home','Cours':'Courses','Éditeur':'Editor','Devoirs':'Assignments','Bibliothèque':'Library','Paramètres':'Settings',
+ 'Espace de révision':'Study space','Que veux-tu travailler ?':'What would you like to study?',
+ 'Choisis une matière pour retrouver ses cours, ses exercices et ses corrigés.':'Choose a subject to find lessons, exercises and worked answers.',
+ 'Matière':'Subject','Voir le cours':'Open course','Éditeur de code':'Code editor','Algo, Python, Linux et web':'Algorithms, Python, Linux and web',
+ 'Devoirs et corrigés':'Assignments and solutions','Mathématiques et IA':'Math and AI','Ma bibliothèque':'My library',
+ 'Mes PDF et images':'My PDFs and images','Mon tuteur':'My tutor','Questions et astuces':'Questions and tips','Mon parcours':'My progress','Déverrouiller tous les niveaux pour réviser':'Unlock all levels to study',
+ 'Réviser':'Study','Révision rapide':'Quick review','Examens blancs':'Practice exams','Examen blanc':'Practice exam','Préparer une épreuve':'Prepare for a test','Activer la caméra et le micro':'Enable camera and microphone','Règles de l’épreuve':'Test rules','Nom et matricule':'Name and student ID',
+ 'Algorithmique':'Algorithms','Algorithme':'Algorithm','Anglais':'English','Hygiène numérique':'Digital safety','Algèbre linéaire':'Linear algebra','Probabilités':'Probability','Développement web':'Web development','Intelligence artificielle':'Artificial intelligence','Algèbre':'Algebra','Logique':'Logic','Autre':'Other',
+ 'Pratique libre':'Free practice','Choisis un langage, teste ton programme et vérifie le résultat.':'Choose a language, test your code and check the result.',
+ 'Entrées':'Inputs','Programme':'Program','Écris une valeur par ligne.':'Enter one value per line.','Exécuter le programme':'Run program','Résultat':'Output','En attente d’exécution.':'Waiting for a run.','← Accueil':'← Home','← Mes sujets':'← My assignments','Retour':'Back',
+ 'Place le curseur puis choisis un symbole. Le bouton « Plus » affiche les autres caractères.':'Place the cursor, then pick a symbol. Use “More” for extra characters.',
+ 'Plus':'More','Moins':'Less','Exercices guidés':'Guided exercises','Choisis un défi':'Choose a challenge','Tester mon code':'Check my code','Indice':'Hint','Solution commentée':'Worked solution','Exercice suivant':'Next exercise','Revenir au brouillon':'Return to draft','Lancer l’aperçu':'Run preview','Aperçu':'Preview','Code de départ':'Starter code','Mon projet':'My project',
+ 'Séquences et variables':'Sequences and variables','Boucles':'Loops','Tableaux':'Arrays','Fonctions et récursivité':'Functions and recursion','Algorithmes classiques':'Classic algorithms','Séquence':'Sequence','Entrées et calculs':'Input and calculations','Listes et dictionnaires':'Lists and dictionaries','Commandes et fichiers':'Commands and files','Structure HTML':'HTML structure','Mise en page CSS':'CSS layout','Interactions JavaScript':'JavaScript interactions',
+ 'Exercice ↓':'Exercise ↓','Sommaire':'Contents','La leçon':'Lesson','Vidéos et docs':'Videos and resources','Projet web ↓':'Web project ↓','Les points clés':'Key ideas','Exemple commenté':'Worked example','Le raisonnement étape par étape':'Step-by-step explanation','Piège à éviter':'Common pitfall','Pour aller plus loin':'Further reading','Cas pratique':'Case study',
+ 'Voir le corrigé pas à pas':'See step-by-step solution','Vérifier ma réponse':'Check my answer','Un indice':'Hint','Autre exercice du chapitre':'Another exercise','Une solution possible':'One possible solution','Comment résoudre l’exercice':'How to solve this exercise',
+ 'Mélanger':'Shuffle','⇄  Mélanger':'⇄  Shuffle','Ta réponse':'Your answer','· facultative':'· optional','Voir la réponse':'Show answer','Comparer ma réponse':'Compare my answer','À revoir':'Review','Je sais':'Got it','Réponse':'Answer','↻  Revoir la question':'↻  Show question','↻  Touche la carte pour la retourner':'↻  Tap to flip','Revoir les difficultés':'Review difficult cards','Recommencer':'Start over','Terminer':'Finish','← Précédente':'← Previous','Série terminée':'Session complete','Bilan':'Results',
+ 'Espace personnel':'Personal space','Classe tes PDF et tes images par matière et retrouve tes favoris.':'Organize your PDFs and images by subject and find your favorites.',
+ 'Ajouter des fichiers':'Add files','Mes documents':'My documents','Images':'Images','Tous':'All','Favoris':'Favorites','Plus récents':'Newest first','Nom de A à Z':'Name A to Z','Taille décroissante':'Largest first','Toutes les matières':'All subjects','Ton premier document':'Your first document','Choisir des fichiers':'Choose files','Ajouter à ma bibliothèque':'Save to my library','Cours pour tous':'Shared courses','Lire':'Read','Télécharger':'Download','Supprimer':'Delete','Traduire':'Translate','Langue du PDF':'PDF language','Aller':'Go','Original':'Original','← Fermer':'← Close','Résumé et flashcards':'Summary and flashcards','Voir le résumé et les flashcards':'Summary and flashcards','Résumé':'Summary',
+ 'Mes sujets':'My assignments','Fiches de cours':'Study guides','Choisir un devoir ↓':'Choose an assignment ↓','Commencer':'Start','Choisis un sujet et compare tes réponses au corrigé détaillé.':'Choose an assignment and compare your answers with the worked solutions.',
+ 'Générer un autre devoir':'Generate another assignment','Terminer et voir le corrigé':'Finish and see solution','Corrigé détaillé':'Worked solution','Reprendre le devoir':'Resume assignment','Espaces vectoriels':'Vector spaces','Calcul matriciel et suites':'Matrices and sequences','Logique mathématique':'Mathematical logic','Probabilité et logique':'Probability and logic','Initiation à l’intelligence artificielle':'Introduction to AI',
+ 'Préférences':'Preferences','Langue de l’interface':'Interface language','Traduction automatique des PDF':'Automatic PDF translation','Garder la version originale':'Keep original','Taille du code':'Code size','Afficher le personnage':'Show character','Personnage':'Character','Animations':'Animations','Voix du personnage':'Character voice','Enregistrer':'Save','Annuler':'Cancel',
+ 'Leçons et exercices restent dans leur langue d’origine.':'Lessons and exercises stay in their original language.',
+ 'À la lecture, les langues nécessaires sont téléchargées une fois (environ 15 à 45 Mo). Le texte reste sur cet appareil.':'When reading, language files are downloaded once (roughly 15–45 MB). Text stays on this device.',
+ 'Aide guidée · hors ligne':'Guided help · offline','IA de Chrome':'Chrome AI','Un exemple':'Example','Explique-moi':'Explain','Plan de révision':'Study plan','Entraînement · Licence 1':'Practice · Year 1','Rechercher un titre':'Search titles','Essaie de mémoire…':'Try from memory…','Pose ta question…':'Ask a question…',
+ 'Mon espace':'My space','Profil':'Profile','Planning':'Study plan','Calendrier':'Calendar','Invité':'Guest','Mon profil':'My profile','Enregistrer le profil':'Save profile','Mode invité':'Guest mode',
+ 'Choisir une photo':'Choose a photo','Photo locale · PNG, JPEG ou WebP jusqu’à 5 Mo':'Local photo · PNG, JPEG or WebP up to 5 MB','Prénom ou pseudo':'First name or nickname','Comment t’appeler ?':'Your name','Formation':'Study program','Ex. Licence 1 informatique':'E.g. First-year computer science','Objectif de la semaine':'Weekly goal','Ex. Réussir les exercices de boucles':'E.g. Master loop exercises','Ton personnage 3D':'Your 3D character',
+ 'Connexion':'Sign in','Continuer avec Google':'Continue with Google','Continuer en invité':'Continue as guest','Mode invité · Accès libre aux cours et aux outils.':'Guest mode · Free access to lessons and tools.','Connexion Google non activée. Tu peux utiliser le profil invité.':'Google sign-in is unavailable. Use the guest profile.','Les fichiers, notes et préférences restent dans ce navigateur. Sur un appareil partagé, utilise un profil de navigateur personnel.':'Files, scores and settings stay in this browser. On shared devices, use a personal browser profile.',
+ 'Ma progression':'My progress','Planifier mes révisions →':'Plan my studies →','Créer mon programme':'Create my study plan','Matières à réviser, séparées par des virgules':'Subjects, separated by commas','Priorité ou matière difficile':'Priority or difficult subject','Facultatif':'Optional','Premier jour':'First day','Heure de début':'Start time','Durée par jour':'Time per day','Nombre de jours':'Number of days','1 heure':'1 hour','2 heures':'2 hours','Le planificateur local espace les rappels, alterne les matières et donne plus de temps aux priorités. Une pause de 5 min sépare les blocs.':'The local planner spaces reviews, alternates subjects and allocates more time to priorities. Each session includes a 5-minute break.','Générer mon planning':'Generate my study plan','Mes séances':'My sessions','Imprimer / PDF':'Print / PDF','Jour':'Day','Heure':'Time','Matière et activité':'Subject and activity','Fait':'Done',
+ 'Aujourd’hui':'Today','Examens · janv. 2027':'Exams · Jan 2027','● Examens':'● Exams','● Révisions':'● Reviews','Planning →':'Study plan →','Prochaine séance →':'Next session →','Aucune séance ce jour. Crée ton programme dans Planning.':'No sessions today. Create your schedule in Study plan.',
+ '9 guides corrigés et 2 livres d’Exo7 à télécharger':'9 study guides and 2 Exo7 books to download','Lire le PDF':'Read PDF','+ Mes documents':'+ My documents','Voir les 11 cours':'See all 11 courses','Réduire la sélection':'Show less','Lancer l’aperçu':'Run preview','Aperçu mis à jour.':'Preview updated.','Relance l’aperçu pour voir tes modifications.':'Refresh the preview to see your changes.',
+ 'Conserve les originaux de tes documents.':'Keep your original files.'
+ };
+ const originals=new WeakMap();
+ const traduire=texte=>{
+  if(vocabulaire[texte]&&Object.hasOwn(vocabulaire,texte))return vocabulaire[texte];
+  return texte.replace(/^(\d+) \/ (\d+) séances terminées$/,'$1 / $2 sessions complete').replace(/^Carte (\d+) sur (\d+)$/,'Card $1 of $2').replace(/^(\d+) sur (\d+) maîtrisées · (\d+) à revoir$/,'$1 of $2 mastered · $3 to review').replace(/^Cours · Chapitre (\d+) sur (\d+)/,'Course · Chapter $1 of $2').replace(/^(\d+) fichiers?$/,'$1 files').replace(/^(\d+) chapitres à réviser librement. Les épreuves chronométrées nécessitent une caméra./,'$1 chapters to review. Timed tests require a camera.').replace(/^Flashcards · (\d+) cartes/,'Flashcards · $1 cards').replace(/^(\d+) min · (Commencer|Reprendre le devoir)$/,(s,n,t)=>n+' min · '+vocabulaire[t]);
+ };
+ function langue(racine){
+  if(!racine.isConnected)return;
+  const modifier=(e,attribut)=>{
+   const txt=attribut?e.getAttribute(attribut):e.data;
+   if(!txt?.trim())return;
+   const avant=originals.get(e);
+   const original=avant?.tr===txt?avant.fr:txt;
+   const tr=pref.interface==='en'?original.replace(original.trim(),()=>traduire(original.trim())):original;
+   if(txt===tr)return;
+   originals.set(e,{fr:original,tr});
+   if(attribut)e.setAttribute(attribut,tr);else e.data=tr;
+  };
+  const ignore='script,style,svg,pre,code,textarea,.editeur-colore,.symboles,.reponse,.moi,.enonce-carte,.compare-carte,.q,.s,#l h3,#docname,#pdfNom,#titre-cartes,.katex,[translate="no"]';
+  if(racine.nodeType===3){if(!racine.parentElement?.closest(ignore))modifier(racine);return}
+  if(racine.nodeType!==1||racine.closest(ignore))return;
+  const arbre=document.createTreeWalker(racine,NodeFilter.SHOW_TEXT);
+  while(arbre.nextNode())if(!arbre.currentNode.parentElement.closest(ignore))modifier(arbre.currentNode);
+  racine.querySelectorAll('[placeholder]').forEach(e=>modifier(e,'placeholder'));
+ }
+ let obs=new MutationObserver(ms=>{
+  for(const m of ms)for(const n of m.addedNodes)langue(n);
+ });
+ function appliquer(){
+  doc.lang=pref.interface;doc.classList.toggle('calme',!pref.animation);doc.style.setProperty('--taille-code',pref.taille+'px');
+  obs.disconnect();langue(document.body);
+  if(pref.interface==='en')obs.observe(document.body,{childList:true,subtree:true});
+ }
+ const btn=document.getElementById('reglages');
+ const boite=document.createElement('dialog');boite.id='prefs';
+ boite.innerHTML=`<form><div class="pref-titre"><h2>Paramètres</h2><button type="button" aria-label="Fermer">×</button></div>
+ <div class="pref-options"><label>Langue de l’interface<select name="interface"><option value="fr">Français</option><option value="en">English</option></select></label><small>Leçons et exercices restent dans leur langue d’origine.</small>
+ <label>Traduction automatique des PDF<select name="pdf"><option value="">Garder la version originale</option></select></label><small>À la lecture, les langues nécessaires sont téléchargées une fois (environ 15 à 45 Mo). Le texte reste sur cet appareil.</small>
+ <label>Taille du code<select name="taille"><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option></select></label>
+ <label class="pref-ligne">Animations<input type="checkbox" name="animation"></label>
+ <label>Personnage<select name="personnage"><option value="mina">Mina</option><option value="teo">Téo</option></select></label>
+ <label class="pref-ligne">Afficher le personnage<input type="checkbox" name="guide"></label>
+ <label class="pref-ligne">Voix du personnage<input type="checkbox" name="voix"></label>
+ <button class="pref-ok">Enregistrer</button></div></form>`;
+ document.body.append(boite);
+ const formulaire=boite.querySelector('form'),champs=formulaire.elements;
+ for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
+ boite.querySelector('.pref-titre button').onclick=()=>boite.close();
+ btn.onclick=()=>{
+  for(const cle of Object.keys(defaut)){
+   const e=champs[cle];if(e.type==='checkbox')e.checked=pref[cle];else e.value=pref[cle];
+  }
+  boite.showModal();
+ };
+ formulaire.onsubmit=e=>{
+  e.preventDefault();
+  for(const cle of Object.keys(defaut)){
+   const x=champs[cle];pref[cle]=x.type==='checkbox'?x.checked:x.value;
+  }
+  try{stockage.setItem('preferences7',JSON.stringify(pref))}catch{}
+  appliquer();boite.close();
+  if(!pref.guide||!pref.voix)window.speechSynthesis?.cancel();
+  document.querySelector('.mina')?.remove();
+  if(pref.guide)mina('bonjour');
+ };
+ appliquer();
+ const phrases={
+  bonjour:['Bienvenue ! Choisis une matière et on commence ensemble.','Quel plaisir de te revoir ! On fait un exercice ?','Te revoilà ! On révise quelques cartes ?'],
+  courage:['Essaie de redire la règle avec tes mots. Tu peux y arriver !','Un pas à la fois. Cherche un exemple avant de regarder le corrigé.','Fais une pause après cet exemple et prédis le résultat.'],
+  bravo:['Bravo ! Tu as réussi. Essaie maintenant sans indice.','Bien joué ! Pense à ce qui t’a permis de trouver la réponse.','Super travail ! Tu peux passer à la suite.']
+ };
+ const english={bonjour:['Welcome! Choose a subject and let’s begin.','Welcome back! Shall we try an exercise?'],courage:['Keep going! Try to explain this in your own words.'],bravo:['Well done! Can you do it again without a hint?']};
+ let compte=0,timer;
+ window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
+ window.mina=(type,zone)=>{
+  clearTimeout(timer);document.querySelector('.mina')?.remove();
+  if(!pref.guide||document.querySelector('#end:not([hidden])'))return;
+  const en=pref.interface==='en',liste=(en?english:phrases)[type];
+  const premier=type==='bonjour'&&document.querySelector('.portail.debut');
+  const texte=premier?(en?'Welcome! Let’s choose your study path.':compte?'Quel plaisir de te revoir ! On reprend ensemble ?':'Bienvenue ! Je suis là pour t’aider à réviser.'):liste[compte++%liste.length],b=document.createElement('aside');
+  const garcon=pref.personnage==="teo";
+  b.className='mina '+type;b.setAttribute('role','status');
+  const image=pref.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches?type:'repos';
+  b.innerHTML=`<img src="${imagePersonnage(pref.personnage,image)}" width="88" height="98" alt=""><div><strong>${garcon?"Téo":"Mina"}</strong><span></span></div><button aria-label="Fermer">×</button>`;
+  b.querySelector('span').textContent=texte;
+  const alias=pref.nomsGuides?.[pref.personnage];
+  if(typeof alias==='string'&&alias.trim())b.querySelector('strong').textContent=alias.slice(0,18);
+  const img=b.querySelector('img');
+  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(pref.personnage,'repos','classique')};
+  b.querySelector('button').onclick=()=>{b.remove();if(pref.voix)window.speechSynthesis?.cancel()};
+  const ancre=document.querySelector('#accueil .hero,#lecon .bandeau,.lecture-longue .bandeau');
+  if(zone)zone.querySelector('.interieur-cartes')?.append(b);
+  else if(type!=='bravo'&&ancre)ancre.after(b);
+  else{b.classList.add('toast');document.body.append(b)}
+  if(pref.voix&&'speechSynthesis' in window){
+   const son=new SpeechSynthesisUtterance(texte);son.lang=en?'en-US':'fr-FR';son.rate=1;
+   speechSynthesis.cancel();speechSynthesis.speak(son);
+  }
+  if(b.classList.contains('toast'))timer=setTimeout(()=>b.remove(),4600);
+ };
+ addEventListener('DOMContentLoaded',()=>{
+  if(pref.interface==='en')langue(document.body);
+  try{compte=Number(stockage.getItem('visitesAlgo')||0);stockage.setItem('visitesAlgo',compte+1)}catch{}
+  if(document.querySelector('#accueil'))mina('bonjour');
+  if(document.querySelector('.lecture-longue'))mina('courage');
+ });
+})();
+</script><script data-source="navigation.js">
+(()=>{
+ const menu=document.getElementById('menuSite'),nav=document.getElementById('navigation');
+ const fermer=()=>menu.setAttribute('aria-expanded','false');
+ menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))fermer()});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){fermer();menu.focus()}
+ });
+ document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&e.target!==menu)fermer()});
+ const page=document.body.dataset.page;
+ if(page)document.getElementById(page)?.setAttribute('aria-current','page');
+})();
+function dessinPage(nom){
+ if(nom==='code')return '<img class="art-page" src="illustration.svg" alt="">';
+ return `<svg class="art-page" viewBox="0 0 360 224" aria-hidden="true"><use href="univers.svg#${nom}"/></svg>`;
+}
+</script>
+<main id="groupe">
+<section class="bandeau"><div><span class="kicker">Travailler ensemble</span><h1>Communauté</h1><p>Pose une question à ton niveau ou invite une personne de confiance à résoudre un exercice à deux.</p></div>
+<svg class="art-page" viewBox="0 0 300 195" fill="none" aria-hidden="true">
+<circle cx="151" cy="99" r="86" fill="#ffffff16"/><g transform="rotate(-8 125 75)"><path d="M60 21h123a18 18 0 0 1 18 18v67a18 18 0 0 1-18 18h-62l-43 24v-24H60a18 18 0 0 1-18-18V39a18 18 0 0 1 18-18" fill="#9b92f4"/><path d="M60 15h123a18 18 0 0 1 18 18v67a18 18 0 0 1-18 18h-62l-43 24v-24H60a18 18 0 0 1-18-18V33a18 18 0 0 1 18-18" fill="#efeefe"/>
+<path d="M72 49h95M72 68h57M72 88h36" stroke="#6562c7" stroke-width="9" stroke-linecap="round"/></g>
+<g transform="rotate(9 213 124)"><path d="M169 73h76a18 18 0 0 1 18 18v51a18 18 0 0 1-18 18h-4v25l-36-25h-36a18 18 0 0 1-18-18V91a18 18 0 0 1 18-18" fill="#7aeed4"/>
+<path d="m183 118 16 15 31-36" stroke="#182b59" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="m239 20 6 15 15 5-15 6-6 15-6-15-15-6 15-5zm-128 121 5 11 11 5-11 5-5 11-5-11-11-5 11-5Z" fill="#ffd37a"/></svg></section>
+<div class="bascule"><button id="btnDuo">En binôme</button><button id="btnPublic">Questions publiques</button></div>
+<section class="salon" id="binome">
+<h2>Réviser à deux</h2><p id="niveauDuo"></p>
+<div id="lancement">
+<p>Partage une invitation en privé. Gardez tous les deux cette page ouverte. Seule une personne ayant le lien peut demander à te rejoindre.</p>
+<p id="sujetInvitation"></p>
+<button class="plein" id="inviter">Créer une invitation</button>
+<button class="plein" id="rejoindre" hidden>Rejoindre le binôme</button>
+<details><summary>Comment fonctionne la connexion ?</summary><p>La connexion utilise PeerJS et le service STUN de Google pour mettre vos navigateurs en relation. Le binôme peut connaître ton adresse IP. Les messages passent par une liaison WebRTC chiffrée. Certains réseaux bloquent cette liaison. L’identité de l’autre personne n’est pas vérifiée.</p></details>
+</div>
+<div id="invitation" hidden><label>Lien à usage temporaire<input id="lienDuo" readonly></label><button id="copier">Copier le lien</button> <button id="partager">Partager le lien</button></div>
+<p id="etatDuo" role="status"></p>
+<div id="accord" hidden><b>Une personne demande à rejoindre ton binôme.</b><p>Accepte seulement si tu attends ton camarade.</p><button id="accepter" class="plein">Accepter</button> <button id="refuser">Refuser</button></div>
+<div id="filDuo" role="log" aria-label="Messages" hidden></div>
+<form id="saisieDuo"><label>Ton message<textarea rows="4" id="questionDuo" maxlength="1800" placeholder="Je bloque à la deuxième étape, voici ce que j’ai essayé…"></textarea></label>
+<div id="apercuPJ" hidden><img alt="Image à envoyer"><button type="button">Retirer l’image</button></div>
+<div class="ligneDuo"><button type="button" id="duoPhoto">+ Photo</button><button type="submit" class="plein" disabled>Envoyer au binôme</button></div></form>
+<small>Ne partage aucun nom, visage, numéro ou mot de passe. Les messages ne sont pas enregistrés par l’application. Ton binôme peut en garder une copie.</small>
+<button id="quitterDuo" hidden>Fermer la session</button>
+</section>
+<section class="salon" id="questions" hidden>
+<h2>Entraide par niveau</h2>
+<p>Choisis ta classe et la matière concernée. Les questions et réponses sont publiques sur GitHub. Un compte GitHub est nécessaire pour écrire. Si tu as moins de 13 ans, utilise le mode binôme avec un proche.</p>
+<div id="niveauPublic" class="classement"></div>
+<p id="salonActif"></p>
+<div class="ligneDuo"><button id="lireForum" class="plein">Voir les questions</button><a id="toutForum" target="_blank" rel="noreferrer noopener">Sur GitHub ↗</a></div>
+<p role="status" id="etatForum"></p><div id="demandes"></div>
+<details><summary>Poser une question publique</summary>
+<form id="rediger"><label>Sujet<input id="titrePublic" maxlength="90" required placeholder="Ex. Comprendre une boucle TantQue"></label>
+<label>Question et tentative<textarea rows="4" maxlength="850" id="messagePublic" required></textarea></label>
+<small>Le texte sera transmis à GitHub dans l’adresse de la page de rédaction. Supprime tout renseignement personnel. Vérifie le texte sur GitHub avant de publier.</small>
+<button class="plein">Vérifier sur GitHub ↗</button></form></details>
+</section></main>
+<script data-source="orientation.js">
+const matieres={algo:'Algorithmique',py:'Python',lx:'Linux',web:'Développement web',ia:'Intelligence artificielle',hyg:'Hygiène numérique',proba:'Probabilités',alg:'Algèbre linéaire',en:'Anglais'};
+const orientation=(()=>{
+ const cle='parcoursScolaire1';
+ const texte=(fr,en)=>optionsAlgo.interface==='en'?en:fr;
+ const cours=(c,n=1,nom=matieres[c])=>[nom,'?cours='+c+'&chapitre='+n,'livre'];
+ const devoir=(nom,ancre)=>['Devoir · '+nom,'devoirs.html#'+ancre,'crayon'];
+ const editeur=c=>['Éditeur · '+matieres[c],'?editeur='+c,'code'];
+ const logique=['Récurrence et contraposée','cours-raisonnements.html','livre'];
+ const espaces=['Espaces vectoriels en détail','cours-espaces-vectoriels.html','livre'];
+ const algebre=['Algèbre en première année · Exo7','bibliotheque.html?cours=alg','dossier'];
+ const matrices=[cours('alg',1,'Matrices'),cours('alg',2,'Déterminants et systèmes'),devoir('Calcul matriciel et suites','matrices')];
+ const vecteurs=[cours('alg',3,'Espaces vectoriels'),espaces,cours('alg',4,'Applications linéaires'),devoir('Espaces vectoriels','espaces')];
+ const probabilites=[cours('proba'),devoir('Probabilité et logique','probabilite')];
+ const programmation=[cours('algo'),cours('py'),editeur('algo'),editeur('py')];
+ const anglais=[cours('en',1,'Anglais · vocabulaire du matériel'),cours('en',6,'Anglais · grammaire et oral'),cours('en',7,'Anglais · communication et méthode')];
+ const mat=(id,nom,liens=[])=>({id,nom,liens});
+ const commun=[mat('fr','Français'),mat('maths','Maths'),mat('anglais','Anglais',anglais)];
+ const tronc=[mat('hg','Histoire-Géo'),mat('svt','SVT'),mat('pc','Physique-Chimie'),mat('edhc','EDHC'),mat('eps','EPS')];
+ const college=[...commun,...tronc,mat('arts','Arts plastiques ou Musique'),mat('tic','TIC',[cours('hyg'),cours('web')])];
+ const langues=mat('lv2','Allemand ou Espagnol');
+ function lycee(classe,serie){
+  // Liens complémentaires en fonction des thèmes de la progression de mathématiques.
+  let maths=[];
+  if(classe==='1re')maths=[cours('proba',1,'Dénombrement')];
+  if(classe==='tle'||classe==='1re'&&['C','D'].includes(serie))maths.push(cours('proba',2,'Événements et probabilités'));
+  if(classe==='tle'&&['C','D'].includes(serie))maths.push(cours('proba',3,'Probabilités conditionnelles et Bayes'));
+  const liste=[commun[0],mat('maths','Maths',maths),commun[2],mat('lv2','LV2'),...tronc];
+  if(classe!=='2nde')liste.push(mat('philo','Philosophie'));
+  return liste;
+ }
+ const ssmt={
+  l1:{
+   s1:[
+    mat('methodes','Méthodes mathématiques',[logique,cours('alg')]),
+    mat('electricite','Électricité'),mat('mecanique','Mécanique du point'),
+    mat('informatique','Initiation à l’informatique',[cours('algo'),cours('py'),cours('lx')]),
+    mat('atomistique','Atomistique et liaisons chimiques'),mat('securite','Hygiène et sécurité'),mat('tp-physique','TP de physique')
+   ],
+   s2:[
+    mat('analyse','Analyse réelle'),{id:'thermo',nom:'Thermodynamique',chapitre:'cours-thermodynamique.html'},mat('cinetique','Cinétique et équilibre en solution'),
+    mat('optique','Optique'),mat('circuits','Circuits électriques'),mat('tp-chimie','TP de chimie'),
+    mat('expression','Technique d’expression'),mat('environnement','Protection de l’environnement')
+   ]
+  }
+ };
+ const mi={
+  l1:{
+   s1:[
+    mat('suites','Suites, fonctions et dérivabilité',[devoir('Calcul matriciel et suites','matrices'),logique]),
+    mat('integral','Calcul intégral'),mat('structures','Structures algébriques',[algebre]),
+    mat('mecanique','Mécanique du point'),mat('architecture','Architecture des ordinateurs'),mat('bureautique','Outils bureautiques'),
+    mat('logique','Éléments de logique',[logique,cours('ia',3,'Connaissances et raisonnement'),devoir('Logique mathématique','logique')]),
+    mat('economie','Économie générale')
+   ],
+   s2:[
+    mat('matrices','Calcul matriciel',matrices),mat('vecteurs','Espaces vectoriels',vecteurs),
+    mat('algo-py','Algorithme et Python',programmation),mat('proba','Probabilités',probabilites),
+    mat('statistique','Statistique descriptive'),mat('electro','Électrocinétique et électrostatique'),
+    mat('optique','Optique'),mat('tp-physique','TP de physique')
+   ]
+  },
+  l2:{
+   s1:[
+    mat('algo','Algorithme et programmation',programmation),mat('anglais','Anglais',anglais),
+    mat('electromagnetisme','Électromagnétisme'),mat('geometrie','Géométrie affine'),
+    mat('reduction','Réduction et espaces euclidiens',[cours('alg',3,'Rappel · espaces vectoriels'),cours('alg',4,'Rappel · applications linéaires')]),
+    mat('stats-proba','Statistique et probabilités',probabilites),mat('series','Séries et intégrales')
+   ],
+   s2:[
+    mat('calcul','Calcul numérique'),mat('fonctions','Fonctions de plusieurs variables'),mat('lecture','Lecture et synthèse'),
+    mat('quantique','Mécanique quantique'),mat('systemes','Mécanique des systèmes'),mat('thermo','Thermodynamique'),mat('tp','TP')
+   ]
+  },
+  l3:{
+   s1:[
+    mat('algebre','Algèbre et géométrie',[cours('alg'),algebre]),mat('analyse','Analyse complexe'),mat('didactique','Didactique'),
+    mat('integration','Intégration'),mat('milieux','Milieux continus'),mat('recherche','Recherche opérationnelle'),mat('topologie','Topologie')
+   ],
+   s2:[
+    mat('anglais','Anglais et entrepreneuriat',anglais),mat('analyse','Analyse numérique'),mat('calcul','Calcul différentiel'),
+    mat('mecanique','Mécanique analytique'),mat('optimisation','Optimisation'),mat('proba','Probabilités',probabilites),mat('stat','Statistique inférentielle')
+   ]
+  }
+ };
+ const choix=(id,nom,enfants,info='')=>({id,nom,enfants,info});
+ const niveaux=[
+  choix('college','Collège',['6e','5e','4e','3e'].map((c,i)=>choix(c,c,i<2?college:[...college,langues])),'6e · 5e · 4e · 3e'),
+  choix('lycee','Lycée',['2nde','1re','Tle'].map(c=>{
+   const series=c==='2nde'?['A','C']:['A1','A2','C','D'];
+   return choix(c.toLowerCase(),c,series.map(s=>choix(s,s,lycee(c.toLowerCase(),s))));
+  }),'2nde · 1re · Tle'),
+  choix('universite','Université',['l1','l2','l3'].map(a=>{
+   const semestres=liste=>liste?[
+    choix('s1','S1',liste.s1,liste===mi.l2?'Classe Étoile':''),
+    choix('s2','S2',liste.s2)
+   ]:[];
+   return choix(a,a.toUpperCase(),[
+    choix('ssmt','Physique-Chimie (SSMT)',semestres(ssmt[a])),
+    choix('mi','Math-Info (UFR MI)',semestres(mi[a])),
+    choix('bio','Biologie et Biochimie',[])
+   ]);
+  }),'L1 · L2 · L3')
+ ];
+ function chemin(valeur){
+  const chemin=[];
+  if(!valeur||typeof valeur!=='string'||valeur.length>110)return chemin;
+  let liste=niveaux;
+  for(const id of valeur.split('.')){
+   const element=liste?.find(e=>e.id===id);
+   if(!element||element.chapitre)break;
+   chemin.push(element);liste=element.enfants;
+  }
+  return chemin;
+ }
+ const code=liste=>liste.map(e=>e.id).join('.');
+ function lire(){
+  try{return chemin(stockage.getItem(cle))}catch{return []}
+ }
+ return {cle,niveaux,texte,chemin,code,lire};
+})();
+</script><script data-source="classement.js">
+// Sélection indépendante du profil. Les mêmes parcours servent sur les différentes pages.
+function classement(zone,changer){
+ const familles=[];
+ function enumerer(liste){
+  const dernier=liste.at(-1);
+  if(dernier.enfants[0]?.enfants){
+   for(const e of dernier.enfants)enumerer([...liste,e]);
+  }else familles.push({liste,matieres:dernier.enfants});
+ }
+ orientation.niveaux.forEach(e=>enumerer([e]));
+ let chemin=orientation.lire();
+ const selecteurs=[['Niveau','Tous les niveaux'],['Classe','Toutes les classes'],['Filière','Toutes les filières'],['Semestre','Tous les semestres'],['Matière','Toutes les matières']].map(([nom,tous],j)=>{
+  const l=document.createElement('label'),s=document.createElement('select');l.textContent=nom;s.dataset.filtre=j;
+  l.append(s);zone.append(l);
+  s.onchange=()=>{
+   chemin=chemin.slice(0,j===4?chemin.filter(e=>e.enfants).length:j);
+   if(s.value)chemin.push((chemin.at(-1)?.enfants||orientation.niveaux).find(e=>e.id===s.value));
+   remplir();changer();
+  };
+  return {s,l,tous};
+ });
+ function remplir(){
+  let enfants=orientation.niveaux;
+  for(const [i,{s,l,tous}] of selecteurs.entries()){
+   const mat=enfants?.length&&!enfants[0].enfants;
+   l.hidden=!enfants?.length||!!mat!==(i===4);
+   if(l.hidden)continue;
+   let option=tous;if(i===2){const lycee=chemin[0]?.id==='lycee';l.firstChild.nodeValue=lycee?'Série':'Filière';option=lycee?'Toutes les séries':'Toutes les filières'}
+   s.replaceChildren(new Option(option,''));
+   enfants.forEach(e=>s.add(new Option(e.nom,e.id)));
+   const selection=mat?chemin.find(e=>!e.enfants):chemin[i];
+   s.value=selection?.id||'';enfants=selection?.enfants;
+  }
+ }
+ remplir();
+ return {
+  selection:()=>chemin.slice(),
+  familles:()=>familles.filter(f=>chemin.filter(e=>e.enfants).every((e,i)=>f.liste[i]===e)),
+  effacer(){chemin=[];remplir();changer()},
+  matieres:[...new Set(familles.flatMap(f=>f.matieres.map(e=>e.nom)))].sort((a,b)=>a.localeCompare(b,'fr'))
+ };
+}
+</script><script data-source="photo.js">
+// Lecture locale et contrôlée par l’élève. Aucun envoi au chargement d’une image.
+function aidePhoto(destinataire){
+ if(document.getElementById('lireImage'))return;
+ const d=document.createElement('dialog'),binome=typeof destinataire==='function';
+ d.id='lireImage';d.setAttribute('aria-labelledby','titreImage');
+ d.innerHTML=`<header><h2 id="titreImage">Un exercice en photo</h2><button aria-label="Fermer">×</button></header>
+ <p>Cadre uniquement l’énoncé. Évite les visages et les noms. La lecture se fait sur cet appareil.</p>
+ <div class="actionsPhoto"><label>Importer une image<input type="file" accept="image/jpeg,image/png,image/webp"></label>
+ <label>Prendre une photo<input type="file" accept="image/*" capture="environment"></label></div>
+ <small>JPEG, PNG ou WebP · 12 Mo maximum</small>
+ <canvas hidden></canvas><p role="status"></p>
+ <label>Texte à vérifier et question<textarea rows="5" maxlength="1450" placeholder="Vérifie les nombres et les signes, puis indique ce qui te bloque."></textarea></label>
+ <small>Les équations et l’écriture manuscrite sont parfois mal reconnues.</small>
+ <button id="utiliserPhoto">${binome?'Préparer pour mon binôme':'Préparer pour mon tuteur'} →</button>
+ ${binome?'':'<button id="transmettreTexte">Préparer pour un binôme</button>'}`;
+ document.body.append(d);
+ const el=s=>d.querySelector(s),texte=el('textarea'),etat=el('[role=status]'),canvas=el('canvas');
+ let actif,annule=false,travailler=false;
+ const stop=()=>{actif?.terminate().catch(()=>{});actif=null};
+ d.onclose=()=>{annule=true;stop();d.remove()};
+ el('header button').onclick=()=>d.close();
+ async function lire(f){
+  if(!f||travailler)return;
+  travailler=true;canvas.hidden=true;texte.value='';texte.readOnly=true;
+  const entrees=d.querySelectorAll('input[type=file]');entrees.forEach(i=>i.disabled=true);
+  etat.textContent='Ouverture de la photo…';
+  let timer;
+  try{
+   if(!['image/jpeg','image/png','image/webp'].includes(f.type)||!f.size||f.size>12582912)throw Error();
+   const img=await createImageBitmap(f);
+   try{
+    if(annule)return;
+    const rapport=Math.min(1,1800/Math.max(img.width,img.height));
+    canvas.width=Math.max(1,Math.round(img.width*rapport));canvas.height=Math.max(1,Math.round(img.height*rapport));
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);canvas.hidden=false;
+   }finally{img.close()}
+   etat.textContent='Lecture locale du texte… La première fois, le moteur doit être téléchargé.';
+   let refuser;
+   const echec=new Promise((_,rej)=>{refuser=rej;timer=setTimeout(rej,75000)});
+   const lireTexte=async()=>{
+    if(!window.Tesseract)await new Promise((resolve,reject)=>{
+     const s=document.createElement('script');s.src='ocr/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s);
+    });
+    if(annule||!travailler)return;
+    const racine=new URL('ocr/',document.baseURI).href;
+    const worker=await Tesseract.createWorker('fra',1,{workerPath:racine+'worker.min.js',workerBlobURL:false,
+     corePath:racine+'tesseract-core-lstm.wasm.js',langPath:racine.slice(0,-1),cacheMethod:'none',gzip:true,errorHandler:refuser});
+    if(annule||!travailler){worker.terminate().catch(()=>{});return}
+    actif=worker;
+    return (await worker.recognize(canvas)).data.text.trim();
+   };
+   const resultat=await Promise.race([lireTexte(),echec]);
+   if(annule)return;
+   texte.value=resultat.slice(0,1450);
+   etat.textContent=!resultat?'Aucun texte reconnu. Recopie la partie utile.':resultat.length>1450?'Seuls les premiers caractères sont repris. Sélectionne un passage court.':'Texte reconnu. Corrige-le avant de continuer.';
+  }catch{
+   etat.textContent=canvas.hidden?'Image illisible ou format non accepté.':'Lecture automatique indisponible. Tu peux recopier l’énoncé ci-dessous.';
+  }finally{
+   clearTimeout(timer);stop();travailler=false;texte.readOnly=false;entrees.forEach(i=>i.disabled=false);
+  }
+ }
+ for(const i of d.querySelectorAll('input'))i.onchange=()=>{lire(i.files[0]);i.value=''};
+ function soumettre(bin){
+  if(travailler){etat.textContent='Attends la fin de la lecture.';return}
+  const q=texte.value.trim();
+  if(!q&&!(binome&&!canvas.hidden)){texte.focus();etat.textContent='Ajoute une question ou un énoncé.';return}
+  if(binome){
+   let jpeg=null;
+   if(!canvas.hidden){
+    const c=document.createElement('canvas'),r=Math.min(1,1120/Math.max(canvas.width,canvas.height));
+    c.width=Math.max(1,canvas.width*r);c.height=Math.max(1,canvas.height*r);c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);
+    jpeg=c.toDataURL('image/jpeg',.78);
+   }
+   destinataire(q,jpeg);d.close();return;
+  }
+  if(bin){
+   try{sessionStorage.setItem(stockage.prefix+'brouillonPhoto',q)}catch{etat.textContent='Copie ton texte avant d’ouvrir la communauté.';return}
+   location.href='communaute.html#binome';return;
+  }
+  d.close();
+  if(!document.querySelector('#tuteur[open]'))ouvrirTuteur(C,0);
+  const zone=document.getElementById('messageTut');
+  zone.value='Explique-moi étape par étape.\n'+q;zone.focus();
+ }
+ el('#utiliserPhoto').onclick=()=>soumettre(false);
+ if(!binome)el('#transmettreTexte').onclick=()=>soumettre(true);
+ d.showModal();
+}
+</script>
+<script src="moteurs/peerjs.min.js"></script><script data-source="communaute.js">
+(()=>{
+ const id=k=>document.getElementById(k);
+ const statut=message=>id('etatDuo').textContent=message;
+ const classe=orientation.lire(),libelle=liste=>liste.map(e=>e.nom).join(' · ');
+ id('niveauDuo').textContent=libelle(classe)||'Tous niveaux · Choisis ta classe sur l’accueil pour la préciser.';
+ const voir=duo=>{
+  id('btnDuo').setAttribute('aria-pressed',duo);id('btnPublic').setAttribute('aria-pressed',!duo);
+  id('questions').hidden=duo;id('binome').hidden=!duo;
+ };
+ id('btnDuo').onclick=()=>voir(true);id('btnPublic').onclick=()=>voir(false);voir(location.hash!=='#questions');
+ const base='https://github.com/yapiarnoldmermoz-debug/Algo/issues';
+ const arbre=classement(id('niveauPublic'),mettreAJour);
+ let lecture=null;
+ const tag=()=>'[Entraide '+(orientation.code(arbre.selection())||'tous')+']';
+ function mettreAJour(){
+  lecture?.abort();id('demandes').replaceChildren();id('etatForum').textContent='';
+  id('salonActif').textContent=libelle(arbre.selection())||'Tous les parcours';
+  id('toutForum').href=base+'?q='+encodeURIComponent('is:issue is:open in:title "Entraide '+orientation.code(arbre.selection())+'"');
+ }
+ mettreAJour();
+ id('lireForum').onclick=async()=>{
+  mettreAJour();const selection=orientation.code(arbre.selection()),fil=id('demandes'),etat=id('etatForum');
+  const req=lecture=new AbortController(),timer=setTimeout(()=>req.abort(),11000);
+  etat.textContent='Lecture des dernières questions…';
+  try{
+   const r=await fetch('https://api.github.com/repos/yapiarnoldmermoz-debug/Algo/issues?state=open&per_page=100&sort=updated',{credentials:'omit',signal:req.signal});
+   if(!r.ok)throw Error();
+   for(const q of await r.json()){
+    const titre=q.title?.match(/^\[Entraide ([a-zA-Z0-9.-]+)\] (.+)$/);
+    if(q.pull_request||!titre||!Number.isSafeInteger(q.number))continue;
+    if(selection&&titre[1]!==selection&&!titre[1].startsWith(selection+'.'))continue;
+    const a=document.createElement('a');a.target='_blank';a.rel='noreferrer noopener';a.href=base+'/'+q.number;
+    a.textContent=(libelle(orientation.chemin(titre[1]))||'Tous niveaux')+' · '+titre[2].slice(0,110)+' · '+q.comments+' réponse(s) ↗';fil.append(a);
+   }
+   etat.textContent=fil.children.length?'Choisis une question pour la lire et répondre sur GitHub.':'Aucune question pour cette sélection parmi les 100 derniers sujets ouverts.';
+  }catch{if(req===lecture)etat.textContent='Liste indisponible. Consulte directement les questions sur GitHub.'}
+  finally{clearTimeout(timer)}
+ };
+ id('rediger').onsubmit=e=>{
+  e.preventDefault();const u=new URL(base+'/new');
+  u.searchParams.set('title',tag()+' '+id('titrePublic').value.trim());
+  u.searchParams.set('body',id('salonActif').textContent+'\n\n'+id('messagePublic').value.trim());
+  window.open(u.href,'_blank','noopener,noreferrer');
+ };
+ const invite=new URLSearchParams(location.hash.slice(1)),initial=invite.get('duo');
+ let rejoindre=/^ae[a-f0-9]{32}$/.test(initial||'')?initial:'';
+ if(rejoindre){
+  id('sujetInvitation').textContent='Invitation · '+(libelle(orientation.chemin(invite.get('classe')))||'Tous niveaux');
+  id('inviter').hidden=true;id('rejoindre').hidden=false;
+  history.replaceState(null,'',location.pathname+'#binome');
+ }
+ const fil=id('filDuo'),saisie=id('questionDuo'),envoi=id('saisieDuo').querySelector('[type=submit]');
+ let pair,canal,pret=false,limite,photo=null,attente=false;
+ const alea=()=>'ae'+Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+ const afficherPJ=data=>{
+  photo=data;id('apercuPJ').hidden=!photo;
+  const img=id('apercuPJ').querySelector('img');
+  if(photo)img.src=photo;else img.removeAttribute('src');
+ };
+ id('apercuPJ').querySelector('button').onclick=()=>afficherPJ(null);
+ id('duoPhoto').onclick=()=>aidePhoto((q,img)=>{saisie.value=q;afficherPJ(img)});
+ try{
+  const cle=stockage.prefix+'brouillonPhoto';
+  saisie.value=sessionStorage.getItem(cle)||'';sessionStorage.removeItem(cle);
+ }catch{}
+ function terminer(msg){
+  clearTimeout(limite);
+  const ancien=pair;canal=null;pair=null;pret=false;attente=false;
+  ancien?.destroy();envoi.disabled=true;
+  id('lancement').hidden=false;
+  for(const k of ['accord','invitation','quitterDuo'])id(k).hidden=true;
+  id('lienDuo').value='';statut(msg);
+ }
+ id('quitterDuo').onclick=()=>{terminer('Session terminée.');fil.replaceChildren();fil.hidden=true;saisie.value='';afficherPJ(null)};
+ addEventListener('pagehide',()=>{terminer('Session fermée.');fil.replaceChildren();saisie.value='';afficherPJ(null)});
+ function ajouter(q,img,moi){
+  const a=document.createElement('article'),b=document.createElement('b');b.textContent=moi?'Moi':'Binôme';
+  if(moi)a.className='moi';
+  a.append(b,document.createTextNode(q));
+  if(img){const image=new Image();image.src=img;image.alt='Énoncé en photo';a.append(image)}
+  fil.append(a);if(fil.children.length>40)fil.firstElementChild.remove();
+  fil.scrollTop=fil.scrollHeight;
+ }
+ function acces(){
+  clearTimeout(limite);pret=true;id('accord').hidden=true;id('invitation').hidden=true;
+  envoi.disabled=false;fil.hidden=false;statut('Binôme connecté · Discussion temporaire');
+ }
+ function lier(c,hote){
+  canal=c;
+  const ferme=()=>{if(canal===c)terminer('Binôme déconnecté. Crée une nouvelle invitation si nécessaire.')};
+  c.on('error',ferme);c.on('close',ferme);
+  c.on('open',()=>{
+   if(canal!==c)return;
+   if(!hote){statut('En attente de l’accord de ton camarade…');return}
+   id('accord').hidden=false;id('invitation').hidden=true;statut('');
+   id('accepter').onclick=()=>{if(c===canal&&c.open){c.send({accord:true});acces()}};
+   id('refuser').onclick=()=>terminer('Demande refusée. Le lien a expiré.');
+  });
+  let recu='',nombre=0,debut=0;
+  c.on('data',data=>{
+   if(canal!==c||!data||typeof data!=='object')return;
+   if(!pret){if(!hote&&data.accord===true)acces();return}
+   if(Date.now()-debut>10000){debut=Date.now();nombre=0}
+   if(++nombre>500){terminer('Trop de données reçues. Session fermée.');return}
+   if(typeof data.bloc==='string'){
+    if(data.bloc.length>12000||recu.length>1100000){terminer('Image trop lourde.');return}
+    recu+=data.bloc;return;
+   }
+   const img=recu;recu='';
+   if(typeof data.texte!=='string'||data.texte.length>1800||img&&!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(img))return;
+   if(data.texte||img)ajouter(data.texte,img,false);
+  });
+ }
+ function lancer(hote){
+  if(pair)return;
+  if(!window.Peer||!window.RTCPeerConnection||!isSecureContext){statut('Une connexion HTTPS et un navigateur avec WebRTC sont nécessaires.');return}
+  id('lancement').hidden=true;id('quitterDuo').hidden=false;fil.hidden=true;fil.replaceChildren();statut('Connexion au service d’invitation…');
+  try{
+   const p=pair=new Peer(alea(),{secure:true,host:'0.peerjs.com',port:443,path:'/',config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}});
+   const expire=()=>{if(pair===p&&!pret)terminer('Invitation expirée ou réseau incompatible. Réessaie sur un autre réseau.')};
+   limite=setTimeout(expire,26000);
+   p.on('error',()=>{if(pair===p&&!pret)terminer('Connexion impossible. Vérifie le lien et ta connexion Internet.')});
+   p.on('open',identifiant=>{
+    if(pair!==p)return;
+    clearTimeout(limite);limite=setTimeout(expire,hote?600000:120000);
+    if(!hote){lier(p.connect(rejoindre,{reliable:true,serialization:'json'}),false);return}
+    const u=new URL(location.pathname,location.href);u.hash='duo='+identifiant+'&classe='+orientation.code(classe);
+    id('lienDuo').value=u.href;id('invitation').hidden=false;
+    statut('Lien valable 10 minutes. Envoie-le à une seule personne. Le lien indique ton parcours scolaire.');
+   });
+   p.on('connection',c=>{
+    if(!hote||pair!==p||canal||c.serialization!=='json'){c.close();return}
+    lier(c,true);
+   });
+  }catch{terminer('Le service d’invitation est indisponible.')}
+ }
+ id('inviter').onclick=()=>lancer(true);id('rejoindre').onclick=()=>lancer(false);
+ id('copier').onclick=async()=>{
+  try{await navigator.clipboard.writeText(id('lienDuo').value);statut('Lien copié.')}
+  catch{id('lienDuo').select();statut('Copie ce lien à la main.')}
+ };
+ id('partager').hidden=!navigator.share;
+ id('partager').onclick=()=>navigator.share({title:'Réviser à deux',url:id('lienDuo').value}).catch(()=>{});
+ id('saisieDuo').onsubmit=async e=>{
+  e.preventDefault();if(!pret||!canal?.open||attente)return;
+  const texte=saisie.value.trim(),piece=photo,c=canal;if(!texte&&!piece)return;
+  if(piece?.length>1100000){statut('Image trop volumineuse. Cadre une zone plus petite.');return}
+  attente=true;envoi.disabled=true;
+  try{
+   for(let i=0;i<(piece?.length||0);i+=12000){
+    if(c!==canal||!c.open)return;
+    c.send({bloc:piece.slice(i,i+12000)});
+    if(i%96000===0)await new Promise(r=>setTimeout(r,25));
+   }
+   if(c!==canal||!c.open)return;
+   c.send({texte});ajouter(texte,piece,true);
+   if(saisie.value.trim()===texte)saisie.value='';if(piece===photo)afficherPJ(null);
+  }catch{terminer('Transmission interrompue.')}
+  finally{attente=false;envoi.disabled=!pret}
+ };
+})();
+</script></body></html>

@@ -109,16 +109,22 @@
  };
  const english={bonjour:['Welcome! Choose a subject and let’s begin.','Welcome back! Shall we try an exercise?'],courage:['Keep going! Try to explain this in your own words.'],bravo:['Well done! Can you do it again without a hint?']};
  let compte=0,timer;
+ window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
  window.mina=(type,zone)=>{
   clearTimeout(timer);document.querySelector('.mina')?.remove();
   if(!pref.guide||document.querySelector('#end:not([hidden])'))return;
   const en=pref.interface==='en',liste=(en?english:phrases)[type];
-  const texte=liste[compte++%liste.length],b=document.createElement('aside');
+  const premier=type==='bonjour'&&document.querySelector('.portail.debut');
+  const texte=premier?(en?'Welcome! Let’s choose your study path.':compte?'Quel plaisir de te revoir ! On reprend ensemble ?':'Bienvenue ! Je suis là pour t’aider à réviser.'):liste[compte++%liste.length],b=document.createElement('aside');
   const garcon=pref.personnage==="teo";
   b.className='mina '+type;b.setAttribute('role','status');
   const image=pref.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches?type:'repos';
-  b.innerHTML=`<img src="mina/${garcon?"teo-":""}${image}.webp" width="88" height="98" alt=""><div><strong>${garcon?"Téo":"Mina"}</strong><span></span></div><button aria-label="Fermer">×</button>`;
+  b.innerHTML=`<img src="${imagePersonnage(pref.personnage,image)}" width="88" height="98" alt=""><div><strong>${garcon?"Téo":"Mina"}</strong><span></span></div><button aria-label="Fermer">×</button>`;
   b.querySelector('span').textContent=texte;
+  const alias=pref.nomsGuides?.[pref.personnage];
+  if(typeof alias==='string'&&alias.trim())b.querySelector('strong').textContent=alias.slice(0,18);
+  const img=b.querySelector('img');
+  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(pref.personnage,'repos','classique')};
   b.querySelector('button').onclick=()=>{b.remove();if(pref.voix)window.speechSynthesis?.cancel()};
   const ancre=document.querySelector('#accueil .hero,#lecon .bandeau,.lecture-longue .bandeau');
   if(zone)zone.querySelector('.interieur-cartes')?.append(b);

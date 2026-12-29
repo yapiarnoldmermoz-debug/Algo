@@ -1,4 +1,3 @@
-const matieres={algo:'Algorithmique',py:'Python',lx:'Linux',web:'Développement web',ia:'Intelligence artificielle',hyg:'Hygiène numérique',proba:'Probabilités',alg:'Algèbre linéaire',en:'Anglais'};
 const chapitres={
  algo:['Séquences et variables','Conditions','Boucles','Tableaux','Fonctions et récursivité','Algorithmes classiques','Synthèse'],
  py:['Entrées et calculs','Conditions','Boucles','Listes et dictionnaires','Fonctions et récursivité','Algorithmes classiques','Synthèse'],
@@ -24,20 +23,25 @@ const icone=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="2
 function selection(c){
  return `<label class="matiere">Matière <select aria-label="Matière" id="matiere">${Object.entries(matieres).map(([k,v])=>`<option value="${k}" ${k===c?'selected':''}>${v}</option>`).join('')}</select></label>`;
 }
+function raccourcis(){
+ return `<nav class="raccourcis" aria-label="Outils">
+ <button id="libre"><i>${icone('code')}</i><span>Éditeur de code<small>Algo, Python, Linux et web</small></span>${icone('fleche')}</button>
+ <a href="devoirs.html"><i>${icone('crayon')}</i><span>Devoirs et corrigés<small>Mathématiques et IA</small></span>${icone('fleche')}</a>
+ <a href="bibliotheque.html"><i>${icone('dossier')}</i><span>Ma bibliothèque<small>Cours et PDF privés</small></span>${icone('fleche')}</a>
+ <button class="coach" id="mentor"><i>${icone('tuteur')}</i><span>Mon tuteur<small>Questions et astuces</small></span>${icone('fleche')}</button></nav>
+ <div class="aide8"><button id="aidePhoto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>Aide par photo</button>
+ <a href="communaute.html">${icone('tuteur')} Communauté</a></div>`;
+}
 function home(){
  S=null;$("#info").textContent=db.name||"";$("#time").textContent="";$("#end").hidden=$("#mini").hidden=$("#wm").hidden=true;
  const list=chapitres[C],gagnes=BADGES[C].filter((_,i)=>won(C,i)).length;
- const badges=Object.entries(BADGES).flatMap(([c,l])=>[...l.map((b,i)=>[b,won(c,i)]),[EXAM[c],won(c,"x")],["Synthèse · "+matieres[c],won(c,"g")]]);
  const libres=BOOK[C].length;
  $("#app").innerHTML=`<div id="accueil">
+ <a class="retour-catalogue" href="./">← Retour à mon parcours</a>
  <div class="hero"><div><span class="kicker">Espace de révision</span><h1>Que veux-tu travailler ?</h1>
  <p>Choisis une matière pour retrouver ses cours, ses exercices et ses corrigés.</p>
  <div id="ancre"><div id="flottant">${selection(C)}<button id="revision">${icone('livre')} Voir le cours</button></div></div></div></div>
- <nav class="raccourcis" aria-label="Outils">
- <button id="libre"><i>${icone('code')}</i><span>Éditeur de code<small>Algo, Python, Linux et web</small></span>${icone('fleche')}</button>
- <a href="devoirs.html"><i>${icone('crayon')}</i><span>Devoirs et corrigés<small>Mathématiques et IA</small></span>${icone('fleche')}</a>
- <a href="bibliotheque.html"><i>${icone('dossier')}</i><span>Ma bibliothèque<small>Mes PDF et images</small></span>${icone('fleche')}</a>
- <button class="coach" id="mentor"><i>${icone('tuteur')}</i><span>Mon tuteur<small>Questions et astuces</small></span>${icone('fleche')}</button></nav>
+ ${raccourcis()}
  <div class="tableau"><div><span class="kicker">Mon parcours</span><h2>${matieres[C]}</h2>
  <p class="muted">${libres} chapitres à réviser librement. Les épreuves chronométrées nécessitent une caméra.</p>
  <label class="ouvrir"><input id="free" type="checkbox"> Déverrouiller tous les niveaux pour réviser</label>
@@ -47,8 +51,8 @@ function home(){
  <h3>Examens blancs</h3><div class="examens">
  <button data-x>Examen blanc <small>${C==='lx'?'2 scripts, 2 commandes et 4 questions · 45 min':'3 exercices et 20 questions · 60 min'} · Record ${score('x')} %</small></button>
  ${['alg','proba'].includes(C)?['s1','s2'].map((i,k)=>`<button data-s="${i}">Sujet de mathématiques ${k+1}<small>Logique ${k?'sans':'avec'} table de vérité, vecteurs et matrices · 2 h · Record ${score(i)} %</small></button>`).join(''):''}
- <button id="grand" ${gagnes<list.length?'disabled':''}>Grand devoir de synthèse<small>${gagnes<list.length?`Réussis tous les niveaux pour y accéder (${gagnes}/${list.length}).`:'Badge à partir de 70 % · Record '+score('g')+' %'}</small></button></div></div>
- <aside><section class="box"><h3>${icone('flash')} Révision rapide</h3><p>${matieres[C]} · Sans caméra</p><button id="flashMatiere">${icone('cartes')} Flashcards · ${libres*4} cartes</button><a class="plan-lien" href="profil.html#planning">Planifier mes révisions →</a><div id="rapide"></div></section>
+ <button id="grand" ${gagnes<list.length?'disabled':''}>Grand devoir de synthèse · ${C==='lx'?4:20} QCM<small>${gagnes<list.length?`Réussis tous les niveaux pour y accéder (${gagnes}/${list.length}).`:'Badge à partir de 70 % · Record '+score('g')+' %'}</small></button></div></div>
+ <aside><section class="box"><h3>${icone('flash')} Révision rapide</h3><p>${matieres[C]} · Sans caméra</p><button id="flashMatiere">${icone('cartes')} Flashcards · ${libres*4} cartes</button><a class="plan-lien" href="profil.html#planning">Planifier mes révisions →</a><button id="revoir8">Révision espacée · ${memoire.nombre()}</button><div id="rapide"></div></section>
  <section class="box" id="preparer"><h3>${icone('cible')} Préparer une épreuve</h3>
  <p>Active la caméra avant de lancer un niveau ou un examen blanc.</p>
  <label for="nm">Nom et matricule</label><input id="nm" maxlength="80" autocomplete="off" placeholder="Facultatif">
@@ -56,10 +60,11 @@ function home(){
  <details><summary>Règles de l’épreuve</summary><p>Reste en plein écran. Un changement de fenêtre ou un bruit prolongé peut compter comme incident. Le sixième incident met fin à l’épreuve.</p>
  <p>Si la détection est active, une alerte apparaît après 3 secondes de regard détourné. Après 10 secondes, un écart est compté. L’épreuve s’arrête au 11ᵉ écart ou après 30 secondes sans visage. Copier et coller sont désactivés.</p></details></section>
  <div id="avancement"></div>
- <details><summary>Mes badges · ${badges.filter(v=>v[1]).length}/${badges.length}</summary><div class="badges">${badges.map(([b,ok])=>`<span class="${ok?'on':''}">${b}</span>`).join('')}</div></details></aside></div>
+ ${collectionBadges()}</aside></div>
  <details id="calendrier"><summary>Mon calendrier et mes examens</summary><div id="agenda7"></div></details></div>`;
  placerChoix();
  $("#flashMatiere").onclick=()=>cartesDuCours(C);
+ $("#aidePhoto").onclick=()=>aidePhoto();
  $("#mentor").onclick=()=>ouvrirTuteur(C,0);
  $("#matiere").onchange=e=>{C=e.target.value;home();scrollTo(0,0);$("#matiere").focus({preventScroll:true})};
  $("#libre").onclick=()=>libre(['lx','py','web'].includes(C)?C:'algo');
@@ -78,7 +83,12 @@ function home(){
  $("#free").onchange=update;update();
  $("[data-x]").onclick=()=>start('x');$("#grand").onclick=()=>start('g');
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));
+ $("#revoir8").onclick=memoire.ouvrir;
  panneau();progres();calendrierAlgo($("#agenda7"));
+}
+function retourEspace(){
+ if(new URLSearchParams(location.search).get('catalogue')==='1'){home();scrollTo(0,0)}
+ else parcoursScolaire.retour();
 }
 function reviser(c,i=0){
  C=c;
@@ -91,7 +101,7 @@ function reviser(c,i=0){
  ${c==='alg'?'<a href="cours-espaces-vectoriels.html">Espaces vectoriels en détail</a>':''}
  ${['alg','proba','ia'].includes(c)?'<a href="cours-raisonnements.html">Logique et démonstrations</a>':''}
  </nav><article class="fiche"><div class="introFiche"><h2>La leçon</h2>
- <div class="liensFiche">${c==='web'?'<button id="tester">Projet web ↓</button>':''}<button id="liensCours">${videoCours[c+i]?"Vidéos et docs":"Ressources"}</button><button id="discuter">${icone('tuteur')} Mon tuteur</button></div></div><p>${esc(d[0])}</p>
+ <div class="liensFiche">${c==='web'?'<button id="tester">Projet web ↓</button>':''}${['algo','py'].includes(c)?'<button id="pasCours">Pas à pas</button>':''}<button id="liensCours">Documents</button>${videoCours[c+i]?.length?'<button id="ouvrirVideos">Vidéos</button>':''}<button id="discuter">${icone('tuteur')} Mon tuteur</button></div></div><p>${esc(d[0])}</p>
  ${c==='web'?leconWeb(i):''}
  <h3>Les points clés</h3><div class="memo">${esc(f)}</div>
  <h3>Exemple commenté</h3><pre>${esc(d[1])}</pre>
@@ -104,12 +114,14 @@ function reviser(c,i=0){
  <section id="references">${sourcesCours(c,i)}</section>
  ${c==='algo'?`<details><summary>Les 12 structures du cours</summary>${structures()}</details>`:''}
  <div class="ligne"><button id="go">Voir les épreuves</button>${i+1<n?'<button class="p" id="suivant">Chapitre suivant →</button>':''}</div></article></div></div>`;
- $("#retour").onclick=()=>{home();scrollTo(0,0)};$("#go").onclick=()=>{home();$('.etapes').scrollIntoView()};
+ $("#retour").onclick=retourEspace;$("#go").onclick=()=>{home();$('.etapes').scrollIntoView()};
  $('#matiere').onchange=e=>reviser(e.target.value);
  document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>reviser(c,+b.dataset.ch));
  if($('#suivant'))$('#suivant').onclick=()=>reviser(c,i+1);
  $('#flashCours').onclick=()=>cartesDuCours(c,i);
- $('#liensCours').onclick=()=>$('#references').scrollIntoView({block:'center'});
+ if($('#pasCours'))$('#pasCours').onclick=()=>visualiserAlgorithmes(i);
+ $('#liensCours').onclick=()=>$('#docs8').scrollIntoView({block:'center'});
+ if($('#ouvrirVideos'))$('#ouvrirVideos').onclick=()=>$('#videos8').scrollIntoView({block:'center'});
  $('#discuter').onclick=()=>ouvrirTuteur(c,i);
  window.mina?.('courage');
  afficherCas(c,i);
@@ -117,8 +129,11 @@ function reviser(c,i=0){
  atelier(c,i);$("#exercice").onclick=()=>$("#atelier").scrollIntoView({block:"start"});scrollTo(0,0);
 }
 
-$("#maison").onclick=e=>{e.preventDefault();home();scrollTo(0,0)};
-$("#cours").onclick=e=>{e.preventDefault();reviser(C)};
+$("#maison").onclick=e=>{e.preventDefault();parcoursScolaire.retour()};
+$("#cours").onclick=e=>{
+ if($('#accueil.portail'))return;
+ e.preventDefault();reviser(C);
+};
 $("#editeur").onclick=e=>{e.preventDefault();libre(['lx','py','web'].includes(C)?C:'algo')};
 
 // L'ancre conserve sa hauteur quand les deux commandes quittent la bannière.

@@ -62,6 +62,7 @@ function afficherCas(c,i){
   b.setAttribute('aria-pressed','false');
   b.onclick=()=>{
    for(const btn of choix.children)btn.setAttribute('aria-pressed',btn===b);
+   if(v!==opts[0])memoire.erreur('cas/'+c+'/'+i,nom,texte+'\n'+q,opts[0]+'\n'+exp);
    b.classList.toggle('juste',v===opts[0]);if(v===opts[0])window.mina?.('bravo');
    $('#expCas').textContent=v===opts[0]?'Bravo ! '+exp:'À revoir. La bonne réponse est « '+opts[0]+' ». '+exp;
   };choix.append(b);
@@ -199,8 +200,9 @@ function sourcesCours(c,i){
  ][i]:documentsCours[c]||[];
  const lien=(titre,url)=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${esc(titre)} ↗</a>`;
  const videos=videoCours[c+i]||[];
- return '<h3>Pour aller plus loin</h3>'+docs.map(x=>lien(...x)).join('')+
+ return '<h3>Pour aller plus loin</h3><div id="docs8" class="sources8"><h4>Documents et sites de référence</h4>'+docs.map(x=>lien(...x)).join('')+
  autresLiens[c].map(x=>lien(...x)).join('')+lien('Guides à télécharger','bibliotheque.html?cours='+c)+
- videos.map(([nom,id,page])=>lien('▷ YouTube · '+nom,'https://www.youtube.com/watch?v='+id)+lien(c==='web'?'Fiche vidéo · '+nom:'Support PDF · '+nom,c==='web'?'https://grafikart.fr/tutoriels/'+page:'https://exo7.emath.fr/cours/ch_'+page+'.pdf')).join('')+
+ videos.map(([nom,id,page])=>lien(c==='web'?'Fiche vidéo · '+nom:'Support PDF · '+nom,c==='web'?'https://grafikart.fr/tutoriels/'+page:'https://exo7.emath.fr/cours/ch_'+page+'.pdf')).join('')+
+ '</div>'+(videos.length?'<div id="videos8" class="sources8 videos8"><h4>Vidéos</h4>'+videos.map(([nom,id])=>lien('▷ YouTube · '+nom,'https://www.youtube.com/watch?v='+id)).join('')+'</div>':'')+
  '<small>Liens externes à ouvrir avec une connexion. '+(videos.length?'Fais une pause avant chaque résultat et essaie de le prévoir.':'Lis un exemple, ferme la page puis refais-le de mémoire.')+'</small>';
 }

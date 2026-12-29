@@ -1,10 +1,10 @@
 /* L'illustration peut bouger indépendamment du texte et des commandes. */
 .hero{position:relative;background:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8)}
-.hero::after{content:"";position:absolute;pointer-events:none;inset:0 1% 0 auto;width:41%;background:url('illustration.svg') center/contain no-repeat;animation:vol 5.8s ease-in-out infinite}
+.hero::after{content:"";position:absolute;pointer-events:none;inset:0 1% 0 auto;width:41%;background:url('illustration.svg') center/contain no-repeat;animation:vol 5.3s ease-in-out infinite}
 @keyframes vol{0%,100%{transform:translateY(4px) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
 @keyframes souffle{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
 #ancre{margin-top:15px}
-#flottant{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;animation:souffle 5s ease-in-out infinite}
+#flottant{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;animation:souffle 4.6s ease-in-out infinite}
 #flottant:hover,#flottant:focus-within{animation-play-state:paused}
 #flottant .matiere{min-width:0}#flottant select,#flottant #revision{box-shadow:0 6px 14px #110e462b;margin:0}
 #flottant #revision{white-space:nowrap;flex-shrink:0}

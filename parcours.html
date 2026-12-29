@@ -1,0 +1,577 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-z40DyImOfCj2uYBBkQdNrS5XIjTKT+HzQn/eEMuWJCg=' 'sha256-h4m3GtpafDYKIvOHvHhECmFbdMrih89Qv6ikui49cfg=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Parcours du chercheur · AlgoEntraîne</title>
+<link rel="icon" href="icon-192.png"><style data-source="jeu.css">
+*{box-sizing:border-box}
+:root{color-scheme:dark;--nuit:#101c38ed;--bord:1px solid #ffffff32;--vert:#7defd2}
+body{margin:0;font:500 15px/1.48 system-ui,sans-serif;color:white;background:#11213a}
+body,main{overflow:hidden;overscroll-behavior:none}
+main{position:relative;width:100%;height:100vh;height:100dvh;isolation:isolate}
+main::before{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(#0c163452,transparent 21%,transparent 77%,#05122461);z-index:-1}
+#monde,#chargement{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#monde{z-index:-2;cursor:grab}
+#monde:active{cursor:grabbing}
+#chargement{display:grid;align-content:center;justify-items:center;gap:10px;background:radial-gradient(ellipse at 50% 150%,#574cc8,#142243 70%);text-align:center;padding:22px}
+#chargement span{color:var(--vert);letter-spacing:.12em}#chargement strong{font-size:clamp(21px,4vw,40px)}
+#chargement p{max-width:440px}progress{accent-color:var(--vert)}
+[hidden]{display:none!important}
+button,a,select,input{font:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+button,.commande{color:white;background:var(--nuit);border:var(--bord);padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;font-weight:650;gap:8px;border-radius:13px;min-height:45px;min-width:45px}
+.commande{backdrop-filter:blur(10px)}
+.commande:hover{background:#292b5d}
+button:focus-visible,a:focus-visible{outline:3px solid #efac21;outline-offset:3px}
+header,footer{position:absolute;left:max(19px,env(safe-area-inset-left));right:max(19px,env(safe-area-inset-right));display:flex;align-items:center;gap:9px;pointer-events:none}
+header{top:max(18px,env(safe-area-inset-top))}
+footer{bottom:max(18px,env(safe-area-inset-bottom))}
+header :is(a,button),footer button{pointer-events:auto}
+.titre{background:var(--nuit);padding:9px 17px;line-height:1.2;border:var(--bord);border-radius:15px}
+h1{font-size:16px;margin:0 0 4px;letter-spacing:-.03em}
+#lieu{color:var(--vert);font-size:12px}
+.options{display:flex;margin-left:auto;gap:7px}
+#qualite{font-size:13px}
+#aide{font-size:19px}
+.objectif{position:absolute;top:max(95px,calc(env(safe-area-inset-top) + 74px));left:max(19px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:var(--nuit);padding:12px 16px;pointer-events:none;border-radius:15px;border:var(--bord);max-width:min(320px,85vw)}
+.objectif i{height:11px;width:11px;border:2px solid #9bffe5;box-shadow:0 0 0 4px #6deccc35;transform:rotate(45deg);flex:none}
+#cursusJeu{display:block;color:#d7defa;font-size:12px}
+.rappel{padding:11px 14px;font-size:13px;border-radius:13px;background:var(--nuit)}
+.rappel b{color:var(--vert)}
+#viser,#viseur{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 0 2px #1b235842}
+#recentrer{margin-left:auto}
+#agir{background:#ffce69;color:#20204c;border:1px solid #ffe3a4;font-size:16px;height:50px;padding:10px 21px;box-shadow:0 4px 12px #14143740}
+#aideJeu{position:absolute;left:50%;transform:translateX(-50%);bottom:91px;background:var(--nuit);padding:8px 12px;border-radius:10px;font-size:14px;text-align:center;pointer-events:none}#aideJeu:empty{display:none}
+#joystick{display:none;position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:max(24px,env(safe-area-inset-left));width:119px;height:119px;background:#16284f66;border:2px solid #fff8;touch-action:none;border-radius:50%;box-shadow:inset 0 0 22px #17245c44;place-items:center;user-select:none}
+#manche{width:47px;height:47px;background:#fffC;border:1px solid white;box-shadow:0 4px 10px #15255d55;border-radius:50%}
+.tactile #joystick{display:grid}.tactile .rappel{display:none}
+dialog{border:none;border-radius:21px;background:white;color:#182545;padding:0;width:min(92vw,505px);max-height:89dvh;box-shadow:0 22px 95px #14205252;color-scheme:light;overscroll-behavior:contain}
+dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
+.entete{background:#27295c;color:white;display:flex;padding:10px 18px;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:1}
+.entete button{background:#ffffff1c;font-size:24px;min-height:38px;min-width:38px;padding:0}
+.contenu{padding:18px 22px;line-height:1.6;font-weight:400}
+.contenu h2{line-height:1.25;font-size:22px;letter-spacing:-.03em}
+.contenu label,.contenu a{font-weight:650;color:#403ab1;font-size:14px}
+.contenu label{display:block;margin:12px 0}
+.contenu :is(input,select){display:block;background:#f6f7ff;color:#192555;border-radius:12px;padding:10px 12px;width:100%;border:1px solid #cdd3ef;font-size:16px;margin:5px 0}
+#parcoursActif{color:#556483;font-size:14px}
+#probleme button{display:flex;justify-content:flex-start;text-align:left;margin:8px 0;background:#eff0ff;color:#302b7a;line-height:1.5;width:100%}
+#probleme button:hover{border-color:#7975ee}
+#probleme .succes{background:#dcfaef;color:#0f6e5d}
+#probleme .suite{background:#4a43c4;color:white;justify-content:center}
+#probleme .feedback{padding:11px 14px;border-radius:12px;background:#ffefd7;color:#814209}
+.modifier{display:inline-block;margin-top:10px}
+@media(max-width:715px),(max-height:490px){
+ header,footer{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:6px}
+ header{top:max(10px,env(safe-area-inset-top))}footer{bottom:max(12px,env(safe-area-inset-bottom))}
+ .commande,#aide{padding:8px;min-width:40px;min-height:41px}.options{gap:5px}
+ .titre{padding:7px 10px}h1{display:none}#lieu{font-size:12px}
+ .objectif{top:max(62px,calc(env(safe-area-inset-top) + 52px));left:max(10px,env(safe-area-inset-left));font-size:13px;padding:9px 12px;max-width:65%}
+ #cursusJeu{font-size:11px}#qualite svg{display:none}#qualite{font-size:12px}
+ #agir{min-width:0;height:46px;font-size:14px;padding:9px 14px}
+ #aideJeu{bottom:155px;width:max-content;max-width:86vw}.rappel{display:none}
+ #joystick{left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:104px;height:104px}
+}
+@media(max-height:490px){#aideJeu{bottom:16px;max-width:35vw;font-size:12px}.objectif{max-width:245px}}
+@media(max-width:390px){.titre{max-width:113px;padding:5px 8px}#lieu{font-size:11px}#qualite{width:62px;font-size:11px;padding:3px}#agir svg{display:none}}
+#scoreJeu{position:absolute;top:max(95px,calc(env(safe-area-inset-top) + 74px));right:max(19px,env(safe-area-inset-right));color:#ffdb81;font-variant-numeric:tabular-nums}
+#bilanJeu{display:grid;gap:7px}
+#bilanJeu button{width:100%;justify-content:space-between;text-align:left;color:#23295f;background:#eff3ff;font-size:.89rem}
+#bilanJeu span{color:#3d37b9;white-space:nowrap}
+#bilanJeu button:disabled,#bilanJeu button:disabled span{color:#687188;background:#f5f6fb;font-weight:400;cursor:default}
+.totalJeu,.gainJeu{padding:13px 15px;background:linear-gradient(112deg,#21275c,#423fa2);color:#ffde86;font-weight:750;border-radius:13px}
+#probleme .indiceNiveau{display:block;color:#3b348d;font-weight:660}
+#probleme .rappelMission{font-size:.95rem;margin:12px 0}
+#probleme summary{cursor:pointer;color:#3e369a;font-weight:650}
+#probleme .corrigeJeu{padding:13px;border-radius:12px;background:#eff8ff;border-left:4px solid #28b49e}
+.accesJeu{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.accesJeu span{border-radius:9px;padding:6px 10px;background:#edf0fa;font-size:13px;font-weight:700;color:#555f7a}
+.accesJeu span.fait{color:#065b53;background:#dcf8ef}
+.boutonServeur{background:#3c36bb;margin-bottom:18px}
+#memoJeu{color:#92361b}
+@media(max-width:715px),(max-height:490px){#scoreJeu{top:max(62px,calc(env(safe-area-inset-top) + 52px));right:max(10px,env(safe-area-inset-right));font-size:13px;padding:8px 10px}.objectif{max-width:calc(100% - 116px)}}
+@media(max-width:359px){#lieu{font-size:10px}.commande{min-width:33px}.titre{max-width:90px}}
+</style></head>
+<body>
+<main id="aventure">
+ <canvas id="monde" tabindex="0" aria-label="Salle informatique, laboratoire et salle serveur en 3D. ZQSD ou flèches pour se déplacer. Glisse pour regarder, clique sur un ordinateur ou utilise le bouton Mission."></canvas>
+ <div id="chargement" role="status"><span>AlgoEntraîne</span><strong>Parcours du chercheur</strong><p>Ouverture des salles…</p><progress aria-label="Chargement"></progress></div>
+ <header>
+ <a class="commande" href="./" aria-label="Retour à l’accueil" title="Retour à l’accueil"><svg viewBox="0 0 24 24"><path d="M5 12h15m-8-7-7 7 7 7"/></svg></a>
+ <div class="titre"><h1>Parcours du chercheur</h1><span id="lieu">01 · Salle informatique</span></div>
+ <div class="options">
+ <button id="qualite" class="commande" aria-label="Qualité graphique"><svg viewBox="0 0 24 24"><path d="M3 18h4V9H3zm7 0h4V5h-4zm7 0h4V2h-4z"/></svg><span>Qualité : haute</span></button>
+ <button id="aide" class="commande" aria-label="Commandes et crédits">?</button>
+ <button id="plein" class="commande" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></button>
+ </div>
+ </header>
+ <div class="objectif"><i></i><div><strong id="objectif">Active un ordinateur</strong><span id="cursusJeu"></span></div></div>
+ <button id="scoreJeu" class="commande" aria-label="Progression">★ 0 pts</button><div id="viseur"></div>
+ <div id="aideJeu" role="status"></div>
+ <div id="joystick" aria-label="Joystick de déplacement"><div id="manche"></div></div>
+ <footer>
+ <div class="rappel"><b>ZQSD</b> ou <b>↑ ↓ ← →</b> · Se déplacer &nbsp; <b>Souris</b> · Glisser pour regarder</div>
+ <button id="recentrer" class="commande" aria-label="Se replacer à l’entrée" title="Se replacer à l’entrée"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 0 5M3 4v7h7"/></svg></button>
+ <button id="agir"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zm9 13v4m-4 0h8M8 8l3 3-3 3m5 0h3"/></svg><span>Mission</span></button>
+ </footer>
+ <dialog id="missions" aria-labelledby="nomMission">
+ <div class="entete"><strong id="nomMission">Mission du chercheur</strong><button data-fermer aria-label="Fermer">×</button></div>
+ <div class="contenu">
+  <div id="parcoursActif"></div>
+  <label id="matieresJeu" hidden>Matière<select id="sujetJeu"></select></label>
+  <div id="probleme" aria-live="polite"></div>
+  <a class="modifier" href="./">Modifier mon parcours →</a>
+ </div></dialog>
+ <dialog id="progression" aria-labelledby="titreProgres">
+ <div class="entete"><strong id="titreProgres">Ma progression</strong><button data-fermer aria-label="Fermer">×</button></div>
+ <div class="contenu"><div id="synthese"></div><p id="memoJeu" role="status"></p><div id="bilanJeu"></div><a href="./" class="modifier">Modifier mon parcours →</a></div></dialog>
+ <dialog id="instructions"  aria-labelledby="titreAide"><div class="entete"><strong id="titreAide">Commandes et crédits</strong><button data-fermer aria-label="Fermer">×</button></div>
+ <div class="contenu"><p>Ouvre une mission sur un écran. Pour rejoindre le laboratoire, avance au centre de la salle. La porte coulisse à l’approche. Tu peux aussi la toucher.</p>
+ <p>Réussis un exercice pour gagner 10 points et ouvrir la porte du fond du laboratoire. Touche une baie dans la salle serveur pour activer le système et débloquer la dernière porte. Touche un tableau ou ton score pour voir ta progression. Un même exercice ne rapporte des points qu’une fois.</p>
+ <p>La position et les points sont conservés dans ce navigateur pour chaque parcours.</p>
+ <p><b>Sur téléphone</b> · Déplace le joystick à gauche et glisse à droite pour regarder. Touche un écran ou le bouton Mission.</p>
+ <p><b>Sur ordinateur</b> · Utilise ZQSD, WASD ou les flèches. Fais glisser la souris pour orienter la vue. Clique sur un ordinateur ou appuie sur E pour interagir. La touche R te replace à l’entrée.</p>
+ <p>Le bouton Qualité change le rendu. Si la fréquence d’affichage reste basse, la qualité diminue automatiquement.</p>
+ <p id="fluidite">Avance quelques secondes pour mesurer la fréquence d’affichage.</p>
+ <p>Le jeu utilise le parcours scolaire enregistré depuis l’accueil. Les questions viennent des exercices existants.</p>
+ <small>Mobilier de <a href="https://opengameart.org/content/furniture-kit" target="_blank" rel="noopener noreferrer">Kenney · Furniture Kit</a>, CC0, converti en GLB. Rendu Three.js r171, licence MIT.</small>
+ </div></dialog>
+</main>
+<script data-source="stockage.js">
+// Les sessions Google sont limitées à l'onglet. Les anciens brouillons restent en mode invité.
+const stockage=(()=>{
+ let utilisateur=null;
+ try{
+  const u=JSON.parse(sessionStorage.getItem('algo.session'));
+  if(/^\d{8,40}$/.test(u?.id)&&u.fin>Date.now())utilisateur=u;
+ }catch{}
+ const prefix=utilisateur?'algo.'+utilisateur.id+'.':'';
+ const cle=k=>prefix+k;
+ return Object.freeze({prefix,utilisateur,getItem:k=>localStorage.getItem(cle(k)),setItem:(k,v)=>localStorage.setItem(cle(k),v),removeItem:k=>localStorage.removeItem(cle(k))});
+})();
+if(stockage.utilisateur){
+ const verifierSession=()=>{
+  try{
+   const utilisateur=JSON.parse(sessionStorage.getItem('algo.session'));
+   if(utilisateur?.id!==stockage.utilisateur.id||utilisateur.fin<Date.now())location.replace('profil.html');
+  }catch{location.replace('profil.html')}
+ };
+ addEventListener('pageshow',verifierSession);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifierSession()});
+ setTimeout(verifierSession,Math.max(0,stockage.utilisateur.fin-Date.now()+100));
+}
+</script><script data-source="memoire.js">
+// Échéances civiles J+1, J+3, J+7. Une erreur repart du jour courant.
+const memoire=(()=>{
+ const cle='revisions8',jour=()=>{
+  const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+ };
+ const lire=()=>{try{const l=JSON.parse(stockage.getItem(cle));if(Array.isArray(l))return l}catch{}return []};
+ const date=n=>new Date(n*86400000).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
+ function sauver(liste){
+  try{stockage.setItem(cle,JSON.stringify(liste.slice(-550)))}catch{return false}
+  const b=document.getElementById('nbRevisions');
+  if(b)b.textContent=nombre()?' · '+nombre():'';
+  return true;
+ }
+ function nombre(){return lire().filter(e=>e.echeance<=jour()).length}
+ function erreur(id,titre,q,r){
+  if(!q||!r)return;
+  const liste=lire(),precedent=liste.find(e=>e.id===id);
+  const x={id,titre:String(titre).slice(0,180),q:String(q).slice(0,2000),r:String(r).slice(0,2000),fautes:(precedent?.fautes||0)+1,etape:0,depart:jour(),echeance:jour()+1};
+  sauver([...liste.filter(e=>e.id!==id),x]);
+ }
+ function qcm(c,question){
+  for(const [k,banque] of [['b',BANK],['h',HARD]]){
+   const liste=banque[c]?.split('\n')||[];
+   const j=liste.findIndex(v=>v.split('~')[0]===question);
+   if(j<0)continue;
+   const [q,r]=liste[j].split('~');
+   erreur('q/'+c+'/'+k+'/'+j,matieres[c],q,r);return;
+  }
+ }
+ function oublierPDF(id){sauver(lire().filter(e=>!e.id.startsWith('pdf/'+id+'/')))}
+ function ouvrir(){
+  if(document.getElementById('espacement'))return;
+  const d=document.createElement('dialog');d.id='espacement';d.setAttribute('aria-labelledby','titreRappels');
+  d.innerHTML=`<header><h2 id="titreRappels">Révision espacée</h2><button aria-label="Fermer">×</button></header>
+   <div class="retours"><p>Après une erreur, retrouve la question à J+1, J+3 et J+7. Une nouvelle erreur relance le cycle. Prends le temps de répondre de mémoire.</p>
+   <div id="questionRetour"></div><p id="alerteRetour" role="status"></p>
+   <h3>Mes points faibles</h3><div id="pointsFaibles"></div></div>`;
+  document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();
+  function el(z,k,t=''){const x=document.createElement(k);x.textContent=t;z.append(x);return x}
+  const zone=d.querySelector('#questionRetour'),bilan=d.querySelector('#pointsFaibles'),note=d.querySelector('#alerteRetour');
+  function rendre(){
+   zone.replaceChildren();bilan.replaceChildren();
+   const liste=lire().sort((a,b)=>a.echeance-b.echeance),due=liste.filter(x=>x.echeance<=jour()),x=due[0];
+   if(!x){
+    el(zone,'strong',liste.length?'À jour ! Prochaine révision le '+date(liste[0].echeance)+'.':'Aucune révision en attente.');
+    el(zone,'p','Une réponse incorrecte à un QCM, un cas pratique ou une mission, et une carte marquée « À revoir » créent un rappel.');
+   }else{
+    el(zone,'small',due.length+' à revoir · '+x.titre+' · Passage '+(x.etape+1)+' / 3');
+    el(zone,'h4',x.q);
+    const reponse=el(zone,'textarea');reponse.placeholder='Essaie une réponse de mémoire';reponse.rows=2;reponse.setAttribute('aria-label','Ta réponse');
+    const bouton=el(zone,'button','Voir la réponse');
+    bouton.onclick=()=>{
+     bouton.remove();reponse.readOnly=true;el(zone,'p',x.r).className='solutionRetour';
+     for(const ok of [false,true]){
+      const b=el(zone,'button',ok?'J’ai réussi':'À revoir');if(ok)b.className='p';
+      b.onclick=()=>{
+       const tous=lire(),y=tous.find(t=>t.id===x.id);
+       if(!y||y.echeance>jour())return rendre();
+       if(!ok){y.fautes++;y.etape=0;y.depart=jour();y.echeance=jour()+1}
+       else{y.etape++;y.echeance=Math.max(jour()+1,y.depart+([1,3,7,8][y.etape]||1))}
+       note.textContent=sauver(tous.filter(t=>t.etape<3))?(y.etape===3?'Cycle terminé. Bravo !':'Prochain rappel le '+date(y.echeance)+'.'):'Stockage indisponible. La réponse n’a pas été conservée.';
+       rendre();
+      };
+     }
+    };
+   }
+   const groupes=new Map();
+   for(const a of liste){
+    const g=groupes.get(a.titre)||{erreurs:0,nb:0,date:a.echeance};
+    g.erreurs+=a.fautes;g.nb++;groupes.set(a.titre,g);
+   }
+   if(!groupes.size){el(bilan,'p','Les thèmes à retravailler apparaîtront ici.');return}
+   const table=el(bilan,'table'),tr=el(el(table,'thead'),'tr'),corps=el(table,'tbody');
+   for(const k of ['Thème','Erreurs','À revoir','Échéance'])el(tr,'th',k);
+   for(const [t,g] of [...groupes].sort((a,b)=>b[1].erreurs-a[1].erreurs)){
+    const ligne=el(corps,'tr');for(const info of [t,g.erreurs,g.nb,g.date<=jour()?'Aujourd’hui':date(g.date)])el(ligne,'td',info);
+   }
+  }
+  rendre();d.showModal();
+ }
+ return {erreur,ouvrir,nombre,qcm,oublierPDF};
+})();
+</script><script data-source="orientation.js">
+const matieres={algo:'Algorithmique',py:'Python',lx:'Linux',web:'Développement web',ia:'Intelligence artificielle',hyg:'Hygiène numérique',proba:'Probabilités',alg:'Algèbre linéaire',en:'Anglais'};
+const orientation=(()=>{
+ const cle='parcoursScolaire1';
+ const texte=(fr,en)=>optionsAlgo.interface==='en'?en:fr;
+ const cours=(c,n=1,nom=matieres[c])=>[nom,'?cours='+c+'&chapitre='+n,'livre'];
+ const devoir=(nom,ancre)=>['Devoir · '+nom,'devoirs.html#'+ancre,'crayon'];
+ const editeur=c=>['Éditeur · '+matieres[c],'?editeur='+c,'code'];
+ const logique=['Récurrence et contraposée','cours-raisonnements.html','livre'];
+ const espaces=['Espaces vectoriels en détail','cours-espaces-vectoriels.html','livre'];
+ const algebre=['Algèbre en première année · Exo7','bibliotheque.html?cours=alg','dossier'];
+ const matrices=[cours('alg',1,'Matrices'),cours('alg',2,'Déterminants et systèmes'),devoir('Calcul matriciel et suites','matrices')];
+ const vecteurs=[cours('alg',3,'Espaces vectoriels'),espaces,cours('alg',4,'Applications linéaires'),devoir('Espaces vectoriels','espaces')];
+ const probabilites=[cours('proba'),devoir('Probabilité et logique','probabilite')];
+ const programmation=[cours('algo'),cours('py'),editeur('algo'),editeur('py')];
+ const anglais=[cours('en',1,'Anglais · vocabulaire du matériel'),cours('en',6,'Anglais · grammaire et oral'),cours('en',7,'Anglais · communication et méthode')];
+ const mat=(id,nom,liens=[])=>({id,nom,liens});
+ const commun=[mat('fr','Français'),mat('maths','Maths'),mat('anglais','Anglais',anglais)];
+ const tronc=[mat('hg','Histoire-Géo'),mat('svt','SVT'),mat('pc','Physique-Chimie'),mat('edhc','EDHC'),mat('eps','EPS')];
+ const college=[...commun,...tronc,mat('arts','Arts plastiques ou Musique'),mat('tic','TIC',[cours('hyg'),cours('web')])];
+ const langues=mat('lv2','Allemand ou Espagnol');
+ function lycee(classe,serie){
+  // Liens complémentaires en fonction des thèmes de la progression de mathématiques.
+  let maths=[];
+  if(classe==='1re')maths=[cours('proba',1,'Dénombrement')];
+  if(classe==='tle'||classe==='1re'&&['C','D'].includes(serie))maths.push(cours('proba',2,'Événements et probabilités'));
+  if(classe==='tle'&&['C','D'].includes(serie))maths.push(cours('proba',3,'Probabilités conditionnelles et Bayes'));
+  const liste=[commun[0],mat('maths','Maths',maths),commun[2],mat('lv2','LV2'),...tronc];
+  if(classe!=='2nde')liste.push(mat('philo','Philosophie'));
+  return liste;
+ }
+ const ssmt={
+  l1:{
+   s1:[
+    mat('methodes','Méthodes mathématiques',[logique,cours('alg')]),
+    mat('electricite','Électricité'),mat('mecanique','Mécanique du point'),
+    mat('informatique','Initiation à l’informatique',[cours('algo'),cours('py'),cours('lx')]),
+    mat('atomistique','Atomistique et liaisons chimiques'),mat('securite','Hygiène et sécurité'),mat('tp-physique','TP de physique')
+   ],
+   s2:[
+    mat('analyse','Analyse réelle'),{id:'thermo',nom:'Thermodynamique',chapitre:'cours-thermodynamique.html'},mat('cinetique','Cinétique et équilibre en solution'),
+    mat('optique','Optique'),mat('circuits','Circuits électriques'),mat('tp-chimie','TP de chimie'),
+    mat('expression','Technique d’expression'),mat('environnement','Protection de l’environnement')
+   ]
+  }
+ };
+ const mi={
+  l1:{
+   s1:[
+    mat('suites','Suites, fonctions et dérivabilité',[devoir('Calcul matriciel et suites','matrices'),logique]),
+    mat('integral','Calcul intégral'),mat('structures','Structures algébriques',[algebre]),
+    mat('mecanique','Mécanique du point'),mat('architecture','Architecture des ordinateurs'),mat('bureautique','Outils bureautiques'),
+    mat('logique','Éléments de logique',[logique,cours('ia',3,'Connaissances et raisonnement'),devoir('Logique mathématique','logique')]),
+    mat('economie','Économie générale')
+   ],
+   s2:[
+    mat('matrices','Calcul matriciel',matrices),mat('vecteurs','Espaces vectoriels',vecteurs),
+    mat('algo-py','Algorithme et Python',programmation),mat('proba','Probabilités',probabilites),
+    mat('statistique','Statistique descriptive'),mat('electro','Électrocinétique et électrostatique'),
+    mat('optique','Optique'),mat('tp-physique','TP de physique')
+   ]
+  },
+  l2:{
+   s1:[
+    mat('algo','Algorithme et programmation',programmation),mat('anglais','Anglais',anglais),
+    mat('electromagnetisme','Électromagnétisme'),mat('geometrie','Géométrie affine'),
+    mat('reduction','Réduction et espaces euclidiens',[cours('alg',3,'Rappel · espaces vectoriels'),cours('alg',4,'Rappel · applications linéaires')]),
+    mat('stats-proba','Statistique et probabilités',probabilites),mat('series','Séries et intégrales')
+   ],
+   s2:[
+    mat('calcul','Calcul numérique'),mat('fonctions','Fonctions de plusieurs variables'),mat('lecture','Lecture et synthèse'),
+    mat('quantique','Mécanique quantique'),mat('systemes','Mécanique des systèmes'),mat('thermo','Thermodynamique'),mat('tp','TP')
+   ]
+  },
+  l3:{
+   s1:[
+    mat('algebre','Algèbre et géométrie',[cours('alg'),algebre]),mat('analyse','Analyse complexe'),mat('didactique','Didactique'),
+    mat('integration','Intégration'),mat('milieux','Milieux continus'),mat('recherche','Recherche opérationnelle'),mat('topologie','Topologie')
+   ],
+   s2:[
+    mat('anglais','Anglais et entrepreneuriat',anglais),mat('analyse','Analyse numérique'),mat('calcul','Calcul différentiel'),
+    mat('mecanique','Mécanique analytique'),mat('optimisation','Optimisation'),mat('proba','Probabilités',probabilites),mat('stat','Statistique inférentielle')
+   ]
+  }
+ };
+ const choix=(id,nom,enfants,info='')=>({id,nom,enfants,info});
+ const niveaux=[
+  choix('college','Collège',['6e','5e','4e','3e'].map((c,i)=>choix(c,c,i<2?college:[...college,langues])),'6e · 5e · 4e · 3e'),
+  choix('lycee','Lycée',['2nde','1re','Tle'].map(c=>{
+   const series=c==='2nde'?['A','C']:['A1','A2','C','D'];
+   return choix(c.toLowerCase(),c,series.map(s=>choix(s,s,lycee(c.toLowerCase(),s))));
+  }),'2nde · 1re · Tle'),
+  choix('universite','Université',['l1','l2','l3'].map(a=>{
+   const semestres=liste=>liste?[
+    choix('s1','S1',liste.s1,liste===mi.l2?'Classe Étoile':''),
+    choix('s2','S2',liste.s2)
+   ]:[];
+   return choix(a,a.toUpperCase(),[
+    choix('ssmt','Physique-Chimie (SSMT)',semestres(ssmt[a])),
+    choix('mi','Math-Info (UFR MI)',semestres(mi[a])),
+    choix('bio','Biologie et Biochimie',[])
+   ]);
+  }),'L1 · L2 · L3')
+ ];
+ function chemin(valeur){
+  const chemin=[];
+  if(!valeur||typeof valeur!=='string'||valeur.length>110)return chemin;
+  let liste=niveaux;
+  for(const id of valeur.split('.')){
+   const element=liste?.find(e=>e.id===id);
+   if(!element||element.chapitre)break;
+   chemin.push(element);liste=element.enfants;
+  }
+  return chemin;
+ }
+ const code=liste=>liste.map(e=>e.id).join('.');
+ function lire(){
+  try{return chemin(stockage.getItem(cle))}catch{return []}
+ }
+ return {cle,niveaux,texte,chemin,code,lire};
+})();
+</script><script data-source="entrainement.js">
+// Un cas concret par chapitre. Le premier choix est juste avant le mélange.
+const casConcrets={
+web:[
+["Un champ que l’on peut toucher","Le formulaire d’un club demande un prénom. Dans <label for=\"prenom\">Prénom</label>, for cible un seul champ dans la page. Dans <input id=\"prenom\" name=\"membre\">, id permet cette association et name désigne la clé utilisée lors de l’envoi. Changer name ne casse donc pas le lien avec l’étiquette.","Le club veut recevoir membre=Awa. Quel attribut doit valoir « membre » ?",["name","id","for"],"Le navigateur forme une paire avec le nom du champ et la valeur saisie. Laisse for et id égaux à prenom, puis donne à name la valeur membre."],
+["Une carte de révision trop large","La zone disponible mesure 320 px. Ta carte a une largeur de 100 %, 16 px de remplissage à gauche et à droite et deux bordures de 2 px. Avec content-box, le contenu seul occupe déjà les 320 px. La largeur totale atteint donc 356 px.","Avec border-box, quelle largeur reste pour le contenu ?",["284 px","320 px","288 px"],"Les bordures et les espacements intérieurs entrent dans les 320 px. Retire 2 × 16 puis 2 × 2. Il reste 284 px. Les marges extérieures restent en dehors du calcul."],
+["Un clic, une seule action","Dans un formulaire, on peut valider avec le bouton ou avec Entrée depuis un champ texte. Un écouteur sur submit capte les deux chemins. Appelle event.preventDefault() pour traiter les données sur place. Laisse la validation des champs obligatoires au navigateur.","Où écouter submit pour traiter ces deux gestes ?",["Sur le formulaire","Sur le paragraphe du résultat","Sur le bouton uniquement"],"La soumission appartient au formulaire. Écouter aussi click pour effectuer le même calcul risque de compter deux fois une seule validation."]],
+algo:[
+["Garder la valeur de départ","Pour suivre un programme, trace une colonne par variable. Si a vaut 7 et b vaut 2, l’instruction a ← b copie 2 dans a. Le 7 disparaît si tu ne l’as pas gardé ailleurs.","Après a ← b puis b ← a, que vaut le couple (a, b) ?",["(2, 2)","(2, 7)","(7, 7)"],"La seconde ligne lit le nouveau a. Pour échanger les valeurs, commence par t ← a, puis fais a ← b et b ← t."],
+["Tester la frontière","L’entrée est gratuite avant 12 ans, à tarif réduit de 12 à 17 ans et au plein tarif ensuite. Commence par âge < 12. Dans le cas contraire, tu sais déjà que l’âge atteint 12 ans.","Quel test suffit alors pour reconnaître le tarif réduit ?",["âge < 18","âge ≤ 18","âge > 12"],"Après le premier refus, l’âge est au moins 12. Le test strict exclut 18. Teste toujours les voisins du seuil, ici 11, 12, 17 et 18."],
+["Distinguer compteur et somme","Un vendeur enregistre trois ventes de 4, 7 et 2 unités. Un compteur augmente de 1 par vente. La somme augmente du nombre d’unités vendues. Les deux commencent à zéro et suivent le même parcours.","Quel couple (compteur, somme) lis-tu juste après la deuxième vente ?",["(2, 11)","(2, 7)","(3, 13)"],"Après la première vente on a (1, 4). Ajoute 1 au compteur et 7 à la somme. Le 2 de la dernière vente ne sera lu qu’au troisième tour."],
+["Le maximum peut être négatif","Pour trouver la température maximale dans [−4, −9, −2], pars de la première mesure. À chaque tour, garde la plus grande des valeurs déjà lues. Cette propriété justifie la méthode à chaque étape.","Pourquoi un départ à zéro donnerait-il un résultat faux ?",["Aucune mesure ne dépasserait zéro","Le tableau serait vide","Le parcours s’arrêterait à −9"],"Avec −4 comme premier maximum, −9 ne change rien. Puis −2 dépasse −4. La bonne réponse est −2, une valeur présente dans le tableau."],
+["Revenir d’un appel récursif","Pour n entier positif ou nul, définis S(0)=0 et S(n)=n+S(n−1) si n>0. Pour S(3), suspends chaque addition tant que le terme suivant manque. La descente finit à zéro.","Quelle est la première addition au retour ?",["1 + 0","3 + 2","2 + 3"],"S(0) rend 0, donc S(1) rend 1. S(2) rend ensuite 2+1 et S(3) rend 3+3. Le résultat final vaut 6."],
+["Éliminer la bonne moitié","Dans [2, 5, 8, 11, 14, 19, 23], le milieu vaut 11. On cherche 14. Comme la liste est triée, aucune case située avant 11 ne peut contenir 14.","Quelles valeurs restent après la première comparaison ?",["14, 19, 23","11, 14, 19, 23","2, 5, 8"],"Écarte aussi 11, déjà testé. Le nouveau milieu vaut 19, donc seul 14 reste à gauche. Sans tri, cette élimination serait injustifiée."]],
+py:[
+["Distinguer texte et nombre","Deux saisies au clavier donnent '12' et '3'. input() livre du texte, même lorsque tu tapes des chiffres. Sur du texte, + colle les valeurs. Sur des entiers, + calcule leur somme.","Que vaut int('12' + '3') ?",["123","15","Une erreur"],"Python termine d’abord l’intérieur des parenthèses. Le texte '123' devient ensuite l’entier 123. Pour obtenir 15, convertis chaque saisie avant le +."],
+["Ne classer qu’une fois","Avec deux if séparés, une note de 17 peut valider à la fois note >= 10 et note >= 16. Une chaîne if, elif, else retient la première branche vraie.","Pour afficher uniquement la meilleure mention, quel test faut-il placer en premier ?",["note >= 16","note >= 10","note >= 0"],"Le cas le plus exigeant vient en premier. Ensuite, elif note >= 10 ne concerne plus que les notes comprises entre 10 inclus et 16 exclu."],
+["Sauter de deux en deux","Dans range(début, fin, pas), Python fournit le début puis ajoute le pas tant que la borne de fin n’est pas atteinte ou dépassée. Pour descendre, utilise un pas négatif.","Que produit list(range(7, 1, -2)) ?",["[7, 5, 3]","[7, 5, 3, 1]","[5, 3, 1]"],"Pars de 7, retire 2 pour obtenir 5 puis 3. Le candidat suivant est 1, la borne exclue. Pour inclure 1, choisis 0 comme borne."],
+["Compter des occurrences","Pour compter les mots, crée d = {}. Pour chaque mot m, écris d[m] = d.get(m, 0) + 1. Lors de la première rencontre, get fournit zéro. Les fois suivantes il donne le compteur existant.","Après 'riz', 'eau', 'riz', combien de clés contient d ?",["2","3","1"],"Les clés sont 'riz' et 'eau'. Leurs compteurs valent 2 et 1. len(d) compte les mots distincts, sum(d.values()) compte toutes les occurrences."],
+["Afficher ou renvoyer","Une fonction qui exécute print(x*x) écrit le résultat à l’écran. L’appelant a besoin de return x*x pour récupérer ce résultat et l’utiliser dans un calcul.","Si carre(3) affiche 9 sans return, que reçoit y = carre(3) ?",["None","9","'9'"],"Sans return explicite, Python renvoie None en fin de fonction. Teste la différence avec print(carre(3) + 1) après avoir remplacé print par return dans carre."],
+["Réduire les essais","Pour savoir si 29 est premier, essaie les diviseurs entiers à partir de 2. Si deux facteurs étaient tous deux supérieurs à la racine de 29, leur produit dépasserait 29. Un facteur suffirait donc avant cette limite.","Quel est le dernier entier à tester pour 29 ?",["5","6","14"],"5² vaut 25 et 6² vaut 36. Teste 2, 3, 4 et 5. Aucun ne divise 29. Dans le programme, utilise d*d <= n pour inclure la racine des carrés parfaits et écarte n < 2."]],
+lx:[
+["Lire une chaîne de commandes","Dans printf 'B\\nA\\nB\\n' | sort | uniq -c, printf produit trois lignes. sort rapproche les deux B. uniq -c affiche ensuite le nombre d’occurrences de chaque groupe de lignes identiques consécutives.","Que se passe-t-il sans sort ?",["Les deux B restent séparés","Les B sont toujours regroupés","A disparaît"],"uniq compare des voisins. Sans tri, B, A et B forment trois groupes d’une ligne. Après le tri, A forme un groupe et B un groupe de deux."],
+["Garder un argument intact","Le script reçoit deux noms de dossiers, dont « Mes notes ». Avec for dossier in \"$@\", Bash transmet chaque argument entier à la boucle, y compris les espaces.","Combien de tours fait le script appelé avec \"Mes notes\" Audio ?",["2","3","1"],"Les guillemets de l’appel réunissent Mes et notes. Dans la boucle, les guillemets autour de $@ conservent cette séparation. Vérifie le nombre d’arguments avec echo \"$#\"."]],
+ia:[
+["Reconnaître la tâche","Un café veut prévoir le nombre de commandes demain et classer chaque avis comme positif ou négatif. Le premier résultat est une quantité. Le second est une catégorie, même si on code les avis par 0 et 1.","Quelle tâche relève de la régression ?",["Prévoir le nombre de commandes","Classer les avis","Les deux, car on utilise des chiffres"],"La question décisive est ce que représente la sortie. Une différence de dix commandes a un sens quantitatif. Les codes des catégories servent seulement à les identifier."],
+["Choisir le bon parcours","Une carte possède les liaisons A–B, B–D, A–C, C–E et E–D. Depuis A, le parcours en largeur (BFS) visite d’abord les voisins immédiats, puis les sommets à deux liaisons. Il utilise une file, premier entré, premier sorti.","Si chaque liaison dure une minute, quel trajet mène le plus vite à D ?",["A–B–D","A–C–E–D","Les deux se valent"],"D est accessible dès la deuxième couche. Le détour par C demande trois minutes. Si les durées diffèrent, minimiser le nombre de liaisons ne garantit plus la durée minimale."],
+["Remonter une implication","La règle du club dit que toute personne inscrite reçoit une carte. Awa possède une carte. Peut-être que les invités en reçoivent aussi. Une implication donne une conclusion lorsque sa condition est vraie.","Que peut-on déduire sur l’inscription d’Awa avec cette seule règle ?",["On ne peut pas conclure","Elle est inscrite","Elle est invitée"],"La règle garantit inscrite ⇒ carte. Elle ne garantit pas carte ⇒ inscrite. Pour réfuter cette réciproque, il suffit de trouver un invité qui possède une carte."],
+["Éviter de mémoriser le test","Sur 1 000 photos, on peut en réserver 700 pour apprendre, 150 pour comparer les réglages et 150 pour l’évaluation finale. Si la même photo apparaît dans deux lots, le score risque d’être trompeur.","Quel lot utiliser pour choisir le nombre de voisins de k-NN ?",["La validation","Le test final","Les trois réunis"],"Compare les réglages sur la validation. Quand ton choix est arrêté, utilise le test pour estimer la performance sur des données inédites. Ces proportions sont un exemple."]],
+hyg:[
+["Un SMS annonce un colis bloqué","Un message demande de payer dans les dix minutes. Le logo et le nom affichés sont faciles à imiter. L’urgence sert à te faire agir avant de vérifier.","Quel premier geste permet de vérifier la livraison ?",["Ouvrir soi-même l’application officielle","Répondre avec son adresse","Payer pour éviter le retard"],"Consulte le suivi depuis un accès que tu connais déjà. En cas de doute, contacte le transporteur avec un numéro obtenu indépendamment du message."],
+["Un mot de passe par service","Supposons qu’un compte peu utilisé divulgue ton mot de passe. Si tu utilises aussi ce mot de passe pour ta messagerie, celle-ci est exposée. Un gestionnaire peut générer et retenir une valeur différente pour chaque compte.","Que faire si tu reçois une demande de validation que tu n’as pas lancée ?",["La refuser puis vérifier le compte","L’accepter pour fermer la notification","Envoyer le code au support par SMS"],"Refuse la demande, consulte les sessions depuis le site officiel et sécurise le compte. Ne communique jamais un code de validation à une personne qui le réclame."],
+["Limiter les données collectées","Pour compter les places à prévoir à un atelier, le club a besoin du nombre de participants. Demander une date de naissance complète ou une photo du document d’identité ajoute des données sensibles à protéger.","Si aucun suivi individuel n’est nécessaire, que conserver ?",["Le total des participants","La liste des pièces d’identité","Les adresses personnelles"],"Définis d’abord le but. Garde le minimum utile pendant la durée nécessaire. Un simple total suffit pour préparer les sièges."],
+["Distinguer les faits des hypothèses","À 14 h, un journal indique une connexion depuis un appareil inconnu. À 14 h 05, la titulaire signale qu’elle ne reconnaît pas cette connexion. Le rapport doit garder la chronologie et séparer les pistes des observations.","Quelle phrase est vérifiable avec ces éléments ?",["La titulaire a signalé la connexion à 14 h 05","Un proche a utilisé le compte","Le téléphone a été volé"],"Le signalement est daté. La cause reste à établir. Préviens le responsable, conserve les éléments utiles et évite de diffuser des renseignements personnels."]],
+proba:[
+["Groupe ou classement","Quatre élèves veulent former un binôme. Il y a quatre choix pour le premier nom et trois pour le suivant. Mais Awa puis Ali désigne le même groupe qu’Ali puis Awa. Chaque groupe a été compté deux fois.","Combien de binômes différents peut-on former ?",["6","12","4"],"Divise 4 × 3 par 2. Si tu désignes une présidente et un secrétaire, les rôles sont distincts et les 12 affectations comptent."],
+["Ne pas compter deux fois","Sur 30 personnes, 18 étudient Python, 14 le web et 7 les deux. Additionner les deux premières valeurs compte deux fois les 7 personnes de l’intersection.","Combien n’étudient aucune des deux matières ?",["5","7","2"],"L’union contient 18 + 14 − 7 = 25 personnes. Son complément en contient 30 − 25 = 5. Pour une personne choisie au hasard, la probabilité vaut 5/30."],
+["Changer de population","Sur 100 élèves, 40 prennent le bus, 20 arrivent en retard et 8 font les deux. « Parmi les retardataires » fixe la population de référence à 20. « Parmi les usagers du bus » la fixe à 40.","Quelle part des retardataires prend le bus ?",["8/20","8/40","8/100"],"Dans le groupe des 20 retardataires, 8 prennent le bus. Cela fait 40 %. En inversant la condition, 8 usagers du bus sur 40 sont en retard, soit 20 %."],
+["Un gain moyen qui n’arrive jamais","Un jeu verse 900 F avec une probabilité de 1/3 et zéro sinon. L’espérance du montant versé vaut 900 × 1/3 + 0 × 2/3, soit 300 F. Il faut encore tenir compte du prix payé pour jouer.","Si la partie coûte 350 F, quelle est l’espérance du gain net ?",["−50 F","300 F","550 F"],"Retranche les 350 F à chaque partie. La moyenne théorique vaut 300 − 350 = −50 F, même si une partie isolée rapporte soit 550 F, soit −350 F."]],
+alg:[
+["Composer une commande","Une ligne [2, 3] représente deux cahiers et trois stylos. La colonne des prix contient 400 puis 100. Le produit ligne par colonne associe chaque quantité à son prix puis additionne les coûts.","Quel est le prix total ?",["1 100 F","500 F","1 400 F"],"On calcule 2 × 400 + 3 × 100 = 1 100. Pour une deuxième commande, ajoute une deuxième ligne de quantités. Le produit d’une matrice 2 × 2 par une colonne 2 × 1 donne deux totaux."],
+["Deux équations qui disent la même chose","Le système x + y = 4 et 2x + 2y = 8 donne un déterminant nul. En retirant deux fois la première ligne à la seconde, il reste 0 = 0. Le second renseignement n’ajoute aucune contrainte.","Combien de solutions réelles existe-t-il ?",["Une infinité","Aucune","Une seule"],"Choisis librement x = t et prends y = 4 − t. Si le 8 avait été 9, il resterait 0 = 1. Un déterminant nul ne suffit donc pas à distinguer ces deux cas."],
+["Une droite passant par l’origine","Tout vecteur du plan vérifiant y = 3x s’écrit (t, 3t) = t(1, 3). On peut fabriquer tous ces vecteurs avec un seul vecteur non nul. Celui-ci forme une base de cette droite.","Quelle est la dimension de cet espace ?",["1","2","3"],"La dimension compte les vecteurs d’une base. Le fait que chaque vecteur ait deux coordonnées indique la dimension du plan ambiant. Il n’y a ici qu’un seul paramètre libre."],
+["Ce qu’une projection oublie","La transformation f(x, y) = (x, 0) conserve la première coordonnée. Son image est l’axe horizontal. Son noyau rassemble les vecteurs envoyés sur (0, 0).","Quel vecteur appartient au noyau ?",["(0, 7)","(7, 0)","(1, 1)"],"Pour annuler la sortie, impose x = 0. La seconde coordonnée reste libre. Le noyau est donc l’axe vertical. Sa dimension 1 plus le rang 1 redonnent la dimension 2 du départ."]],
+en:[
+["Storage ou memory ?","Un ordinateur affiche « Not enough storage space ». Storage désigne l’espace pour conserver les fichiers. Dans « The app uses too much memory », memory désigne généralement la mémoire vive utilisée pendant l’exécution.","Comment demander de libérer de l’espace sur le disque ?",["Free up disk space.","Restart the keyboard.","Turn up the volume."],"Free up signifie libérer. Disk précise qu’il s’agit du stockage et space désigne la place disponible."],
+["Lire une erreur avant de traduire","Dans « File not found. Check the path. », repère le nom file, l’état not found puis le verbe check. Le problème concerne un fichier introuvable. Le message suggère de vérifier son emplacement.","Comment traduire « Check the file name » ?",["Vérifie le nom du fichier.","Enregistre le fichier.","Change le dossier."],"Le dernier nom, name, est le mot central. File précise quel nom contrôler. Check invite à vérifier avant de modifier."],
+["Décrire un échange réseau","The browser sends a request. The server returns a response. Le navigateur envoie une requête. Le serveur renvoie une réponse. Request désigne la demande et response ce que l’autre machine retourne.","Quel mot complète « The server sends a … back » dans cet échange ?",["response","password manager","keyboard"],"Back exprime le retour vers le client. On peut aussi dire « The server responds to the request ». Respond est ici le verbe."],
+["Découper une expression longue","Dans « an AI-powered spam filter », le dernier nom filter désigne l’objet. Spam indique ce qu’il filtre. AI-powered explique la technologie utilisée.","Quelle traduction garde les trois informations ?",["Un filtre antispam utilisant l’IA","Un outil pour envoyer du spam","Un filtre qui désactive l’IA"],"Pars du nom central, ajoute sa fonction, puis son moyen. La même méthode fonctionne pour « a cloud-based backup service », un service de sauvegarde dans le cloud."],
+["Écrire une consigne sans ambiguïté","La phrase « Save it and close it » devient confuse s’il y a plusieurs fenêtres. Écris une action par phrase et nomme sa cible. « Save the report. Close the editor. »","Quelle instruction demande de joindre le fichier ?",["Attach the file.","Open the file.","Delete the file."],"Attach signifie joindre. Pour préciser la destination, écris « Attach the file to your email ». Retiens ensemble le verbe et sa préposition."],
+["Poser une question au présent","The app works offline. Pour poser une question au présent simple avec un sujet singulier comme the app, place does avant le sujet et remets le verbe à sa forme de base.","Quelle question est correcte ?",["Does the app work offline?","Does the app works offline?","Do the app works offline?"],"Does porte déjà la marque de la troisième personne. Work reste donc sans s. Au pluriel, on dit « Do the apps work offline? »."],
+["Décrire un problème reproductible","« It is broken » dit peu de chose. Compare avec « When I tap Save, the page goes blank. I expected a confirmation. » On peut reproduire le geste et comparer le résultat affiché à celui attendu.","Quelle phrase donne le résultat attendu ?",["I expected a confirmation.","I use Chrome.","I tapped Save."],"Expected indique l’attente. La deuxième réponse décrit l’environnement et la troisième le geste. Réunis ces informations dans ton rapport."]]
+};
+
+function afficherCas(c,i){
+ const [nom,texte,q,opts,exp]=casConcrets[c][i];
+ const box=$('#cas');
+ box.innerHTML=`<span class="kicker">Cas pratique</span><h3>${esc(nom)}</h3><p>${esc(texte)}</p>
+ <strong>${esc(q)}</strong><div class="optionsCas"></div><p id="expCas" role="status"></p>`;
+ const choix=box.querySelector('.optionsCas');
+ for(const v of mix([...opts])){
+  const b=document.createElement('button');b.textContent=v;
+  b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+   for(const btn of choix.children)btn.setAttribute('aria-pressed',btn===b);
+   if(v!==opts[0])memoire.erreur('cas/'+c+'/'+i,nom,texte+'\n'+q,opts[0]+'\n'+exp);
+   b.classList.toggle('juste',v===opts[0]);if(v===opts[0])window.mina?.('bravo');
+   $('#expCas').textContent=v===opts[0]?'Bravo ! '+exp:'À revoir. La bonne réponse est « '+opts[0]+' ». '+exp;
+  };choix.append(b);
+ }
+}
+const documentsCours={
+ algo:[['France-IOI · Parcours et problèmes','https://www.france-ioi.org/algo/chapters.php']],
+ py:[['Python · Tutoriel officiel en français','https://docs.python.org/fr/3/tutorial/'],
+ ['Python · Conditions, boucles et fonctions','https://docs.python.org/fr/3/tutorial/controlflow.html'],
+ ['Python · Structures de données','https://docs.python.org/fr/3/tutorial/datastructures.html']],
+ ia:[['Google · Introduction à l’apprentissage automatique','https://developers.google.com/machine-learning/intro-to-ml?hl=fr'],
+ ['Google · Entraînement, validation et test','https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=fr']],
+ lx:[['GNU Bash · Les tubes (anglais)','https://www.gnu.org/software/bash/manual/html_node/Pipelines.html'],
+ ['GNU Bash · Les paramètres (anglais)','https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html']],
+ hyg:[['Bercy · Se protéger de l’hameçonnage','https://www.economie.gouv.fr/particuliers/numerique-et-cybersecurite/comment-se-premunir-contre-lhameconnage'],
+ ['CNIL · Les mots de passe','https://www.cnil.fr/fr/les-conseils-de-la-cnil-pour-un-bon-mot-de-passe'],
+ ['CNIL · Tes droits sur tes données','https://www.cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles']],
+ en:[['British Council · Le présent simple (anglais)','https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-simple'],
+ ['MDN · Le fonctionnement d’Internet (anglais)','https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work']],
+ proba:[['Wikipédia · Probabilités','https://fr.wikipedia.org/wiki/Probabilit%C3%A9s'],['Wikipédia · Probabilité conditionnelle','https://fr.wikipedia.org/wiki/Probabilit%C3%A9_conditionnelle']]
+};
+const videoCours={
+ 'web0':[['Grafikart · Les formulaires','r-X7DutXeIY','form-html-1032']],
+ 'web1':[['Grafikart · Les flexbox','6I29C_6FPPA','css-flexbox-2325']],
+ 'web2':[['Grafikart · Manipuler le DOM','sXwPfnsKGiE','javascript-dom-2071'],['Grafikart · Les écouteurs d’évènements','55EXq7ZjL4Q','javascript-eventlistener-2072']],
+ 'py0':[['Exo7 · Premiers pas avec Python','Q63Tpbhnt1E','algo']],
+ 'py5':[['Exo7 · Écriture des entiers','I31DDwdm6HE','algo']],
+ 'algo0':[['Exo7 · Premiers pas avec Python','Q63Tpbhnt1E','algo']],
+ 'algo1':[['Exo7 · Logique','aWSe1fjJHEM','logique']],
+ 'algo5':[['Exo7 · Écriture des entiers','I31DDwdm6HE','algo']],
+ 'ia2':[['Exo7 · Raisonnements','B-I5yZd0Wbk','logique']],
+ 'alg0':[['Exo7 · Multiplication de matrices','rxz6nYDwE1Q','matrices']],
+ 'alg1':[['Exo7 · Déterminant en dimension 2 et 3','llMn-67irWo','determinants']],
+ 'alg2':[['Exo7 · Sous-espace vectoriel','yyO3GMjLXHU','ev']],
+ 'alg3':[['Exo7 · Applications linéaires en dimension finie','UW_GIbUl9n4','matlin']]
+};
+const autresLiens={
+ "algo": [
+  [
+   "Algorithmes et exemples",
+   "https://fr.wikipedia.org/wiki/Algorithme"
+  ],
+  [
+   "Visualgo · Voir les tris en action (anglais)",
+   "https://visualgo.net/en/sorting"
+  ]
+ ],
+ "py": [
+  [
+   "Python · Entrées et sorties",
+   "https://docs.python.org/fr/3/tutorial/inputoutput.html"
+  ],
+  [
+   "Python · Comprendre les erreurs",
+   "https://docs.python.org/fr/3/tutorial/errors.html"
+  ]
+ ],
+ "web": [
+  [
+   "MDN · Répertoire des éléments HTML",
+   "https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements"
+  ],
+  [
+   "MDN · Guide JavaScript",
+   "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide"
+  ]
+ ],
+ "ia": [
+  [
+   "Google · Classification",
+   "https://developers.google.com/machine-learning/crash-course/classification?hl=fr"
+  ],
+  [
+   "Scikit-learn · Premiers pas (anglais)",
+   "https://scikit-learn.org/stable/getting_started.html"
+  ]
+ ],
+ "hyg": [
+  [
+   "CNIL · Sécuriser ses données",
+   "https://www.cnil.fr/fr/guide-de-la-securite-des-donnees-personnelles"
+  ],
+  [
+   "CNIL · Sauvegarder ses données",
+   "https://www.cnil.fr/fr/securite-sauvegarder"
+  ]
+ ],
+ "proba": [
+  [
+   "Loi binomiale et exemples",
+   "https://fr.wikipedia.org/wiki/Loi_binomiale"
+  ],
+  [
+   "Exemples de dénombrement",
+   "https://fr.wikipedia.org/wiki/D%C3%A9nombrement"
+  ]
+ ],
+ "alg": [
+  [
+   "Exo7 · Systèmes linéaires",
+   "https://exo7.emath.fr/cours/ch_syslin.pdf"
+  ],
+  [
+   "Exo7 · Algèbre, première année",
+   "https://exo7.emath.fr/cours/livre-algebre-1.pdf"
+  ]
+ ],
+ "en": [
+  [
+   "British Council · Compréhension écrite A2",
+   "https://learnenglish.britishcouncil.org/skills/reading/a2-reading"
+  ],
+  [
+   "British Council · Compréhension orale B1",
+   "https://learnenglish.britishcouncil.org/skills/listening/b1-listening"
+  ]
+ ],
+ "lx": [
+  [
+   "LinuxCommand · Le terminal (anglais)",
+   "https://linuxcommand.org/lc3_learning_the_shell.php"
+  ],
+  [
+   "LinuxCommand · Scripts (anglais)",
+   "https://linuxcommand.org/lc3_writing_shell_scripts.php"
+  ]
+ ]
+};
+function sourcesCours(c,i){
+ const mdn='https://developer.mozilla.org/fr/docs/Learn_web_development/Core/';
+ const docs=c==='web'?[
+  [['MDN · Syntaxe HTML',mdn+'Structuring_content/Basic_HTML_syntax'],['W3C · Associer étiquettes et champs (anglais)','https://www.w3.org/WAI/tutorials/forms/labels/'],['MDN · Tableaux',mdn+'Structuring_content/HTML_table_basics']],
+  [['MDN · Les axes de Flexbox',mdn+'CSS_layout/Flexbox'],['MDN · Les grilles',mdn+'CSS_layout/Grids'],['MDN · Calcul des dimensions','https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/box-sizing']],
+  [['MDN · Introduction aux évènements',mdn+'Scripting/Events'],['MDN · querySelector','https://developer.mozilla.org/fr/docs/Web/API/Document/querySelector'],['MDN · textContent','https://developer.mozilla.org/fr/docs/Web/API/Node/textContent']]
+ ][i]:documentsCours[c]||[];
+ const lien=(titre,url)=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${esc(titre)} ↗</a>`;
+ const videos=videoCours[c+i]||[];
+ return '<h3>Pour aller plus loin</h3><div id="docs8" class="sources8"><h4>Documents et sites de référence</h4>'+docs.map(x=>lien(...x)).join('')+
+ autresLiens[c].map(x=>lien(...x)).join('')+lien('Guides à télécharger','bibliotheque.html?cours='+c)+
+ videos.map(([nom,id,page])=>lien(c==='web'?'Fiche vidéo · '+nom:'Support PDF · '+nom,c==='web'?'https://grafikart.fr/tutoriels/'+page:'https://exo7.emath.fr/cours/ch_'+page+'.pdf')).join('')+
+ '</div>'+(videos.length?'<div id="videos8" class="sources8 videos8"><h4>Vidéos</h4>'+videos.map(([nom,id])=>lien('▷ YouTube · '+nom,'https://www.youtube.com/watch?v='+id)).join('')+'</div>':'')+
+ '<small>Liens externes à ouvrir avec une connexion. '+(videos.length?'Fais une pause avant chaque résultat et essaie de le prévoir.':'Lis un exemple, ferme la page puis refais-le de mémoire.')+'</small>';
+}
+</script>
+<script src="jeu/progression.js"></script><script src="jeu/missions.js"></script><script src="jeu/moteur.js"></script><script src="jeu/experience.js"></script>
+</body></html>

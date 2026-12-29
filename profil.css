@@ -43,3 +43,21 @@
  #monEspace #portrait{width:74px;height:74px}#monEspace .photo{font-size:13px;padding:8px}
 }
 @media print{body:has(#planning:not([hidden])) :is(header,.sous-menu,#creation,.bandeau,#imprimer,#personnaliserIA,.mina){display:none!important}.ligne-plan{break-inside:avoid;animation:none}}
+.mon-cursus{padding:12px 15px;margin-top:14px;background:#f2f2ff;border-radius:12px;font-size:14px}.mon-cursus p{margin:4px 0;overflow-wrap:anywhere}
+.cabine{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#f2f3ff;border-radius:17px;padding:11px 15px 17px;margin-bottom:15px}
+.cabine>div{min-width:0;flex:1 1 140px}
+#apercuGuide{width:clamp(68px,20vw,120px);margin:auto}
+#monEspace .cabine label{margin-top:5px}
+#monEspace .cabine select,#monEspace .cabine input{width:100%;min-width:0;font-size:.9rem}
+#sauvegarde{margin-top:16px;scroll-margin-top:90px}
+#sauvegarde p{font-size:.91rem}
+#sauvegarde .sansPdf{padding:12px;background:#eff3ff;border-radius:11px}
+.transfert{display:flex;gap:9px;flex-wrap:wrap}
+.transfert button{flex:1}
+#sauvegarde #ancienneSauve{margin-top:10px;width:100%}
+#confirmationSauve{padding:20px;max-height:92dvh;overflow:auto;background:white;color:#1f2757;border:none;border-radius:19px;width:min(94vw,480px)}
+#confirmationSauve::backdrop{background:#161c46a6}
+#etatSauve{color:#174f64;line-height:1.4}
+#detailSauve{padding:12px;background:#eef2ff;border-radius:11px}
+#monEspace .transfert .fort{margin:0;width:auto}
+#statsProfil ul{padding-left:20px;margin:10px 0 0;font-size:.88rem}

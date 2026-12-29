@@ -2,16 +2,35 @@
  const id=k=>document.getElementById(k);
  const lire=(cle,def)=>{try{return JSON.parse(stockage.getItem(cle))||def}catch{return def}};
  const compte=stockage.utilisateur;
+ const afficherCursus=()=>{id('cursus').textContent=orientation.lire().map(e=>e.nom).join(' · ')||'Choisis ton niveau sur l’accueil pour adapter les missions.'};
+ afficherCursus();addEventListener('pageshow',afficherCursus);
  const profil=lire('profil7',{}),form=id('identite');
  const photoValide=v=>/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(v);
  let photo=photoValide(profil.photo)?profil.photo:'';
+ const tenues={...optionsAlgo.tenues},surnoms={...optionsAlgo.nomsGuides};
  const avatar=choix=>{
-  id('portrait').src=photo||(choix==='teo'?'mina/teo-repos.webp':'mina/repos.webp');
+  id('portrait').src=photo||imagePersonnage(choix,'repos',tenues[choix]);
   for(const btn of form.querySelectorAll('[data-avatar]'))btn.setAttribute('aria-pressed',String(!photo&&btn.dataset.avatar===choix));
  };
  avatar(profil.avatar||optionsAlgo.personnage);
  for(const btn of form.querySelectorAll('[data-avatar]'))btn.onclick=()=>{photo='';avatar(btn.dataset.avatar);id('etatPhoto').textContent='Avatar sélectionné.'};
  form.elements.guide.value=optionsAlgo.personnage;
+ function cabine(){
+  const nom=form.elements.guide.value;
+  id('tenue').value=['azur','rose'].includes(tenues[nom])?tenues[nom]:'classique';
+  id('surnom').placeholder=nom==='teo'?'Téo':'Mina';
+  id('surnom').value=surnoms[nom]||'';
+  id('apercuGuide').src=imagePersonnage(nom,optionsAlgo.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'bonjour':'repos',id('tenue').value);
+  for(const btn of form.querySelectorAll('[data-avatar]')){
+   const image=imagePersonnage(btn.dataset.avatar,'repos',tenues[btn.dataset.avatar]);
+   btn.querySelector('img').src=image;
+   if(!photo&&btn.getAttribute('aria-pressed')==='true')id('portrait').src=image;
+  }
+ }
+ for(const radio of form.querySelectorAll('[name=guide]'))radio.onchange=cabine;
+ id('tenue').onchange=()=>{tenues[form.elements.guide.value]=id('tenue').value;cabine()};
+ id('surnom').oninput=()=>surnoms[form.elements.guide.value]=id('surnom').value;
+ cabine();
  for(const k of ['pseudo','classe','objectif'])id(k).value=profil[k]||'';
  if(compte&&!id('pseudo').value)id('pseudo').value=compte.prenom||'';
  id('photo').onchange=async e=>{
@@ -33,17 +52,29 @@
   e.preventDefault();
   const data={photo,avatar:form.querySelector('[aria-pressed=true]')?.dataset.avatar};
   for(const k of ['pseudo','classe','objectif'])data[k]=id(k).value.trim();
-  optionsAlgo.personnage=form.elements.guide.value;
+  optionsAlgo.personnage=form.elements.guide.value;optionsAlgo.tenues={...tenues};optionsAlgo.nomsGuides={...surnoms};
   try{
    stockage.setItem('profil7',JSON.stringify(data));stockage.setItem('preferences7',JSON.stringify(optionsAlgo));
    id('sauve').textContent='Profil enregistré dans ce navigateur.';window.mina?.('bravo');
   }catch{id('sauve').textContent='Impossible de conserver le profil. Vérifie le stockage du navigateur.'}
  };
  document.getElementById('prefs').addEventListener('close',()=>{
-  form.elements.guide.value=optionsAlgo.personnage;
+  form.elements.guide.value=optionsAlgo.personnage;cabine();
  });
- const notes=Object.values(lire('ae',{}).best||{});
- id('statsProfil').textContent=notes.filter(s=>s>=60).length+' épreuve(s) à 60 % ou plus · '+(lire('plan7',{}).lignes||[]).filter(e=>e.ok).length+' séance(s) terminée(s)';
+ const progression=lire('ae',{}),notes=Object.values(progression.best||{});
+ const reussies=notes.filter(s=>s>=60).length,seances=(lire('plan7',{}).lignes||[]).filter(e=>e.ok).length;
+ const stats=id('statsProfil');
+ stats.textContent=(progression.xp||0)+' XP · '+reussies+' épreuve'+(reussies>1?'s':'')+' à 60 % ou plus · '+seances+(seances>1?' séances terminées':' séance terminée');
+ const devoirs=Object.entries(lire('bilanDevoirs8',{}));
+ if(devoirs.length){
+  const liste=document.createElement('ul');
+  for(const [nom,bilan] of devoirs){
+   const ligne=document.createElement('li');
+   ligne.textContent=nom+' · '+bilan.nombre+(bilan.nombre>1?' devoirs':' devoir')+(Number.isInteger(bilan.qcm)?' · Dernier QCM '+bilan.qcm+'/20':'');
+   liste.append(ligne);
+  }
+  stats.append(liste);
+ }
  // Identifiant OAuth public « Application Web ». Ne jamais mettre de secret dans ce site.
  const clientGoogle='';
  id('compte').textContent=compte?'Compte Google · '+compte.email:'Mode invité · Accès libre aux cours et aux outils.';
@@ -195,7 +226,7 @@
   for(const n of ['profil','planning','calendrier'])id(n).hidden=n!==actif;
   for(const a of document.querySelectorAll('.sous-menu a'))a.setAttribute('aria-current',a.hash==='#'+actif?'page':'false');
   if(actif==='calendrier')calendrierAlgo(id('dates'));
-  scrollTo(0,0);
+  if(location.hash==='#sauvegarde')requestAnimationFrame(()=>id('sauvegarde').scrollIntoView());else scrollTo(0,0);
  }
  addEventListener('hashchange',onglet);onglet();
 })();

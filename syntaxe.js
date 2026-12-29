@@ -26,6 +26,10 @@
   e.className='tok-'+type;
   deposer(e,token.content);parent.append(e);
  }
+ window.colorerLigne=(colonne,code,lang)=>{
+  const contenu=document.createElement('span');
+  deposer(contenu,Prism.tokenize(code,langues[lang]));colonne.append(contenu);
+ };
  window.colorerEditeur=(champ,langue)=>{
   if(!champ.isConnected||!Object.hasOwn(langues,langue)||champ.closest('.editeur-colore'))return;
   const ligne=champ.id==='cli';

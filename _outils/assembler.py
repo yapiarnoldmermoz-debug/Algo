@@ -26,9 +26,13 @@ def politique(markup,page):
         media="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/"
         js.extend(["'wasm-unsafe-eval'",media])
         connexion.extend([media,"https://storage.googleapis.com/mediapipe-models/face_landmarker/"])
+    if page.name=="communaute.html":
+        js.append("'wasm-unsafe-eval'")
+        connexion.extend(["https://api.github.com/repos/yapiarnoldmermoz-debug/Algo/issues", "https://0.peerjs.com/", "wss://0.peerjs.com/"])
     if page.name=="bibliotheque.html":
         js.append("'wasm-unsafe-eval'")
         connexion.append("https://bergamot.s3.amazonaws.com/models/")
+        connexion.append("https://exlidjeemejqzwogdbyc.supabase.co")
     if page.name=="profil.html" and "const clientGoogle='';" not in markup:
         google="https://accounts.google.com"
         js.append(google+"/gsi/client")

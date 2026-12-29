@@ -13,3 +13,15 @@ Creative Commons BY-NC-SA 4.0
 https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr
 
 La réutilisation de ces ouvrages nécessite l’attribution, un usage non commercial et le partage des adaptations sous la même licence.
+
+Deux autres ouvrages originaux, sans modification et pour usage pédagogique non commercial.
+
+• analyse-1.pdf — Collectif Exo7, Analyse, cours de mathématiques première année.
+https://exo7.emath.fr/cours/livre-analyse-1.pdf
+Creative Commons BY-NC-SA 3.0 FR
+https://creativecommons.org/licenses/by-nc-sa/3.0/fr/
+
+• python2.pdf — Arnaud Bodin, Python au lycée, tome 2, Exo7.
+https://exo7.emath.fr/cours/livre-python2.pdf
+Creative Commons BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr

@@ -147,7 +147,7 @@ const ouvrirTuteur=(()=>{
   dialog.innerHTML=`<div class="enteteTut"><span>${icone('tuteur')}</span><div><b id="titreTut">Mon tuteur</b><small id="chapTut"></small></div>
    <button type="button" id="fermerTut" autofocus aria-label="Fermer le tuteur">×</button></div>
    <div id="outilsTut"><span id="modeTut">Aide guidée · hors ligne</span>
-    <button id="localIA" hidden>IA de Chrome</button><button id="ouvrirGPT" title="Préparer une question pour ChatGPT">ChatGPT</button></div>
+    <button id="photoTut">Photo</button><button id="localIA" hidden>IA de Chrome</button><button id="ouvrirGPT" title="Préparer une question pour ChatGPT">ChatGPT</button></div>
    <div id="filTut" role="log" aria-label="Discussion" aria-live="polite"></div>
    <div id="ideesTut"></div>
    <form id="questionTut"><textarea id="messageTut" rows="2" maxlength="1500" placeholder="Pose ta question…" aria-label="Ta question"></textarea><button class="p" aria-label="Envoyer">${icone('fleche')}</button></form>`;
@@ -216,6 +216,10 @@ const ouvrirTuteur=(()=>{
   }
   function guide(q){
    const v=corrigerSaisie(norm(q));
+   if(/thermodynamique|gaz parfait|pression.*volume|pv\s*=?\s*nrt/.test(v)){
+    bulle('Pour un gaz parfait, repère la pression absolue P, le volume V, la quantité n et la température T.\n1. Convertis en pascals, mètres cubes, moles et kelvins. Pour passer de °C à K, ajoute 273,15.\n2. Isole l’inconnue dans PV = nRT. Pour la pression, P = nRT / V.\n3. Avec n = 0,10 mol, T = 300 K et V = 2,5 L, le volume vaut 0,0025 m³. Avec R ≈ 8,31, P ≈ 99 720 Pa.\n4. Vérifie la tendance. À température et quantité constantes, comprimer ce gaz augmente sa pression.');
+    bouton(fil,'Réviser les gaz parfaits',()=>location.href='cours-thermodynamique.html');menu();return;
+   }
    if(defi&&/^(a revoir|ajourne|ajournee|refuse|non admis|sinon|else|tres bien|admis|9|je ne sais pas|la reponse|reponse|pourquoi|il affiche .+|on affiche .+|ca affiche .+)$/.test(v)){
     const juste=/a revoir|sinon|else|non admis|ajourne/.test(v);
     bulle((juste?'Exact ! ':'Regardons les deux tests. ')+'9 est inférieur à 16 et à 10. On arrive dans la dernière branche et le programme affiche « À revoir ». À partir de 10, le deuxième test réussit.');
@@ -300,7 +304,7 @@ const ouvrirTuteur=(()=>{
    bulle(q,true);
    const v=corrigerSaisie(norm(q));
    // Pour les activités et les notions reconnues, le cours répond immédiatement.
-   const rapide=/\b(flash ?cards?|quiz|qcm|indice|reviser|planning|plan de revision|corrige|astuces?|bonjour|salut|exercices?)\b/.test(v)
+   const rapide=!q.startsWith('Explique-moi étape par étape.\n')&&/\b(flash ?cards?|quiz|qcm|indice|reviser|planning|plan de revision|corrige|astuces?|bonjour|salut|exercices?)\b/.test(v)
     ||q.includes('==')||defi&&v.split(' ').length<5
     ||(!/[\n{}]/.test(q)&&v.split(' ').length<=11&&notion(v,cActif,chap)&&!/\b(mon|ma|bug|bloque|erreur|faux|correct|marche pas|ne fonctionne pas)\b/.test(v));
    if(!session||raccourci||test||rapide){guide(q);bas();return}
@@ -389,6 +393,7 @@ const ouvrirTuteur=(()=>{
   window.visualViewport?.addEventListener('resize',redimensionner);
   window.visualViewport?.addEventListener('scroll',redimensionner);
   redimensionner();
+  find('#photoTut').onclick=()=>aidePhoto();
   find('#fermerTut').onclick=()=>dialog.close();
   find('#questionTut').onsubmit=e=>{e.preventDefault();dire(saisie.value)};
   saisie.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();dire(saisie.value)}};

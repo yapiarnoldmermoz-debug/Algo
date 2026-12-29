@@ -287,5 +287,5 @@ const etudierPDF=(()=>{
   else analyser(1,null,false);
  };
 
- return Object.assign(etudier,{texte:textePage,ocr,scanner});
+ return Object.assign(etudier,{texte:textePage,ocr,scanner,candidats,fabriquer});
 })();

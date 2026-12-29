@@ -11,18 +11,46 @@
   ['proba','Probabilités',4,'Dénombrement, lois et formule de Bayes'],
   ['en','Anglais',7,'Informatique, grammaire et communication'],
   ['py','Python au lycée',216,'Arnaud Bodin · Exo7','python-lycee','python1','4.0'],
+  ['py','Python au lycée · Tome 2',285,'Arnaud Bodin · Algorithmes et programmation','python2','python2','4.0'],
+  ['analyse','Analyse en première année',207,'Collectif Exo7 · Suites, fonctions et intégrales','analyse-1','analyse-1','3.0 FR'],
   ['alg','Algèbre en première année',246,'Collectif Exo7 · Logique et algèbre','algebre-1','algebre-1','3.0 FR']
  ];
  const filtre=$('sujetGuide'),bloc=$('partages'),grille=$('guides'),suite=$('suiteGuides');
  const matieres=new Map(guides.filter(g=>!g[4]).map(([k,m])=>[k,m]));
+ matieres.set('analyse','Analyse');
  for(const [k,m] of matieres)filtre.add(new Option(m,k));
  const cours=new URLSearchParams(location.search).get('cours');
- if(matieres.has(cours)){filtre.value=cours;bloc.open=true}
  let tout=false,attente=false;
+ const parcours=classement($('arbre'),()=>{tout=false;filtre.value='';liste()});
+ for(const nom of parcours.matieres)if(!subjects.includes(nom))for(const el of [$('m'),$('filter')])el.add(new Option(nom,nom));
+ $('toutGuide').onclick=()=>parcours.effacer();
+ const requete=new URLSearchParams(location.search),ouvrage=guides.find(g=>g[4]&&g[4]===requete.get('livre'));
+ let pageInitiale=1;
+ if(ouvrage){parcours.effacer();filtre.value=ouvrage[0];pageInitiale=Math.max(1,Math.min(ouvrage[2],parseInt(requete.get('page'),10)||1))}
+ else if(matieres.has(cours)){parcours.effacer();filtre.value=cours}
  function liste(){
-  const choix=guides.filter(g=>!filtre.value||filtre.value===g[0]);
-  grille.replaceChildren();suite.hidden=choix.length<=3;suite.textContent=tout?'Réduire la sélection':'Voir les '+choix.length+' cours';
-  for(const [k,nom,n,desc,id=k,original,licence] of choix.slice(0,tout?undefined:3)){
+  const chemin=parcours.selection(),matiere=chemin.find(e=>!e.enfants);
+  function associer(m,liste){
+   const k=m.id;
+   const themes={
+    anglais:['en'],tic:['hyg','web'],informatique:['algo','py','lx'],methodes:['alg','analyse'],
+    'algo-py':['algo','py'],algo:['algo','py'],proba:['proba'],'stats-proba':['proba'],
+    analyse:['analyse'],suites:['analyse'],integral:['analyse'],structures:['alg'],logique:['alg','ia'],
+    matrices:['alg'],vecteurs:['alg'],reduction:['alg'],algebre:['alg'],
+    maths:liste[0].id==='lycee'?['py',...(m.liens?.length?['proba']:[])]:[]
+   };
+   return themes[k]||[];
+  }
+  const categories=new Set(parcours.familles().flatMap(f=>f.matieres.filter(m=>!matiere||m===matiere).flatMap(m=>associer(m,f.liste))));
+  const disponibles=guides.filter(g=>(!chemin.length||categories.has(g[0]))&&!(chemin[0]?.id==='lycee'&&g[0]==='py'&&!g[4]));
+  for(const opt of filtre.options)opt.hidden=!!opt.value&&!disponibles.some(g=>g[0]===opt.value);
+  const choix=disponibles.filter(g=>!filtre.value||filtre.value===g[0]);
+  const etat=$('etatGuide');etat.textContent=choix.length?choix.length+' PDF · '+(chemin.map(e=>e.nom).join(' › ')||'Tous les parcours'):'Bientôt · Aucun PDF pour cette sélection.';
+  if(chemin.some(e=>e.id==='ssmt')&&chemin.some(e=>e.id==='s2')&&(!matiere||matiere.id==='thermo')){
+   const a=document.createElement('a');a.href='cours-thermodynamique.html';a.textContent='Lire le cours interactif de thermodynamique →';etat.append(document.createElement('br'),a);
+  }
+  grille.replaceChildren();suite.hidden=true;suite.textContent=tout?'Réduire la sélection':'Voir les '+choix.length+' cours';
+  for(const [k,nom,n,desc,id=k,original,licence] of choix){
    const card=document.createElement('div');card.className='guide-public';
    card.innerHTML=`<small>${icon('book')} ${original?'LIVRE':'GUIDE'} · ${n} pages</small><h3>${nom}</h3><p>${desc}</p>
     <div><button>Lire le PDF</button><button aria-label="Ajouter ${nom} à mes documents">+ Mes documents</button></div>`;
@@ -39,12 +67,18 @@
      if(i){
       if(!db||adding){info.textContent='Enregistrement indisponible. Réessaie dans un instant.';return}
       openAdd();$('m').value=matieres.get(k);await add([f]);
-     }else if(!viewer&&!document.querySelector('dialog[open]'))await read({f,n:titre});
+     }else if(!viewer&&!document.querySelector('dialog[open]')){const page=pageInitiale;pageInitiale=1;await read({f,n:titre},page)}
     }catch{info.textContent='Connexion nécessaire pour la première ouverture de ce cours.'}
     finally{b.removeAttribute('aria-busy');b.textContent=ancien;attente=false}
    });
-   grille.append(card);
+   card.dataset.livre=id;
+   const couverture=document.createElement('button');couverture.className='ouvrirPDF';couverture.title='Lire '+nom;
+   couverture.innerHTML=icon('pdf')+' PDF <span>Ouvrir →</span>';
+   couverture.onclick=()=>card.querySelector(':scope > div > button').click();
+   card.onclick=e=>{if(!e.target.closest('button,a'))couverture.click()};
+   card.prepend(couverture);grille.append(card);
   }
  }
  filtre.onchange=()=>{tout=false;liste()};suite.onclick=()=>{tout=!tout;liste();if(!tout)bloc.scrollIntoView({block:'start'})};liste();
+ if(ouvrage)grille.querySelector('[data-livre="'+ouvrage[4]+'"] .ouvrirPDF')?.click();
 })();

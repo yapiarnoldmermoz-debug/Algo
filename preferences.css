@@ -47,3 +47,12 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
 @media(max-width:840px){.cal-corps{grid-template-columns:minmax(0,1fr);gap:7px}.liensCal{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.jourCal>*,.ligne-plan,.panneau{animation:none!important}}
 @media(max-width:1030px) and (min-width:961px){.site-top #navigation a{padding:8px}}
+.temps8{margin:0 0 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(112deg,#1c2555,#4141ab);padding:clamp(12px,2vw,21px);color:#fff;border-radius:18px}
+.temps8>div:first-child{flex:1 1 192px;min-width:0}
+.temps8 label{display:block;color:#9df8de;font-weight:750;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.temps8 label select{display:block;background:#fff;color:#172047;border:0;border-radius:8px;padding:5px 9px;font:600 .86rem system-ui;width:100%;max-width:340px;min-height:37px;margin:6px 0}
+.temps8 span{display:block;font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+.compteurs{flex:1 1 280px;max-width:405px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:clamp(10px,2.35vw,13px);text-align:center;font-variant-numeric:tabular-nums}
+.compteurs>div{border-radius:11px;background:#ffffff19;padding:10px 0;border:1px solid #ffffff25}
+.compteurs b{display:block;color:white;font-size:clamp(1.18rem,4.5vw,1.9rem);line-height:1.25}
+.compteurs>div:last-child b{color:#ffda89}

@@ -1,0 +1,89 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--nuit:#101c38ed;--bord:1px solid #ffffff32;--vert:#7defd2}
+body{margin:0;font:500 15px/1.48 system-ui,sans-serif;color:white;background:#11213a}
+body,main{overflow:hidden;overscroll-behavior:none}
+main{position:relative;width:100%;height:100vh;height:100dvh;isolation:isolate}
+main::before{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(#0c163452,transparent 21%,transparent 77%,#05122461);z-index:-1}
+#monde,#chargement{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#monde{z-index:-2;cursor:grab}
+#monde:active{cursor:grabbing}
+#chargement{display:grid;align-content:center;justify-items:center;gap:10px;background:radial-gradient(ellipse at 50% 150%,#574cc8,#142243 70%);text-align:center;padding:22px}
+#chargement span{color:var(--vert);letter-spacing:.12em}#chargement strong{font-size:clamp(21px,4vw,40px)}
+#chargement p{max-width:440px}progress{accent-color:var(--vert)}
+[hidden]{display:none!important}
+button,a,select,input{font:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+button,.commande{color:white;background:var(--nuit);border:var(--bord);padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;font-weight:650;gap:8px;border-radius:13px;min-height:45px;min-width:45px}
+.commande{backdrop-filter:blur(10px)}
+.commande:hover{background:#292b5d}
+button:focus-visible,a:focus-visible{outline:3px solid #efac21;outline-offset:3px}
+header,footer{position:absolute;left:max(19px,env(safe-area-inset-left));right:max(19px,env(safe-area-inset-right));display:flex;align-items:center;gap:9px;pointer-events:none}
+header{top:max(18px,env(safe-area-inset-top))}
+footer{bottom:max(18px,env(safe-area-inset-bottom))}
+header :is(a,button),footer button{pointer-events:auto}
+.titre{background:var(--nuit);padding:9px 17px;line-height:1.2;border:var(--bord);border-radius:15px}
+h1{font-size:16px;margin:0 0 4px;letter-spacing:-.03em}
+#lieu{color:var(--vert);font-size:12px}
+.options{display:flex;margin-left:auto;gap:7px}
+#qualite{font-size:13px}
+#aide{font-size:19px}
+.objectif{position:absolute;top:max(95px,calc(env(safe-area-inset-top) + 74px));left:max(19px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:var(--nuit);padding:12px 16px;pointer-events:none;border-radius:15px;border:var(--bord);max-width:min(320px,85vw)}
+.objectif i{height:11px;width:11px;border:2px solid #9bffe5;box-shadow:0 0 0 4px #6deccc35;transform:rotate(45deg);flex:none}
+#cursusJeu{display:block;color:#d7defa;font-size:12px}
+.rappel{padding:11px 14px;font-size:13px;border-radius:13px;background:var(--nuit)}
+.rappel b{color:var(--vert)}
+#viser,#viseur{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 0 2px #1b235842}
+#recentrer{margin-left:auto}
+#agir{background:#ffce69;color:#20204c;border:1px solid #ffe3a4;font-size:16px;height:50px;padding:10px 21px;box-shadow:0 4px 12px #14143740}
+#aideJeu{position:absolute;left:50%;transform:translateX(-50%);bottom:91px;background:var(--nuit);padding:8px 12px;border-radius:10px;font-size:14px;text-align:center;pointer-events:none}#aideJeu:empty{display:none}
+#joystick{display:none;position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:max(24px,env(safe-area-inset-left));width:119px;height:119px;background:#16284f66;border:2px solid #fff8;touch-action:none;border-radius:50%;box-shadow:inset 0 0 22px #17245c44;place-items:center;user-select:none}
+#manche{width:47px;height:47px;background:#fffC;border:1px solid white;box-shadow:0 4px 10px #15255d55;border-radius:50%}
+.tactile #joystick{display:grid}.tactile .rappel{display:none}
+dialog{border:none;border-radius:21px;background:white;color:#182545;padding:0;width:min(92vw,505px);max-height:89dvh;box-shadow:0 22px 95px #14205252;color-scheme:light;overscroll-behavior:contain}
+dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
+.entete{background:#27295c;color:white;display:flex;padding:10px 18px;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:1}
+.entete button{background:#ffffff1c;font-size:24px;min-height:38px;min-width:38px;padding:0}
+.contenu{padding:18px 22px;line-height:1.6;font-weight:400}
+.contenu h2{line-height:1.25;font-size:22px;letter-spacing:-.03em}
+.contenu label,.contenu a{font-weight:650;color:#403ab1;font-size:14px}
+.contenu label{display:block;margin:12px 0}
+.contenu :is(input,select){display:block;background:#f6f7ff;color:#192555;border-radius:12px;padding:10px 12px;width:100%;border:1px solid #cdd3ef;font-size:16px;margin:5px 0}
+#parcoursActif{color:#556483;font-size:14px}
+#probleme button{display:flex;justify-content:flex-start;text-align:left;margin:8px 0;background:#eff0ff;color:#302b7a;line-height:1.5;width:100%}
+#probleme button:hover{border-color:#7975ee}
+#probleme .succes{background:#dcfaef;color:#0f6e5d}
+#probleme .suite{background:#4a43c4;color:white;justify-content:center}
+#probleme .feedback{padding:11px 14px;border-radius:12px;background:#ffefd7;color:#814209}
+.modifier{display:inline-block;margin-top:10px}
+@media(max-width:715px),(max-height:490px){
+ header,footer{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:6px}
+ header{top:max(10px,env(safe-area-inset-top))}footer{bottom:max(12px,env(safe-area-inset-bottom))}
+ .commande,#aide{padding:8px;min-width:40px;min-height:41px}.options{gap:5px}
+ .titre{padding:7px 10px}h1{display:none}#lieu{font-size:12px}
+ .objectif{top:max(62px,calc(env(safe-area-inset-top) + 52px));left:max(10px,env(safe-area-inset-left));font-size:13px;padding:9px 12px;max-width:65%}
+ #cursusJeu{font-size:11px}#qualite svg{display:none}#qualite{font-size:12px}
+ #agir{min-width:0;height:46px;font-size:14px;padding:9px 14px}
+ #aideJeu{bottom:155px;width:max-content;max-width:86vw}.rappel{display:none}
+ #joystick{left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:104px;height:104px}
+}
+@media(max-height:490px){#aideJeu{bottom:16px;max-width:35vw;font-size:12px}.objectif{max-width:245px}}
+@media(max-width:390px){.titre{max-width:113px;padding:5px 8px}#lieu{font-size:11px}#qualite{width:62px;font-size:11px;padding:3px}#agir svg{display:none}}
+#scoreJeu{position:absolute;top:max(95px,calc(env(safe-area-inset-top) + 74px));right:max(19px,env(safe-area-inset-right));color:#ffdb81;font-variant-numeric:tabular-nums}
+#bilanJeu{display:grid;gap:7px}
+#bilanJeu button{width:100%;justify-content:space-between;text-align:left;color:#23295f;background:#eff3ff;font-size:.89rem}
+#bilanJeu span{color:#3d37b9;white-space:nowrap}
+#bilanJeu button:disabled,#bilanJeu button:disabled span{color:#687188;background:#f5f6fb;font-weight:400;cursor:default}
+.totalJeu,.gainJeu{padding:13px 15px;background:linear-gradient(112deg,#21275c,#423fa2);color:#ffde86;font-weight:750;border-radius:13px}
+#probleme .indiceNiveau{display:block;color:#3b348d;font-weight:660}
+#probleme .rappelMission{font-size:.95rem;margin:12px 0}
+#probleme summary{cursor:pointer;color:#3e369a;font-weight:650}
+#probleme .corrigeJeu{padding:13px;border-radius:12px;background:#eff8ff;border-left:4px solid #28b49e}
+.accesJeu{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.accesJeu span{border-radius:9px;padding:6px 10px;background:#edf0fa;font-size:13px;font-weight:700;color:#555f7a}
+.accesJeu span.fait{color:#065b53;background:#dcf8ef}
+.boutonServeur{background:#3c36bb;margin-bottom:18px}
+#memoJeu{color:#92361b}
+@media(max-width:715px),(max-height:490px){#scoreJeu{top:max(62px,calc(env(safe-area-inset-top) + 52px));right:max(10px,env(safe-area-inset-right));font-size:13px;padding:8px 10px}.objectif{max-width:calc(100% - 116px)}}
+@media(max-width:359px){#lieu{font-size:10px}.commande{min-width:33px}.titre{max-width:90px}}

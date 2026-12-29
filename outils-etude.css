@@ -1,0 +1,40 @@
+#visualiseur,#espacement{padding:0;border:0;border-radius:21px;width:min(880px,96vw);max-height:94dvh;background:white;color:#20244c}
+#visualiseur::backdrop,#espacement::backdrop{background:#101635a3;backdrop-filter:blur(3px)}
+:is(#visualiseur,#espacement)>header{background:#21285c;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:8px}
+:is(#visualiseur,#espacement) h2{color:white;font-size:clamp(1rem,3vw,1.35rem);margin:0}
+:is(#visualiseur,#espacement)>header button{background:#ffffff20;font-size:21px;color:white;padding:5px 12px;border:none}
+.corpsVisu,.retours{padding:clamp(10px,2vw,20px)}
+.corpsVisu form,#commandesVisu,#variables{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.corpsVisu form label{font-size:.8rem;flex:1 1 150px;min-width:0;font-weight:650}
+.corpsVisu form :is(input,select){width:100%;min-width:0;font-size:.91rem;padding:8px 7px;min-height:40px}
+.corpsVisu [role=alert]:empty{display:none}.corpsVisu [role=alert]{color:#922e26}
+.ligneVisu,.titresVisu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:left}
+.titresVisu{color:white;background:#303765;margin-top:12px;padding:7px;font-size:.9rem;border-radius:10px 10px 0 0}
+#lignesVisu{max-height:34dvh;overflow:auto;background:#f5f7ff;position:relative;overscroll-behavior:contain}
+.ligneVisu code{display:grid;grid-template-columns:2em minmax(0,1fr);padding:5px 3px;font:clamp(11px,1.5vw,14px)/1.45 monospace;color:#202449;white-space:pre-wrap;overflow-wrap:anywhere}
+.ligneVisu code+code{border-left:1px solid #d7dff3}
+.ligneVisu.active{background:#ffedbd;box-shadow:inset 4px 0 #f2a531}
+.ligneVisu code small{color:#717796;text-align:center;font-size:.8em}
+#variables b{font:600 .88rem monospace;background:white;border:1px solid #cbd2f1;padding:6px 9px;border-radius:8px}
+#variables b.change{background:#a7f3df;color:#164d50;border-color:#8ee2d0}
+#commandesVisu{margin:11px 0;align-items:stretch}
+#commandesVisu>*{padding:9px 11px;font-size:.89rem;min-width:0;flex:1}
+#commandesVisu #lecture{background:#4941cc;color:white}
+.etatVisu{padding:12px;background:#edefff;border-radius:13px;line-height:1.38;font-size:.94rem}
+.etatVisu p{margin:6px 0 10px}
+.etatVisu small{color:#4539bc;font-weight:700}
+#sortieVisu{font:bold 1.05rem monospace}
+#variables{margin-bottom:11px}
+@media(max-width:500px){#commandesVisu>*{padding:8px 2px;font-size:.78rem}.corpsVisu form{gap:5px}.corpsVisu form label{flex-basis:110px}.corpsVisu form button{padding:8px 6px;font-size:.78rem}.ligneVisu code{grid-template-columns:1.4em minmax(0,1fr)}.corpsVisu>small{font-size:.76rem}}
+#espacement{max-width:660px}
+#espacement p{line-height:1.48;font-size:.94rem;color:#485575}
+#questionRetour{background:#eff2ff;padding:16px;border-radius:15px}
+#questionRetour :is(h4,p){margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#questionRetour button{margin:4px}
+#questionRetour textarea{display:block;width:100%;margin:9px 0;padding:9px;border-radius:10px;border:1px solid #b3bdda;font:1rem system-ui}
+#questionRetour .solutionRetour{padding:13px;background:#d6f7e9;color:#174e45;border-radius:10px}
+#pointsFaibles table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(.78rem,2vw,.92rem)}
+#pointsFaibles td,#pointsFaibles th{padding:9px 5px;overflow-wrap:anywhere;white-space:normal;border-bottom:1px solid #dee3f9}
+#pointsFaibles th{background:#272b65;color:white}
+#pointsFaibles td:first-child{max-width:22vw}
+#pointsFaibles td:last-child{font-weight:650;color:#4942a2}

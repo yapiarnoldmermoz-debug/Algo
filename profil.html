@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-oaI/5iFE7dkn91VbYkIBQQo3sHrMg6Tn7BRxDxWSRew=' 'sha256-OzjHEid1KoFhpGmFukrGxWeNE7kt6gjkYGld11h6PRY=' 'sha256-zDpzyg1g1QMHfmA02jkx0chDs/m5sqvrqHV6aB9eSvU=' 'sha256-/xv4bsrRr7hdyDbGUFpMCYXVBQmQguj+sexf044aJGI='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mon espace · AlgoEntraîne</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-ucrUQKoEALub1vTosYTUERJwDBKdfPC/QA6ooz+Ttvs=' 'sha256-2/LzezaB7LEXsXMBWarobDPu+/yMuSqNikFIju67MxM=' 'sha256-OzjHEid1KoFhpGmFukrGxWeNE7kt6gjkYGld11h6PRY=' 'sha256-4IKlex8JwE7xp4x2BybZynxLQmi/Hyg8gp+OCo2zT5o=' 'sha256-h4m3GtpafDYKIvOHvHhECmFbdMrih89Qv6ikui49cfg=' 'sha256-kJCgOuaTcq9Vl9AYvDT+53k2x1QOnUelTr3Qq3yQ+t0=' 'sha256-H48R3/NkyQAngZcicPKNtChiUGyVnJgnFyTrWNkmmxU='; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mon espace · AlgoEntraîne</title>
 <link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
 <style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
@@ -17,8 +17,8 @@ body:has(#v:not([hidden])) .site-top{position:relative}
 body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65px}
 .bandeau,.hero,.intro{background:var(--banniere);border-radius:23px;color:white}
 .bandeau{position:relative;padding:29px 38px;min-height:198px;display:flex;align-items:center;margin:0 0 22px;isolation:isolate;overflow:hidden}
-.intro>svg{animation:survol 6s ease-in-out infinite}
-.bandeau .art-page{position:absolute;top:0;right:2%;height:100%;width:35%;object-fit:contain;pointer-events:none;animation:survol 6s ease-in-out infinite}
+.intro>svg{animation:survol 5.5s ease-in-out infinite}
+.bandeau .art-page{position:absolute;top:0;right:2%;height:100%;width:35%;object-fit:contain;pointer-events:none;animation:survol 5.5s ease-in-out infinite}
 .bandeau .art-page{z-index:-1}
 @keyframes survol{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
 .bandeau>div{max-width:67%}
@@ -35,7 +35,7 @@ body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65
 .bandeau.compact{min-height:116px;padding:18px 28px;margin-bottom:17px}
 .bandeau.compact h1{font-size:clamp(22px,2.5vw,31px);margin:5px 0}
 .bandeau.compact .art-page{width:25%}
-@media(max-width:960px){
+@media(max-width:1090px){
  .site-top{gap:9px;min-height:60px;padding:10px 16px}
  .site-top #navigation{display:none}
  .site-top #menuSite{display:flex;order:3}
@@ -121,6 +121,15 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
 @media(max-width:840px){.cal-corps{grid-template-columns:minmax(0,1fr);gap:7px}.liensCal{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.jourCal>*,.ligne-plan,.panneau{animation:none!important}}
 @media(max-width:1030px) and (min-width:961px){.site-top #navigation a{padding:8px}}
+.temps8{margin:0 0 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(112deg,#1c2555,#4141ab);padding:clamp(12px,2vw,21px);color:#fff;border-radius:18px}
+.temps8>div:first-child{flex:1 1 192px;min-width:0}
+.temps8 label{display:block;color:#9df8de;font-weight:750;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.temps8 label select{display:block;background:#fff;color:#172047;border:0;border-radius:8px;padding:5px 9px;font:600 .86rem system-ui;width:100%;max-width:340px;min-height:37px;margin:6px 0}
+.temps8 span{display:block;font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+.compteurs{flex:1 1 280px;max-width:405px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:clamp(10px,2.35vw,13px);text-align:center;font-variant-numeric:tabular-nums}
+.compteurs>div{border-radius:11px;background:#ffffff19;padding:10px 0;border:1px solid #ffffff25}
+.compteurs b{display:block;color:white;font-size:clamp(1.18rem,4.5vw,1.9rem);line-height:1.25}
+.compteurs>div:last-child b{color:#ffda89}
 </style><style data-source="profil.css">
 #monEspace{max-width:960px}#monEspace [hidden]{display:none!important}
 #monEspace .bandeau{justify-content:space-between;min-height:136px}
@@ -167,6 +176,24 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
  #monEspace #portrait{width:74px;height:74px}#monEspace .photo{font-size:13px;padding:8px}
 }
 @media print{body:has(#planning:not([hidden])) :is(header,.sous-menu,#creation,.bandeau,#imprimer,#personnaliserIA,.mina){display:none!important}.ligne-plan{break-inside:avoid;animation:none}}
+.mon-cursus{padding:12px 15px;margin-top:14px;background:#f2f2ff;border-radius:12px;font-size:14px}.mon-cursus p{margin:4px 0;overflow-wrap:anywhere}
+.cabine{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#f2f3ff;border-radius:17px;padding:11px 15px 17px;margin-bottom:15px}
+.cabine>div{min-width:0;flex:1 1 140px}
+#apercuGuide{width:clamp(68px,20vw,120px);margin:auto}
+#monEspace .cabine label{margin-top:5px}
+#monEspace .cabine select,#monEspace .cabine input{width:100%;min-width:0;font-size:.9rem}
+#sauvegarde{margin-top:16px;scroll-margin-top:90px}
+#sauvegarde p{font-size:.91rem}
+#sauvegarde .sansPdf{padding:12px;background:#eff3ff;border-radius:11px}
+.transfert{display:flex;gap:9px;flex-wrap:wrap}
+.transfert button{flex:1}
+#sauvegarde #ancienneSauve{margin-top:10px;width:100%}
+#confirmationSauve{padding:20px;max-height:92dvh;overflow:auto;background:white;color:#1f2757;border:none;border-radius:19px;width:min(94vw,480px)}
+#confirmationSauve::backdrop{background:#161c46a6}
+#etatSauve{color:#174f64;line-height:1.4}
+#detailSauve{padding:12px;background:#eef2ff;border-radius:11px}
+#monEspace .transfert .fort{margin:0;width:auto}
+#statsProfil ul{padding-left:20px;margin:10px 0 0;font-size:.88rem}
 </style>
 </head><body data-page="espace"><header class="site-top">
  <b>AlgoEntraîne</b>
@@ -174,10 +201,11 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
  <button id="menuSite" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button>
  <nav id="navigation" aria-label="Navigation principale">
   <a id="maison" href="./">Accueil</a>
-  <a id="cours" href="./?cours=algo">Cours</a>
+  <a id="cours" href="./?catalogue=1">Cours</a>
   <a id="editeur" href="./?editeur=algo">Éditeur</a>
   <a id="mesDevoirs" href="devoirs.html">Devoirs</a>
   <a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a>
+  <a id="entraide" href="communaute.html">Communauté</a>
   <a id="espace" href="profil.html">Mon espace</a>
  </nav>
 </header>
@@ -316,16 +344,22 @@ if(stockage.utilisateur){
  };
  const english={bonjour:['Welcome! Choose a subject and let’s begin.','Welcome back! Shall we try an exercise?'],courage:['Keep going! Try to explain this in your own words.'],bravo:['Well done! Can you do it again without a hint?']};
  let compte=0,timer;
+ window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
  window.mina=(type,zone)=>{
   clearTimeout(timer);document.querySelector('.mina')?.remove();
   if(!pref.guide||document.querySelector('#end:not([hidden])'))return;
   const en=pref.interface==='en',liste=(en?english:phrases)[type];
-  const texte=liste[compte++%liste.length],b=document.createElement('aside');
+  const premier=type==='bonjour'&&document.querySelector('.portail.debut');
+  const texte=premier?(en?'Welcome! Let’s choose your study path.':compte?'Quel plaisir de te revoir ! On reprend ensemble ?':'Bienvenue ! Je suis là pour t’aider à réviser.'):liste[compte++%liste.length],b=document.createElement('aside');
   const garcon=pref.personnage==="teo";
   b.className='mina '+type;b.setAttribute('role','status');
   const image=pref.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches?type:'repos';
-  b.innerHTML=`<img src="mina/${garcon?"teo-":""}${image}.webp" width="88" height="98" alt=""><div><strong>${garcon?"Téo":"Mina"}</strong><span></span></div><button aria-label="Fermer">×</button>`;
+  b.innerHTML=`<img src="${imagePersonnage(pref.personnage,image)}" width="88" height="98" alt=""><div><strong>${garcon?"Téo":"Mina"}</strong><span></span></div><button aria-label="Fermer">×</button>`;
   b.querySelector('span').textContent=texte;
+  const alias=pref.nomsGuides?.[pref.personnage];
+  if(typeof alias==='string'&&alias.trim())b.querySelector('strong').textContent=alias.slice(0,18);
+  const img=b.querySelector('img');
+  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(pref.personnage,'repos','classique')};
   b.querySelector('button').onclick=()=>{b.remove();if(pref.voix)window.speechSynthesis?.cancel()};
   const ancre=document.querySelector('#accueil .hero,#lecon .bandeau,.lecture-longue .bandeau');
   if(zone)zone.querySelector('.interieur-cartes')?.append(b);
@@ -373,9 +407,12 @@ function dessinPage(nom){
 <label class="photo" for="photo">Choisir une photo</label><input type="file" id="photo" hidden accept="image/png,image/jpeg,image/webp">
 </div><small id="etatPhoto" role="status">Photo locale · PNG, JPEG ou WebP jusqu’à 5 Mo</small>
 <label>Prénom ou pseudo<input id="pseudo" maxlength="35" autocomplete="nickname" placeholder="Comment t’appeler ?"></label>
+<div class="mon-cursus"><strong>Mon parcours scolaire</strong><p id="cursus"></p><a href="./">Choisir mon parcours</a> · <a href="parcours.html">Jeu 3D</a></div>
 <label>Formation<input id="classe" maxlength="60" placeholder="Ex. Licence 1 informatique"></label>
 <label>Objectif de la semaine<input id="objectif" maxlength="100" placeholder="Ex. Réussir les exercices de boucles"></label>
 <fieldset><legend>Ton personnage 3D</legend><label><input type="radio" name="guide" value="mina"> Mina</label><label><input type="radio" name="guide" value="teo"> Téo</label></fieldset>
+<div class="cabine"><img id="apercuGuide" alt="Aperçu du personnage"><div><label>Tenue<select id="tenue"><option value="classique">Originale</option><option value="azur">Bleu et lunettes</option><option value="rose">Rose et violet</option></select></label>
+<label>Surnom du personnage<input id="surnom" maxlength="18"></label></div></div>
 <button class="fort">Enregistrer le profil</button><p id="sauve" role="status"></p>
 </form>
 <div><section class="panneau"><h2>Connexion</h2><p id="compte"></p>
@@ -383,7 +420,18 @@ function dessinPage(nom){
 <small id="statut" role="status"></small><button id="invite" type="button">Continuer en invité</button>
 <small>Les fichiers, notes et préférences restent dans ce navigateur. Sur un appareil partagé, utilise un profil de navigateur personnel.</small>
 </section>
-<section class="panneau"><h2>Ma progression</h2><div id="statsProfil"></div><a class="fort" href="#planning">Planifier mes révisions →</a></section></div>
+<section class="panneau"><h2>Ma progression</h2><div id="statsProfil"></div><a class="fort" href="#planning">Planifier mes révisions →</a></section><section class="panneau" id="sauvegarde">
+<h2>Ma sauvegarde</h2><p>Transfère tes points, résultats, badges, parcours, rappels de cours et réglages avec un fichier JSON.</p>
+<p class="sansPdf"><b>PDF non inclus.</b> Les images, les fiches privées, les brouillons, les identifiants et les sessions restent sur cet appareil.</p>
+<div class="transfert"><button id="exporter" class="fort">Exporter</button><button id="importerProgression">Importer</button>
+<input type="file" id="choixSauve" accept=".json,application/json" hidden></div>
+<button id="ancienneSauve" hidden>Restaurer la copie précédente</button><p role="status" id="etatSauve"></p>
+<dialog id="confirmationSauve" aria-labelledby="titreImport"><h2 id="titreImport">Restaurer cette progression ?</h2><p id="detailSauve"></p>
+<p>Les points, résultats et réglages seront remplacés. Une copie de la progression actuelle sera conservée dans ce navigateur. Les fichiers privés resteront intacts.</p>
+<p>Le contrôle d’intégrité détecte les fichiers endommagés. Importe uniquement une sauvegarde de confiance.</p>
+<div class="transfert"><button id="annulerImport" autofocus>Annuler</button><button class="fort" id="confirmerImport">Confirmer</button></div></dialog>
+</section>
+</div>
 </section>
 <section id="planning" hidden><details open class="panneau" id="creation"><summary>Créer mon programme</summary>
 <form id="configPlan"><label>Matières à réviser, séparées par des virgules<input id="matPlan" required maxlength="240" placeholder="Python, Algèbre, Anglais"></label>
@@ -415,9 +463,41 @@ function calendrierAlgo(zone){
  <div class="jourCal" aria-live="polite"></div></div>
  <div class="liensCal"><button>Aujourd’hui</button><button>Examens · janv. 2027</button><a href="profil.html#planning">Planning →</a></div>`;
  const jours=zone.querySelector('.grilleCal'),fiche=zone.querySelector('.jourCal');
+ // Un seul minuteur par calendrier, recalculé depuis l’heure absolue après chaque mise en veille.
+ const rdv=Object.entries(evenements).flatMap(([jour,items])=>items.filter(e=>!e.ok).map(e=>{
+  const debut=e.h.match(/(\d{1,2})[h:](\d{2})/);
+  if(!debut)return null;
+  const heure=debut[1].padStart(2,'0')+':'+debut[2];
+  return {...e,jour,heure,a:Date.parse(jour+'T'+heure+':00'+(e.exam?'Z':''))};
+ })).filter(Boolean).sort((a,b)=>a.a-b.a);
+ const chrono=document.createElement('section'),en=locale==='en-GB';
+ chrono.className='temps8';
+ chrono.innerHTML=`<div><label>${en?'Countdown':'Compte à rebours'}<select aria-label="${en?'Event':'Échéance'}"></select></label><span></span></div><div class="compteurs" role="timer">${(en?['Days','Hours','Minutes','Seconds']:['Jours','Heures','Minutes','Secondes']).map(n=>'<div><b>00</b>'+n+'</div>').join('')}</div>`;
+ zone.prepend(chrono);
+ const sel=chrono.querySelector('select'),texte=chrono.querySelector('span'),compteurs=chrono.querySelectorAll('b');
+ const liste=rdv.filter(r=>r.a>Date.now());
+ sel.add(new Option(en?'Next event':'Prochaine échéance',''));
+ liste.forEach((r,i)=>sel.add(new Option((r.exam?(en?'Exam · ':'Examen · '):'')+r.m+' · '+r.jour.split('-').reverse().slice(0,2).join('/')+' '+r.heure,i)));
+ let precedent;
+ function actualiser(){
+  const maintenant=Date.now(),e=sel.value===''?liste.find(r=>r.a>maintenant):liste[sel.value];
+  const reste=e?Math.max(0,Math.ceil((e.a-maintenant)/1000)):0;
+  const titre=e?[(e.exam?(en?'Exam · ':'Examen · '):'')+e.m,new Date(e.jour+'T12:00:00').toLocaleDateString(locale,{day:'numeric',month:'short',year:'numeric'}),e.heure+(e.exam?' (Abidjan)':'')].join(' · ')+(reste?'':en?' · Started':' · Échéance atteinte'):en?'No upcoming event. Add a study session.':'Aucune échéance à venir. Ajoute une séance dans Planning.';
+  if(precedent!==titre){texte.textContent=titre;precedent=titre}
+  ;[86400,3600,60,1].forEach((n,i)=>{
+   const v=String(Math.floor(reste/n)%(i===0?Infinity:i===1?24:60)).padStart(2,'0');
+   if(compteurs[i].textContent!==v)compteurs[i].textContent=v;
+  });
+ }
+ sel.onchange=actualiser;actualiser();
+ clearInterval(zone.minuteur);
+ const minuteur=zone.minuteur=setInterval(()=>{
+  if(!chrono.isConnected){clearInterval(minuteur);return}
+  if(!document.hidden)actualiser();
+ },1000);
  function rendre(){
   const year=date.getFullYear(),mois=date.getMonth(),actif=jourISO(date);
-  zone.querySelector('strong').textContent=date.toLocaleDateString(locale,{month:'long',year:'numeric'});
+  zone.querySelector('.hautCal strong').textContent=date.toLocaleDateString(locale,{month:'long',year:'numeric'});
   jours.replaceChildren();fiche.replaceChildren();
   for(const j of (locale==='fr-FR'?'L M M J V S D':'M T W T F S S').split(' ')){
    const b=document.createElement('small');b.textContent=j;jours.append(b);
@@ -452,21 +532,161 @@ function calendrierAlgo(zone){
  actuel.onclick=()=>{date=new Date();rendre()};exams.onclick=()=>{date=new Date(2027,0,4);rendre()};
  rendre();
 }
+</script><script data-source="orientation.js">
+const matieres={algo:'Algorithmique',py:'Python',lx:'Linux',web:'Développement web',ia:'Intelligence artificielle',hyg:'Hygiène numérique',proba:'Probabilités',alg:'Algèbre linéaire',en:'Anglais'};
+const orientation=(()=>{
+ const cle='parcoursScolaire1';
+ const texte=(fr,en)=>optionsAlgo.interface==='en'?en:fr;
+ const cours=(c,n=1,nom=matieres[c])=>[nom,'?cours='+c+'&chapitre='+n,'livre'];
+ const devoir=(nom,ancre)=>['Devoir · '+nom,'devoirs.html#'+ancre,'crayon'];
+ const editeur=c=>['Éditeur · '+matieres[c],'?editeur='+c,'code'];
+ const logique=['Récurrence et contraposée','cours-raisonnements.html','livre'];
+ const espaces=['Espaces vectoriels en détail','cours-espaces-vectoriels.html','livre'];
+ const algebre=['Algèbre en première année · Exo7','bibliotheque.html?cours=alg','dossier'];
+ const matrices=[cours('alg',1,'Matrices'),cours('alg',2,'Déterminants et systèmes'),devoir('Calcul matriciel et suites','matrices')];
+ const vecteurs=[cours('alg',3,'Espaces vectoriels'),espaces,cours('alg',4,'Applications linéaires'),devoir('Espaces vectoriels','espaces')];
+ const probabilites=[cours('proba'),devoir('Probabilité et logique','probabilite')];
+ const programmation=[cours('algo'),cours('py'),editeur('algo'),editeur('py')];
+ const anglais=[cours('en',1,'Anglais · vocabulaire du matériel'),cours('en',6,'Anglais · grammaire et oral'),cours('en',7,'Anglais · communication et méthode')];
+ const mat=(id,nom,liens=[])=>({id,nom,liens});
+ const commun=[mat('fr','Français'),mat('maths','Maths'),mat('anglais','Anglais',anglais)];
+ const tronc=[mat('hg','Histoire-Géo'),mat('svt','SVT'),mat('pc','Physique-Chimie'),mat('edhc','EDHC'),mat('eps','EPS')];
+ const college=[...commun,...tronc,mat('arts','Arts plastiques ou Musique'),mat('tic','TIC',[cours('hyg'),cours('web')])];
+ const langues=mat('lv2','Allemand ou Espagnol');
+ function lycee(classe,serie){
+  // Liens complémentaires en fonction des thèmes de la progression de mathématiques.
+  let maths=[];
+  if(classe==='1re')maths=[cours('proba',1,'Dénombrement')];
+  if(classe==='tle'||classe==='1re'&&['C','D'].includes(serie))maths.push(cours('proba',2,'Événements et probabilités'));
+  if(classe==='tle'&&['C','D'].includes(serie))maths.push(cours('proba',3,'Probabilités conditionnelles et Bayes'));
+  const liste=[commun[0],mat('maths','Maths',maths),commun[2],mat('lv2','LV2'),...tronc];
+  if(classe!=='2nde')liste.push(mat('philo','Philosophie'));
+  return liste;
+ }
+ const ssmt={
+  l1:{
+   s1:[
+    mat('methodes','Méthodes mathématiques',[logique,cours('alg')]),
+    mat('electricite','Électricité'),mat('mecanique','Mécanique du point'),
+    mat('informatique','Initiation à l’informatique',[cours('algo'),cours('py'),cours('lx')]),
+    mat('atomistique','Atomistique et liaisons chimiques'),mat('securite','Hygiène et sécurité'),mat('tp-physique','TP de physique')
+   ],
+   s2:[
+    mat('analyse','Analyse réelle'),{id:'thermo',nom:'Thermodynamique',chapitre:'cours-thermodynamique.html'},mat('cinetique','Cinétique et équilibre en solution'),
+    mat('optique','Optique'),mat('circuits','Circuits électriques'),mat('tp-chimie','TP de chimie'),
+    mat('expression','Technique d’expression'),mat('environnement','Protection de l’environnement')
+   ]
+  }
+ };
+ const mi={
+  l1:{
+   s1:[
+    mat('suites','Suites, fonctions et dérivabilité',[devoir('Calcul matriciel et suites','matrices'),logique]),
+    mat('integral','Calcul intégral'),mat('structures','Structures algébriques',[algebre]),
+    mat('mecanique','Mécanique du point'),mat('architecture','Architecture des ordinateurs'),mat('bureautique','Outils bureautiques'),
+    mat('logique','Éléments de logique',[logique,cours('ia',3,'Connaissances et raisonnement'),devoir('Logique mathématique','logique')]),
+    mat('economie','Économie générale')
+   ],
+   s2:[
+    mat('matrices','Calcul matriciel',matrices),mat('vecteurs','Espaces vectoriels',vecteurs),
+    mat('algo-py','Algorithme et Python',programmation),mat('proba','Probabilités',probabilites),
+    mat('statistique','Statistique descriptive'),mat('electro','Électrocinétique et électrostatique'),
+    mat('optique','Optique'),mat('tp-physique','TP de physique')
+   ]
+  },
+  l2:{
+   s1:[
+    mat('algo','Algorithme et programmation',programmation),mat('anglais','Anglais',anglais),
+    mat('electromagnetisme','Électromagnétisme'),mat('geometrie','Géométrie affine'),
+    mat('reduction','Réduction et espaces euclidiens',[cours('alg',3,'Rappel · espaces vectoriels'),cours('alg',4,'Rappel · applications linéaires')]),
+    mat('stats-proba','Statistique et probabilités',probabilites),mat('series','Séries et intégrales')
+   ],
+   s2:[
+    mat('calcul','Calcul numérique'),mat('fonctions','Fonctions de plusieurs variables'),mat('lecture','Lecture et synthèse'),
+    mat('quantique','Mécanique quantique'),mat('systemes','Mécanique des systèmes'),mat('thermo','Thermodynamique'),mat('tp','TP')
+   ]
+  },
+  l3:{
+   s1:[
+    mat('algebre','Algèbre et géométrie',[cours('alg'),algebre]),mat('analyse','Analyse complexe'),mat('didactique','Didactique'),
+    mat('integration','Intégration'),mat('milieux','Milieux continus'),mat('recherche','Recherche opérationnelle'),mat('topologie','Topologie')
+   ],
+   s2:[
+    mat('anglais','Anglais et entrepreneuriat',anglais),mat('analyse','Analyse numérique'),mat('calcul','Calcul différentiel'),
+    mat('mecanique','Mécanique analytique'),mat('optimisation','Optimisation'),mat('proba','Probabilités',probabilites),mat('stat','Statistique inférentielle')
+   ]
+  }
+ };
+ const choix=(id,nom,enfants,info='')=>({id,nom,enfants,info});
+ const niveaux=[
+  choix('college','Collège',['6e','5e','4e','3e'].map((c,i)=>choix(c,c,i<2?college:[...college,langues])),'6e · 5e · 4e · 3e'),
+  choix('lycee','Lycée',['2nde','1re','Tle'].map(c=>{
+   const series=c==='2nde'?['A','C']:['A1','A2','C','D'];
+   return choix(c.toLowerCase(),c,series.map(s=>choix(s,s,lycee(c.toLowerCase(),s))));
+  }),'2nde · 1re · Tle'),
+  choix('universite','Université',['l1','l2','l3'].map(a=>{
+   const semestres=liste=>liste?[
+    choix('s1','S1',liste.s1,liste===mi.l2?'Classe Étoile':''),
+    choix('s2','S2',liste.s2)
+   ]:[];
+   return choix(a,a.toUpperCase(),[
+    choix('ssmt','Physique-Chimie (SSMT)',semestres(ssmt[a])),
+    choix('mi','Math-Info (UFR MI)',semestres(mi[a])),
+    choix('bio','Biologie et Biochimie',[])
+   ]);
+  }),'L1 · L2 · L3')
+ ];
+ function chemin(valeur){
+  const chemin=[];
+  if(!valeur||typeof valeur!=='string'||valeur.length>110)return chemin;
+  let liste=niveaux;
+  for(const id of valeur.split('.')){
+   const element=liste?.find(e=>e.id===id);
+   if(!element||element.chapitre)break;
+   chemin.push(element);liste=element.enfants;
+  }
+  return chemin;
+ }
+ const code=liste=>liste.map(e=>e.id).join('.');
+ function lire(){
+  try{return chemin(stockage.getItem(cle))}catch{return []}
+ }
+ return {cle,niveaux,texte,chemin,code,lire};
+})();
 </script><script data-source="profil.js">
 (()=>{
  const id=k=>document.getElementById(k);
  const lire=(cle,def)=>{try{return JSON.parse(stockage.getItem(cle))||def}catch{return def}};
  const compte=stockage.utilisateur;
+ const afficherCursus=()=>{id('cursus').textContent=orientation.lire().map(e=>e.nom).join(' · ')||'Choisis ton niveau sur l’accueil pour adapter les missions.'};
+ afficherCursus();addEventListener('pageshow',afficherCursus);
  const profil=lire('profil7',{}),form=id('identite');
  const photoValide=v=>/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(v);
  let photo=photoValide(profil.photo)?profil.photo:'';
+ const tenues={...optionsAlgo.tenues},surnoms={...optionsAlgo.nomsGuides};
  const avatar=choix=>{
-  id('portrait').src=photo||(choix==='teo'?'mina/teo-repos.webp':'mina/repos.webp');
+  id('portrait').src=photo||imagePersonnage(choix,'repos',tenues[choix]);
   for(const btn of form.querySelectorAll('[data-avatar]'))btn.setAttribute('aria-pressed',String(!photo&&btn.dataset.avatar===choix));
  };
  avatar(profil.avatar||optionsAlgo.personnage);
  for(const btn of form.querySelectorAll('[data-avatar]'))btn.onclick=()=>{photo='';avatar(btn.dataset.avatar);id('etatPhoto').textContent='Avatar sélectionné.'};
  form.elements.guide.value=optionsAlgo.personnage;
+ function cabine(){
+  const nom=form.elements.guide.value;
+  id('tenue').value=['azur','rose'].includes(tenues[nom])?tenues[nom]:'classique';
+  id('surnom').placeholder=nom==='teo'?'Téo':'Mina';
+  id('surnom').value=surnoms[nom]||'';
+  id('apercuGuide').src=imagePersonnage(nom,optionsAlgo.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'bonjour':'repos',id('tenue').value);
+  for(const btn of form.querySelectorAll('[data-avatar]')){
+   const image=imagePersonnage(btn.dataset.avatar,'repos',tenues[btn.dataset.avatar]);
+   btn.querySelector('img').src=image;
+   if(!photo&&btn.getAttribute('aria-pressed')==='true')id('portrait').src=image;
+  }
+ }
+ for(const radio of form.querySelectorAll('[name=guide]'))radio.onchange=cabine;
+ id('tenue').onchange=()=>{tenues[form.elements.guide.value]=id('tenue').value;cabine()};
+ id('surnom').oninput=()=>surnoms[form.elements.guide.value]=id('surnom').value;
+ cabine();
  for(const k of ['pseudo','classe','objectif'])id(k).value=profil[k]||'';
  if(compte&&!id('pseudo').value)id('pseudo').value=compte.prenom||'';
  id('photo').onchange=async e=>{
@@ -488,17 +708,29 @@ function calendrierAlgo(zone){
   e.preventDefault();
   const data={photo,avatar:form.querySelector('[aria-pressed=true]')?.dataset.avatar};
   for(const k of ['pseudo','classe','objectif'])data[k]=id(k).value.trim();
-  optionsAlgo.personnage=form.elements.guide.value;
+  optionsAlgo.personnage=form.elements.guide.value;optionsAlgo.tenues={...tenues};optionsAlgo.nomsGuides={...surnoms};
   try{
    stockage.setItem('profil7',JSON.stringify(data));stockage.setItem('preferences7',JSON.stringify(optionsAlgo));
    id('sauve').textContent='Profil enregistré dans ce navigateur.';window.mina?.('bravo');
   }catch{id('sauve').textContent='Impossible de conserver le profil. Vérifie le stockage du navigateur.'}
  };
  document.getElementById('prefs').addEventListener('close',()=>{
-  form.elements.guide.value=optionsAlgo.personnage;
+  form.elements.guide.value=optionsAlgo.personnage;cabine();
  });
- const notes=Object.values(lire('ae',{}).best||{});
- id('statsProfil').textContent=notes.filter(s=>s>=60).length+' épreuve(s) à 60 % ou plus · '+(lire('plan7',{}).lignes||[]).filter(e=>e.ok).length+' séance(s) terminée(s)';
+ const progression=lire('ae',{}),notes=Object.values(progression.best||{});
+ const reussies=notes.filter(s=>s>=60).length,seances=(lire('plan7',{}).lignes||[]).filter(e=>e.ok).length;
+ const stats=id('statsProfil');
+ stats.textContent=(progression.xp||0)+' XP · '+reussies+' épreuve'+(reussies>1?'s':'')+' à 60 % ou plus · '+seances+(seances>1?' séances terminées':' séance terminée');
+ const devoirs=Object.entries(lire('bilanDevoirs8',{}));
+ if(devoirs.length){
+  const liste=document.createElement('ul');
+  for(const [nom,bilan] of devoirs){
+   const ligne=document.createElement('li');
+   ligne.textContent=nom+' · '+bilan.nombre+(bilan.nombre>1?' devoirs':' devoir')+(Number.isInteger(bilan.qcm)?' · Dernier QCM '+bilan.qcm+'/20':'');
+   liste.append(ligne);
+  }
+  stats.append(liste);
+ }
  // Identifiant OAuth public « Application Web ». Ne jamais mettre de secret dans ce site.
  const clientGoogle='';
  id('compte').textContent=compte?'Compte Google · '+compte.email:'Mode invité · Accès libre aux cours et aux outils.';
@@ -650,9 +882,188 @@ function calendrierAlgo(zone){
   for(const n of ['profil','planning','calendrier'])id(n).hidden=n!==actif;
   for(const a of document.querySelectorAll('.sous-menu a'))a.setAttribute('aria-current',a.hash==='#'+actif?'page':'false');
   if(actif==='calendrier')calendrierAlgo(id('dates'));
-  scrollTo(0,0);
+  if(location.hash==='#sauvegarde')requestAnimationFrame(()=>id('sauvegarde').scrollIntoView());else scrollTo(0,0);
  }
  addEventListener('hashchange',onglet);onglet();
 })();
 </script>
-</body></html>
+<script data-source="sauvegarde.js">
+// Schéma versionné. Aucun parcours générique des valeurs du stockage.
+// Les réponses saisies, brouillons, documents, sessions et clés ne sont pas copiés.
+(()=>{
+ const cleCopie='avantRestauration8',id=n=>document.getElementById(n),etat=id('etatSauve');
+ const lire=(k,d)=>{try{return JSON.parse(stockage.getItem(k))??d}catch{return d}};
+ const mat=['algo','py','lx','web','alg','proba','ia','hyg','en'];
+ const gaz=['kelvins','compression','quantite','manometre','fuite'];
+ const valider=v=>{if(!v)throw Error('format')};
+ const entier=(v,max=100000000)=>{valider(Number.isSafeInteger(v)&&v>=0&&v<=max);return v};
+ const reel=(v,a,b)=>{valider(Number.isFinite(v)&&v>=a&&v<=b);return v};
+ const texte=(v,n)=>{valider(typeof v==='string'&&v.length<=n);return v};
+ const selection=(v,l)=>{valider(l.includes(v));return v};
+ const bool=v=>selection(v,[true,false]);
+ const tableau=(v,n)=>{valider(Array.isArray(v)&&v.length<=n);return v};
+ function objet(v){
+  valider(v&&typeof v==='object'&&!Array.isArray(v)&&Object.getPrototypeOf(v)===Object.prototype);
+  for(const k of Object.keys(v))valider(!['constructor','prototype','__proto__'].includes(k));
+  return v;
+ }
+ const parcours=s=>{texte(s,110);valider(orientation.code(orientation.chemin(s))===s);return s};
+ const options=v=>{
+  objet(v);const tenues={};
+  for(const c of ['mina','teo'])if(v.tenues?.[c])tenues[c]=selection(v.tenues[c],['classique','azur','rose']);
+  return {interface:selection(v.interface,['fr','en']),pdf:selection(v.pdf,['',...Object.keys(languesPDF)]),taille:selection(v.taille,['14','16','18','20']),guide:bool(v.guide),voix:bool(v.voix),animation:bool(v.animation),personnage:selection(v.personnage,['mina','teo']),tenues};
+ };
+ function resultats(a){
+  objet(a);
+  const best={},err={},d={best,err,xp:entier(a.xp??0),serie:entier(a.serie??0)};
+  if(a.jour){valider(/^[A-Za-z]{3} [A-Za-z]{3} \d\d \d{4}$/.test(a.jour));d.jour=a.jour}
+  for(const [k,v] of Object.entries(objet(a.best||{}))){
+   if(/^(algo|py|lx|web|alg|proba|ia|hyg|en)([0-6]|x|g|s1|s2)$/.test(k))best[k]=entier(v,100);
+  }
+  for(const c of mat){
+   d['r'+c]=entier(a['r'+c]??0);
+   // Le stock d'erreurs ne contient que les lignes des QCM du site.
+   if(Array.isArray(a.err?.[c]))err[c]=a.err[c].filter(q=>typeof q==='string'&&q.length<1500&&q.split('~').length>=3).slice(-350);
+  }
+  return d;
+ }
+ function rappels(r){
+  return tableau(r,550).filter(e=>/^(cas|q|cours|gaz|mission|devoir)\//.test(e?.id)).map(e=>{
+   const k=texte(e.id,150);valider(/^[a-zA-Z0-9./-]+$/.test(k));
+   return {id:k,titre:texte(e.titre,180),q:texte(e.q,2000),r:texte(e.r,2000),fautes:entier(e.fautes),etape:entier(e.etape,2),depart:entier(e.depart,100000),echeance:entier(e.echeance,100000)};
+  });
+ }
+ const jeu=/^chercheur\.v1\.[a-zA-Z0-9.-]{1,110}$/,indice=/^jeu3d\.[a-zA-Z0-9.-]{1,110}$/;
+ function progres(k,v){
+  if(k==='ae')return resultats(v);
+  if(k==='preferences7')return options(v);
+  if(k==='revisions8')return rappels(v);
+  if(k==='parcoursScolaire1')return parcours(v);
+  if(k==='thermodynamique-gaz-1')return tableau(v,5).map(t=>selection(t,gaz));
+  if(k==='bilanDevoirs8'){
+   const r={};for(const [nom,val] of Object.entries(objet(v))){
+    selection(nom,['Espaces','IA','Logique','Matrices','Probabilité']);
+    r[nom]={nombre:entier(val.nombre),qcm:val.qcm===null?null:entier(val.qcm,20)};
+   }return r;
+  }
+  if(/^flash6\/cours\/(algo|py|lx|web|alg|proba|ia|hyg|en)$/.test(k)){
+   const cartes={};for(const [i,x] of Object.entries(objet(v))){valider(/^[0-6]-[0-3]$/.test(i));cartes[i]=bool(x)}
+   return cartes;
+  }
+  if(indice.test(k))return entier(v,200);
+  if(jeu.test(k)){
+   const succes=tableau(v.succes,180).map(t=>{
+    valider(/^[a-z-]+\/(?:\.\/\?cours=[a-z]+&chapitre=\d{1,2}|cours-thermodynamique\.html#[a-z-]+|bibliotheque\.html\?livre=(analyse|algebre)-1&page=\d{1,3})$/.test(texte(t,140)));return t;
+   });
+   valider(new Set(succes).size===succes.length);
+   const r={succes,serveur:bool(v.serveur)};
+   if(v.position){const p=v.position;r.position={x:reel(p.x,-5,5),z:reel(p.z,-23,6),angle:reel(p.angle,-1e6,1e6),vertical:reel(p.vertical,-1.24,1.24)}}
+   return r;
+  }
+  throw Error('clé inconnue');
+ }
+ function prendre(){
+  const dossier={ae:resultats(lire('ae',{})),preferences7:options(optionsAlgo),revisions8:rappels(lire('revisions8',[]))};
+  for(const k of ['parcoursScolaire1','thermodynamique-gaz-1','bilanDevoirs8',...mat.map(c=>'flash6/cours/'+c)]){
+   const v=k==='parcoursScolaire1'?stockage.getItem(k):lire(k,null);
+   if(v!==null)dossier[k]=progres(k,v);
+  }
+  for(let i=0;i<localStorage.length;i++){
+   const n=localStorage.key(i);if(!n?.startsWith(stockage.prefix))continue;
+   const k=n.slice(stockage.prefix.length);
+   if(jeu.test(k)||indice.test(k))dossier[k]=progres(k,lire(k,null));
+  }
+  return dossier;
+ }
+ function verifier(data){
+  objet(data);valider(data.ae&&data.preferences7&&data.revisions8&&Object.keys(data).length<=550);
+  const valide={};for(const [k,v] of Object.entries(data))valide[k]=progres(k,v);
+  valider(JSON.stringify(valide)===JSON.stringify(data));return valide;
+ }
+ const limite=3*1024*1024;
+ async function empreinte(v){
+  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)));
+  return Array.from(new Uint8Array(h),n=>n.toString(16).padStart(2,'0')).join('');
+ }
+ async function preparer(donnees){
+  const contenu={format:'AlgoEntraine',version:1,cree:new Date().toISOString(),pdfInclus:false,donnees:verifier(donnees)};
+  const fichier=JSON.stringify({contenu,empreinte:await empreinte(contenu)});
+  valider(new Blob([fichier]).size<=limite);return fichier;
+ }
+ async function verifierFichier(texteBrut){
+  const {contenu,empreinte:somme}=JSON.parse(texteBrut);
+  valider(contenu?.format==='AlgoEntraine'&&contenu.version===1&&contenu.pdfInclus===false&&typeof contenu.cree==='string'&&Number.isFinite(Date.parse(contenu.cree)));
+  valider(await empreinte(contenu)===somme);
+  return verifier(contenu.donnees);
+ }
+ function restaurer(nouveau,ancien,copie){
+  const cles=new Set([...Object.keys(ancien),...Object.keys(nouveau)]),originaux=new Map();
+  const precedente=stockage.getItem(cleCopie);
+  try{
+   stockage.setItem(cleCopie,copie);
+   for(const cle of cles){
+    originaux.set(cle,stockage.getItem(cle));
+    let v=nouveau[cle];
+    if(cle==='ae'){
+     const a=lire('ae',{});
+     v={...v,code:a.code||{}};
+     for(const n of ['name','libre'])if(Object.hasOwn(a,n))v[n]=a[n];
+    }
+    if(cle==='preferences7'&&optionsAlgo.nomsGuides)v={...v,nomsGuides:optionsAlgo.nomsGuides};
+    if(cle==='revisions8')v=[...v,...lire(cle,[]).filter(x=>x.id?.startsWith('pdf/'))].slice(-550);
+    if(v===undefined)stockage.removeItem(cle);
+    else stockage.setItem(cle,cle==='parcoursScolaire1'?v:JSON.stringify(v));
+   }
+  }catch{
+   for(const [k] of originaux)stockage.removeItem(k);
+   if(precedente===null)stockage.removeItem(cleCopie);else stockage.setItem(cleCopie,precedente);
+   for(const [k,v] of originaux)if(v!==null)stockage.setItem(k,v);
+   throw Error('stockage');
+  }
+ }
+ function bilan(d){
+  const points=Object.entries(d).filter(([k])=>jeu.test(k)).reduce((s,[,v])=>s+v.succes.length*10+(v.serveur?5:0),0);
+  const nombre=(n,nom)=>n+' '+nom+(n>1?'s':'');
+  const total=Object.keys(d.ae.best).length+Object.keys(d.bilanDevoirs8||{}).length;
+  return d.ae.xp+' XP · '+nombre(points,'point')+' en 3D · '+nombre(total,'résultat')+' · '+nombre(d.revisions8.length,'rappel');
+ }
+ async function importer(fichier){
+  try{
+   const donnees=await verifierFichier(fichier),d=id('confirmationSauve');
+   id('detailSauve').textContent='Progression actuelle · '+bilan(prendre())+'. Après import · '+bilan(donnees)+'.';
+   d.showModal();id('confirmerImport').onclick=async()=>{
+    d.close();
+    try{
+     const avant=prendre(),copie=await preparer(avant);
+     restaurer(donnees,avant,copie);
+     history.replaceState({restaure:true},'',location.pathname+'#sauvegarde');location.reload();
+    }catch{etat.textContent='Restauration annulée. Vérifie l’espace libre du navigateur.'}
+   };
+  }catch{etat.textContent='Fichier refusé. Format, version ou intégrité incorrects. Aucune donnée modifiée.'}
+ }
+ id('annulerImport').onclick=()=>id('confirmationSauve').close();
+ id('exporter').onclick=async()=>{
+  try{
+   const data=prendre(),fichier=await preparer(data);
+   const lien=document.createElement('a');lien.href=URL.createObjectURL(new Blob([fichier],{type:'application/json'}));
+   lien.download='AlgoEntraine-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+   document.body.append(lien);lien.click();lien.remove();setTimeout(()=>URL.revokeObjectURL(lien.href),30000);
+   etat.textContent='Export préparé · '+bilan(data)+'. Sans PDF.';
+  }catch{etat.textContent='Export impossible. Utilise le site en HTTPS et vérifie le stockage.'}
+ };
+ id('importerProgression').onclick=()=>id('choixSauve').click();
+ id('choixSauve').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!/\.json$/i.test(f.name)||f.size>limite||!f.size){etat.textContent='Choisis un fichier JSON AlgoEntraîne de moins de 3 Mo.';return}
+  try{await importer(await f.text())}catch{etat.textContent='Fichier inaccessible.'}
+ };
+ try{
+  id('ancienneSauve').hidden=!stockage.getItem(cleCopie);
+  id('ancienneSauve').onclick=()=>importer(stockage.getItem(cleCopie));
+  if(history.state?.restaure&&!id('ancienneSauve').hidden){
+   etat.textContent='Import terminé. Tu peux restaurer la copie précédente.';
+   history.replaceState(null,'',location.href);
+  }
+ }catch{}
+})();
+</script></body></html>

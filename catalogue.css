@@ -1,0 +1,26 @@
+.bascule{display:flex;background:#e4e7f7;border-radius:14px;padding:5px;max-width:498px;margin:18px 0}
+.bascule button{flex:1;justify-content:center;background:none;border:none;color:#4e5775;font-weight:700}
+.bascule [aria-pressed=true]{background:white;box-shadow:0 3px 9px #16105414;color:#3d36b9}
+#partages h2{margin:0}
+#partages p{font-size:.92rem;color:#424b75}
+.classement,.rangGuide{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.classement label{display:block;font-weight:650;font-size:.84rem;flex:1 1 150px;min-width:0}
+.classement label[hidden],#suiteGuides[hidden],#partages[hidden],#prive[hidden]{display:none!important}
+#partages .classement select,#partages .rangGuide select{width:100%;margin:5px 0;max-width:none}
+#partages .rangGuide select{flex:1 1 150px;min-width:0;max-width:340px}
+.rangGuide{align-items:center;margin-top:6px}
+#guides .guide-public{cursor:pointer;transition:box-shadow .2s ease}
+#guides .guide-public:hover{box-shadow:0 8px 19px #29287b18}
+#guides .ouvrirPDF{background:linear-gradient(118deg,#232a6a,#6257d9);border:0;padding:15px;gap:10px;margin:0 0 14px;text-align:left;font-size:.82rem;font-weight:700;min-height:70px;border-left:7px solid #c4beff}
+#guides .ouvrirPDF svg{width:32px;height:32px}
+#guides .ouvrirPDF span{margin-left:auto}
+#guides .guide-public:nth-child(3n+2) .ouvrirPDF{background:linear-gradient(110deg,#115369,#09776d);border-left-color:#85e5cc}
+#guides .guide-public:nth-child(3n) .ouvrirPDF{background:linear-gradient(110deg,#713753,#a94b37);border-left-color:#ffba82}
+.ranger8{font-size:.91rem;color:#40389b;margin-top:9px}
+.ranger8 summary{cursor:pointer;padding:7px 0}
+.ranger8 select,.ranger8 button{margin:8px 0;width:100%}
+.offre8{max-height:90dvh;overflow:auto}
+.offre8 input:not([type=checkbox]){padding:9px;border:1px solid #c5c9ea;border-radius:10px;color:#19234d;display:block;width:100%;margin:5px 0 12px}
+.offre8 input[type=checkbox]{width:auto;height:auto}
+.offre8 small{display:block;margin:10px 0}
+@media(max-width:500px){.bascule button{padding:10px 5px;font-size:.85rem}.classement label{flex-basis:115px}#partages .classement select{padding:8px 4px;font-size:.89rem}}

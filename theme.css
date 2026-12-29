@@ -13,8 +13,8 @@ body:has(#v:not([hidden])) .site-top{position:relative}
 body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65px}
 .bandeau,.hero,.intro{background:var(--banniere);border-radius:23px;color:white}
 .bandeau{position:relative;padding:29px 38px;min-height:198px;display:flex;align-items:center;margin:0 0 22px;isolation:isolate;overflow:hidden}
-.intro>svg{animation:survol 6s ease-in-out infinite}
-.bandeau .art-page{position:absolute;top:0;right:2%;height:100%;width:35%;object-fit:contain;pointer-events:none;animation:survol 6s ease-in-out infinite}
+.intro>svg{animation:survol 5.5s ease-in-out infinite}
+.bandeau .art-page{position:absolute;top:0;right:2%;height:100%;width:35%;object-fit:contain;pointer-events:none;animation:survol 5.5s ease-in-out infinite}
 .bandeau .art-page{z-index:-1}
 @keyframes survol{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
 .bandeau>div{max-width:67%}
@@ -31,7 +31,7 @@ body main:not(#v){width:100%;max-width:1180px;margin:0 auto;padding:26px 22px 65
 .bandeau.compact{min-height:116px;padding:18px 28px;margin-bottom:17px}
 .bandeau.compact h1{font-size:clamp(22px,2.5vw,31px);margin:5px 0}
 .bandeau.compact .art-page{width:25%}
-@media(max-width:960px){
+@media(max-width:1090px){
  .site-top{gap:9px;min-height:60px;padding:10px 16px}
  .site-top #navigation{display:none}
  .site-top #menuSite{display:flex;order:3}

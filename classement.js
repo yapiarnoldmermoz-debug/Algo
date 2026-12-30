@@ -1,5 +1,5 @@
 // Sélection indépendante du profil. Les mêmes parcours servent sur les différentes pages.
-function classement(zone,changer){
+function classement(zone,changer,cible=''){
  const familles=[];
  function enumerer(liste){
   const dernier=liste.at(-1);
@@ -9,6 +9,10 @@ function classement(zone,changer){
  }
  orientation.niveaux.forEach(e=>enumerer([e]));
  let chemin=orientation.lire();
+ if(cible)for(const f of familles){
+  const m=f.matieres.find(e=>orientation.code([...f.liste,e])===cible);
+  if(m){chemin=[...f.liste,m];break}
+ }
  const selecteurs=[['Niveau','Tous les niveaux'],['Classe','Toutes les classes'],['Filière','Toutes les filières'],['Semestre','Tous les semestres'],['Matière','Toutes les matières']].map(([nom,tous],j)=>{
   const l=document.createElement('label'),s=document.createElement('select');l.textContent=nom;s.dataset.filtre=j;
   l.append(s);zone.append(l);

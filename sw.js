@@ -1,8 +1,8 @@
 // Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v16';
+const version=prefix+'v17';
 const root=self.registration.scope;
-const essentiel=['index.html','bac.html','profil.html','commun.css','devoirs.html','bibliotheque.html',
+const essentiel=['fonds-fomesoutra.js','index.html','bac.html','profil.html','commun.css','devoirs.html','bibliotheque.html',
   'cours-thermodynamique.html','cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];
 const outils=['communaute.html','mina/teo-bonjour.webp','mina/teo-courage.webp','mina/teo-repos.webp','mina/teo-bravo.webp',
   'moteurs/bash.js','moteurs/python.js','moteurs/katex.css','moteurs/katex.js',

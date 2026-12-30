@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-Xt8HMZ2NX8GOh14OiOkpQd/in9fu31BVhhILSyF0NAA=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-HnsOAyH02Sco577v0zvrKfRGLRy4E7S6LqVQHi7CnJg=' 'sha256-fcpr7whvq9fgiL9hTYJXGr3XqmzAyvTZhcXxt0RV1tU=' 'sha256-dGFxkLjCCNcR6qTAu/8tho5Zx0RJ4gmPBwpRK9ciB+8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob: https://api.github.com/repos/yapiarnoldmermoz-debug/Algo/issues https://0.peerjs.com/ wss://0.peerjs.com/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-Xt8HMZ2NX8GOh14OiOkpQd/in9fu31BVhhILSyF0NAA=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-oNSsMXICu3l/z4rKz6aW7aHJiR6CDW3cY9ZLf1hSQ24=' 'sha256-fcpr7whvq9fgiL9hTYJXGr3XqmzAyvTZhcXxt0RV1tU=' 'sha256-dGFxkLjCCNcR6qTAu/8tho5Zx0RJ4gmPBwpRK9ciB+8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob: https://api.github.com/repos/yapiarnoldmermoz-debug/Algo/issues https://0.peerjs.com/ wss://0.peerjs.com/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Communauté · AlgoEntraîne</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
 <style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
@@ -1186,7 +1186,7 @@ const orientation=(()=>{
 })();
 </script><script data-source="classement.js">
 // Sélection indépendante du profil. Les mêmes parcours servent sur les différentes pages.
-function classement(zone,changer){
+function classement(zone,changer,cible=''){
  const familles=[];
  function enumerer(liste){
   const dernier=liste.at(-1);
@@ -1196,6 +1196,10 @@ function classement(zone,changer){
  }
  orientation.niveaux.forEach(e=>enumerer([e]));
  let chemin=orientation.lire();
+ if(cible)for(const f of familles){
+  const m=f.matieres.find(e=>orientation.code([...f.liste,e])===cible);
+  if(m){chemin=[...f.liste,m];break}
+ }
  const selecteurs=[['Niveau','Tous les niveaux'],['Classe','Toutes les classes'],['Filière','Toutes les filières'],['Semestre','Tous les semestres'],['Matière','Toutes les matières']].map(([nom,tous],j)=>{
   const l=document.createElement('label'),s=document.createElement('select');l.textContent=nom;s.dataset.filtre=j;
   l.append(s);zone.append(l);

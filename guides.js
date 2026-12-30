@@ -21,7 +21,8 @@
  for(const [k,m] of matieres)filtre.add(new Option(m,k));
  const cours=new URLSearchParams(location.search).get('cours');
  let tout=false,attente=false;
- const parcours=classement($('arbre'),()=>{tout=false;filtre.value='';liste()});
+ const cible=new URLSearchParams(location.search).get('collection');
+ const parcours=classement($('arbre'),()=>{tout=false;filtre.value='';liste()},cible);
  for(const nom of parcours.matieres)if(!subjects.includes(nom))for(const el of [$('m'),$('filter')])el.add(new Option(nom,nom));
  const saisie=$('chercherLivre'),panneau=$('choixLivre');
  $('filtresLivre').onclick=()=>{
@@ -53,7 +54,11 @@
   const choix=disponibles.filter(g=>(!filtre.value||filtre.value===g[0])&&mots.every(m=>norm([g[1],g[3],matieres.get(g[0])].join(' ')).includes(m)));
   const etat=$('etatGuide'),limite=6;
   const contexte=[...chemin.map(e=>e.nom),matieres.get(filtre.value)].filter(Boolean).join(' › ')||'Tous les parcours';
-  etat.textContent=(choix.length?choix.length+' PDF':saisie.value.trim()?'Aucun résultat':'Bientôt')+' · '+contexte;
+  const codes=parcours.familles().flatMap(f=>f.matieres.filter(m=>
+   (!matiere||m===matiere)&&(!filtre.value||associer(m,f.liste).includes(filtre.value))
+  ).map(m=>orientation.code([...f.liste,m])));
+  const nombre=choix.length+catalogueFS.filtrer(codes,mots);
+  etat.textContent=(nombre?nombre+' PDF':saisie.value.trim()?'Aucun résultat':'Bientôt')+' · '+contexte;
   $('filtresLivre').classList.toggle('filtreActif',!!(chemin.length||filtre.value));
   $('toutGuide').hidden=!chemin.length&&!filtre.value&&!saisie.value;
   if(chemin.some(e=>e.id==='ssmt')&&chemin.some(e=>e.id==='s2')&&(!matiere||matiere.id==='thermo')){
@@ -90,6 +95,9 @@
    grille.append(card);
   }
  }
- filtre.onchange=()=>{tout=false;liste()};suite.onclick=()=>{tout=!tout;liste();if(!tout)bloc.scrollIntoView({block:'start'})};liste();
+ filtre.onchange=()=>{tout=false;liste()};suite.onclick=()=>{tout=!tout;liste();if(!tout)bloc.scrollIntoView({block:'start'})};
+ if(!cible&&!ouvrage&&!cours&&location.hash==='#docsFomesoutra')parcours.effacer();
+ else liste();
+ catalogueFS.activer();
  if(ouvrage)grille.querySelector('[data-livre="'+ouvrage[4]+'"] .ouvrirPDF')?.click();
 })();

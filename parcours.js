@@ -68,16 +68,19 @@ const parcoursScolaire=(()=>{
  }
  const bientot=()=>texte('Bientôt','Coming soon');
  function carte(e,rang,cycle){
+  const documents=fomesoutra.nombre(code([...actuel,e]));
+  const compteur=documents?documents+' PDF':'';
   if(e.chapitre)return `<a class="choix-etude lycee" data-chapitre="${e.id}" href="${e.chapitre}"><i>${icone('livre')}</i>
-   <span class="intitule"><strong>${e.nom}</strong><small>${texte('1 chapitre · Gaz parfaits','1 chapter · Ideal gases')}</small></span>
+   <span class="intitule"><strong>${e.nom}</strong><small>${texte('1 chapitre · Gaz parfaits','1 chapter · Ideal gases')+(compteur?' · '+compteur:'')}</small></span>
    <span class="direction">${icone('fleche')}</span></a>`;
-  const vide=!(e.liens||e.enfants).length;
+  const vide=!documents&&!(e.liens||e.enfants).length;
   const couleur=cycle?e.id:['college','lycee','universite'][rang%3];
   const info=e.id==='s1'||e.id==='s2'?
     texte('Semestre ','Semester ')+e.id[1]+(e.info?' · '+e.info+' · '+texte('à vérifier','unconfirmed'):''):e.info;
   return `<button type="button" class="choix-etude ${couleur}" data-choix="${e.id}">
    ${cycle?'<span class="fond-cycle">'+illustration(e.id)+'</span>':e.liens?'<i>'+icone('livre')+'</i>':''}
    <span class="intitule"><strong>${e.nom}</strong>${info?'<small>'+info+'</small>':''}
+   ${compteur?'<small>'+compteur+'</small>':''}
    ${vide?'<small class="a-venir">'+bientot()+'</small>':''}</span>
    <span class="direction">${icone('fleche')}</span></button>`;
  }
@@ -89,6 +92,7 @@ const parcoursScolaire=(()=>{
     <p class="description-ressources">${texte('Ces contenus existants peuvent couvrir une partie de la matière à un autre niveau.','These existing materials may cover part of the subject at another level.')}</p>
     <div class="grille-choix ressources">${fin.liens.map(([nom,lien,picto])=>`<a class="choix-etude college" href="${esc(lien)}"><i>${icone(picto)}</i><strong class="intitule">${nom}</strong><span class="direction">${icone('fleche')}</span></a>`).join('')}</div>`;
   }
+  if(!enfants?.length&&fomesoutra.nombre(code(liste)))return '';
   if(!enfants?.length)return `<div class="sans-contenu">${icone('livre')}<h2>${bientot()}</h2>
     <p>${texte('Aucun contenu disponible pour le moment.','No materials available yet.')}</p></div>`;
   const type=!fin?'cycles':(enfants[0].liens||enfants[0].chapitre)?'matieres-etudes':'classes';
@@ -130,6 +134,8 @@ const parcoursScolaire=(()=>{
    <div class="suivi9">${collectionBadges()}
    <details id="calendrier"><summary>Mon calendrier et mes examens</summary><div id="agenda7"></div></details></div>
    </div>`;
+  const choixPDF=fomesoutra.selection(code(liste));
+  if(choixPDF)zone.querySelector('.zone-etudes').prepend(choixPDF);
   tableauDuJour(zone,liste);
   if(guide)zone.querySelector('.tete-parcours').append(guide);
   const direct=zone.querySelector('[data-chapitre]');

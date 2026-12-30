@@ -1,4 +1,6 @@
 (()=>{
+ const ressources=fomesoutra.selection('universite.l1.ssmt.s2.thermo');
+ if(ressources)document.getElementById('docsThermo').append(ressources);
  const el=id=>document.getElementById(id);
  const volume=el('volume'),temperature=el('temperature');
  const nombre=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});

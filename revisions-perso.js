@@ -114,6 +114,7 @@ const revisionsPerso=(()=>{
    form.onsubmit=e=>{
     e.preventDefault();if(verifier.disabled||!champ.value.trim())return;
     const ok=norm(champ.value)===norm(f.mot);champ.disabled=verifier.disabled=true;n++;if(ok)corrects++;
+    if(ok)window.mina?.(corrects===fiches.length?'objectif':'bravo',form.closest('dialog')?zone:null);
     if(!ok)memoire.erreur('pdf/'+f.p.doc.id+'/quiz/'+f.p.page,ref(f.p),f.quiz,f.phrase);
     note.textContent=(ok?'Bravo ! ':'À revoir. La réponse est « '+f.mot+' ». ')+f.phrase;
     compteur.textContent=corrects+' bonne(s) réponse(s) sur '+n+' · '+(fiches.length-n)+' restante(s)';

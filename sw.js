@@ -1,16 +1,16 @@
 // Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v19';
+const version=prefix+'v20';
 const root=self.registration.scope;
 const essentiel=['fonds-fomesoutra.js?v=19','index.html','bac.html','profil.html','commun.css','devoirs.html','bibliotheque.html',
   'cours-thermodynamique.html','cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];
-const outils=['supports/tp-physique.pdf','supports/tp-chimie.pdf','supports/expression.pdf','supports/cinetique.pdf','communaute.html','mina/teo-bonjour.webp','mina/teo-courage.webp','mina/teo-repos.webp','mina/teo-bravo.webp',
+const outils=[...['azur-','rose-','teo-azur-','teo-rose-'].map(p=>'mina/'+p+'bravo.webp'),'supports/tp-physique.pdf','supports/tp-chimie.pdf','supports/expression.pdf','supports/cinetique.pdf','communaute.html','mina/teo-bonjour.webp','mina/teo-courage.webp','mina/teo-repos.webp','mina/teo-bravo.webp',
   'moteurs/bash.js','moteurs/python.js','moteurs/katex.css','moteurs/katex.js',
   'pdf.min.mjs','pdf.worker.min.mjs','illustration.svg','univers.svg','mina/repos.webp','mina/bonjour.webp','mina/bravo.webp','mina/courage.webp','manifest.json','icon-192.png','icon-512.png'];
 const url=path=>new URL(path,root).href;
 // Le moteur de lecture des scans est mis en cache uniquement à la première utilisation.
 const jeu=['parcours.html','jeu/moteur.js?v=13','jeu/atelier-pc.js?v=13','jeu/rendu-pc.js?v=13','jeu/experience.js?v=13','jeu/missions.js','jeu/progression.js','jeu/informatique.glb','jeu/labo.glb'];
-const scans=['moteurs/peerjs.min.js',...['azur-','rose-','teo-azur-','teo-rose-'].flatMap(t=>['bonjour','bravo','courage','repos'].map(a=>'mina/'+t+a+'.webp')),
+const scans=['moteurs/peerjs.min.js',...['azur-','rose-','teo-azur-','teo-rose-'].flatMap(t=>['bonjour','courage','repos'].map(a=>'mina/'+t+a+'.webp')),
  ...jeu,'iles-du-vent/index.html',
  'langues/translator.js','langues/modeles.json','langues/worker/translator-worker.js',
  'langues/worker/bergamot-translator-worker.js','langues/worker/bergamot-translator-worker.wasm',

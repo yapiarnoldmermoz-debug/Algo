@@ -1,0 +1,53 @@
+.mina{position:relative;display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:6px 12px 6px 6px;min-height:83px;background:linear-gradient(100deg,var(--pale-nuit,#efedff),var(--carte-nuit,#fff) 80%);border:1px solid var(--trait-nuit,#d7d6fa);border-radius:19px;color:var(--texte-nuit,#252553);margin:13px 0 17px;font:500 15px/1.46 system-ui,sans-serif;text-align:left;z-index:1}
+.mina img{object-fit:contain;flex:none;margin:-12px 0;filter:drop-shadow(0 4px 3px #39316924)}
+.mina strong{color:var(--lien-nuit,#483bc3);display:block;font-weight:800;margin-bottom:2px}
+.mina button{margin-left:auto;flex:none;color:var(--second-nuit,#514b83);background:none}
+.mina.toast{pointer-events:none}.mina.toast button{pointer-events:auto}
+.mina.toast{position:fixed;z-index:500;bottom:12px;right:16px;max-width:min(410px,94vw);box-shadow:0 12px 55px #10104238;border-color:var(--trait-nuit,#acf1d8);margin:0}
+.mina.bravo{background:linear-gradient(110deg,var(--eau-nuit,#d8fff2),var(--carte-nuit,#fff))}
+@media(max-width:620px){.mina{font-size:13px;gap:6px;padding:10px 4px;min-height:80px;margin:12px 0}.mina img{width:68px;height:78px;margin:-9px 0}.mina.toast{right:3vw}.site-top{gap:7px}}
+
+/* Le personnage garde sa tenue, même quand les animations sont désactivées. */
+.mina .guide-scene{position:relative;display:grid;place-items:center;flex:none;isolation:isolate}
+.mina .guide-scene img{display:block;position:relative;z-index:1}
+.mina .guide-texte{min-width:0;flex:1;overflow-wrap:anywhere}
+.mina .guide-texte strong{display:inline;vertical-align:middle;line-height:1.3}
+.mina .guide-texte span{display:block;line-height:1.35}
+.mina .guide-texte .guide-son,.mina .guide-fermer,#probleme .mina button,#monEspace .mina button{
+ display:inline-grid;place-items:center;vertical-align:middle;margin:0;padding:0;min-width:32px;min-height:32px;width:32px;height:32px;
+ border:0;border-radius:50%;color:var(--lien-nuit,#453abe);background:none;line-height:1;cursor:pointer
+}
+.mina .guide-texte .guide-son,#probleme .mina .guide-son,#monEspace .mina .guide-son{margin-left:5px}
+.mina .guide-fermer,#monEspace .mina .guide-fermer{font-size:22px}
+.mina .guide-son:hover,.mina .guide-fermer:hover{background:var(--pale-nuit,#ebeaff)}
+.mina .guide-son:focus-visible,.mina .guide-fermer:focus-visible{outline:3px solid currentColor;outline-offset:1px}
+.mina.bravo{--etoile:#fcbb39;--accent-guide:#13856d;gap:9px;box-sizing:border-box;
+ background:linear-gradient(112deg,var(--eau-nuit,#c9faed),var(--carte-nuit,#fff) 72%);border:1px solid var(--trait-nuit,#a0e7d8);
+ min-height:114px;padding:8px 10px 8px 0;border-radius:22px}
+.mina.bravo .guide-texte strong{color:var(--menthe-nuit,#096a58)}
+.mina.bravo .guide-scene img{width:120px;height:128px;margin:-18px 0 -8px}
+.mina.bravo .guide-scene:before{content:"";position:absolute;width:69%;height:12px;bottom:0;border-radius:50%;background:#174f6630;filter:blur(2px)}
+.mina.bravo .guide-scene:after{content:"✦";position:absolute;z-index:2;top:18%;left:7%;line-height:1;font-size:17px;color:var(--etoile);
+ text-shadow:4.9em 1.4em 0 var(--accent-guide),.23em 2.8em 0 var(--lien-nuit,#7263db);pointer-events:none}
+.mina.toast.bravo{width:min(370px,94vw);right:clamp(8px,3vw,25px);box-shadow:0 14px 46px #12123e29}
+#essayerGuide,#monEspace #testerPersonnage{display:flex;align-items:center;justify-content:center;min-height:42px;width:100%;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;color:var(--lien-nuit,#4339ad);background:var(--pale-nuit,#f0eeff);border:1px solid var(--trait-nuit,#d9d4ff);margin:6px 0}
+#essayerGuide:disabled{opacity:.55}
+#essaiGuide small[hidden],#essaiProfil>small:empty{display:none}
+#essaiGuide,#essaiProfil{scroll-margin:0 0 70px}
+.mina.bravo .guide-texte{font-weight:600}
+dialog .mina.bravo{scroll-margin-block:16px}
+#prefs .mina.bravo,.jeu-cartes .mina.bravo,#probleme .mina.bravo{margin:15px 0 6px}
+@media(max-width:490px){
+ .mina.bravo{min-height:94px;gap:6px;padding-right:5px;border-radius:18px}
+ .mina.bravo .guide-scene img{width:92px;height:99px;margin:-10px 0 -4px}
+ .mina.bravo .guide-scene:after{font-size:13px}
+ .mina.bravo .guide-texte{font-size:13.5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calme) .mina.danse{animation:guide-entree .32s cubic-bezier(.17,.82,.32,1.18)}
+ html:not(.calme) .mina.danse .guide-scene:after{animation:guide-eclat .6s ease-in-out 8}
+ html:not(.calme) .mina.danse .guide-scene:before{animation:guide-appui 2.4s ease 2}
+}
+@keyframes guide-eclat{0%,100%{opacity:.35;transform:translateY(4px)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes guide-appui{0%,75%,100%{transform:scaleX(1);opacity:.9}88%{transform:scaleX(.65);opacity:.45}}
+@keyframes guide-entree{from{opacity:0;transform:translateY(11px) scale(.96)}to{opacity:1;transform:none}}

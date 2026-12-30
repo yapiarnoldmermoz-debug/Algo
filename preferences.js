@@ -1,5 +1,5 @@
 (()=>{
- const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:false,personnage:'mina',theme:'auto',couleur:'violet',tableau:true};
+ const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:true,personnage:'mina',theme:'auto',couleur:'violet',tableau:true};
  const pref=window.optionsAlgo={...defaut};
  try{Object.assign(pref,JSON.parse(stockage.getItem('preferences7')))}catch{}
  const doc=document.documentElement;
@@ -12,6 +12,8 @@
  const reinitialiser=()=>apparence(pref.theme,pref.couleur);
  systeme.addEventListener?.('change',reinitialiser);
  const vocabulaire={
+ 'Tester la victoire':'Try the celebration','Écouter la voix et voir la danse':'Preview voice and dance',
+ 'La voix dépend des langues installées sur ton appareil.':'The voice depends on the languages installed on your device.',
  'Afficher mes révisions sur l’accueil':'Show my studies on the home page','Apprendre':'Learn','Pratiquer':'Practice','Explorer':'Explore','Mon espace':'My space','Quitter':'Exit','Thème':'Theme','Comme mon appareil':'Match my device','Clair':'Light','Sombre':'Dark','Couleur principale':'Accent color','Violet':'Purple','Bleu':'Blue','Lagon':'Teal','Tous les cours':'All courses',
  'Accueil':'Home','Cours':'Courses','Éditeur':'Editor','Devoirs':'Assignments','Bibliothèque':'Library','Paramètres':'Settings',
  'Espace de révision':'Study space','Que veux-tu travailler ?':'What would you like to study?',
@@ -113,9 +115,23 @@
  <label>Personnage<select name="personnage"><option value="mina">Mina</option><option value="teo">Téo</option></select></label>
  <label class="pref-ligne">Afficher le personnage<input type="checkbox" name="guide"></label>
  <label class="pref-ligne">Voix du personnage<input type="checkbox" name="voix"></label>
+ <button id="essayerGuide" type="button">Tester la victoire</button>
+ <div id="essaiGuide"><small>La voix dépend des langues installées sur ton appareil.</small></div>
  </div><div class="bouton-pref"><button class="pref-ok">Enregistrer</button></div></form>`;
  document.body.append(boite);
  const formulaire=boite.querySelector('form'),champs=formulaire.elements;
+ const essai=document.getElementById('essaiGuide'),essayer=document.getElementById('essayerGuide');
+ const resetEssai=()=>{
+  if(essai.querySelector('.mina'))window.mina.fermer();
+  essayer.disabled=!champs.guide.checked;
+  essai.querySelector('small').textContent=champs.interface.value==='en'?'The voice depends on the languages installed on your device.':'La voix dépend des langues installées sur ton appareil.';
+  essai.querySelector('small').hidden=!champs.voix.checked||!champs.guide.checked;
+ };
+ for(const k of ['guide','voix','personnage','animation','interface'])champs[k].onchange=resetEssai;
+ essayer.onclick=()=>{
+  window.mina.essayer(essai,{personnage:champs.personnage.value,animation:champs.animation.checked,voix:champs.voix.checked,interface:champs.interface.value});
+  essai.scrollIntoView({block:'nearest'});
+ };
  champs.theme.onchange=champs.couleur.onchange=()=>apparence(champs.theme.value,champs.couleur.value);
  boite.addEventListener('close',reinitialiser);
  for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
@@ -124,7 +140,7 @@
   for(const cle of Object.keys(defaut)){
    const e=champs[cle];if(e.type==='checkbox')e.checked=pref[cle];else e.value=pref[cle];
   }
-  boite.showModal();
+  resetEssai();boite.showModal();
  };
  formulaire.onsubmit=e=>{
   e.preventDefault();
@@ -133,48 +149,12 @@
   }
   try{stockage.setItem('preferences7',JSON.stringify(pref))}catch{}
   appliquer();boite.close();
-  if(!pref.guide||!pref.voix)window.speechSynthesis?.cancel();
-  document.querySelector('.mina')?.remove();
+  window.mina.fermer();
   if(pref.guide)mina('bonjour');
  };
  appliquer();
- const phrases={
-  bonjour:['Bienvenue ! Choisis une matière et on commence ensemble.','Quel plaisir de te revoir ! On fait un exercice ?','Te revoilà ! On révise quelques cartes ?'],
-  courage:['Essaie de redire la règle avec tes mots. Tu peux y arriver !','Un pas à la fois. Cherche un exemple avant de regarder le corrigé.','Fais une pause après cet exemple et prédis le résultat.'],
-  bravo:['Bravo ! Tu as réussi. Essaie maintenant sans indice.','Bien joué ! Pense à ce qui t’a permis de trouver la réponse.','Super travail ! Tu peux passer à la suite.']
- };
- const english={bonjour:['Welcome! Choose a subject and let’s begin.','Welcome back! Shall we try an exercise?'],courage:['Keep going! Try to explain this in your own words.'],bravo:['Well done! Can you do it again without a hint?']};
- let compte=0,timer;
- window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
- window.mina=(type,zone)=>{
-  clearTimeout(timer);document.querySelector('.mina')?.remove();
-  if(document.body.classList.contains('concentration')||!pref.guide||document.querySelector('#end:not([hidden])'))return;
-  const en=pref.interface==='en',liste=(en?english:phrases)[type];
-  const premier=type==='bonjour'&&document.querySelector('.portail.debut');
-  const texte=premier?(en?'Welcome! Let’s choose your study path.':compte?'Quel plaisir de te revoir ! On reprend ensemble ?':'Bienvenue ! Je suis là pour t’aider à réviser.'):liste[compte++%liste.length],b=document.createElement('aside');
-  const garcon=pref.personnage==="teo";
-  b.className='mina '+type;b.setAttribute('role','status');
-  const image=pref.animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches?type:'repos';
-  b.innerHTML=`<img src="${imagePersonnage(pref.personnage,image)}" width="88" height="98" alt=""><div><strong>${garcon?"Téo":"Mina"}</strong><span></span></div><button aria-label="Fermer">×</button>`;
-  b.querySelector('span').textContent=texte;
-  const alias=pref.nomsGuides?.[pref.personnage];
-  if(typeof alias==='string'&&alias.trim())b.querySelector('strong').textContent=alias.slice(0,18);
-  const img=b.querySelector('img');
-  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(pref.personnage,'repos','classique')};
-  b.querySelector('button').onclick=()=>{b.remove();if(pref.voix)window.speechSynthesis?.cancel()};
-  const ancre=document.querySelector('#accueil .hero,#lecon .bandeau,.lecture-longue .bandeau');
-  if(zone)zone.querySelector('.interieur-cartes')?.append(b);
-  else if(type!=='bravo'&&ancre)ancre.after(b);
-  else{b.classList.add('toast');document.body.append(b)}
-  if(pref.voix&&'speechSynthesis' in window){
-   const son=new SpeechSynthesisUtterance(texte);son.lang=en?'en-US':'fr-FR';son.rate=1;
-   speechSynthesis.cancel();speechSynthesis.speak(son);
-  }
-  if(b.classList.contains('toast'))timer=setTimeout(()=>b.remove(),4600);
- };
  addEventListener('DOMContentLoaded',()=>{
   if(pref.interface==='en')langue(document.body);
-  try{compte=Number(stockage.getItem('visitesAlgo')||0);stockage.setItem('visitesAlgo',compte+1)}catch{}
   if(document.querySelector('#accueil'))mina('bonjour');
   if(document.querySelector('.lecture-longue'))mina('courage');
  });

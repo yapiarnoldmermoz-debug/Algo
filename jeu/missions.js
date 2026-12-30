@@ -56,6 +56,7 @@ const missionsChercheur=(()=>{
   return liste;
  }
  async function lancer(){
+  if(dialog.querySelector('.mina'))window.mina?.fermer();
   etiquette();zone.replaceChildren();dialog.scrollTop=0;
   const ticket=++demande,s=actif();
   if(!s&&semestre.length>=2&&semestre.at(-1).enfants?.length===0){ajout('h2','Bientôt');ajout('p','Aucune matière disponible dans ce parcours pour le moment.');return}
@@ -108,6 +109,7 @@ const missionsChercheur=(()=>{
    ajout('h3','Mission réussie !',info);
    const premier=!progressionJeu.ouvert(),gain=progressionJeu.reussir(s,q);
    ajout('p',gain?(premier?'★ +10 points · Accès à la salle serveur débloqué !':'★ +10 points · Total de '+progressionJeu.points()+' points'):'Déjà réussi · Tes points sont conservés.',info,'gainJeu');
+   window.mina?.(premier?'objectif':'bravo',info);
    explication();
    try{stockage.setItem(cle,(index+1)%banque.length)}catch{}
    el('objectif').textContent='Mission réussie !';
@@ -156,7 +158,7 @@ const missionsChercheur=(()=>{
    else if(!p.active()){
     if(type==='serveur'){
      ajout('p','Les serveurs sont prêts. Active le système pour ouvrir la porte du coffre.',haut);
-     ajout('button','Activer les serveurs · +5 points',haut,'boutonServeur').onclick=()=>{p.calibrer();contenu();el('objectif').textContent='Rejoins le coffre'};
+     ajout('button','Activer les serveurs · +5 points',haut,'boutonServeur').onclick=()=>{p.calibrer();contenu();window.mina?.('objectif',haut);el('objectif').textContent='Rejoins le coffre'};
     }else ajout('p','Entre dans la salle serveur et touche une baie pour déverrouiller le coffre.',haut);
    }else ajout('p',type==='prix'?'Bravo ! Tu as déverrouillé les deux portes. Poursuis les missions pour compléter ta collection.':'Coffre ouvert · Choisis une autre mission pour progresser.',haut);
    for(const s of sujets){

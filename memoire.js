@@ -33,7 +33,7 @@ const memoire=(()=>{
   const d=document.createElement('dialog');d.id='espacement';d.setAttribute('aria-labelledby','titreRappels');
   d.innerHTML=`<header><h2 id="titreRappels">Révision espacée</h2><button aria-label="Fermer">×</button></header>
    <div class="retours"><p>Après une erreur, retrouve la question à J+1, J+3 et J+7. Une nouvelle erreur relance le cycle. Prends le temps de répondre de mémoire.</p>
-   <div id="questionRetour"></div><p id="alerteRetour" role="status"></p>
+   <div id="questionRetour"></div><p id="alerteRetour" role="status"></p><div id="victoireRetour"></div>
    <h3>Mes points faibles</h3><div id="pointsFaibles"></div></div>`;
   document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();
   function el(z,k,t=''){const x=document.createElement(k);x.textContent=t;z.append(x);return x}
@@ -60,6 +60,8 @@ const memoire=(()=>{
        else{y.etape++;y.echeance=Math.max(jour()+1,y.depart+([1,3,7,8][y.etape]||1))}
        note.textContent=sauver(tous.filter(t=>t.etape<3))?(y.etape===3?'Cycle terminé. Bravo !':'Prochain rappel le '+date(y.echeance)+'.'):'Stockage indisponible. La réponse n’a pas été conservée.';
        rendre();
+       if(ok)window.mina?.(y.etape===3?'objectif':'bravo',d.querySelector('#victoireRetour'));
+       else if(d.querySelector('.mina'))window.mina.fermer();
       };
      }
     };

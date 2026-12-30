@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-OtA2ybJhU7jfULCSFhr1hGq3E7o9xMvU575xjpkDDew=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-NPaRJlvMxXdlNL7N9MP5XctaeSWEm/wwzLId/tP80E4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -839,7 +839,7 @@ const stockage=(()=>{
    objectif:['You reached your goal!','Yay! Challenge complete!','Amazing! Let’s dance!']
   }
  };
- let actif=null,fin,parole;
+ let actif=null,fin,parole,attente;
  const synthese=window.speechSynthesis;
  const compte={bonjour:0,courage:0,bravo:0,objectif:0};
  // La page d'accueil est construite après le chargement de ce script.
@@ -854,28 +854,55 @@ const stockage=(()=>{
   }catch{}
  }
  function couper(){
+  attente?.();
   if(parole){parole=null;synthese?.cancel()}
  }
- // Les noms des voix varient selon Android, Windows et macOS.
- function choisirVoix(id,lang){
-  const voix=synthese.getVoices().filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang);
+ // Web Speech n'indique pas l'âge. Seul un libellé explicite permet le mode enfant.
+ const enfant=v=>/(^|[^a-z])(child|children|kid|kids|girl|boy|enfant|enfantine|fille|garçon)(?![a-z])/i.test(v.name);
+ const codeVoix=v=>JSON.stringify([v.lang,v.name,v.voiceURI||'']);
+ // Ces identifiants dépendent de l'appareil. Ils restent hors des sauvegardes exportées.
+ const cleVoix=(id,lang)=>'voixGuide.'+lang+'.'+id;
+ function choixVoix(id,lang){
+  try{return stockage.getItem(cleVoix(id,lang))||'auto'}catch{return 'auto'}
+ }
+ function voixDisponibles(lang){
+  try{return synthese.getVoices().filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang)}
+  catch{return []}
+ }
+ function choisirVoix(id,liste,choix){
+  if(choix!=='auto'&&choix!=='enfant')return liste.find(v=>codeVoix(v)===choix);
+  const jeunes=liste.filter(enfant);
+  const voix=jeunes.length||choix==='enfant'?jeunes:[...liste];
   const fille=/girl|fille|female|amelie|amélie|audrey|denise|hortense|julie|lea\b|léa\b|marie|samantha|zira|victoria|sandy/i;
   const garcon=/boy|garçon|\bmale\b|thomas|paul|henri|claude|daniel|aaron|david|george|jacques|eddy/i;
   const prefere=id==='teo'?garcon:fille,autre=id==='teo'?fille:garcon;
-  const points=v=>(/child|enfant|kid|girl|boy/i.test(v.name)?10:0)+(prefere.test(v.name)?6:autre.test(v.name)?-5:0)+(v.localService?2:0)+(v.default?1:0);
+  const points=v=>(prefere.test(v.name)?6:autre.test(v.name)?-5:0)+(v.localService?2:0)+(v.default?1:0);
   return voix.sort((a,b)=>points(b)-points(a))[0];
  }
- function parler(id,lang,texte,victoire,etat){
+ function parler(id,lang,texte,victoire,etat,patienter=true){
   couper();
   const probleme=()=>etat(lang==='fr'?'Voix indisponible. Vérifie la synthèse vocale de ton appareil.':'No voice available. Check your device speech settings.');
   if(!synthese||!window.SpeechSynthesisUtterance){probleme();return}
   try{
+   const choix=choixVoix(id,lang),liste=voixDisponibles(lang),voix=choisirVoix(id,liste,choix);
+   // Android peut annoncer les voix après le premier appel à getVoices().
+   if(!voix&&patienter&&(!liste.length||choix!=='auto')&&synthese.addEventListener){
+    const reprendre=()=>parler(id,lang,texte,victoire,etat,false);
+    const verifier=()=>{if(choisirVoix(id,voixDisponibles(lang),choix))reprendre()};
+    const delai=setTimeout(reprendre,900);
+    attente=()=>{clearTimeout(delai);synthese.removeEventListener('voiceschanged',verifier);attente=null};
+    synthese.addEventListener('voiceschanged',verifier);
+    return;
+   }
+   if(!voix&&choix!=='auto'){
+    etat(choix==='enfant'?(lang==='fr'?'Aucune voix d’enfant indiquée en français.':'No English voice labelled as a child.'):
+     (lang==='fr'?'Voix indisponible. Vérifie ton profil.':'Voice unavailable. Check your profile.'));
+    return;
+   }
    const son=new SpeechSynthesisUtterance(texte);
-   const voix=choisirVoix(id,lang);
    if(voix)son.voice=voix;
    son.lang=voix?.lang||(lang==='fr'?'fr-FR':'en-US');
-   const jeune=voix&&/child|enfant|kid|girl|boy/i.test(voix.name);
-   son.pitch=(jeune?1.04:id==='teo'?1.28:1.43)+(victoire ? .09 : 0);
+   son.pitch=choix!=='auto'||(voix&&enfant(voix))?1:(id==='teo'?1.28:1.43)+(victoire ? .09 : 0);
    son.rate=(id==='teo'?1.07:1.03)+(victoire ? .08 : 0);
    son.volume=.88;
    son.onend=()=>{if(parole===son)parole=null};
@@ -939,18 +966,37 @@ const stockage=(()=>{
    bouton.ariaLabel=lang==='fr'?'Écouter la voix':'Play voice';
    bouton.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>';
    b.querySelector('strong').after(bouton);
+   let manuel=false;
    const etat=message=>{
     if(actif!==b)return;
-    if(essai)zone.querySelector('small').textContent=message;
+    if(essai){
+     const dejaDit=zone.id==='essaiProfil'&&document.getElementById('dispoVoix')?.textContent.startsWith(message);
+     zone.querySelector('small').textContent=dejaDit?'':message;
+    }
+    else if(manuel){
+     const note=b.querySelector('small')||document.createElement('small');
+     note.textContent=message;b.querySelector('.guide-texte').append(note);
+    }
     bouton.title=message;limiter();
    };
-   const lire=()=>{if(actif===b&&b.isConnected){limiter();parler(id,lang,texte,victoire,etat)}};
-   bouton.onclick=lire;
+   const lire=()=>{
+    if(actif!==b||!b.isConnected)return;
+    if(manuel){
+     bouton.removeAttribute('title');b.querySelector('small')?.remove();
+     if(essai)zone.querySelector('small').textContent='';
+    }
+    limiter();parler(id,lang,texte,victoire,etat);
+   };
+   bouton.onclick=()=>{manuel=true;lire()};
    if(essai||victoire||navigator.userActivation?.hasBeenActive)lire();
   }
   limiter();
  }
  window.mina=(type,zone)=>montrer(type,zone);
+ window.mina.voix={
+  liste:voixDisponibles,enfant,code:codeVoix,choix:choixVoix,selection:choisirVoix,
+  enregistrer:(id,lang,valeur)=>stockage.setItem(cleVoix(id,lang),valeur)
+ };
  window.mina.fermer=fermer;
  window.mina.essayer=(zone,p)=>montrer('bravo',zone,{...pref,...p},true);
  addEventListener('pagehide',fermer);

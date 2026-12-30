@@ -19,7 +19,50 @@
   id('etatPhoto').textContent=enregistrer()?'Avatar enregistré sur cet appareil.':'Avatar non enregistré. Vérifie le stockage du navigateur.';
  };
  form.elements.guide.value=optionsAlgo.personnage;
+ const voix=window.mina.voix,selectVoix=id('voixPersonnage'),dispo=id('dispoVoix');
+ function afficherVoix(){
+  const nom=form.elements.guide.value,lang=optionsAlgo.interface==='en'?'en':'fr',fr=lang==='fr';
+  const choix=voix.choix(nom,lang),liste=voix.liste(lang);
+  const active=voix.selection(nom,liste,choix);
+  id('titreVoix').textContent=fr?(nom==='teo'?'Voix de Téo':'Voix de Mina'):(nom==='teo'?'Téo’s voice':'Mina’s voice');
+  selectVoix.replaceChildren(new Option(fr?'Automatique':'Automatic','auto'),
+   new Option(fr?'Voix d’enfant uniquement':'Child voice only','enfant'));
+  for(const jeune of [true,false]){
+   const groupe=document.createElement('optgroup');
+   groupe.label=jeune?(fr?'Voix indiquées comme enfants':'Labelled as child voices'):(fr?'Autres voix':'Other voices');
+   for(const v of liste.filter(v=>voix.enfant(v)===jeune)){
+    groupe.append(new Option(v.name+' · '+v.lang,voix.code(v)));
+   }
+   if(groupe.childElementCount)selectVoix.append(groupe);
+  }
+  if(!active&&choix!=='auto'&&choix!=='enfant')selectVoix.add(new Option(fr?'Voix indisponible':'Unavailable voice',choix));
+  selectVoix.value=choix;
+  dispo.classList.toggle('enfant',!!active&&voix.enfant(active));
+  if(active&&voix.enfant(active)){
+   dispo.textContent=active.name+(fr?' · Voix indiquée comme enfant par ton appareil.':' · Labelled as a child voice by your device.');
+  }else if(choix==='enfant'){
+   dispo.textContent=fr?'Aucune voix d’enfant indiquée en français. Les messages et les danses restent actifs sans voix.':'No English voice labelled as a child. Messages and dances continue without speech.';
+  }else if(!active&&choix!=='auto'){
+   dispo.textContent=fr?'Cette voix est indisponible sur cet appareil. Choisis-en une autre.':'This voice is unavailable on this device. Choose another one.';
+  }else if(choix==='auto'){
+   dispo.textContent=(active?active.name+' · ':'')+(fr?'Aucune voix d’enfant indiquée en français.':'No child voice listed in English.');
+  }else{
+   dispo.textContent=fr?'Cette voix sera utilisée à sa hauteur naturelle.':'This voice will use its natural pitch.';
+  }
+ }
+ selectVoix.onchange=()=>{
+  window.mina.fermer();id('essaiProfil').querySelector('small').textContent='';
+  try{
+   voix.enregistrer(form.elements.guide.value,optionsAlgo.interface==='en'?'en':'fr',selectVoix.value);
+   afficherVoix();
+  }catch{
+   afficherVoix();dispo.textContent=optionsAlgo.interface==='en'?'Could not save this voice.':'Impossible de mémoriser cette voix.';
+  }
+ };
+ window.speechSynthesis?.addEventListener?.('voiceschanged',afficherVoix);
+ addEventListener('pageshow',afficherVoix);
  function cabine(){
+  afficherVoix();
   if(id('essaiProfil').querySelector('.mina'))window.mina.fermer();
   id('essaiProfil').querySelector('small').textContent='';
   const nom=form.elements.guide.value;

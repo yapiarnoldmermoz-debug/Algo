@@ -49,6 +49,10 @@
 #apercuGuide{width:clamp(68px,20vw,120px);margin:auto}
 #monEspace .cabine label{margin-top:5px}
 #monEspace .cabine select,#monEspace .cabine input{width:100%;min-width:0;font-size:.9rem}
+#choixVoix{scroll-margin-top:105px;margin:0 0 12px}
+#monEspace #voixPersonnage{white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+#dispoVoix,#essaiProfil small{display:block;overflow-wrap:anywhere;font-size:13px;line-height:1.42;margin-top:6px;color:var(--second-nuit,#555e80)}
+#dispoVoix.enfant{color:var(--menthe-nuit,#086352);font-weight:600}
 #sauvegarde{margin-top:16px;scroll-margin-top:90px}
 #sauvegarde p{font-size:.91rem}
 #sauvegarde .sansPdf{padding:12px;background:var(--surface-nuit,#eff3ff);border-radius:11px}

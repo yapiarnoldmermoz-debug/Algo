@@ -98,6 +98,6 @@
  filtre.onchange=()=>{tout=false;liste()};suite.onclick=()=>{tout=!tout;liste();if(!tout)bloc.scrollIntoView({block:'start'})};
  if(!cible&&!ouvrage&&!cours&&location.hash==='#docsFomesoutra')parcours.effacer();
  else liste();
- catalogueFS.activer();
+ catalogueFS.activer(liste);
  if(ouvrage)grille.querySelector('[data-livre="'+ouvrage[4]+'"] .ouvrirPDF')?.click();
 })();

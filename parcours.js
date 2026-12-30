@@ -68,8 +68,9 @@ const parcoursScolaire=(()=>{
  }
  const bientot=()=>texte('Bientôt','Coming soon');
  function carte(e,rang,cycle){
-  const documents=fomesoutra.nombre(code([...actuel,e]));
-  const compteur=documents?documents+' PDF':'';
+  const reference=code([...actuel,e]);
+  const documents=fomesoutra.nombre(reference),total=fomesoutra.cours(reference).lecons.length;
+  const compteur=total?total+(e.id==='anglais'?texte(' unités',' units'):texte(' leçons',' lessons')):documents?documents+' PDF':'';
   if(e.chapitre)return `<a class="choix-etude lycee" data-chapitre="${e.id}" href="${e.chapitre}"><i>${icone('livre')}</i>
    <span class="intitule"><strong>${e.nom}</strong><small>${texte('1 chapitre · Gaz parfaits','1 chapter · Ideal gases')+(compteur?' · '+compteur:'')}</small></span>
    <span class="direction">${icone('fleche')}</span></a>`;

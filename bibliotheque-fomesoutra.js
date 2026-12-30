@@ -14,9 +14,10 @@ const catalogueFS=(()=>{
    if(m.enfants){indexer(m.enfants,liste);continue}
    const code=orientation.code(liste),libelle=liste.slice(1).map(e=>e.nom).join(' · ');
    const origine=liste.map(e=>e.nom).join(' ');
-   for(const id of ids(code)){
+   for(const id of fomesoutra.cibles(code)){
     const [nom,,type,,taille]=documents[id];
-    const entree={id,code,libelle,matiere:m.nom,texte:norm([origine,nom,type,'Fomesoutra'].join(' '))};
+    const themes=fomesoutra.cours(code).lecons.filter(l=>id===l[1]||id===l[5]||id===fomesoutra.cours(code).livre).map(l=>l[0]);
+    const entree={id,code,libelle,matiere:m.nom,texte:norm([origine,nom,type,'Fomesoutra',...themes].join(' '))};
     if(!cours.has(code))cours.set(code,[]);
     cours.get(code).push(entree);
     if(!disponibles.has(id))disponibles.set(id,entree);
@@ -46,6 +47,7 @@ const catalogueFS=(()=>{
   selection=new Set(codes);
   const trouves=new Map();
   for(const code of selection)for(const d of cours.get(code)||[]){
+   if(!documents[d.id][1]&&!locaux.has(d.id))continue;
    if(!trouves.has(d.id)&&mots.every(m=>d.texte.includes(m)))trouves.set(d.id,d);
   }
   resultats=Array.from(trouves.values());limite=6;
@@ -53,24 +55,42 @@ const catalogueFS=(()=>{
   zone.open=selection.size===1||mots.some(Boolean)||location.hash==='#docsFomesoutra'||!!lireAuDepart;
   $('compteFS').textContent='Fomesoutra · '+resultats.length+' PDF';
   const avis=selection.size===1?notes[codes[0]]:'';
+  const sommaire=$('sommaireFS'),code=codes[0];
+  sommaire.replaceChildren();
+  if(selection.size===1){
+   const {lecons,plan}=fomesoutra.cours(code);
+   if(lecons.length){
+    const a=element('a','fs-dpfc','Sommaire · '+lecons.length+(code.endsWith('.anglais')?' unités':' leçons'));
+    a.href='./?parcours='+encodeURIComponent(code);sommaire.append(a);
+   }
+   if(plan.length)sommaire.append(fomesoutra.programme(code));
+  }
   $('noticeFS').textContent=(avis?avis+' ':'Les liens ouvrent Fomesoutra. ')+'Importe les PDF d’origine ou le ZIP AlgoEntraîne pour lire hors connexion.';
   afficher();
   return resultats.length;
  }
+ let actualiserListe;
  function actualiser(){
+  const avant=locaux;
   locaux=retrouver();
   // La liste de raccourcis n'est jamais utilisée comme preuve de présence du PDF.
   try{stockage.setItem(cle,JSON.stringify([...locaux.keys()]))}catch{}
-  afficher();
+  if(avant.size!==locaux.size||[...avant.keys()].some(id=>!locaux.has(id))){
+   const ouverte=zone.open;
+   actualiserListe();
+   zone.open=ouverte;
+  }
+  else afficher();
   if(lireAuDepart){
    const id=lireAuDepart;lireAuDepart=0;
-   const url=new URL(location.href);url.searchParams.delete('lire');history.replaceState(history.state,'',url);
-   if(locaux.has(id)&&resultats.some(d=>d.id===id)&&!viewer&&!document.querySelector('dialog[open]'))read(locaux.get(id));
+   const url=new URL(location.href);url.searchParams.delete('lire');url.searchParams.delete('pageFS');history.replaceState(history.state,'',url);
+   if(locaux.has(id)&&resultats.some(d=>d.id===id)&&!viewer&&!document.querySelector('dialog[open]'))read(locaux.get(id),Math.min(documents[id][3],Math.max(1,parseInt(query.get('pageFS'),10)||1)));
   }
  }
  // La base peut répondre avant le chargement du catalogue, surtout sur mobile.
  // Ouvrir un PDF demandé seulement une fois les filtres de cours appliqués.
- function activer(){
+ function activer(liste){
+  actualiserListe=liste;
   window.rafraichirFomesoutra=actualiser;
   if(docs.length)actualiser();
  }
@@ -137,7 +157,7 @@ const catalogueFS=(()=>{
     if(!id||item.id&&item.id!==id){ignores++;continue}
     if(deja.has(id)){doublons++;continue}
     const d=resultats.find(x=>x.id===id)||disponibles.get(id);
-    const n=documents[id][0]+' · FS-'+id+'.pdf';
+    const n=documents[id][0]+(documents[id][1]?' · FS-'+id:'')+'.pdf';
     const f=new File([item.f],n,{type:'application/pdf'});
     lot.push({fs:id,n,f,m:d.matiere});deja.add(id);taille+=f.size;
     if(lot.length>=20||taille>=24*1024*1024)await sauvegarder();
@@ -163,7 +183,13 @@ const catalogueFS=(()=>{
  };
  entree.onchange=()=>{
   if(!entree.files.length||travail)return;
-  const tous=preparer(entree.files),choix=tous.filter(x=>x?.id&&resultats.some(d=>d.id===x.id));
+  const tous=preparer(entree.files);
+  const demandes=new Set(resultats.map(d=>d.id));
+  for(const d of resultats){
+   const id=fomesoutra.cours(d.code).livre;
+   if(id)demandes.add(id);
+  }
+  const choix=tous.filter(x=>x?.id&&demandes.has(x.id));
   entree.value='';
   const restreint=choix.length>0&&choix.length<tous.length&&tous.every(x=>x?.id);
   const libelle=liste=>liste.length+' PDF · '+size(liste.reduce((n,x)=>n+(x?.f.size||0),0));

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-z40DyImOfCj2uYBBkQdNrS5XIjTKT+HzQn/eEMuWJCg=' 'sha256-Xt8HMZ2NX8GOh14OiOkpQd/in9fu31BVhhILSyF0NAA=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-/3kz8zXvgMeyypQBWFYG45ni9umgBDXEHjbMYXjMq20=' 'sha256-KCKpdl0AlPPYve9x+Pb2x8tcUUBwcH1CWlIf6DbrF5s='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1">
+<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-z40DyImOfCj2uYBBkQdNrS5XIjTKT+HzQn/eEMuWJCg=' 'sha256-Xt8HMZ2NX8GOh14OiOkpQd/in9fu31BVhhILSyF0NAA=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-xXNPgxcgTiFeXS1h8DCQvlA/XyGw/WBXBVlNgG3HYOQ=' 'sha256-KCKpdl0AlPPYve9x+Pb2x8tcUUBwcH1CWlIf6DbrF5s='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thermodynamique · Les gaz parfaits | AlgoEntraîne</title>
 <link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
 <style data-source="theme.css">
@@ -485,6 +485,33 @@ body.concentration .bandeau>div{max-width:none;width:auto}
 }
 @media(prefers-reduced-motion:reduce){.fs-carte{transition:none}}
 .fs-externe .fs-ouvrir::after,.fs-fiche::after{content:"→";display:inline-block;transform:rotate(-45deg);font-weight:700;margin-left:4px}
+/* Le sommaire reste court et les sources s’ouvrent à la demande. */
+.fs-sommaire{margin:15px 0 8px}
+.fs-resume{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:17px 20px;background:var(--carte-nuit,#fff);border-radius:16px;border:1px solid var(--trait-nuit,#dbe2f1);border-left:5px solid #6357d7}
+.fs-resume strong{font-size:1.06rem}
+.fs-programme,#sommaireFS:not(:empty){display:flex;align-items:center;flex-wrap:wrap;gap:4px 17px;margin:9px 0}
+.fs-resume .fs-programme,#sommaireFS .fs-programme{margin:2px 0 0}
+.fs-ensemble a.fs-dpfc{color:var(--lien-nuit,#4539b8);font-weight:600;font-size:.88rem;text-underline-offset:3px}
+.fs-programme a.fs-dpfc:after,.fs-lecon[target] .fs-page:after{content:'→';display:inline-block;transform:rotate(-45deg);margin-left:5px}
+.fs-ensemble a.fs-volume{background:#483ec0;color:white;padding:12px 17px;border-radius:11px;font-size:.94rem;font-weight:700;text-decoration:none}
+.fs-ensemble .fs-lecons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:9px 12px;margin:15px 0;padding:0}
+.fs-ensemble .fs-lecons li{display:flex;min-width:0;margin:0;padding:0}
+.fs-ensemble .fs-lecon{width:100%;display:flex;align-items:center;gap:12px;background:var(--carte-nuit,#fff);padding:12px 14px;border-radius:13px;text-decoration:none;border:1px solid var(--trait-nuit,#dbe2f1);box-shadow:0 3px 8px #131b3904;color:var(--texte-nuit,#1a244d)}
+.fs-ensemble .fs-lecon:hover,.fs-ensemble .fs-lecon:focus-visible{border-color:var(--lien-nuit,#5547cb);box-shadow:0 3px 9px #22156c15}
+.fs-num{flex:0 0 35px;border-radius:10px;display:grid;place-items:center;min-height:35px;font-size:.85rem;font-weight:750;background:var(--pale-nuit,#eeeaff);color:var(--lien-nuit,#4339b1);font-variant-numeric:tabular-nums}
+.fs-notion{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.96rem;line-height:1.3;font-weight:650}
+.fs-page{color:var(--menthe-nuit,#086a61);font-size:.83rem;font-weight:650;white-space:nowrap}
+.fs-ensemble details.fs-suite{padding:0;margin:16px 0;background:transparent;box-shadow:none;border:0}
+.fs-ensemble details.fs-suite summary{cursor:pointer;font-size:.94rem;font-weight:700;line-height:1.4;padding:13px 16px;background:var(--pale-nuit,#ebeefe);border-radius:12px;color:var(--lien-nuit,#3b329c)}
+.fs-suite .fs-grille{margin-top:12px}
+@media(max-width:770px){
+ .fs-ensemble .fs-lecons{grid-template-columns:minmax(0,1fr);gap:7px;margin:10px 0}
+ .fs-ensemble .fs-lecon{padding:9px 11px;gap:9px}
+ .fs-resume{padding:12px 14px}
+ .fs-ensemble a.fs-volume{padding:10px 12px}
+ .fs-notion{font-size:.92rem}
+ .fs-page{font-size:.8rem}
+}
 </style></head>
 <body data-page="cours"><header class="site-top">
  <b>AlgoEntraîne</b>
@@ -1317,7 +1344,7 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
 </section>
 <footer><a href="#thermo">↑ Haut du cours</a><a href="./?parcours=universite.l1.ssmt.s2">← Mes matières</a></footer>
 </div></div>
-</main><script src="fonds-fomesoutra.js"></script><script data-source="fomesoutra.js">
+</main><script src="fonds-fomesoutra.js?v=18"></script><script data-source="fomesoutra.js">
 // Les liens partent directement vers la source. Le site ne lit aucun compte Fomesoutra.
 const fomesoutra=(()=>{
  const fonds=typeof fondsFomesoutra==='undefined'?{documents:{},selections:{},notes:{}}:fondsFomesoutra;
@@ -1341,7 +1368,7 @@ const fomesoutra=(()=>{
  const poids=n=>n<1048576?Math.ceil(n/1024)+' Ko':(n/1048576).toLocaleString('fr',{maximumFractionDigits:1})+' Mo';
  function carte(id,code,contexte='',ouvrir=null){
   const [titre,chemin,genre,pages,octets]=documents[id];
-  const source='https://www.fomesoutra.com/'+chemin;
+  const source=chemin?'https://www.fomesoutra.com/'+chemin:'';
   const bloc=element('div','fs-carte');
   bloc.dataset.fs=id;
   const local=!!ouvrir;
@@ -1357,26 +1384,101 @@ const fomesoutra=(()=>{
   const fiche=lien(langue('Fiche','Source'),source,'fs-fiche',true);
   fiche.setAttribute('aria-label','Fomesoutra · '+titre);
   if(!local)action.classList.add('fs-externe');
-  bloc.append(action,fiche);
+  bloc.append(action);
+  if(source)bloc.append(fiche);
   return bloc;
+ }
+ function cours(code){return fonds.annees?.[code]||{lecons:[],cours:[],plan:[],livre:0}}
+ function cibles(code){
+  const {livre}=cours(code);
+  return livre?[livre,...ids(code)]:ids(code);
+ }
+ function programme(code){
+  const {plan}=cours(code);
+  const bloc=element('div','fs-programme');
+  for(const [index,page] of plan){
+   const libelle={1:'Allemand',10:'Espagnol',4:'Arts plastiques',6:'Musique'}[index]||'Progression officielle';
+   const a=lien(libelle+' · p. '+page,fonds.dpfc[index]+'#page='+page,'fs-dpfc',true);
+   a.title='DPFC · Côte d’Ivoire · 2026–2027';
+   bloc.append(a);
+  }
+  return bloc;
+ }
+ function sommaire(code,locaux){
+  const {livre,lecons}=cours(code);
+  const ici=locaux.includes(livre);
+  const section=element('div','fs-sommaire');
+  const resume=element('div','fs-resume');
+  const titre=element('div');
+  titre.append(element('strong','',lecons.length+(code.endsWith('.anglais')?' unités':' leçons')+' · 2026–2027'),programme(code));
+  resume.append(titre);
+  const volume=lecons[0][1];
+  const ouvrir=(id,page)=>url(code)+'&lire='+id+'&pageFS='+page;
+  const source=(id,page)=>'https://www.fomesoutra.com/'+documents[id][1]+'/file#page='+page;
+  const unique=lecons.every(l=>l[1]===volume);
+  const local=ici||unique&&locaux.includes(volume);
+  if(local||unique){
+   const id=ici?livre:volume;
+   resume.append(lien((local?'Lire ici':'PDF source')+' · '+documents[id][3]+' p.',local?ouvrir(id,1):source(id,1),'fs-volume',!local));
+  }else resume.append(lien('Importer le recueil',url(code)+'#docsFomesoutra','fs-volume'));
+  section.append(resume);
+  const liste=element('ol','fs-lecons');
+  for(const [i,[nom,id,debut,fin,page,fiche]] of lecons.entries()){
+   // Le recueil suit la progression scolaire. L’original a sa propre pagination.
+   const fichier=ici?livre:fiche&&locaux.includes(fiche)?fiche:locaux.includes(id)?id:fiche||id;
+   const surPlace=locaux.includes(fichier);
+   const depart=ici?page:fichier===fiche?1:debut;
+   const item=element('li');
+   const a=lien('',surPlace?ouvrir(fichier,depart):source(fichier,depart),'fs-lecon',!surPlace);
+   const info=surPlace?'Lire · p. '+depart:fichier===fiche?'PDF':'p. '+debut;
+   a.append(element('span','fs-num',String(i+1).padStart(2,'0')),element('span','fs-notion',nom),element('span','fs-page',info));
+   a.title=nom+' · '+(surPlace?'Dans ma bibliothèque':'Fomesoutra')+' · '+(fichier===livre?'p. '+page:fichier===fiche?'Fiche individuelle':'p. '+debut+'–'+fin);
+   item.append(a);liste.append(item);
+  }
+  section.append(liste);
+  if(!ici)section.append(element('p','fs-note','Les pages indiquées sont celles des PDF d’origine. Si ton navigateur télécharge le fichier, importe-le dans « Ma bibliothèque » pour accéder directement aux leçons.'));
+  return section;
  }
  function selection(code){
   if(!nombre(code))return null;
+  const {livre,plan,cours:principaux}=cours(code);
   const section=element('div','fs-ensemble');
   const entete=element('div','fs-entete'),grille=element('div','fs-grille');
-  const titre=element('h2','',langue('Pour réviser','Study materials'));
+  const titre=element('h2','',livre?langue('Les leçons de l’année','This year’s lessons'):langue('Pour réviser','Study materials'));
   entete.append(titre,lien(langue('Ma bibliothèque →','My library →'),url(code)+'#docsFomesoutra'));
-  const provenance=element('p','fs-note','Fomesoutra · '+'3 PDF'+(notes[code]?' · '+notes[code]:''));
   let locaux=[];
   try{
    const deja=JSON.parse(stockage.getItem(cle));
    if(Array.isArray(deja))locaux=deja;
   }catch{}
-  for(const id of ids(code))grille.append(carte(id,code,'',locaux.includes(id)));
-  section.append(entete,provenance,grille);
+  section.append(entete);
+  if(livre){
+   section.append(sommaire(code,locaux));
+   if(/^lycee\.1re\.A[12]\.maths$/.test(code))section.append(element('p','fs-note','Pour les suites et les systèmes, les chapitres sont tirés d’un cours de Première scientifique.'));
+   if(code==='lycee.1re.C.maths')section.append(element('p','fs-note','La géométrie analytique est complétée par un support de Première C du groupe Grandprofs de maths.'));
+  }
+  else if(plan.length)section.append(programme(code));
+  const liste=ids(code);
+  const generer=id=>carte(id,code,'',locaux.includes(id));
+  if(!livre){
+   const conseil=notes[code]||'';
+   section.append(element('p','fs-note','Fomesoutra · '+liste.length+' PDF'+(conseil?' · '+conseil:'')));
+   const premier=principaux.length?principaux:liste;
+   for(const id of premier)grille.append(generer(id));
+   section.append(grille);
+  }
+  const extras=livre?liste:principaux.length?liste.filter(id=>!principaux.includes(id)):[];
+  if(extras.length){
+   const detail=element('details','fs-suite');
+   const libelle=livre?'Sources et fiches':'Fiches et exercices complémentaires';
+   detail.append(element('summary','',libelle+' · '+extras.length+' PDF'));
+   const ressources=element('div','fs-grille');
+   for(const id of extras)ressources.append(generer(id));
+   detail.append(ressources);section.append(detail);
+  }
   return section;
  }
- return {documents,cle,ids,nombre,carte,selection,element,notes};
+ return {documents,cle,ids,cibles,cours,programme,nombre,carte,selection,element,notes};
 })();
 </script><script data-source="thermodynamique.js">
 (()=>{

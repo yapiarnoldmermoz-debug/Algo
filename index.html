@@ -2200,6 +2200,9 @@ function toJS(src){
   if(f){const b=blocs.pop();if(!b||b[0]!==f)throw Error(`Ligne ${n+1} : ${l} inattendu`+(b?`, il faut d'abord ${noms[b[0]]} (bloc ouvert ligne ${b[1]+1}).`:", aucun bloc n'est ouvert."))}
   if(/^sinon(\s?si\s.*\salors)?$/.test(c)&&blocs[blocs.length-1]?.[0]!=="si")throw Error(`Ligne ${n+1} : ${l} sans Si correspondant.`)});
  if(blocs.length){const[t,n]=blocs.pop();throw Error(`${noms[t]} manquant (bloc ouvert ligne ${n+1}).`)}
+ const es={},nomsES=x=>x.split(",").map(a=>a.split(":")[0].trim()).filter(Boolean),marque=/^E\s*\/\s*S\s+/i;let retourES="";
+ const args=x=>{const r=[];let d=0,c="";for(const t of x){if("([".includes(t))d++;if(")]".includes(t))d--;if(t===","&&!d){r.push(c);c=""}else c+=t}return[...r,c]};
+ lignes.forEach(([l])=>{const m=l.match(/^(?:fonction|proc[ée]dure)\s+([\p{L}_][\p{L}\p{N}_]*)\s*\((.*?)\)/iu);if(m){const r=nomsES(m[2]).flatMap((a,i)=>marque.test(a)?[i]:[]);if(r.length)es[m[1]]=r}});
  lignes.forEach(([l,n])=>{let m;const p=r=>(m=l.match(r));
   const add=s=>out.push(s);
   if(!l||p(/^algorithme\b/i))return;
@@ -2208,7 +2211,8 @@ function toJS(src){
   if(p(/^d[ée]but$/i)){decl=cst=false;return}
   if(cst&&p(/^([\p{L}_][\p{L}\p{N}_]*)\s*(?::\s*[\p{L}]+\s*)?(?:=|<-|←)\s*(.+)$/u))return add(`var _${m[1]}=${ex(m[2].replace(/(\d),(\d)/g,"$1.$2"))};`);
   if(p(/^fin$/i))return;
-  if(p(/^(fonction|proc[ée]dure)\s+([\p{L}_][\p{L}\p{N}_]*)\s*\((.*?)\)/iu)){decl=false;return add(`function _${m[2]}(${m[3].split(",").map(a=>a.split(":")[0].trim()).filter(Boolean).map(a=>"_"+a)}){`)}
+  if(p(/^(fonction|proc[ée]dure)\s+([\p{L}_][\p{L}\p{N}_]*)\s*\((.*?)\)/iu)){decl=false;const P=nomsES(m[3]).map(a=>"_"+a.replace(marque,""));retourES=es[m[2]]?`}finally{$es=[${P}]}`:"";return add(`function _${m[2]}(${P}){`+(retourES?"try{":""))}
+  if(p(/^fin ?(fonction|proc[ée]dure)$/i)){add(retourES+"}");retourES="";return}
   if(p(/^fin ?(fonction|proc[ée]dure|si|tant ?que|pour)$/i))return add("}");
   if(decl){const d=l.replace(/^variables?\s*:?/i,"");const dims=[...d.matchAll(/\[\s*([^\]]+?)\s*\]/g)].map(x=>x[1]);
    const sd=d.replace(/\[[^\]]*\]/g,"").replace(/(^|:)\s*tableau\s+(?=[\p{L}_])/iu,"$1");const[g,type=""]=sd.split(":");
@@ -2229,9 +2233,9 @@ function toJS(src){
   if(p(/^lire\s*\((.*)\)$/i))return m[1].split(/,(?![^\[\]]*\])/).forEach(v=>add(`${ex(v.trim())}=$in();`));
   if(p(/^[ée]crire\s*\((.*)\)$/i))return add(`$out(${ex(m[1])});`);
   if(p(/^(.+?)\s*(<-|←)\s*(.+)$/))return add(`${ex(m[1])}=${ex(m[3])};`);
-  if(p(/^[\p{L}_][\p{L}\p{N}_]*\s*\(.*\)$/u))return add(ex(l)+";");
+  if(p(/^([\p{L}_][\p{L}\p{N}_]*)\s*\((.*)\)$/u)){const r=es[m[1]];if(!r)return add(ex(l)+";");const a=args(m[2]);add(ex(l)+";");return add(`{const $v=$es;${r.map(i=>`${ex(a[i].trim())}=$v[${i}];`).join("")}}`)}
   throw Error(`Ligne ${n+1} non comprise : ${l}`+(/^[\p{L}_][\p{L}\p{N}_\[\], ]*=[^=]/u.test(l)?" (pour affecter une valeur, écris <- au lieu de =)":""))});
- return out.join("\n")}
+ return "var $es;\n"+out.join("\n")}
 function run(src,input){
  const q=input.trim()?input.trim().split(/\s+/):[],o=[];let steps=0;
  try{new Function("$in","$out","$g","$len","$mk","$st",toJS(src))(
@@ -2385,13 +2389,28 @@ G("Minimum et position","Lire 5 entiers différents, afficher le minimum puis sa
 G("Au-dessus du seuil",`Lire 6 entiers, afficher combien dépassent ${k}.`,()=>A(6),a=>[a.filter(x=>x>k).length]),
 G("Recherche","Lire 5 entiers puis x ; afficher trouvé ou absent.",()=>{const a=A(5,1,12);return[...a,R(1,12)]},a=>[a.slice(0,5).includes(a[5])?"trouvé":"absent"]),
 G("Au-dessus de la moyenne","Lire 4 entiers, afficher ceux strictement supérieurs à leur moyenne.",()=>[R(1,9),R(10,19),R(20,29),R(30,39)],a=>a.filter(x=>x>sum(a)/4)),
+G("Somme et moyenne","Lire n (1 ≤ n ≤ 20) puis n entiers dans un tableau T. Afficher la somme puis la moyenne.",()=>{const n=R(3,8);return[n,...A(n,-9,40)]},([n,...a])=>[sum(a),+(sum(a)/n).toFixed(10)]),
+G("Nombre d’occurrences","Lire n (1 ≤ n ≤ 20), puis n entiers dans un tableau, puis x. Afficher combien de fois x apparaît.",()=>{const n=R(3,8);return[n,...A(n,1,5),R(1,5)]},([n,...a])=>{const x=a.pop();return[a.filter(v=>v===x).length]}),
+G("Maximum et sa position","Lire n (1 ≤ n ≤ 20) puis n entiers. Afficher le maximum puis sa première position (à partir de 1).",()=>{const n=R(3,8);return[n,...A(n,-9,40)]},([n,...a])=>{const m=Math.max(...a);return[m,a.indexOf(m)+1]}),
 G("Tri croissant","Lire 5 entiers et les afficher triés (écris le tri toi-même).",()=>A(5),a=>[...a].sort((x,y)=>x-y))]},
 ()=>[
 G("Fonction maximum","Avec une fonction max de deux nombres, afficher le plus grand de trois.",()=>A(3),a=>[Math.max(...a)]),
 G("Puissance récursive","Écrire une fonction récursive puissance(b, e). Lire b, e.",()=>[R(2,5),R(0,6)],([b,e])=>[b**e]),
 G("Fibonacci","Lire n et afficher, avec une fonction, le terme n de Fibonacci (F0=0, F1=1).",()=>[R(0,15)],([n])=>{let a=0,b=1;while(n--)[a,b]=[b,a+b];return[a]}),
 G("Somme récursive","Afficher 1+…+n avec une fonction récursive.",()=>[R(1,60)],([n])=>[n*(n+1)/2]),
-G("Combinaisons","Avec une fonction factorielle, afficher C(n, p). Lire n puis p.",()=>{const n=R(3,9);return[n,R(0,n)]},([n,p])=>[fact(n)/fact(p)/fact(n-p)])],
+G("Combinaisons","Avec une fonction factorielle, afficher C(n, p). Lire n puis p.",()=>{const n=R(3,9);return[n,R(0,n)]},([n,p])=>[fact(n)/fact(p)/fact(n-p)]),
+G("Fonction Puissance","Écrire une fonction Puissance(x, n) avec une boucle, sans ^. Lire x puis n (n ≥ 0).",()=>[R(2,5),R(0,8)],([x,n])=>[x**n]),
+G("Fonction Cube","Écrire une fonction Cube(x). Lire n et afficher son cube.",()=>[R(1,20)],([n])=>[n*n*n]),
+G("Procédure Convertir","Écrire la procédure Convertir(total, E/S h, E/S m, E/S s). Lire des secondes, afficher heures, minutes, secondes.",()=>[R(100,20000)],([t])=>[t/3600|0,t%3600/60|0,t%60]),
+G("Fonction EstPremier","Écrire la fonction EstPremier(n). Lire N (2 ≤ N ≤ 100), afficher les nombres premiers jusqu’à N.",()=>[R(2,100)],([n])=>Array.from({length:n},(_,i)=>i+1).filter(prime)),
+G("Fonctions PGCD et PPCM","Écrire les fonctions PGCD (Euclide) et PPCM (qui utilise PGCD). Lire a et b, afficher PGCD puis PPCM.",()=>[R(2,12)*6,R(2,12)*4],([a,b])=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return[x,a*b/x]}),
+G("Remplir, somme et maximum","Écrire Remplir(E/S T, n), Somme(T, n) et Maximum(T, n). Lire n puis les valeurs, afficher la somme puis le maximum.",()=>{const n=R(3,8);return[n,...A(n,-9,40)]},([n,...a])=>[sum(a),Math.max(...a)]),
+G("Procédure Echanger","Écrire Echanger(E/S a, E/S b). Lire x et y, appeler la procédure, afficher x puis y.",()=>A(2),([x,y])=>[y,x]),
+G("Fonction EstPair","Écrire la fonction booléenne EstPair(n). Lire N puis N entiers, afficher combien sont pairs.",()=>{const n=R(3,8);return[n,...A(n,-9,40)]},([n,...a])=>[a.filter(v=>v%2===0).length]),
+G("Plus grand de trois avec Max2","Écrire la fonction Max2(a, b). Lire trois entiers, afficher le plus grand sans « Si » dans le programme principal.",()=>A(3),a=>[Math.max(...a)]),
+G("Factorielle récursive","Écrire la fonction récursive Factorielle(n), sans boucle. Lire n (0 ≤ n ≤ 12).",()=>[R(0,12)],([n])=>[fact(n)]),
+G("Gestion des notes","Écrire SaisirNotes, Moyenne et NbSuperieures. Lire n (1 ≤ n ≤ 30) puis les notes, afficher la moyenne puis le nombre de notes ≥ moyenne.",()=>{const n=R(3,8);return[n,...A(n,0,40).map(v=>v/2)]},([n,...a])=>{const m=sum(a)/n;return[+m.toFixed(10),a.filter(v=>v>=m).length]}),
+G("Procédures Echanger et Trier","Écrire les procédures Echanger et Trier. Lire n (1 ≤ n ≤ 20) puis n entiers, les afficher triés.",()=>{const n=R(3,8);return[n,...A(n)]},([n,...a])=>a.sort((x,y)=>x-y))],
 ()=>[
 G("Premier ou non","Lire un entier n, afficher « premier » ou « non premier ».",()=>[[1,2,9,15,29,35,49,97][R(0,7)]],([n])=>[prime(n)?"premier":"non premier"]),
 G("Nombre de diviseurs","Lire un entier n, afficher le nombre de ses diviseurs positifs.",()=>[R(1,100)],([n])=>[Array.from({length:n},(_,i)=>i+1).filter(d=>n%d==0).length]),
@@ -3570,6 +3589,21 @@ const T5="t:tableau[5] de entier;Pour i de 1 à 5 Faire;Lire(t[i]);FinPour;",T6=
 const TRI="Pour i de 1 à 4 Faire;Pour j de 1 à 5-i Faire;Si t[j]>t[j+1] Alors;x<-t[j];t[j]<-t[j+1];t[j+1]<-x;FinSi;FinPour;FinPour;";
 const FA="Fonction fact(n : entier) : entier;r<-1;Pour i de 2 à n Faire;r<-r*i;FinPour;Retourner r;FinFonction;";
 const SOL={
+"Somme et moyenne":"t:tableau[30] de réel;Lire(n);Pour i de 1 à n Faire;Lire(t[i]);FinPour;s<-0;Pour i de 1 à n Faire;s<-s+t[i];FinPour;Écrire(s);Écrire(s/n)",
+"Nombre d’occurrences":"t:tableau[30] de réel;Lire(n);Pour i de 1 à n Faire;Lire(t[i]);FinPour;Lire(x);c<-0;Pour i de 1 à n Faire;Si t[i]=x Alors;c<-c+1;FinSi;FinPour;Écrire(c)",
+"Maximum et sa position":"t:tableau[30] de réel;Lire(n);Pour i de 1 à n Faire;Lire(t[i]);FinPour;m<-t[1];p<-1;Pour i de 2 à n Faire;Si t[i]>m Alors;m<-t[i];p<-i;FinSi;FinPour;Écrire(m);Écrire(p)",
+"Remplir, somme et maximum":"Procédure Remplir(E/S T : tableau de entier, n : entier);Pour i de 1 à n Faire;Lire(T[i]);FinPour;FinProcédure;Fonction Somme(T : tableau de entier, n : entier) : entier;s<-0;Pour i de 1 à n Faire;s<-s+T[i];FinPour;Retourner s;FinFonction;Fonction Maximum(T : tableau de entier, n : entier) : entier;m<-T[1];Pour i de 2 à n Faire;Si T[i]>m Alors;m<-T[i];FinSi;FinPour;Retourner m;FinFonction;t:tableau[30] de réel;Lire(n);Remplir(t,n);Écrire(Somme(t,n));Écrire(Maximum(t,n))",
+"Procédure Echanger":"Procédure Echanger(E/S a : entier, E/S b : entier);c<-a;a<-b;b<-c;FinProcédure;Lire(x,y);Echanger(x,y);Écrire(x);Écrire(y)",
+"Fonction EstPair":"Fonction EstPair(n : entier) : booléen;Retourner n mod 2=0;FinFonction;Lire(n);c<-0;Pour i de 1 à n Faire;Lire(x);Si EstPair(x) Alors;c<-c+1;FinSi;FinPour;Écrire(c)",
+"Plus grand de trois avec Max2":"Fonction Max2(a : entier, b : entier) : entier;Si a>b Alors;Retourner a;FinSi;Retourner b;FinFonction;Lire(x,y,z);Écrire(Max2(Max2(x,y),z))",
+"Factorielle récursive":"Fonction Factorielle(n : entier) : entier;Si n=0 Alors;Retourner 1;FinSi;Retourner n*Factorielle(n-1);FinFonction;Lire(n);Écrire(Factorielle(n))",
+"Gestion des notes":"Procédure SaisirNotes(E/S T : tableau de réel, n : entier);Pour i de 1 à n Faire;Lire(T[i]);FinPour;FinProcédure;Fonction Moyenne(T : tableau de réel, n : entier) : réel;s<-0;Pour i de 1 à n Faire;s<-s+T[i];FinPour;Retourner s/n;FinFonction;Fonction NbSuperieures(T : tableau de réel, n : entier, seuil : réel) : entier;c<-0;Pour i de 1 à n Faire;Si T[i]>=seuil Alors;c<-c+1;FinSi;FinPour;Retourner c;FinFonction;t:tableau[30] de réel;Lire(n);SaisirNotes(t,n);Écrire(Moyenne(t,n));Écrire(NbSuperieures(t,n,Moyenne(t,n)))",
+"Fonction Puissance":"Fonction Puissance(x : réel, n : entier) : réel;p<-1;Pour i de 1 à n Faire;p<-p*x;FinPour;Retourner p;FinFonction;Lire(x,n);Écrire(Puissance(x,n))",
+"Fonction Cube":"Fonction Cube(x : entier) : entier;Retourner x*x*x;FinFonction;Lire(n);Écrire(Cube(n))",
+"Procédure Convertir":"Procédure Convertir(total : entier, E/S h : entier, E/S m : entier, E/S s : entier);h<-total div 3600;m<-(total mod 3600) div 60;s<-total mod 60;FinProcédure;Lire(total);h<-0;m<-0;s<-0;Convertir(total,h,m,s);Écrire(h);Écrire(m);Écrire(s)",
+"Fonction EstPremier":"Fonction EstPremier(n : entier) : booléen;Si n<2 Alors;Retourner Faux;FinSi;Pour d de 2 à n-1 Faire;Si n mod d=0 Alors;Retourner Faux;FinSi;FinPour;Retourner Vrai;FinFonction;Lire(n);Pour k de 2 à n Faire;Si EstPremier(k) Alors;Écrire(k);FinSi;FinPour",
+"Fonctions PGCD et PPCM":"Fonction PGCD(a : entier, b : entier) : entier;TantQue b<>0 Faire;r<-a mod b;a<-b;b<-r;FinTantQue;Retourner a;FinFonction;Fonction PPCM(a : entier, b : entier) : entier;Retourner (a*b) div PGCD(a,b);FinFonction;Lire(x,y);Écrire(PGCD(x,y));Écrire(PPCM(x,y))",
+"Procédures Echanger et Trier":"Procédure Echanger(E/S a : entier, E/S b : entier);x<-a;a<-b;b<-x;FinProcédure;Procédure Trier(E/S T : tableau de entier, n : entier);Pour i de 1 à n-1 Faire;Pour j de i+1 à n Faire;Si T[j]<T[i] Alors;Echanger(T[i],T[j]);FinSi;FinPour;FinPour;FinProcédure;t:tableau[20] de entier;Lire(n);Pour i de 1 à n Faire;Lire(t[i]);FinPour;Trier(t,n);Pour i de 1 à n Faire;Écrire(t[i]);FinPour",
 "Rectangle":"Lire(a,b);Écrire(a*b);Écrire(2*(a+b))",
 "Conversion en durée":"Lire(s);Écrire(s div 3600);Écrire((s mod 3600) div 60);Écrire(s mod 60)",
 "Remise":"Lire(x);Écrire((x*(100-{0})) div 100)",
@@ -3643,7 +3677,7 @@ const SOL={
 "Premiers":"Lire(n);Pour i de 2 à n Faire;c<-0;Pour d de 2 à i-1 Faire;Si i mod d=0 Alors;c<-1;FinSi;FinPour;Si c=0 Alors;Écrire(i);FinSi;FinPour",
 "Binaire":"Lire(n);TantQue n>0 Faire;Écrire(n mod 2);n<-n div 2;FinTantQue",
 "Doublons":T6+"c<-0;Pour i de 1 à 6 Faire;v<-0;Pour j de 1 à i-1 Faire;Si t[j]=t[i] Alors;v<-1;FinSi;FinPour;Si v=0 Alors;c<-c+1;FinSi;FinPour;Écrire(c)"};
-const PSOL={"Voyelles":'mot = input()\nprint(sum(1 for c in mot if c in "aeiouy"))',"Envers":"print(input()[::-1])","Fréquence":"print(len(set(input())))"};
+const PSOL={"Somme et moyenne":"n=int(input())\nt=[int(input()) for _ in range(n)]\ns=sum(t)\nprint(s)\nprint(s//n if s%n==0 else round(s/n,10))","Nombre d’occurrences":"n=int(input())\nt=[int(input()) for _ in range(n)]\nprint(t.count(int(input())))","Maximum et sa position":"n=int(input())\nt=[int(input()) for _ in range(n)]\nm=max(t)\nprint(m)\nprint(t.index(m)+1)","Remplir, somme et maximum":"n=int(input())\nt=[int(input()) for _ in range(n)]\nprint(sum(t))\nprint(max(t))","Procédure Echanger":"x=int(input())\ny=int(input())\nx,y=y,x\nprint(x)\nprint(y)","Fonction EstPair":"n=int(input())\nt=[int(input()) for _ in range(n)]\nprint(sum(1 for v in t if v%2==0))","Plus grand de trois avec Max2":"print(max(int(input()) for _ in range(3)))","Factorielle récursive":"def f(n):\n    return 1 if n==0 else n*f(n-1)\nprint(f(int(input())))","Gestion des notes":"n=int(input())\nt=[float(input()) for _ in range(n)]\nm=sum(t)/n\nprint(int(m) if m==int(m) else round(m,10))\nprint(sum(1 for v in t if v>=m))","Fonction Puissance":"def puissance(x, n):\n    p = 1\n    for i in range(n):\n        p *= x\n    return p\n\nx = int(input())\nn = int(input())\nprint(puissance(x, n))","Fonction Cube":"def cube(x):\n    return x * x * x\n\nprint(cube(int(input())))","Procédure Convertir":"def convertir(t):\n    return t // 3600, t % 3600 // 60, t % 60\n\nfor v in convertir(int(input())):\n    print(v)","Fonction EstPremier":"def est_premier(n):\n    return n > 1 and all(n % d for d in range(2, n))\n\nfor k in range(2, int(input()) + 1):\n    if est_premier(k):\n        print(k)","Fonctions PGCD et PPCM":"def pgcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef ppcm(a, b):\n    return a * b // pgcd(a, b)\n\na = int(input())\nb = int(input())\nprint(pgcd(a, b))\nprint(ppcm(a, b))","Procédures Echanger et Trier":"def echanger(t, i, j):\n    t[i], t[j] = t[j], t[i]\n\ndef trier(t):\n    for i in range(len(t) - 1):\n        for j in range(i + 1, len(t)):\n            if t[j] < t[i]:\n                echanger(t, i, j)\n\nt = [int(input()) for _ in range(int(input()))]\ntrier(t)\nfor v in t:\n    print(v)","Voyelles":'mot = input()\nprint(sum(1 for c in mot if c in "aeiouy"))',"Envers":"print(input()[::-1])","Fréquence":"print(len(set(input())))"};
 Object.assign(SOL,{
 "Palindrome":'Lire(n);x<-n;r<-0;TantQue x>0 Faire;r<-r*10+x mod 10;x<-x div 10;FinTantQue;Si r=n Alors;Écrire("oui");Sinon;Écrire("non");FinSi',
 "Médiane de cinq":T5+TRI+"Écrire(t[3])",
@@ -6446,6 +6480,21 @@ function explication(x){
  if(x.sol)return x.sol.split('\n');
  const a=x.ans.split(' '),n=(x.d.match(/\d+/g)||[]).map(Number);
  switch(x.t){
+ case 'Fonction Puissance':return ['Pars de p = 1 puis multiplie par x, n fois.','Si n = 0, la boucle ne s’exécute pas et le résultat vaut 1.'];
+ case 'Fonction Cube':return ['La fonction retourne x * x * x.','Le programme principal lit n et affiche Cube(n).'];
+ case 'Procédure Convertir':return ['Les heures valent total div 3600, les minutes (total mod 3600) div 60 et les secondes total mod 60.','h, m et s sont en E/S : la procédure les renvoie au programme principal.'];
+ case 'Fonction EstPremier':return ['Un nombre premier est au moins égal à 2 et n’a aucun diviseur entre 2 et lui-même.','Teste chaque nombre de 2 à N avec la fonction.'];
+ case 'Fonctions PGCD et PPCM':return ['Euclide : remplace (a, b) par (b, a mod b) jusqu’à b = 0.','PPCM = (a × b) div PGCD(a, b).'];
+ case 'Procédures Echanger et Trier':return ['Echanger utilise une variable temporaire, avec a et b en E/S.','Trier compare chaque case aux suivantes et échange si la suivante est plus petite.'];
+ case "Somme et moyenne":return ["Cumule les éléments dans s.", "La moyenne vaut s / n."];
+ case "Nombre d’occurrences":return ["Lis x après le tableau.", "Ajoute 1 au compteur à chaque case égale à x."];
+ case "Maximum et sa position":return ["Commence avec la première case comme maximum.", "Utiliser > (et non ≥) garde la première position."];
+ case "Remplir, somme et maximum":return ["Chaque sous-programme parcourt les n cases.", "Le maximum part de T[1], même si les valeurs sont négatives."];
+ case "Procédure Echanger":return ["Garde a dans une variable temporaire.", "E/S renvoie les nouvelles valeurs à x et y."];
+ case "Fonction EstPair":return ["Un nombre est pair si son reste par 2 vaut 0.", "Compte les réponses Vrai."];
+ case "Plus grand de trois avec Max2":return ["Max2 renvoie le plus grand de deux nombres.", "Emboîte les appels : Max2(Max2(x, y), z)."];
+ case "Factorielle récursive":return ["Le cas de base est n = 0, qui vaut 1.", "Sinon, renvoie n × Factorielle(n − 1)."];
+ case "Gestion des notes":return ["La moyenne est la somme des notes divisée par n.", "Passe la moyenne comme seuil à NbSuperieures."];
  case 'Labyrinthe':return [true,false].map(l=>{const p=chemin("11","44",l,maze);return (l?'BFS, avec une file':'DFS, par exploration d’une branche')+' : '+p.map(s=>'('+[...s].join(', ')+')').join(' → ')+'. Le départ ne compte pas, soit '+(p.length-1)+' déplacements.'});
  case 'Chemin BFS':case 'Chemin DFS':return [raisons[x.t],'En remontant les prédécesseurs depuis le but, on obtient '+[...a].reverse().join(' ← ')+'. Inverse cet ordre pour donner le chemin demandé.'];
  case 'Table de vérité':return ['Trois variables donnent 2³ = 8 affectations possibles.',x.d.includes('⇒')?'Pour rendre l’implication fausse, impose le membre de gauche vrai et celui de droite faux. Une seule des huit lignes convient, donc sept sont vraies.':x.d.includes('NON C')?'C doit être faux. Pour A et B, les possibilités sont VV, VF et FV. Il reste trois cas.':'A doit être vrai. Pour B et C, on peut choisir VV, VF ou FV, soit trois cas.'];

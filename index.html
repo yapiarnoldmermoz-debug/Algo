@@ -2102,6 +2102,26 @@ G("Maximum et minimum","Lire 5 entiers, afficher le maximum puis le minimum en u
 G("Occurrences d’une valeur","Lire 6 entiers puis une valeur x, afficher le nombre de fois où x apparaît.",()=>[...A(6,1,5),R(1,5)],a=>[a.slice(0,6).filter(v=>v==a[6]).length]),
 G("Rotation à droite","Lire 5 entiers dans un tableau, décaler chacun d’une case vers la droite (le dernier passe en tête) et les afficher.",()=>A(5),a=>[a[4],...a.slice(0,4)]),
 G("Somme de la diagonale","Lire les 9 entiers d’une matrice 3 × 3 ligne par ligne, afficher la somme de la diagonale principale.",()=>A(9,1,20),a=>[a[0]+a[4]+a[8]]),
+G("Compter les chiffres","Lire un entier positif, afficher son nombre de chiffres.",()=>[R(1,999999)],([n])=>[String(n).length]),
+G("Plus grand chiffre","Lire un entier positif, afficher son plus grand chiffre.",()=>[R(10,999999)],([n])=>[Math.max(...String(n))]),
+G("Pairs et impairs","Lire 6 entiers, afficher le nombre de pairs puis d’impairs.",()=>A(6),a=>{const p=a.filter(v=>v%2==0).length;return[p,6-p]}),
+G("Somme des carrés","Lire n, afficher 1² + 2² + … + n².",()=>[R(1,30)],([n])=>[n*(n+1)*(2*n+1)/6]),
+G("Binaire vers décimal","Lire un nombre écrit avec des 0 et des 1, afficher sa valeur décimale.",()=>[Number(R(1,255).toString(2))],([n])=>[parseInt(String(n),2)]),
+G("Décimal vers octal","Lire un entier positif, afficher son écriture en base 8.",()=>[R(1,500)],([n])=>[n.toString(8)]),
+G("Crible d’Ératosthène","Lire n (2 ≤ n ≤ 50), afficher les nombres premiers jusqu’à n avec un crible.",()=>[R(2,50)],([n])=>Array.from({length:n},(_,i)=>i+1).filter(prime)),
+G("Facteurs premiers","Lire n ≥ 2, afficher ses facteurs premiers avec répétition.",()=>[R(2,500)],([n])=>{const r=[];for(let d=2;n>1;d++)while(n%d==0){r.push(d);n/=d}return r}),
+G("Premiers jumeaux","Lire n, afficher chaque couple de premiers jumeaux (p, p + 2) avec p + 2 ≤ n.",()=>[R(5,60)],([n])=>{const r=[];for(let p=2;p+2<=n;p++)if(prime(p)&&prime(p+2))r.push(p,p+2);return r}),
+G("Nombre fort","Lire un entier positif, afficher « oui » s’il égale la somme des factorielles de ses chiffres, sinon « non ».",()=>[[1,2,145,40585,10,123][R(0,5)]],([n])=>[sum([...String(n)].map(c=>fact(+c)))==n?"oui":"non"]),
+G("Nombre de Harshad","Lire un entier positif, afficher « oui » s’il est divisible par la somme de ses chiffres, sinon « non ».",()=>[R(1,200)],([n])=>[n%sum([...String(n)].map(Number))?"non":"oui"]),
+G("Nombre heureux","Lire n, remplacer n par la somme des carrés de ses chiffres jusqu’à 1 ou 4. Afficher « heureux » (1) ou « malheureux » (4).",()=>[R(1,100)],([n])=>{while(n!=1&&n!=4)n=sum([...String(n)].map(c=>c*c));return[n==1?"heureux":"malheureux"]}),
+G("Racine carrée entière","Lire n ≥ 0, afficher le plus grand entier r tel que r × r ≤ n.",()=>[R(0,5000)],([n])=>[Math.floor(Math.sqrt(n))]),
+G("Triangle de Pascal","Lire n (0 à 12), afficher la ligne n du triangle de Pascal.",()=>[R(0,12)],([n])=>Array.from({length:n+1},(_,k)=>fact(n)/fact(k)/fact(n-k))),
+G("Transposée de matrice","Lire une matrice 3 × 3 ligne par ligne, afficher sa transposée ligne par ligne.",()=>A(9,1,9),a=>[0,3,6,1,4,7,2,5,8].map(i=>a[i])),
+G("Somme de matrices","Lire deux matrices 2 × 2 ligne par ligne, afficher leur somme.",()=>A(8,1,9),a=>[0,1,2,3].map(i=>a[i]+a[i+4])),
+G("Produit de matrices","Lire deux matrices 2 × 2 ligne par ligne, afficher leur produit.",()=>A(8,1,9),([a,b,c,d,e,f,g,h])=>[a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h]),
+G("Produit scalaire","Lire deux vecteurs de 3 entiers, afficher leur produit scalaire.",()=>A(6,1,9),a=>[a[0]*a[3]+a[1]*a[4]+a[2]*a[5]]),
+G("Sous-tableau de somme maximale","Lire 6 entiers (positifs ou négatifs), afficher la plus grande somme d’éléments consécutifs.",()=>A(6,-9,9),a=>{let c=a[0],m=c;for(const v of a.slice(1)){c=Math.max(v,c+v);m=Math.max(m,c)}return[m]}),
+G("Doublons d’un tableau trié","Lire 6 entiers déjà triés, afficher chaque valeur une seule fois.",()=>A(6,1,6).sort((x,y)=>x-y),a=>[...new Set(a)]),
 G("PGCD et PPCM","Lire a et b, afficher leur PGCD puis leur PPCM.",()=>[R(2,12)*6,R(2,12)*4],([a,b])=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return[x,a*b/x]}),
 G("Premiers","Lire n, afficher tous les nombres premiers jusqu’à n.",()=>[R(10,60)],([n])=>Array.from({length:n},(_,i)=>i+1).filter(prime)),
 G("Binaire","Lire un entier positif, afficher ses bits du poids faible au poids fort.",()=>[R(5,200)],([n])=>[...n.toString(2)].reverse()),
@@ -3292,6 +3312,26 @@ const SOL={
 "Occurrences d’une valeur":"t:tableau[6] de entier;Pour i de 1 à 6 Faire;Lire(t[i]);FinPour;Lire(x);c<-0;Pour i de 1 à 6 Faire;Si t[i]=x Alors;c<-c+1;FinSi;FinPour;Écrire(c)",
 "Rotation à droite":"t:tableau[5] de entier;Pour i de 1 à 5 Faire;Lire(t[i]);FinPour;x<-t[5];Pour i de 5 à 2 pas -1 Faire;t[i]<-t[i-1];FinPour;t[1]<-x;Pour i de 1 à 5 Faire;Écrire(t[i]);FinPour",
 "Somme de la diagonale":"t:tableau[9] de entier;Pour i de 1 à 9 Faire;Lire(t[i]);FinPour;s<-t[1]+t[5]+t[9];Écrire(s)",
+"Compter les chiffres":"Lire(n);c<-0;TantQue n>0 Faire;c<-c+1;n<-n div 10;FinTantQue;Écrire(c)",
+"Plus grand chiffre":"Lire(n);m<-0;TantQue n>0 Faire;Si n mod 10>m Alors;m<-n mod 10;FinSi;n<-n div 10;FinTantQue;Écrire(m)",
+"Pairs et impairs":"t:tableau[6] de entier;Pour i de 1 à 6 Faire;Lire(t[i]);FinPour;p<-0;Pour i de 1 à 6 Faire;Si t[i] mod 2=0 Alors;p<-p+1;FinSi;FinPour;Écrire(p);Écrire(6-p)",
+"Somme des carrés":"Lire(n);s<-0;Pour i de 1 à n Faire;s<-s+i*i;FinPour;Écrire(s)",
+"Binaire vers décimal":"Lire(n);r<-0;p<-1;TantQue n>0 Faire;r<-r+(n mod 10)*p;p<-p*2;n<-n div 10;FinTantQue;Écrire(r)",
+"Décimal vers octal":"Lire(n);r<-0;p<-1;TantQue n>0 Faire;r<-r+(n mod 8)*p;p<-p*10;n<-n div 8;FinTantQue;Écrire(r)",
+"Crible d’Ératosthène":"t:tableau[50] de entier;Lire(n);Pour i de 1 à 50 Faire;t[i]<-0;FinPour;Pour i de 2 à n Faire;Si t[i]=0 Alors;Écrire(i);j<-i*i;TantQue j<=n Faire;t[j]<-1;j<-j+i;FinTantQue;FinSi;FinPour",
+"Facteurs premiers":"Lire(n);d<-2;TantQue n>1 Faire;Si n mod d=0 Alors;Écrire(d);n<-n div d;Sinon;d<-d+1;FinSi;FinTantQue",
+"Premiers jumeaux":"Lire(n);Pour p de 2 à n-2 Faire;c<-0;Pour d de 2 à p-1 Faire;Si p mod d=0 Alors;c<-1;FinSi;FinPour;Pour d de 2 à p+1 Faire;Si (p+2) mod d=0 Alors;c<-1;FinSi;FinPour;Si c=0 Alors;Écrire(p);Écrire(p+2);FinSi;FinPour",
+"Nombre fort":"Lire(n);m<-n;s<-0;TantQue m>0 Faire;f<-1;c<-m mod 10;Pour i de 2 à c Faire;f<-f*i;FinPour;s<-s+f;m<-m div 10;FinTantQue;Si s=n Alors;Écrire(\"oui\");Sinon;Écrire(\"non\");FinSi",
+"Nombre de Harshad":"Lire(n);m<-n;s<-0;TantQue m>0 Faire;s<-s+m mod 10;m<-m div 10;FinTantQue;Si n mod s=0 Alors;Écrire(\"oui\");Sinon;Écrire(\"non\");FinSi",
+"Nombre heureux":"Lire(n);TantQue n<>1 et n<>4 Faire;s<-0;TantQue n>0 Faire;s<-s+(n mod 10)*(n mod 10);n<-n div 10;FinTantQue;n<-s;FinTantQue;Si n=1 Alors;Écrire(\"heureux\");Sinon;Écrire(\"malheureux\");FinSi",
+"Racine carrée entière":"Lire(n);r<-0;TantQue (r+1)*(r+1)<=n Faire;r<-r+1;FinTantQue;Écrire(r)",
+"Triangle de Pascal":"Lire(n);c<-1;Pour k de 0 à n Faire;Écrire(c);c<-c*(n-k) div (k+1);FinPour",
+"Transposée de matrice":"t:tableau[9] de entier;Pour i de 1 à 9 Faire;Lire(t[i]);FinPour;Pour c de 1 à 3 Faire;Écrire(t[c]);Écrire(t[c+3]);Écrire(t[c+6]);FinPour",
+"Somme de matrices":"a:tableau[4] de entier;Pour i de 1 à 4 Faire;Lire(a[i]);FinPour;b:tableau[4] de entier;Pour i de 1 à 4 Faire;Lire(b[i]);FinPour;Pour i de 1 à 4 Faire;Écrire(a[i]+b[i]);FinPour",
+"Produit de matrices":"a:tableau[4] de entier;Pour i de 1 à 4 Faire;Lire(a[i]);FinPour;b:tableau[4] de entier;Pour i de 1 à 4 Faire;Lire(b[i]);FinPour;Écrire(a[1]*b[1]+a[2]*b[3]);Écrire(a[1]*b[2]+a[2]*b[4]);Écrire(a[3]*b[1]+a[4]*b[3]);Écrire(a[3]*b[2]+a[4]*b[4])",
+"Produit scalaire":"a:tableau[3] de entier;Pour i de 1 à 3 Faire;Lire(a[i]);FinPour;b:tableau[3] de entier;Pour i de 1 à 3 Faire;Lire(b[i]);FinPour;s<-0;Pour i de 1 à 3 Faire;s<-s+a[i]*b[i];FinPour;Écrire(s)",
+"Sous-tableau de somme maximale":"t:tableau[6] de entier;Pour i de 1 à 6 Faire;Lire(t[i]);FinPour;c<-t[1];m<-t[1];Pour i de 2 à 6 Faire;Si c>0 Alors;c<-c+t[i];Sinon;c<-t[i];FinSi;Si c>m Alors;m<-c;FinSi;FinPour;Écrire(m)",
+"Doublons d’un tableau trié":"t:tableau[6] de entier;Pour i de 1 à 6 Faire;Lire(t[i]);FinPour;Écrire(t[1]);Pour i de 2 à 6 Faire;Si t[i]<>t[i-1] Alors;Écrire(t[i]);FinSi;FinPour",
 "Premier ou non":'Lire(n);c<-0;d<-2;TantQue d*d<=n et c=0 Faire;Si n mod d=0 Alors;c<-1;FinSi;d<-d+1;FinTantQue;Si n>1 et c=0 Alors;Écrire("premier");Sinon;Écrire("non premier");FinSi',
 "Nombre de diviseurs":"Lire(n);c<-0;Pour d de 1 à n Faire;Si n mod d=0 Alors;c<-c+1;FinSi;FinPour;Écrire(c)",
 "PGCD et PPCM":"Lire(a,b);x<-a;y<-b;TantQue y<>0 Faire;r<-x mod y;x<-y;y<-r;FinTantQue;Écrire(x);Écrire((a*b) div x)",
@@ -5832,6 +5872,26 @@ function traceProgramme(x){
  case "Occurrences d’une valeur":return ["Ajoute 1 au compteur à chaque case égale à x.",`Résultat : ${sortie}.`];
  case "Rotation à droite":return ["Sauve le dernier élément, décale en partant de la fin, puis place-le en tête.",`Résultat : ${sortie}.`];
  case "Somme de la diagonale":return ["Les cases de la diagonale sont aux positions 1, 5 et 9.",`Résultat : ${sortie}.`];
+ case "Compter les chiffres":return ["Divise par 10 jusqu’à 0 en comptant les tours.",`Résultat : ${sortie}.`];
+ case "Plus grand chiffre":return ["Compare chaque chiffre au maximum courant.",`Résultat : ${sortie}.`];
+ case "Pairs et impairs":return ["Compte les restes nuls dans la division par 2.",`Résultat : ${sortie}.`];
+ case "Somme des carrés":return ["Ajoute le carré de chaque entier.",`Résultat : ${sortie}.`];
+ case "Binaire vers décimal":return ["Chaque chiffre est multiplié par la puissance de 2 de son rang.",`Résultat : ${sortie}.`];
+ case "Décimal vers octal":return ["Les restes par 8 donnent les chiffres de droite à gauche.",`Résultat : ${sortie}.`];
+ case "Crible d’Ératosthène":return ["Barre les multiples de chaque premier.",`Résultat : ${sortie}.`];
+ case "Facteurs premiers":return ["Divise par d tant que possible, puis essaie le suivant.",`Résultat : ${sortie}.`];
+ case "Premiers jumeaux":return ["Teste si p et p + 2 sont tous deux premiers.",`Résultat : ${sortie}.`];
+ case "Nombre fort":return ["Additionne la factorielle de chaque chiffre.",`Résultat : ${sortie}.`];
+ case "Nombre de Harshad":return ["Calcule la somme des chiffres puis teste le reste.",`Résultat : ${sortie}.`];
+ case "Nombre heureux":return ["La valeur 4 signale un cycle qui n’atteint jamais 1.",`Résultat : ${sortie}.`];
+ case "Racine carrée entière":return ["Augmente r tant que le carré suivant ne dépasse pas n.",`Résultat : ${sortie}.`];
+ case "Triangle de Pascal":return ["Chaque coefficient se calcule à partir du précédent.",`Résultat : ${sortie}.`];
+ case "Transposée de matrice":return ["Lis les colonnes comme des lignes.",`Résultat : ${sortie}.`];
+ case "Somme de matrices":return ["Additionne les cases de même position.",`Résultat : ${sortie}.`];
+ case "Produit de matrices":return ["Multiplie chaque ligne de A par chaque colonne de B.",`Résultat : ${sortie}.`];
+ case "Produit scalaire":return ["Multiplie les composantes de même rang puis additionne.",`Résultat : ${sortie}.`];
+ case "Sous-tableau de somme maximale":return ["Algorithme de Kadane : abandonne une somme négative.",`Résultat : ${sortie}.`];
+ case "Doublons d’un tableau trié":return ["Affiche une valeur seulement si elle diffère de la précédente.",`Résultat : ${sortie}.`];
  case 'Premier ou non':return ['Un nombre premier est au moins égal à 2 et n’a que 1 et lui-même comme diviseurs. Essaie les diviseurs à partir de 2 tant que leur carré ne dépasse pas n.',`Pour n = ${a}, la réponse est « ${sortie} ».`];
  case 'Nombre de diviseurs':return ['Teste chaque entier de 1 à n. Ajoute 1 au compteur quand le reste de la division vaut 0.',`${a} a ${sortie} diviseur(s). Il est premier seulement s’il en a exactement 2.`];
  case 'Nombres parfaits':return ['Pour chaque entier, additionne les diviseurs strictement inférieurs à celui-ci. Repars de zéro pour le candidat suivant.',`Par exemple, 1 + 2 + 3 = 6. En allant jusqu’à ${a}, les nombres qui vérifient le test sont ${sortie}.`];

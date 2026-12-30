@@ -1,10 +1,10 @@
 // Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v18';
+const version=prefix+'v19';
 const root=self.registration.scope;
-const essentiel=['fonds-fomesoutra.js?v=18','index.html','bac.html','profil.html','commun.css','devoirs.html','bibliotheque.html',
+const essentiel=['fonds-fomesoutra.js?v=19','index.html','bac.html','profil.html','commun.css','devoirs.html','bibliotheque.html',
   'cours-thermodynamique.html','cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];
-const outils=['communaute.html','mina/teo-bonjour.webp','mina/teo-courage.webp','mina/teo-repos.webp','mina/teo-bravo.webp',
+const outils=['supports/tp-physique.pdf','supports/tp-chimie.pdf','supports/expression.pdf','supports/cinetique.pdf','communaute.html','mina/teo-bonjour.webp','mina/teo-courage.webp','mina/teo-repos.webp','mina/teo-bravo.webp',
   'moteurs/bash.js','moteurs/python.js','moteurs/katex.css','moteurs/katex.js',
   'pdf.min.mjs','pdf.worker.min.mjs','illustration.svg','univers.svg','mina/repos.webp','mina/bonjour.webp','mina/bravo.webp','mina/courage.webp','manifest.json','icon-192.png','icon-512.png'];
 const url=path=>new URL(path,root).href;

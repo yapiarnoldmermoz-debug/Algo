@@ -65,6 +65,7 @@
 .fs-ensemble a.fs-dpfc{color:var(--lien-nuit,#4539b8);font-weight:600;font-size:.88rem;text-underline-offset:3px}
 .fs-programme a.fs-dpfc:after,.fs-lecon[target] .fs-page:after{content:'→';display:inline-block;transform:rotate(-45deg);margin-left:5px}
 .fs-ensemble a.fs-volume{background:#483ec0;color:white;padding:12px 17px;border-radius:11px;font-size:.94rem;font-weight:700;text-decoration:none}
+.fs-ensemble .fs-discipline{margin:20px 0 6px;font:inherit;font-size:1.06rem;font-weight:750;color:var(--lien-nuit,#4339b1)}
 .fs-ensemble .fs-lecons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:9px 12px;margin:15px 0;padding:0}
 .fs-ensemble .fs-lecons li{display:flex;min-width:0;margin:0;padding:0}
 .fs-ensemble .fs-lecon{width:100%;display:flex;align-items:center;gap:12px;background:var(--carte-nuit,#fff);padding:12px 14px;border-radius:13px;text-decoration:none;border:1px solid var(--trait-nuit,#dbe2f1);box-shadow:0 3px 8px #131b3904;color:var(--texte-nuit,#1a244d)}

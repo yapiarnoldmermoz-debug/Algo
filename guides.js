@@ -10,6 +10,10 @@
   ['alg','Algèbre',4,'Matrices, systèmes et espaces vectoriels'],
   ['proba','Probabilités',4,'Dénombrement, lois et formule de Bayes'],
   ['en','Anglais',7,'Informatique, grammaire et communication'],
+  ['tp-physique','TP de physique',4,'Mesure, dispersion, graphique et compte rendu'],
+  ['tp-chimie','TP de chimie',4,'Concentration, dilution, dosage et contrôle des résultats'],
+  ['cinetique','Cinétique et équilibre en solution',4,'Vitesse, ordre un, quotient de réaction et équilibre'],
+  ['expression','Techniques d’expression',4,'Consigne, prise de notes, résumé et présentation des résultats'],
   ['py','Python au lycée',216,'Arnaud Bodin · Exo7','python-lycee','python1','4.0'],
   ['py','Python au lycée · Tome 2',285,'Arnaud Bodin · Algorithmes et programmation','python2','python2','4.0'],
   ['analyse','Analyse en première année',207,'Collectif Exo7 · Suites, fonctions et intégrales','analyse-1','analyse-1','3.0 FR'],
@@ -18,6 +22,7 @@
  const filtre=$('sujetGuide'),bloc=$('partages'),grille=$('guides'),suite=$('suiteGuides');
  const matieres=new Map(guides.filter(g=>!g[4]).map(([k,m])=>[k,m]));
  matieres.set('analyse','Analyse');
+ matieres.set('expression','Technique d’expression');
  for(const [k,m] of matieres)filtre.add(new Option(m,k));
  const cours=new URLSearchParams(location.search).get('cours');
  let tout=false,attente=false;
@@ -30,9 +35,13 @@
  };
  $('toutGuide').onclick=()=>{saisie.value='';parcours.effacer()};
  saisie.oninput=()=>{tout=false;liste()};
- const requete=new URLSearchParams(location.search),ouvrage=guides.find(g=>g[4]&&g[4]===requete.get('livre'));
+ const requete=new URLSearchParams(location.search);
+ const livre=requete.get('livre');
+ // Les liens vers une fiche interne sont attachés à leur matière et à la liste des guides.
+ const interne=livre&&cible&&fomesoutra.cours(cible).support===livre;
+ const ouvrage=guides.find(g=>livre&&(interne?!g[4]&&g[0]===livre:g[4]===livre));
  let pageInitiale=1;
- if(ouvrage){parcours.effacer();filtre.value=ouvrage[0];pageInitiale=Math.max(1,Math.min(ouvrage[2],parseInt(requete.get('page'),10)||1))}
+ if(ouvrage){if(!interne){parcours.effacer();filtre.value=ouvrage[0]}pageInitiale=Math.max(1,Math.min(ouvrage[2],parseInt(requete.get('page'),10)||1))}
  else if(matieres.has(cours)){parcours.effacer();filtre.value=cours}
  function liste(){
   const chemin=parcours.selection(),matiere=chemin.find(e=>!e.enfants);
@@ -45,7 +54,8 @@
     matrices:['alg'],vecteurs:['alg'],reduction:['alg'],algebre:['alg'],
     maths:liste[0].id==='lycee'?['py',...(m.liens?.length?['proba']:[])]:[]
    };
-   return themes[k]||[];
+   const support=fomesoutra.cours(orientation.code([...liste,m])).support;
+   return support?[support]:themes[k]||[];
   }
   const categories=new Set(parcours.familles().flatMap(f=>f.matieres.filter(m=>!matiere||m===matiere).flatMap(m=>associer(m,f.liste))));
   const disponibles=guides.filter(g=>(!chemin.length||categories.has(g[0]))&&!(chemin[0]?.id==='lycee'&&g[0]==='py'&&!g[4]));
@@ -99,5 +109,5 @@
  if(!cible&&!ouvrage&&!cours&&location.hash==='#docsFomesoutra')parcours.effacer();
  else liste();
  catalogueFS.activer(liste);
- if(ouvrage)grille.querySelector('[data-livre="'+ouvrage[4]+'"] .ouvrirPDF')?.click();
+ if(ouvrage)grille.querySelector('[data-livre="'+(ouvrage[4]||ouvrage[0])+'"] .ouvrirPDF')?.click();
 })();

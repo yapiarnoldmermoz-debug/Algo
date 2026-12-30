@@ -61,7 +61,7 @@ const catalogueFS=(()=>{
    const {lecons,plan}=fomesoutra.cours(code);
    if(lecons.length){
     const a=element('a','fs-dpfc','Sommaire · '+lecons.length+(code.endsWith('.anglais')?' unités':' leçons'));
-    a.href='./?parcours='+encodeURIComponent(code);sommaire.append(a);
+    a.href=code==='universite.l1.ssmt.s2.thermo'?'cours-thermodynamique.html#docsThermo':'./?parcours='+encodeURIComponent(code);sommaire.append(a);
    }
    if(plan.length)sommaire.append(fomesoutra.programme(code));
   }
@@ -96,7 +96,7 @@ const catalogueFS=(()=>{
  }
 
  // Import local. Le ZIP n'est jamais décompressé. Les plages de lecture sont celles
- // des trois archives fournies. Un PDF n'est accepté qu'après contrôle de son empreinte.
+ // des archives fournies. Un PDF n'est accepté qu'après contrôle de son empreinte.
  const boite=$('choisirFS'),etat=$('statutFS'),progres=$('avancementFS');
  const bouton=$('importerFS'),entree=$('fichiersFS'),ok=$('validerFS'),autres=$('completFS'),fermer=$('fermerFS');
  let travail=false;

@@ -50,7 +50,7 @@ const fomesoutra=(()=>{
   const {plan}=cours(code);
   const bloc=element('div','fs-programme');
   for(const [index,page] of plan){
-   const libelle={1:'Allemand',10:'Espagnol',4:'Arts plastiques',6:'Musique'}[index]||'Progression officielle';
+   const libelle=index===15?(page===plan[0][1]?'Histoire · DPFC':'Géographie · DPFC'):{1:'Allemand',10:'Espagnol',4:'Arts plastiques',6:'Musique'}[index]||'Progression officielle';
    const a=lien(libelle+' · p. '+page,fonds.dpfc[index]+'#page='+page,'fs-dpfc',true);
    a.title='DPFC · Côte d’Ivoire · 2026–2027';
    bloc.append(a);
@@ -58,46 +58,60 @@ const fomesoutra=(()=>{
   return bloc;
  }
  function sommaire(code,locaux){
-  const {livre,lecons}=cours(code);
-  const ici=locaux.includes(livre);
+  const {livre,lecons,geographie,support}=cours(code);
+  const ici=!!livre&&locaux.includes(livre);
   const section=element('div','fs-sommaire');
   const resume=element('div','fs-resume');
-  const titre=element('div');
-  titre.append(element('strong','',lecons.length+(code.endsWith('.anglais')?' unités':' leçons')+' · 2026–2027'),programme(code));
-  resume.append(titre);
+  const titre=element('strong','',lecons.length+(code.endsWith('.anglais')?' unités':' leçons')+(livre?' · 2026–2027':support?' · Guide AlgoEntraîne':' · Plan de lecture'));
+  const details=element('div');
+  details.append(titre);
+  if(livre)details.append(programme(code));
+  resume.append(details);
   const volume=lecons[0][1];
   const ouvrir=(id,page)=>url(code)+'&lire='+id+'&pageFS='+page;
   const source=(id,page)=>'https://www.fomesoutra.com/'+documents[id][1]+'/file#page='+page;
+  const guide=page=>url(code)+'&livre='+encodeURIComponent(support)+'&page='+page;
   const unique=lecons.every(l=>l[1]===volume);
-  const local=ici||unique&&locaux.includes(volume);
-  if(local||unique){
-   const id=ici?livre:volume;
+  if(support){
+   resume.append(lien('Lire le guide',guide(1),'fs-volume'));
+  }else if(ici||unique){
+   const id=ici?livre:volume,local=locaux.includes(id);
    resume.append(lien((local?'Lire ici':'PDF source')+' · '+documents[id][3]+' p.',local?ouvrir(id,1):source(id,1),'fs-volume',!local));
-  }else resume.append(lien('Importer le recueil',url(code)+'#docsFomesoutra','fs-volume'));
+  }else{
+   resume.append(lien(livre?'Importer le recueil':'Voir les PDF',url(code)+'#docsFomesoutra','fs-volume'));
+  }
   section.append(resume);
-  const liste=element('ol','fs-lecons');
+  if(!livre)section.append(element('p','fs-note',notes[code]||'Programme de l’UFHB à vérifier.'));
+  let liste,externe=false;
   for(const [i,[nom,id,debut,fin,page,fiche]] of lecons.entries()){
-   // Le recueil suit la progression scolaire. L’original a sa propre pagination.
+   if(i===0||i===geographie){
+    if(geographie)section.append(element('h3','fs-discipline',i?'Géographie':'Histoire'));
+    liste=element('ol','fs-lecons');
+    liste.start=i+1;
+    section.append(liste);
+   }
+   // Les pages du recueil et celles du support original peuvent différer.
    const fichier=ici?livre:fiche&&locaux.includes(fiche)?fiche:locaux.includes(id)?id:fiche||id;
-   const surPlace=locaux.includes(fichier);
+   const surPlace=!!support||locaux.includes(fichier);
    const depart=ici?page:fichier===fiche?1:debut;
    const item=element('li');
-   const a=lien('',surPlace?ouvrir(fichier,depart):source(fichier,depart),'fs-lecon',!surPlace);
-   const info=surPlace?'Lire · p. '+depart:fichier===fiche?'PDF':'p. '+debut;
+   const cible=support?guide(debut):surPlace?ouvrir(fichier,depart):source(fichier,depart);
+   const a=lien('',cible,'fs-lecon',!surPlace);
+   if(!surPlace)externe=true;
+   const info=surPlace?'Lire · p. '+depart:fichier===fiche||debut===1&&fin===documents[id][3]?'PDF':'p. '+debut;
    a.append(element('span','fs-num',String(i+1).padStart(2,'0')),element('span','fs-notion',nom),element('span','fs-page',info));
-   a.title=nom+' · '+(surPlace?'Dans ma bibliothèque':'Fomesoutra')+' · '+(fichier===livre?'p. '+page:fichier===fiche?'Fiche individuelle':'p. '+debut+'–'+fin);
+   a.title=nom+' · '+(support?'AlgoEntraîne':surPlace?'Dans ma bibliothèque':'Fomesoutra')+' · '+(ici||support?'p. '+depart:fichier===fiche?'Fiche individuelle':'p. '+debut+'–'+fin);
    item.append(a);liste.append(item);
   }
-  section.append(liste);
-  if(!ici)section.append(element('p','fs-note','Les pages indiquées sont celles des PDF d’origine. Si ton navigateur télécharge le fichier, importe-le dans « Ma bibliothèque » pour accéder directement aux leçons.'));
+  if(externe)section.append(element('p','fs-note','Les pages indiquées sont celles des PDF d’origine. Si ton navigateur télécharge le fichier, importe-le dans « Ma bibliothèque » pour accéder directement aux leçons.'));
   return section;
  }
  function selection(code){
   if(!nombre(code))return null;
-  const {livre,plan,cours:principaux}=cours(code);
+  const {livre,plan,lecons,cours:principaux}=cours(code);
   const section=element('div','fs-ensemble');
   const entete=element('div','fs-entete'),grille=element('div','fs-grille');
-  const titre=element('h2','',livre?langue('Les leçons de l’année','This year’s lessons'):langue('Pour réviser','Study materials'));
+  const titre=element('h2','',livre?langue('Les leçons de l’année','This year’s lessons'):lecons.length?langue('Leçons de révision','Study guide'):langue('Pour réviser','Study materials'));
   entete.append(titre,lien(langue('Ma bibliothèque →','My library →'),url(code)+'#docsFomesoutra'));
   let locaux=[];
   try{
@@ -105,7 +119,7 @@ const fomesoutra=(()=>{
    if(Array.isArray(deja))locaux=deja;
   }catch{}
   section.append(entete);
-  if(livre){
+  if(lecons.length){
    section.append(sommaire(code,locaux));
    if(/^lycee\.1re\.A[12]\.maths$/.test(code))section.append(element('p','fs-note','Pour les suites et les systèmes, les chapitres sont tirés d’un cours de Première scientifique.'));
    if(code==='lycee.1re.C.maths')section.append(element('p','fs-note','La géométrie analytique est complétée par un support de Première C du groupe Grandprofs de maths.'));
@@ -113,17 +127,17 @@ const fomesoutra=(()=>{
   else if(plan.length)section.append(programme(code));
   const liste=ids(code);
   const generer=id=>carte(id,code,'',locaux.includes(id));
-  if(!livre){
+  if(!lecons.length){
    const conseil=notes[code]||'';
    section.append(element('p','fs-note','Fomesoutra · '+liste.length+' PDF'+(conseil?' · '+conseil:'')));
    const premier=principaux.length?principaux:liste;
    for(const id of premier)grille.append(generer(id));
    section.append(grille);
   }
-  const extras=livre?liste:principaux.length?liste.filter(id=>!principaux.includes(id)):[];
+  const extras=lecons.length?liste:principaux.length?liste.filter(id=>!principaux.includes(id)):[];
   if(extras.length){
    const detail=element('details','fs-suite');
-   const libelle=livre?'Sources et fiches':'Fiches et exercices complémentaires';
+   const libelle=lecons.length?'Sources et fiches':'Fiches et exercices complémentaires';
    detail.append(element('summary','',libelle+' · '+extras.length+' PDF'));
    const ressources=element('div','fs-grille');
    for(const id of extras)ressources.append(generer(id));

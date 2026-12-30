@@ -76,3 +76,38 @@
 @media print{.deplier9{display:none!important}.plan9>.deplier9[aria-expanded=false]~a{display:flex!important}}
 body:has(#accueil:not(.portail)) .site-top #navigation #maison:not(:hover){background:transparent;color:var(--second-nuit,#495672)}
 body:has(#accueil:not(.portail)) .site-top #navigation #cours{background:var(--pale-nuit,#efefff);color:var(--lien-nuit,var(--a))}
+
+@media (max-width:700px){
+#compression > small,
+#debut > span.rubrique,
+#entrainement > span.rubrique,
+#espace > span,
+#etat > span.rubrique,
+#exemples > span.rubrique,
+#fuite > small,
+#kelvins > small,
+#loi > span.rubrique,
+#maison > span,
+#manometre > small,
+#piston > span.rubrique,
+#quantite > small,
+#resume > span.rubrique,
+#sources > span.rubrique,
+#sujets > span,
+.bascule > button,
+.compteurs > div,
+.description > small,
+.fs-lecon > span.fs-page,
+.fs-tete > span.fs-genre,
+.fs-tete > span.fs-pdf,
+.grilleCal > small,
+.guide-public > small,
+.racine10 > span,
+.schema > small,
+dd > sub,
+div > label,
+div > small,
+div > span.kicker,
+span > small{font-size:14px!important}
+button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),summary{min-height:44px}
+}

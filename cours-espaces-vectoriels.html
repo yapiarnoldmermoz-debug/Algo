@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-NPaRJlvMxXdlNL7N9MP5XctaeSWEm/wwzLId/tP80E4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-NPaRJlvMxXdlNL7N9MP5XctaeSWEm/wwzLId/tP80E4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -355,6 +355,41 @@ dialog .mina.bravo{scroll-margin-block:16px}
 @media print{.deplier9{display:none!important}.plan9>.deplier9[aria-expanded=false]~a{display:flex!important}}
 body:has(#accueil:not(.portail)) .site-top #navigation #maison:not(:hover){background:transparent;color:var(--second-nuit,#495672)}
 body:has(#accueil:not(.portail)) .site-top #navigation #cours{background:var(--pale-nuit,#efefff);color:var(--lien-nuit,var(--a))}
+@media (max-width:700px){
+#compression > small,
+#debut > span.rubrique,
+#entrainement > span.rubrique,
+#espace > span,
+#etat > span.rubrique,
+#exemples > span.rubrique,
+#fuite > small,
+#kelvins > small,
+#loi > span.rubrique,
+#maison > span,
+#manometre > small,
+#piston > span.rubrique,
+#quantite > small,
+#resume > span.rubrique,
+#sources > span.rubrique,
+#sujets > span,
+.bascule > button,
+.compteurs > div,
+.description > small,
+.fs-lecon > span.fs-page,
+.fs-tete > span.fs-genre,
+.fs-tete > span.fs-pdf,
+.grilleCal > small,
+.guide-public > small,
+.racine10 > span,
+.schema > small,
+dd > sub,
+div > label,
+div > small,
+div > span.kicker,
+span > small{font-size:14px!important}
+button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),summary{min-height:44px}
+}
+
 </style><style data-source="interface10.css">
 /* Navigation et personnalisation */
 :root{--accent10:#4538be;--pale10:#eeefff;--halo10:#6557dc;--second10:#057265;--vert10:#dcf7f1}
@@ -1358,4 +1393,5 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
 <section id="partie-6"><h2><span>6</span>Intersection, somme, supplémentaires</h2><p>F∩G est toujours un sev ; F∪G ne l’est que si l’un contient l’autre. F+G = {f+g} est le plus petit sev contenant F et G. Formule de Grassmann : dim(F+G) = dim F + dim G − dim(F∩G).</p><p>E = F⊕G (supplémentaires) signifie que tout vecteur se découpe d’une <b>seule</b> façon en f+g. Il faut F∩G = {0} et F+G = E. En dimension finie, il suffit de F∩G = {0} et dim F + dim G = dim E.</p><div class="b"><b>E : x+y+z = 0 et F = Vect((1,1,1))</b><ol><li>α(1,1,1) ∈ E donne 3α = 0 : intersection {0}.</li><li>dim E + dim F = 2+1 = 3, donc ℝ³ = E⊕F.</li><li>Découpage de w = (x,y,z) : α = (x+y+z)/3, f = α(1,1,1), e = w−f.</li></ol></div></section>
 <section id="partie-7"><h2><span>7</span>Applications linéaires</h2><p>f est linéaire si f(u+λv) = f(u)+λf(v). Le <b>noyau</b> Ker f regroupe les vecteurs envoyés sur 0. L’<b>image</b> Im f regroupe les résultats obtenus. f est injective si Ker f = {0}. Théorème du rang : dim E = dim Ker f + dim Im f.</p><div class="b"><b>f(x,y,z) = (x−y, y−z)</b><ol><li>Ker f : x = y et y = z, donc Ker f = Vect((1,1,1)).</li><li>dim Im f = 3−1 = 2 = dim ℝ² : f est surjective.</li><li>Ker f ≠ {0} : f n’est pas injective.</li></ol></div><p><b>Matrice de f</b> : ses colonnes sont les images des vecteurs de la base. Ici les lignes sont (1,−1,0) et (0,1,−1).</p></section>
 <div class="finCours"><a href="#">↑ Haut de page</a><a class="principal" href="devoirs.html">S’entraîner avec un devoir →</a></div></div></div></main><script>document.getElementById('flashLong').onclick=()=>reviserCartes(document.querySelector('h1').textContent,
-  [["Qu’est-ce qu’une base ?","Une famille libre qui engendre tout l’espace."],["Qu’est-ce que la dimension en dimension finie ?","Le nombre de vecteurs de n’importe quelle base."],["Comment montrer qu’un ensemble est un sous-espace ?","Vérifie qu’il contient zéro et qu’il est stable par addition et multiplication par un scalaire."],["Quand une somme de deux sous-espaces est-elle directe ?","Lorsque leur intersection ne contient que le vecteur nul."]].map(([q,r])=>({q,r})),location.pathname)</script></body></html>
+  [["Qu’est-ce qu’une base ?","Une famille libre qui engendre tout l’espace."],["Qu’est-ce que la dimension en dimension finie ?","Le nombre de vecteurs de n’importe quelle base."],["Comment montrer qu’un ensemble est un sous-espace ?","Vérifie qu’il contient zéro et qu’il est stable par addition et multiplication par un scalaire."],["Quand une somme de deux sous-espaces est-elle directe ?","Lorsque leur intersection ne contient que le vecteur nul."]].map(([q,r])=>({q,r})),location.pathname)</script><script src="reprendre.js" defer></script>
+</body></html>

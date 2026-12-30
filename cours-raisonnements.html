@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-NPaRJlvMxXdlNL7N9MP5XctaeSWEm/wwzLId/tP80E4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-NPaRJlvMxXdlNL7N9MP5XctaeSWEm/wwzLId/tP80E4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -355,6 +355,41 @@ dialog .mina.bravo{scroll-margin-block:16px}
 @media print{.deplier9{display:none!important}.plan9>.deplier9[aria-expanded=false]~a{display:flex!important}}
 body:has(#accueil:not(.portail)) .site-top #navigation #maison:not(:hover){background:transparent;color:var(--second-nuit,#495672)}
 body:has(#accueil:not(.portail)) .site-top #navigation #cours{background:var(--pale-nuit,#efefff);color:var(--lien-nuit,var(--a))}
+@media (max-width:700px){
+#compression > small,
+#debut > span.rubrique,
+#entrainement > span.rubrique,
+#espace > span,
+#etat > span.rubrique,
+#exemples > span.rubrique,
+#fuite > small,
+#kelvins > small,
+#loi > span.rubrique,
+#maison > span,
+#manometre > small,
+#piston > span.rubrique,
+#quantite > small,
+#resume > span.rubrique,
+#sources > span.rubrique,
+#sujets > span,
+.bascule > button,
+.compteurs > div,
+.description > small,
+.fs-lecon > span.fs-page,
+.fs-tete > span.fs-genre,
+.fs-tete > span.fs-pdf,
+.grilleCal > small,
+.guide-public > small,
+.racine10 > span,
+.schema > small,
+dd > sub,
+div > label,
+div > small,
+div > span.kicker,
+span > small{font-size:14px!important}
+button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),summary{min-height:44px}
+}
+
 </style><style data-source="interface10.css">
 /* Navigation et personnalisation */
 :root{--accent10:#4538be;--pale10:#eeefff;--halo10:#6557dc;--second10:#057265;--vert10:#dcf7f1}
@@ -1362,4 +1397,5 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
 <section id="partie-8"><h2><span>8</span>Exemple 3 : 2ⁿ ≥ n + 1</h2><ol><li>n = 0 : 1 ≥ 1, vrai.</li><li>Supposons 2ⁿ ≥ n+1.</li><li>On multiplie par 2 (positif) : 2ⁿ⁺¹ ≥ 2n+2.</li><li>Or 2n+2 ≥ n+2 car n ≥ 0.</li><li>Donc 2ⁿ⁺¹ ≥ n+2 : vrai pour tout n.</li></ol></section>
 <section id="partie-9"><h2><span>9</span>Erreurs à éviter</h2><ol><li>Oublier l’initialisation.</li><li>Écrire « supposons P(n) pour tout n » : on suppose P(n) pour UN entier n fixé.</li><li>Partir de P(n+1) comme si elle était déjà vraie.</li><li>Arriver au résultat sans avoir utilisé l’hypothèse de récurrence : vérifie alors ton calcul.</li></ol></section>
 <div class="finCours"><a href="#">↑ Haut de page</a><a class="principal" href="devoirs.html">S’entraîner avec un devoir →</a></div></div></div></main><script>document.getElementById('flashLong').onclick=()=>reviserCartes(document.querySelector('h1').textContent,
-  [["Quelle est la contraposée de P ⇒ Q ?","Non Q ⇒ non P."],["Quelle est la négation de P ⇒ Q ?","P et non Q."],["Par quoi commence une récurrence ?","L’initialisation. Vérifie la propriété pour le premier rang demandé."],["Que faut-il établir dans l’hérédité ?","Pour un rang n arbitraire, suppose P(n) vraie et démontre P(n+1)."]].map(([q,r])=>({q,r})),location.pathname)</script></body></html>
+  [["Quelle est la contraposée de P ⇒ Q ?","Non Q ⇒ non P."],["Quelle est la négation de P ⇒ Q ?","P et non Q."],["Par quoi commence une récurrence ?","L’initialisation. Vérifie la propriété pour le premier rang demandé."],["Que faut-il établir dans l’hérédité ?","Pour un rang n arbitraire, suppose P(n) vraie et démontre P(n+1)."]].map(([q,r])=>({q,r})),location.pathname)</script><script src="reprendre.js" defer></script>
+</body></html>

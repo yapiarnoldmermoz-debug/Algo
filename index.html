@@ -2065,11 +2065,16 @@ G("Année bissextile","Lire une année, afficher oui ou non.",()=>[[1900,2000,20
 ()=>{const k=R(2,6);return[
 G("Table inversée",`Lire n, afficher n×10, n×9, … n×1.`,()=>[R(2,12)],([n])=>A(10).map((_,i)=>n*(10-i))),
 G("Factorielle par boucle","Lire n, afficher n!.",()=>[R(0,8)],([n])=>[fact(n)]),
+G("Les dix premiers multiples","Lire un entier n, afficher ses dix premiers multiples (de n à 10 × n).",()=>[R(2,12)],([n])=>Array.from({length:10},(_,i)=>n*(i+1))),
+G("PGCD d’Euclide","Lire deux entiers strictement positifs a et b, afficher leur PGCD par divisions successives.",()=>[R(2,12)*6,R(2,12)*4],([a,b])=>{while(b)[a,b]=[b,a%b];return[a]}),
 G("Somme des chiffres","Lire un entier positif, afficher la somme de ses chiffres.",()=>[R(100,99999)],([n])=>[sum([...String(n)].map(Number))]),
 G("Multiples",`Lire n, afficher la somme des multiples de ${k} entre 1 et n.`,()=>[R(20,80)],([n])=>[sum(Array.from({length:n},(_,i)=>(i+1)%k?0:i+1))]),
 G("Puissance","Lire b puis e, afficher b puissance e sans opérateur puissance.",()=>[R(2,6),R(0,5)],([b,e])=>[b**e]),
 G("Saisie jusqu’à zéro","Lire des entiers jusqu’à 0, afficher leur somme puis leur nombre (0 exclu).",()=>[...A(R(2,6)),0],a=>[sum(a),a.length-1])]},
 ()=>{const k=R(15,35);return[
+G("Affichage à l’envers","Lire n (1 ≤ n ≤ 20) puis n entiers dans un tableau, les afficher du dernier au premier.",()=>{const n=R(3,8);return[n,...A(n)]},([n,...a])=>a.reverse()),
+G("Tri par sélection","Lire n (1 ≤ n ≤ 20) puis n entiers, les trier en ordre croissant avec le tri par sélection et les afficher.",()=>{const n=R(3,8);return[n,...A(n)]},([n,...a])=>a.sort((x,y)=>x-y)),
+G("Tableau trié ?","Lire n (1 ≤ n ≤ 20) puis n entiers, afficher « trié » si l’ordre est croissant au sens large, sinon « non trié ».",()=>{const n=R(3,6),a=A(n,1,9);if(R(0,1))a.sort((x,y)=>x-y);return[n,...a]},([n,...a])=>[a.every((v,i)=>!i||a[i-1]<=v)?"trié":"non trié"]),
 G("Inverser","Lire 5 entiers dans un tableau, les afficher à l’envers.",()=>A(5),a=>[...a].reverse()),
 G("Minimum et position","Lire 5 entiers différents, afficher le minimum puis sa position (1 à 5).",()=>mix([3,7,12,20,31,44]).slice(0,5),a=>{const m=Math.min(...a);return[m,a.indexOf(m)+1]}),
 G("Au-dessus du seuil",`Lire 6 entiers, afficher combien dépassent ${k}.`,()=>A(6),a=>[a.filter(x=>x>k).length]),
@@ -2083,6 +2088,20 @@ G("Fibonacci","Lire n et afficher, avec une fonction, le terme n de Fibonacci (F
 G("Somme récursive","Afficher 1+…+n avec une fonction récursive.",()=>[R(1,60)],([n])=>[n*(n+1)/2]),
 G("Combinaisons","Avec une fonction factorielle, afficher C(n, p). Lire n puis p.",()=>{const n=R(3,9);return[n,R(0,n)]},([n,p])=>[fact(n)/fact(p)/fact(n-p)])],
 ()=>[
+G("Premier ou non","Lire un entier n, afficher « premier » ou « non premier ».",()=>[[1,2,9,15,29,35,49,97][R(0,7)]],([n])=>[prime(n)?"premier":"non premier"]),
+G("Nombre de diviseurs","Lire un entier n, afficher le nombre de ses diviseurs positifs.",()=>[R(1,100)],([n])=>[Array.from({length:n},(_,i)=>i+1).filter(d=>n%d==0).length]),
+G("Nombre miroir","Lire un entier positif, afficher le nombre obtenu en inversant ses chiffres.",()=>[R(12,9999)],([n])=>[Number([...String(n)].reverse().join(""))]),
+G("Puissance rapide","Lire a puis n, calculer a puissance n par exponentiation rapide.",()=>[R(2,5),R(0,10)],([a,n])=>[a**n]),
+G("Nombre d’Armstrong","Lire un entier à trois chiffres, afficher « oui » s’il égale la somme des cubes de ses chiffres, sinon « non ».",()=>[[153,370,371,407,123,250,500][R(0,6)]],([n])=>[sum([...String(n)].map(c=>c**3))==n?"oui":"non"]),
+G("Tri à bulles","Lire 5 entiers, les trier avec le tri à bulles et les afficher.",()=>A(5),a=>[...a].sort((x,y)=>x-y)),
+G("Tri par insertion","Lire 5 entiers, les trier avec le tri par insertion et les afficher.",()=>A(5),a=>[...a].sort((x,y)=>x-y)),
+G("Fusion de tableaux triés","Lire 3 entiers croissants puis 3 autres entiers croissants, afficher les 6 en ordre croissant.",()=>[...A(3).sort((x,y)=>x-y),...A(3).sort((x,y)=>x-y)],a=>[...a].sort((x,y)=>x-y)),
+G("Suite de Syracuse","Lire un entier n. Tant que n ≠ 1 : diviser par 2 si pair, sinon calculer 3n + 1. Afficher chaque nouvelle valeur puis le nombre d’étapes.",()=>[R(2,30)],([n])=>{const r=[];while(n!=1){n=n%2?3*n+1:n/2;r.push(n)}return[...r,r.length]}),
+G("Division par soustractions","Lire a ≥ 0 et b > 0, afficher le quotient puis le reste sans utiliser div ni mod.",()=>[R(0,100),R(2,12)],([a,b])=>[a/b|0,a%b]),
+G("Maximum et minimum","Lire 5 entiers, afficher le maximum puis le minimum en un seul parcours.",()=>A(5),a=>[Math.max(...a),Math.min(...a)]),
+G("Occurrences d’une valeur","Lire 6 entiers puis une valeur x, afficher le nombre de fois où x apparaît.",()=>[...A(6,1,5),R(1,5)],a=>[a.slice(0,6).filter(v=>v==a[6]).length]),
+G("Rotation à droite","Lire 5 entiers dans un tableau, décaler chacun d’une case vers la droite (le dernier passe en tête) et les afficher.",()=>A(5),a=>[a[4],...a.slice(0,4)]),
+G("Somme de la diagonale","Lire les 9 entiers d’une matrice 3 × 3 ligne par ligne, afficher la somme de la diagonale principale.",()=>A(9,1,20),a=>[a[0]+a[4]+a[8]]),
 G("PGCD et PPCM","Lire a et b, afficher leur PGCD puis leur PPCM.",()=>[R(2,12)*6,R(2,12)*4],([a,b])=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return[x,a*b/x]}),
 G("Premiers","Lire n, afficher tous les nombres premiers jusqu’à n.",()=>[R(10,60)],([n])=>Array.from({length:n},(_,i)=>i+1).filter(prime)),
 G("Binaire","Lire un entier positif, afficher ses bits du poids faible au poids fort.",()=>[R(5,200)],([n])=>[...n.toString(2)].reverse()),
@@ -3256,6 +3275,25 @@ const SOL={
 "Fibonacci":"Fonction fib(n : entier) : entier;Si n<2 Alors;Retourner n;FinSi;Retourner fib(n-1)+fib(n-2);FinFonction;Lire(n);Écrire(fib(n))",
 "Somme récursive":"Fonction somme(n : entier) : entier;Si n=0 Alors;Retourner 0;FinSi;Retourner n+somme(n-1);FinFonction;Lire(n);Écrire(somme(n))",
 "Combinaisons":FA+"Lire(n,p);Écrire(fact(n) div (fact(p)*fact(n-p)))",
+"Les dix premiers multiples":"Lire(n);Pour i de 1 à 10 Faire;Écrire(n*i);FinPour",
+"PGCD d’Euclide":"Lire(a,b);TantQue b<>0 Faire;r<-a mod b;a<-b;b<-r;FinTantQue;Écrire(a)",
+"Affichage à l’envers":"t:tableau[20] de entier;Lire(n);Pour i de 1 à n Faire;Lire(t[i]);FinPour;Pour i de n à 1 pas -1 Faire;Écrire(t[i]);FinPour",
+"Tri par sélection":"t:tableau[20] de entier;Lire(n);Pour i de 1 à n Faire;Lire(t[i]);FinPour;Pour i de 1 à n-1 Faire;m<-i;Pour j de i+1 à n Faire;Si t[j]<t[m] Alors;m<-j;FinSi;FinPour;x<-t[i];t[i]<-t[m];t[m]<-x;FinPour;Pour i de 1 à n Faire;Écrire(t[i]);FinPour",
+"Tableau trié ?":'t:tableau[20] de entier;Lire(n);Pour i de 1 à n Faire;Lire(t[i]);FinPour;c<-0;Pour i de 1 à n-1 Faire;Si t[i]>t[i+1] Alors;c<-1;FinSi;FinPour;Si c=0 Alors;Écrire("trié");Sinon;Écrire("non trié");FinSi',
+"Nombre miroir":"Lire(n);r<-0;TantQue n>0 Faire;r<-r*10+n mod 10;n<-n div 10;FinTantQue;Écrire(r)",
+"Puissance rapide":"Lire(a,n);r<-1;TantQue n>0 Faire;Si n mod 2=1 Alors;r<-r*a;FinSi;a<-a*a;n<-n div 2;FinTantQue;Écrire(r)",
+"Nombre d’Armstrong":'Lire(n);m<-n;s<-0;TantQue m>0 Faire;c<-m mod 10;s<-s+c*c*c;m<-m div 10;FinTantQue;Si s=n Alors;Écrire("oui");Sinon;Écrire("non");FinSi',
+"Tri à bulles":T5+TRI+"Pour i de 1 à 5 Faire;Écrire(t[i]);FinPour",
+"Tri par insertion":T5+"Pour i de 2 à 5 Faire;x<-t[i];j<-i-1;c<-1;TantQue c=1 Faire;c<-0;Si j>0 Alors;Si t[j]>x Alors;t[j+1]<-t[j];j<-j-1;c<-1;FinSi;FinSi;FinTantQue;t[j+1]<-x;FinPour;Pour i de 1 à 5 Faire;Écrire(t[i]);FinPour",
+"Fusion de tableaux triés":T6+"i<-1;j<-4;Pour k de 1 à 6 Faire;p<-0;Si j>6 Alors;p<-1;SinonSi i<=3 Alors;Si t[i]<=t[j] Alors;p<-1;FinSi;FinSi;Si p=1 Alors;Écrire(t[i]);i<-i+1;Sinon;Écrire(t[j]);j<-j+1;FinSi;FinPour",
+"Suite de Syracuse":"Lire(n);c<-0;TantQue n<>1 Faire;Si n mod 2=0 Alors;n<-n div 2;Sinon;n<-3*n+1;FinSi;c<-c+1;Écrire(n);FinTantQue;Écrire(c)",
+"Division par soustractions":"Lire(a,b);q<-0;TantQue a>=b Faire;a<-a-b;q<-q+1;FinTantQue;Écrire(q);Écrire(a)",
+"Maximum et minimum":"t:tableau[5] de entier;Pour i de 1 à 5 Faire;Lire(t[i]);FinPour;g<-t[1];p<-t[1];Pour i de 2 à 5 Faire;Si t[i]>g Alors;g<-t[i];FinSi;Si t[i]<p Alors;p<-t[i];FinSi;FinPour;Écrire(g);Écrire(p)",
+"Occurrences d’une valeur":"t:tableau[6] de entier;Pour i de 1 à 6 Faire;Lire(t[i]);FinPour;Lire(x);c<-0;Pour i de 1 à 6 Faire;Si t[i]=x Alors;c<-c+1;FinSi;FinPour;Écrire(c)",
+"Rotation à droite":"t:tableau[5] de entier;Pour i de 1 à 5 Faire;Lire(t[i]);FinPour;x<-t[5];Pour i de 5 à 2 pas -1 Faire;t[i]<-t[i-1];FinPour;t[1]<-x;Pour i de 1 à 5 Faire;Écrire(t[i]);FinPour",
+"Somme de la diagonale":"t:tableau[9] de entier;Pour i de 1 à 9 Faire;Lire(t[i]);FinPour;s<-t[1]+t[5]+t[9];Écrire(s)",
+"Premier ou non":'Lire(n);c<-0;d<-2;TantQue d*d<=n et c=0 Faire;Si n mod d=0 Alors;c<-1;FinSi;d<-d+1;FinTantQue;Si n>1 et c=0 Alors;Écrire("premier");Sinon;Écrire("non premier");FinSi',
+"Nombre de diviseurs":"Lire(n);c<-0;Pour d de 1 à n Faire;Si n mod d=0 Alors;c<-c+1;FinSi;FinPour;Écrire(c)",
 "PGCD et PPCM":"Lire(a,b);x<-a;y<-b;TantQue y<>0 Faire;r<-x mod y;x<-y;y<-r;FinTantQue;Écrire(x);Écrire((a*b) div x)",
 "Premiers":"Lire(n);Pour i de 2 à n Faire;c<-0;Pour d de 2 à i-1 Faire;Si i mod d=0 Alors;c<-1;FinSi;FinPour;Si c=0 Alors;Écrire(i);FinSi;FinPour",
 "Binaire":"Lire(n);TantQue n>0 Faire;Écrire(n mod 2);n<-n div 2;FinTantQue",
@@ -5777,6 +5815,25 @@ function traceProgramme(x){
  case 'Doublons':return ['Pour chaque valeur, examine les cases précédentes. Le compteur augmente seulement si la valeur est nouvelle.',`Premières apparitions : ${[...new Set(v)].join(', ')}. Il y a ${sortie} valeurs distinctes.`];
  case 'Palindrome':return ['Conserve le nombre original. Prélève les chiffres de droite à gauche avec le reste par 10. Décale le nombre reconstruit en le multipliant par 10 avant chaque ajout.',`Compare ${a} à ${Number([...entree].reverse().join(''))}. S’ils coïncident, le nombre est un palindrome.`];
  case 'Plus longue série':return ['Initialise la longueur courante et le record à 1. Un changement de valeur remet la longueur courante à 1.',`Les blocs sont ${entree.replaceAll(' ','').match(/(.)\1*/g).join(' | ')}. Garde la plus grande longueur, soit ${sortie}.`];
+ case 'Les dix premiers multiples':return ['Fais varier i de 1 à 10 et affiche n × i.',`Ici n = ${a}.`];
+ case 'PGCD d’Euclide':return ['Remplace (a, b) par (b, a mod b) jusqu’à b = 0. Le PGCD est alors dans a.',`Résultat : ${sortie}.`];
+ case 'Affichage à l’envers':return ['Remplis le tableau, puis parcours-le de n jusqu’à 1.',`La première valeur lue est n. Résultat : ${sortie}.`];
+ case 'Tri par sélection':return ['À chaque position, cherche le plus petit élément restant et échange-le avec l’élément courant.',`Résultat : ${sortie}.`];
+ case 'Tableau trié ?':return ['Compare chaque élément au suivant. Une seule paire décroissante suffit pour répondre « non trié ».',`Réponse : « ${sortie} ».`];
+ case 'Nombre miroir':return ['Prends le dernier chiffre avec mod 10, ajoute-le à r × 10, puis retire-le avec div 10.',`Résultat : ${sortie}.`];
+ case 'Puissance rapide':return ['Si n est impair, multiplie r par a. Puis élève a au carré et divise n par 2.',`Résultat : ${sortie}.`];
+ case 'Nombre d’Armstrong':return ['Additionne le cube de chaque chiffre et compare la somme au nombre de départ.',`Résultat : ${sortie}.`];
+ case 'Tri à bulles':return ['Compare les voisins et échange-les s’ils sont dans le mauvais ordre. Répète à chaque passage.',`Résultat : ${sortie}.`];
+ case 'Tri par insertion':return ['Prends chaque élément et décale les plus grands pour l’insérer à sa place.',`Résultat : ${sortie}.`];
+ case 'Fusion de tableaux triés':return ['Compare les deux plus petits éléments restants et prends le moins grand.',`Résultat : ${sortie}.`];
+ case "Suite de Syracuse":return ["Teste la parité avec mod 2 et compte chaque transformation.",`Résultat : ${sortie}.`];
+ case "Division par soustractions":return ["Retire b tant que c’est possible. Le nombre de retraits est le quotient.",`Résultat : ${sortie}.`];
+ case "Maximum et minimum":return ["Initialise les deux valeurs avec le premier élément puis compare les suivants.",`Résultat : ${sortie}.`];
+ case "Occurrences d’une valeur":return ["Ajoute 1 au compteur à chaque case égale à x.",`Résultat : ${sortie}.`];
+ case "Rotation à droite":return ["Sauve le dernier élément, décale en partant de la fin, puis place-le en tête.",`Résultat : ${sortie}.`];
+ case "Somme de la diagonale":return ["Les cases de la diagonale sont aux positions 1, 5 et 9.",`Résultat : ${sortie}.`];
+ case 'Premier ou non':return ['Un nombre premier est au moins égal à 2 et n’a que 1 et lui-même comme diviseurs. Essaie les diviseurs à partir de 2 tant que leur carré ne dépasse pas n.',`Pour n = ${a}, la réponse est « ${sortie} ».`];
+ case 'Nombre de diviseurs':return ['Teste chaque entier de 1 à n. Ajoute 1 au compteur quand le reste de la division vaut 0.',`${a} a ${sortie} diviseur(s). Il est premier seulement s’il en a exactement 2.`];
  case 'Nombres parfaits':return ['Pour chaque entier, additionne les diviseurs strictement inférieurs à celui-ci. Repars de zéro pour le candidat suivant.',`Par exemple, 1 + 2 + 3 = 6. En allant jusqu’à ${a}, les nombres qui vérifient le test sont ${sortie}.`];
  case 'Recherche dichotomique':{let g=0,d=5,r=[];while(g<=d){const m=(g+d)>>1;r.push(`Position ${m+1} : compare ${v[m]} à ${v[6]}.`);if(v[m]===v[6])break;if(v[m]<v[6])g=m+1;else d=m-1}return ['Le tableau est trié. Commence au milieu et élimine la moitié où la cible ne peut pas se trouver.',...r,g>d?'La zone est vide. Renvoie 0.':`Égalité trouvée à la position ${sortie}.`]}
  case 'Voyelles':return ['Teste si chaque lettre appartient à a, e, i, o, u, y.',`Dans « ${entree} », on retient ${[...entree].filter(l=>'aeiouy'.includes(l)).join(', ')}. Chaque occurrence compte.`];

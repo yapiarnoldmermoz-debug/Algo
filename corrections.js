@@ -39,6 +39,25 @@ function traceProgramme(x){
  case 'Doublons':return ['Pour chaque valeur, examine les cases précédentes. Le compteur augmente seulement si la valeur est nouvelle.',`Premières apparitions : ${[...new Set(v)].join(', ')}. Il y a ${sortie} valeurs distinctes.`];
  case 'Palindrome':return ['Conserve le nombre original. Prélève les chiffres de droite à gauche avec le reste par 10. Décale le nombre reconstruit en le multipliant par 10 avant chaque ajout.',`Compare ${a} à ${Number([...entree].reverse().join(''))}. S’ils coïncident, le nombre est un palindrome.`];
  case 'Plus longue série':return ['Initialise la longueur courante et le record à 1. Un changement de valeur remet la longueur courante à 1.',`Les blocs sont ${entree.replaceAll(' ','').match(/(.)\1*/g).join(' | ')}. Garde la plus grande longueur, soit ${sortie}.`];
+ case 'Les dix premiers multiples':return ['Fais varier i de 1 à 10 et affiche n × i.',`Ici n = ${a}.`];
+ case 'PGCD d’Euclide':return ['Remplace (a, b) par (b, a mod b) jusqu’à b = 0. Le PGCD est alors dans a.',`Résultat : ${sortie}.`];
+ case 'Affichage à l’envers':return ['Remplis le tableau, puis parcours-le de n jusqu’à 1.',`La première valeur lue est n. Résultat : ${sortie}.`];
+ case 'Tri par sélection':return ['À chaque position, cherche le plus petit élément restant et échange-le avec l’élément courant.',`Résultat : ${sortie}.`];
+ case 'Tableau trié ?':return ['Compare chaque élément au suivant. Une seule paire décroissante suffit pour répondre « non trié ».',`Réponse : « ${sortie} ».`];
+ case 'Nombre miroir':return ['Prends le dernier chiffre avec mod 10, ajoute-le à r × 10, puis retire-le avec div 10.',`Résultat : ${sortie}.`];
+ case 'Puissance rapide':return ['Si n est impair, multiplie r par a. Puis élève a au carré et divise n par 2.',`Résultat : ${sortie}.`];
+ case 'Nombre d’Armstrong':return ['Additionne le cube de chaque chiffre et compare la somme au nombre de départ.',`Résultat : ${sortie}.`];
+ case 'Tri à bulles':return ['Compare les voisins et échange-les s’ils sont dans le mauvais ordre. Répète à chaque passage.',`Résultat : ${sortie}.`];
+ case 'Tri par insertion':return ['Prends chaque élément et décale les plus grands pour l’insérer à sa place.',`Résultat : ${sortie}.`];
+ case 'Fusion de tableaux triés':return ['Compare les deux plus petits éléments restants et prends le moins grand.',`Résultat : ${sortie}.`];
+ case "Suite de Syracuse":return ["Teste la parité avec mod 2 et compte chaque transformation.",`Résultat : ${sortie}.`];
+ case "Division par soustractions":return ["Retire b tant que c’est possible. Le nombre de retraits est le quotient.",`Résultat : ${sortie}.`];
+ case "Maximum et minimum":return ["Initialise les deux valeurs avec le premier élément puis compare les suivants.",`Résultat : ${sortie}.`];
+ case "Occurrences d’une valeur":return ["Ajoute 1 au compteur à chaque case égale à x.",`Résultat : ${sortie}.`];
+ case "Rotation à droite":return ["Sauve le dernier élément, décale en partant de la fin, puis place-le en tête.",`Résultat : ${sortie}.`];
+ case "Somme de la diagonale":return ["Les cases de la diagonale sont aux positions 1, 5 et 9.",`Résultat : ${sortie}.`];
+ case 'Premier ou non':return ['Un nombre premier est au moins égal à 2 et n’a que 1 et lui-même comme diviseurs. Essaie les diviseurs à partir de 2 tant que leur carré ne dépasse pas n.',`Pour n = ${a}, la réponse est « ${sortie} ».`];
+ case 'Nombre de diviseurs':return ['Teste chaque entier de 1 à n. Ajoute 1 au compteur quand le reste de la division vaut 0.',`${a} a ${sortie} diviseur(s). Il est premier seulement s’il en a exactement 2.`];
  case 'Nombres parfaits':return ['Pour chaque entier, additionne les diviseurs strictement inférieurs à celui-ci. Repars de zéro pour le candidat suivant.',`Par exemple, 1 + 2 + 3 = 6. En allant jusqu’à ${a}, les nombres qui vérifient le test sont ${sortie}.`];
  case 'Recherche dichotomique':{let g=0,d=5,r=[];while(g<=d){const m=(g+d)>>1;r.push(`Position ${m+1} : compare ${v[m]} à ${v[6]}.`);if(v[m]===v[6])break;if(v[m]<v[6])g=m+1;else d=m-1}return ['Le tableau est trié. Commence au milieu et élimine la moitié où la cible ne peut pas se trouver.',...r,g>d?'La zone est vide. Renvoie 0.':`Égalité trouvée à la position ${sortie}.`]}
  case 'Voyelles':return ['Teste si chaque lettre appartient à a, e, i, o, u, y.',`Dans « ${entree} », on retient ${[...entree].filter(l=>'aeiouy'.includes(l)).join(', ')}. Chaque occurrence compte.`];

@@ -47,3 +47,14 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
 .compteurs>div{border-radius:11px;background:#ffffff19;padding:10px 0;border:1px solid #ffffff25}
 .compteurs b{display:block;color:white;font-size:clamp(1.18rem,4.5vw,1.9rem);line-height:1.25}
 .compteurs>div:last-child b{color:#ffda89}
+.calendrier7 .liensCal [hidden]{display:none!important}
+.calendrier7 .mesExamens{background:var(--pale-nuit,#f3f5ff);border:1px solid var(--trait-nuit,#dce1f4);border-radius:14px;padding:0 14px;margin:14px 0}
+.calendrier7 .mesExamens summary{cursor:pointer;padding:12px 0;color:var(--lien-nuit,#4036ac);font-size:15px;font-weight:700}
+.calendrier7 .mesExamens form{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding-bottom:14px}
+.calendrier7 .mesExamens form label,#monEspace .mesExamens form label{flex:1 1 138px;margin:0;font-size:14px;font-weight:600;min-width:0;text-align:left}
+.calendrier7 .mesExamens input{display:block;width:100%;min-width:0;margin:5px 0 0;border-radius:10px;padding:10px;background:var(--carte-nuit,white);color:var(--texte-nuit,#222959);border:1px solid var(--trait-nuit,#dce1f4);min-height:44px;font:inherit}
+.calendrier7 .mesExamens form button,#monEspace .mesExamens form button{min-height:44px;background:#4338c4;color:white;font-weight:650}
+.calendrier7 .choixPromo,#monEspace .calendrier7 label.choixPromo{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.calendrier7 .choixPromo input{flex:none;accent-color:#4139c3;width:18px;height:18px}
+.calendrier7 .rendezVous{overflow-wrap:anywhere}
+.calendrier7 .rendezVous button{margin-top:7px}

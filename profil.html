@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-NPaRJlvMxXdlNL7N9MP5XctaeSWEm/wwzLId/tP80E4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-4IKlex8JwE7xp4x2BybZynxLQmi/Hyg8gp+OCo2zT5o=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-3SueYQGvNx1aq7i3rClGy4pl83IH1NI3g/10WhLT0E4=' 'sha256-tUb6S55NE1jt++iS+H3tie+ri/9SGnbuRZ8GsBNt0d0=' 'sha256-WSd0aPbGva/Fei9P1mS8+ctwos+nXDOVbQVskQ7leI0=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src 'self' blob: https://accounts.google.com/gsi/ https://www.googleapis.com/oauth2/v3/certs"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mon espace · AlgoEntraîne</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français.">
+<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-yInoquzLdiQHqbIQjWOtBI0rjHbCuq8uaY5MCytzZsg=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-E1ZMY/X4CXdtScFifJq4QwCHM9OVWsixEcBUHNQUE/I=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-3SueYQGvNx1aq7i3rClGy4pl83IH1NI3g/10WhLT0E4=' 'sha256-iMjKJrcmWMZGuiIfqPBV+/wUaflPZmr81OXTKF5nXJs=' 'sha256-9sVE2r1n0JbvbaURy6RIWOtRnAty6wR257327XV3JLY=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src 'self' blob: https://accounts.google.com/gsi/ https://www.googleapis.com/oauth2/v3/certs"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mon espace · AlgoEntraîne</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français.">
 <link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css">
 <style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
@@ -121,6 +121,17 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
 .compteurs>div{border-radius:11px;background:#ffffff19;padding:10px 0;border:1px solid #ffffff25}
 .compteurs b{display:block;color:white;font-size:clamp(1.18rem,4.5vw,1.9rem);line-height:1.25}
 .compteurs>div:last-child b{color:#ffda89}
+.calendrier7 .liensCal [hidden]{display:none!important}
+.calendrier7 .mesExamens{background:var(--pale-nuit,#f3f5ff);border:1px solid var(--trait-nuit,#dce1f4);border-radius:14px;padding:0 14px;margin:14px 0}
+.calendrier7 .mesExamens summary{cursor:pointer;padding:12px 0;color:var(--lien-nuit,#4036ac);font-size:15px;font-weight:700}
+.calendrier7 .mesExamens form{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding-bottom:14px}
+.calendrier7 .mesExamens form label,#monEspace .mesExamens form label{flex:1 1 138px;margin:0;font-size:14px;font-weight:600;min-width:0;text-align:left}
+.calendrier7 .mesExamens input{display:block;width:100%;min-width:0;margin:5px 0 0;border-radius:10px;padding:10px;background:var(--carte-nuit,white);color:var(--texte-nuit,#222959);border:1px solid var(--trait-nuit,#dce1f4);min-height:44px;font:inherit}
+.calendrier7 .mesExamens form button,#monEspace .mesExamens form button{min-height:44px;background:#4338c4;color:white;font-weight:650}
+.calendrier7 .choixPromo,#monEspace .calendrier7 label.choixPromo{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.calendrier7 .choixPromo input{flex:none;accent-color:#4139c3;width:18px;height:18px}
+.calendrier7 .rendezVous{overflow-wrap:anywhere}
+.calendrier7 .rendezVous button{margin-top:7px}
 </style><style data-source="compagnons.css">
 .mina{position:relative;display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:6px 12px 6px 6px;min-height:83px;background:linear-gradient(100deg,var(--pale-nuit,#efedff),var(--carte-nuit,#fff) 80%);border:1px solid var(--trait-nuit,#d7d6fa);border-radius:19px;color:var(--texte-nuit,#252553);margin:13px 0 17px;font:500 15px/1.46 system-ui,sans-serif;text-align:left;z-index:1}
 .mina img{object-fit:contain;flex:none;margin:-12px 0;filter:drop-shadow(0 4px 3px #39316924)}
@@ -343,6 +354,7 @@ dialog .mina.bravo{scroll-margin-block:16px}
 @media print{.deplier9{display:none!important}.plan9>.deplier9[aria-expanded=false]~a{display:flex!important}}
 body:has(#accueil:not(.portail)) .site-top #navigation #maison:not(:hover){background:transparent;color:var(--second-nuit,#495672)}
 body:has(#accueil:not(.portail)) .site-top #navigation #cours{background:var(--pale-nuit,#efefff);color:var(--lien-nuit,var(--a))}
+
 @media (max-width:700px){
 #compression > small,
 #debut > span.rubrique,
@@ -377,7 +389,6 @@ div > span.kicker,
 span > small{font-size:14px!important}
 button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),summary{min-height:44px}
 }
-
 </style><style data-source="interface10.css">
 /* Navigation et personnalisation */
 :root{--accent10:#4538be;--pale10:#eeefff;--halo10:#6557dc;--second10:#057265;--vert10:#dcf7f1}
@@ -739,6 +750,16 @@ const stockage=(()=>{
  const identite=p=>p.personnage==='teo'?'teo':'mina';
  window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>
   'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
+ let derniereTenue;
+ window.preparerTenue=()=>{
+  const nom=identite(pref),style=pref.tenues?.[nom];
+  if(!['azur','rose'].includes(style)||!('serviceWorker' in navigator))return;
+  const prefixe=(nom==='teo'?'teo-':'')+style+'-';
+  if(derniereTenue===prefixe)return;
+  derniereTenue=prefixe;
+  navigator.serviceWorker.ready.then(r=>r.active?.postMessage({type:'tenue',prefixe})).catch(()=>{derniereTenue=null});
+ };
+ preparerTenue();
  const repliques={
   fr:{
    bonjour:['Bienvenue ! On révise ensemble ?','Te revoilà ! Ça me fait trop plaisir !','Salut ! On commence par quoi ?'],
@@ -851,7 +872,7 @@ const stockage=(()=>{
   b.querySelector('strong').textContent=typeof nom==='string'&&nom.trim()?nom.trim().slice(0,18):id==='teo'?'Téo':'Mina';
   b.querySelector('span').textContent=texte.replace(/ ([!?])/g,'\u00a0$1');
   const img=b.querySelector('img');
-  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(id,'repos','classique')};
+  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(id,image,'classique')};
   img.src=imagePersonnage(id,image,p.tenues?.[id]);
   const fermerBtn=b.querySelector('.guide-fermer');
   fermerBtn.ariaLabel=lang==='fr'?'Fermer':'Close';fermerBtn.onclick=fermer;
@@ -1295,7 +1316,7 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
 <section class="panneau" id="progresCompte"><h2>Ma progression</h2><div id="statsProfil"></div><a class="fort" href="#planning">Planifier mes révisions →</a></section>
 </section>
 <section class="panneau" id="sauvegarde" hidden>
-<h2>Ma sauvegarde</h2><p>Transfère tes points, résultats, badges, parcours, position de lecture, rappels de cours et réglages avec un fichier JSON.</p>
+<h2>Ma sauvegarde</h2><p>Transfère ton planning, tes séances cochées, tes examens personnels, tes points, résultats, badges, parcours, position de lecture, rappels de cours et réglages avec un fichier JSON.</p>
 <p class="sansPdf"><b>PDF non inclus.</b> Les images, les fiches privées, les brouillons, les identifiants et les sessions restent sur cet appareil.</p>
 <div class="transfert"><button id="exporter" class="fort">Exporter</button><button id="importerProgression">Importer</button>
 <input type="file" id="choixSauve" accept=".json,application/json" hidden></div>
@@ -1321,11 +1342,30 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
 <script data-source="agenda.js">
 const EXAMENS=[["Lun. 4 janv.",[["08h00 – 12h00","Algorithmique fondamentale","PC"],["13h00 – 15h00","Anglais, communication, méthodologie",""],["15h00 – 17h00","Intelligence artificielle",""]]],["Mer. 6 janv.",[["08h00 – 12h00","Programmation Python et bonnes pratiques","PC"],["14h00 – 16h00","Logique, ensembles et probabilités",""]]],["Ven. 8 janv.",[["09h00 – 11h00","Analyse et algèbre linéaire",""],["13h00 – 17h00","Introduction aux systèmes Linux","PC"]]]];
 const jourISO=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-function calendrierAlgo(zone){
+// Dans l’accueil, attendre la première ouverture. Conserver le formulaire si on le replie.
+function installerCalendrier(zone){
+ const panneau=zone.closest('details');
+ if(!panneau||panneau.open)return calendrierAlgo(zone);
+ panneau.addEventListener('toggle',()=>{
+  if(panneau.open&&!zone.childElementCount)calendrierAlgo(zone);
+ });
+}
+function calendrierAlgo(zone,jourChoisi){
  const now=new Date(),auj=jourISO(now),locale=optionsAlgo.interface==='en'?'en-GB':'fr-FR';
- let date=now;
+ let date=jourChoisi||now;
+ const en=locale==='en-GB';
+ const parcours=orientation.code(orientation.lire());
+ const info=/^universite\.l1\.mi(?:\.|$)/.test(parcours);
+ let options={dates:[],infoA:false};
+ try{
+  const v=JSON.parse(stockage.getItem('examens24'));
+  if(Array.isArray(v?.dates))options={dates:v.dates,infoA:v.infoA===true};
+ }catch{}
+ // L'inscription en L1 Math-Info ne suffit pas pour connaître le groupe de l'élève.
+ const promotion=info&&options.infoA;
  const evenements={};
- EXAMENS.forEach(([,l],i)=>evenements['2027-01-0'+(4+2*i)]=l.map(([h,m,p])=>({h,m,d:'Examen · Salle Ki-Zerbo · L1 Info A'+(p?' · PC obligatoire':'')+' · Arrive 15 min avant',exam:true})));
+ if(promotion)EXAMENS.forEach(([,l],i)=>evenements['2027-01-0'+(4+2*i)]=l.map(([h,m,p])=>({h,m,d:'Examen · Salle Ki-Zerbo · L1 Info A'+(p?' · PC obligatoire':'')+' · Arrive 15 min avant',exam:true,abidjan:true})));
+ options.dates.forEach(({j,h,m},index)=>(evenements[j]||=[]).push({h,m,exam:true,index,d:en?'My exam · local time':'Mon examen · heure locale'}));
  try{
   for(const e of JSON.parse(stockage.getItem('plan7'))?.lignes||[])(evenements[e.j]||=[]).push(e);
  }catch{}
@@ -1333,16 +1373,47 @@ function calendrierAlgo(zone){
  zone.innerHTML=`<div class="hautCal"><button aria-label="Mois précédent">‹</button><strong></strong><button aria-label="Mois suivant">›</button></div>
  <div class="cal-corps"><div><div class="grilleCal"></div><div class="legende"><span>● Révisions</span><span>● Examens</span></div></div>
  <div class="jourCal" aria-live="polite"></div></div>
- <div class="liensCal"><button>Aujourd’hui</button><button>Examens · janv. 2027</button><a href="profil.html#planning">Planning →</a></div>`;
+ <div class="liensCal"><button>Aujourd’hui</button><button ${promotion?'':'hidden'}>L1 Info A · janv. 2027</button><a href="profil.html#planning">Planning →</a></div>
+ <details class="mesExamens"><summary>${en?'Add an exam':'Ajouter un examen'}</summary>
+ <form><label>${en?'Subject':'Matière'}<input name="matiere" maxlength="80" required></label>
+ <label>Date<input type="date" name="jour" required min="1900-01-01" max="9999-12-31"></label>
+ <label>${en?'Local time':'Heure locale'}<input type="time" name="heure" required value="08:00"></label>
+ <button>${en?'Save':'Enregistrer'}</button></form></details>
+ ${info?'<label class="choixPromo"><input type="checkbox"> '+(en?'Show exams for L1 Info A · January 2027':'Afficher les examens de L1 Info A · janvier 2027')+'</label>':''}
+ <small role="status" class="etatAgenda"></small>`;
+ const form=zone.querySelector('.mesExamens form'),etat=zone.querySelector('.etatAgenda');
+ const sauver=(donnees,jour=date)=>{
+  try{stockage.setItem('examens24',JSON.stringify(donnees))}
+  catch{etat.textContent=en?'Unable to save on this device.':'Enregistrement impossible sur cet appareil.';return false}
+  calendrierAlgo(zone,jour);return true;
+ };
+ const groupe=zone.querySelector('.choixPromo input');
+ if(groupe){
+  groupe.checked=options.infoA;
+  groupe.onchange=()=>{
+   if(!sauver({...options,infoA:groupe.checked}))groupe.checked=options.infoA;
+   zone.querySelector('.choixPromo input')?.focus({preventScroll:true});
+  };
+ }
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const m=form.elements.matiere.value.trim(),j=form.elements.jour.value,h=form.elements.heure.value;
+  if(!m){form.elements.matiere.focus();return}
+  if(options.dates.some(a=>a.j===j&&a.h===h&&a.m===m)){
+   etat.textContent=en?'This exam already exists.':'Cet examen existe déjà.';return;
+  }
+  if(options.dates.length>=250){etat.textContent=en?'Remove an old exam first.':'Retire un ancien examen avant de continuer.';return}
+  sauver({...options,dates:[...options.dates,{j,h,m}]},new Date(j+'T12:00:00'));
+ };
  const jours=zone.querySelector('.grilleCal'),fiche=zone.querySelector('.jourCal');
  // Un seul minuteur par calendrier, recalculé depuis l’heure absolue après chaque mise en veille.
  const rdv=Object.entries(evenements).flatMap(([jour,items])=>items.filter(e=>!e.ok).map(e=>{
   const debut=e.h.match(/(\d{1,2})[h:](\d{2})/);
   if(!debut)return null;
   const heure=debut[1].padStart(2,'0')+':'+debut[2];
-  return {...e,jour,heure,a:Date.parse(jour+'T'+heure+':00'+(e.exam?'Z':''))};
+  return {...e,jour,heure,a:Date.parse(jour+'T'+heure+':00'+(e.abidjan?'Z':''))};
  })).filter(Boolean).sort((a,b)=>a.a-b.a);
- const chrono=document.createElement('section'),en=locale==='en-GB';
+ const chrono=document.createElement('section');
  chrono.className='temps8';
  chrono.innerHTML=`<div><label>${en?'Countdown':'Compte à rebours'}<select aria-label="${en?'Event':'Échéance'}"></select></label><span></span></div><div class="compteurs" role="timer">${(en?['Days','Hours','Minutes','Seconds']:['Jours','Heures','Minutes','Secondes']).map(n=>'<div><b>00</b>'+n+'</div>').join('')}</div>`;
  zone.prepend(chrono);
@@ -1354,7 +1425,7 @@ function calendrierAlgo(zone){
  function actualiser(){
   const maintenant=Date.now(),e=sel.value===''?liste.find(r=>r.a>maintenant):liste[sel.value];
   const reste=e?Math.max(0,Math.ceil((e.a-maintenant)/1000)):0;
-  const titre=e?[(e.exam?(en?'Exam · ':'Examen · '):'')+e.m,new Date(e.jour+'T12:00:00').toLocaleDateString(locale,{day:'numeric',month:'short',year:'numeric'}),e.heure+(e.exam?' (Abidjan)':'')].join(' · ')+(reste?'':en?' · Started':' · Échéance atteinte'):en?'No upcoming event. Add a study session.':'Aucune échéance à venir. Ajoute une séance dans Planning.';
+  const titre=e?[(e.exam?(en?'Exam · ':'Examen · '):'')+e.m,new Date(e.jour+'T12:00:00').toLocaleDateString(locale,{day:'numeric',month:'short',year:'numeric'}),e.heure+(e.abidjan?' (Abidjan)':'')].join(' · ')+(reste?'':en?' · Started':' · Échéance atteinte'):en?'No upcoming event. Add an exam or a study session.':'Aucune échéance à venir. Ajoute un examen ou une séance.';
   if(precedent!==titre){texte.textContent=titre;precedent=titre}
   ;[86400,3600,60,1].forEach((n,i)=>{
    const v=String(Math.floor(reste/n)%(i===0?Infinity:i===1?24:60)).padStart(2,'0');
@@ -1365,10 +1436,11 @@ function calendrierAlgo(zone){
  clearInterval(zone.minuteur);
  const minuteur=zone.minuteur=setInterval(()=>{
   if(!chrono.isConnected){clearInterval(minuteur);return}
-  if(!document.hidden)actualiser();
+  if(!document.hidden&&!zone.closest('details:not([open]),[hidden]'))actualiser();
  },1000);
  function rendre(){
   const year=date.getFullYear(),mois=date.getMonth(),actif=jourISO(date);
+  form.elements.jour.value=actif;
   zone.querySelector('.hautCal strong').textContent=date.toLocaleDateString(locale,{month:'long',year:'numeric'});
   jours.replaceChildren();fiche.replaceChildren();
   for(const j of (locale==='fr-FR'?'L M M J V S D':'M T W T F S S').split(' ')){
@@ -1383,10 +1455,19 @@ function calendrierAlgo(zone){
    b.onclick=()=>{date=t;rendre();jours.querySelector('[aria-pressed=true]').focus({preventScroll:true})};jours.append(b);
   }
   const titre=document.createElement('strong');titre.textContent=date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});fiche.append(titre);
-  for(const e of evenements[actif]||[]){
+  for(const e of [...(evenements[actif]||[])].sort((a,b)=>a.h.localeCompare(b.h))){
    const ligne=document.createElement('div');ligne.className='rendezVous'+(e.exam?' examen':'');
    for(const [tag,txt] of [['small',e.h],['b',e.m],['span',e.d+(e.ok?' ✓':'')]]){
     const n=document.createElement(tag);n.textContent=txt;ligne.append(n);
+   }
+   if(e.index!==undefined){
+    const supprimer=document.createElement('button');
+    supprimer.type='button';supprimer.textContent=en?'Delete':'Supprimer';
+    supprimer.onclick=()=>{
+     if(confirm((en?'Delete this exam? ':'Supprimer cet examen ? ')+e.m))
+      sauver({...options,dates:options.dates.filter((_,i)=>i!==e.index)});
+    };
+    ligne.append(supprimer);
    }
    fiche.append(ligne);
   }
@@ -1398,7 +1479,7 @@ function calendrierAlgo(zone){
    }
   }
  }
- const [avant,apres,actuel,exams]=zone.querySelectorAll('button');
+ const [avant,apres]=zone.querySelectorAll('.hautCal button'),[actuel,exams]=zone.querySelectorAll('.liensCal button');
  avant.onclick=()=>{date=new Date(date.getFullYear(),date.getMonth()-1,1);rendre()};
  apres.onclick=()=>{date=new Date(date.getFullYear(),date.getMonth()+1,1);rendre()};
  actuel.onclick=()=>{date=new Date();rendre()};exams.onclick=()=>{date=new Date(2027,0,4);rendre()};
@@ -1775,6 +1856,7 @@ const orientation=(()=>{
   const data={photo,avatar:form.querySelector('[aria-pressed=true]')?.dataset.avatar};
   for(const k of ['pseudo','classe','objectif'])data[k]=id(k).value.trim();
   optionsAlgo.personnage=form.elements.guide.value;optionsAlgo.tenues={...tenues};optionsAlgo.nomsGuides={...surnoms};
+  window.preparerTenue?.();
   try{
    stockage.setItem('profil7',JSON.stringify(data));stockage.setItem('preferences7',JSON.stringify(optionsAlgo));
    const message=manuel?'Profil enregistré dans ce navigateur.':'Modifications enregistrées sur cet appareil.';
@@ -1919,6 +2001,7 @@ const orientation=(()=>{
   for(const n of ['profil','planning','calendrier','sauvegarde'])id(n).hidden=n!==actif;
   for(const a of document.querySelectorAll('.sous-menu a'))a.setAttribute('aria-current',a.hash==='#'+actif?'page':'false');
   if(actif==='calendrier')calendrierAlgo(id('dates'));
+  else clearInterval(id('dates').minuteur);
   scrollTo(0,0);
  }
  addEventListener('hashchange',onglet);onglet();
@@ -1976,8 +2059,39 @@ const orientation=(()=>{
   });
  }
  const jeu=/^chercheur\.v1\.[a-zA-Z0-9.-]{1,110}$/,indice=/^jeu3d\.[a-zA-Z0-9.-]{1,110}$/;
+ function jour(v){
+  valider(/^\d{4}-\d\d-\d\d$/.test(texte(v,10))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v);
+  return v;
+ }
+ function heure(v){
+  valider(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(texte(v,5)));
+  return v;
+ }
+ function planning(plan){
+  if(plan===null)return null;
+  const lignes=tableau(objet(plan).lignes,112).map(l=>{
+   objet(l);const plage=texte(l.h,13).split(' – ');
+   valider(plage.length===2&&heure(plage[0])<heure(plage[1]));
+   return {m:texte(l.m,1024),j:jour(l.j),h:l.h,d:texte(l.d,240),ok:bool(l.ok)};
+  });
+  const r={lignes};
+  if(plan.config){
+   const c=objet(plan.config);
+   r.config={temps:selection(c.temps,['30','60','90','120']),nbJours:selection(c.nbJours,['3','7','14','28']),
+    matPlan:texte(c.matPlan,1024),heure:heure(c.heure),depart:jour(c.depart),priorite:texte(c.priorite,45)};
+   valider(lignes.length===Number(c.nbJours)*Number(c.temps)/30);
+  }
+  if(Object.hasOwn(plan,'ia'))r.ia=bool(plan.ia);
+  return r;
+ }
  function progres(k,v){
   if(k==='ae')return resultats(v);
+  if(k==='plan7')return planning(v);
+  if(k==='examens24'){
+   if(v===null)return null;
+   const dates=tableau(objet(v).dates,250).map(e=>({j:jour(e.j),h:heure(e.h),m:texte(e.m,80)}));
+   return {dates,infoA:bool(v.infoA)};
+  }
   if(k==='lecture10'){const x=lectureLocale.valider(v);valider(x);return x}
   if(k==='preferences7')return options(v);
   if(k==='revisions8')return rappels(v);
@@ -1996,6 +2110,11 @@ const orientation=(()=>{
   if(indice.test(k))return entier(v,200);
   if(jeu.test(k)){
    const succes=tableau(v.succes,180).map(t=>{
+    const defi=/^([a-z0-9-]+)\/\.\/\?parcours=([a-zA-Z0-9.-]+)$/.exec(texte(t,140));
+    if(defi){
+     valider(parcours(defi[2])===k.slice('chercheur.v1.'.length)+'.'+defi[1]);
+     return t;
+    }
     valider(/^[a-z-]+\/(?:\.\/\?cours=[a-z]+&chapitre=\d{1,2}|cours-thermodynamique\.html#[a-z-]+|bibliotheque\.html\?livre=(analyse|algebre)-1&page=\d{1,3})$/.test(texte(t,140)));return t;
    });
    valider(new Set(succes).size===succes.length);
@@ -2007,6 +2126,7 @@ const orientation=(()=>{
  }
  function prendre(){
   const dossier={ae:resultats(lire('ae',{})),preferences7:options(optionsAlgo),revisions8:rappels(lire('revisions8',[]))};
+  for(const k of ['plan7','examens24'])dossier[k]=progres(k,JSON.parse(stockage.getItem(k)));
   for(const k of ['parcoursScolaire1','lecture10','thermodynamique-gaz-1','bilanDevoirs8',...mat.map(c=>'flash6/cours/'+c)]){
    const v=k==='parcoursScolaire1'?stockage.getItem(k):lire(k,null);
    if(v!==null)dossier[k]=progres(k,v);
@@ -2029,14 +2149,15 @@ const orientation=(()=>{
   return Array.from(new Uint8Array(h),n=>n.toString(16).padStart(2,'0')).join('');
  }
  async function preparer(donnees){
-  const contenu={format:'AlgoEntraine',version:1,cree:new Date().toISOString(),pdfInclus:false,donnees:verifier(donnees)};
+  const contenu={format:'AlgoEntraine',version:2,cree:new Date().toISOString(),pdfInclus:false,donnees:verifier(donnees)};
   const fichier=JSON.stringify({contenu,empreinte:await empreinte(contenu)});
   valider(new Blob([fichier]).size<=limite);return fichier;
  }
  async function verifierFichier(texteBrut){
   const {contenu,empreinte:somme}=JSON.parse(texteBrut);
-  valider(contenu?.format==='AlgoEntraine'&&contenu.version===1&&contenu.pdfInclus===false&&typeof contenu.cree==='string'&&Number.isFinite(Date.parse(contenu.cree)));
+  valider(contenu?.format==='AlgoEntraine'&&[1,2].includes(contenu.version)&&contenu.pdfInclus===false&&typeof contenu.cree==='string'&&Number.isFinite(Date.parse(contenu.cree)));
   valider(await empreinte(contenu)===somme);
+  for(const cle of ['plan7','examens24'])valider(Object.hasOwn(contenu.donnees,cle)===(contenu.version===2));
   return verifier(contenu.donnees);
  }
  function restaurer(nouveau,ancien,copie){
@@ -2045,6 +2166,8 @@ const orientation=(()=>{
   try{
    stockage.setItem(cleCopie,copie);
    for(const cle of cles){
+    // Une sauvegarde v1 ne contient pas de planning. Garder celui de l'appareil.
+    if((cle==='plan7'||cle==='examens24')&&!Object.hasOwn(nouveau,cle))continue;
     originaux.set(cle,stockage.getItem(cle));
     let v=nouveau[cle];
     if(cle==='ae'){
@@ -2054,7 +2177,7 @@ const orientation=(()=>{
     }
     if(cle==='preferences7'&&optionsAlgo.nomsGuides)v={...v,nomsGuides:optionsAlgo.nomsGuides};
     if(cle==='revisions8')v=[...v,...lire(cle,[]).filter(x=>x.id?.startsWith('pdf/'))].slice(-550);
-    if(v===undefined)stockage.removeItem(cle);
+    if(v==null)stockage.removeItem(cle);
     else stockage.setItem(cle,cle==='parcoursScolaire1'?v:JSON.stringify(v));
    }
   }catch{
@@ -2068,7 +2191,8 @@ const orientation=(()=>{
   const points=Object.entries(d).filter(([k])=>jeu.test(k)).reduce((s,[,v])=>s+v.succes.length*10+(v.serveur?5:0),0);
   const nombre=(n,nom)=>n+' '+nom+(n>1?'s':'');
   const total=Object.keys(d.ae.best).length+Object.keys(d.bilanDevoirs8||{}).length;
-  return d.ae.xp+' XP · '+nombre(points,'point')+' en 3D · '+nombre(total,'résultat')+' · '+nombre(d.revisions8.length,'rappel');
+  const calendrier=Object.hasOwn(d,'plan7')?nombre(d.plan7?.lignes.length||0,'séance')+' · '+nombre(d.examens24?.dates.length||0,'examen'):'Ancien format · planning et examens actuels conservés';
+  return d.ae.xp+' XP · '+nombre(points,'point')+' en 3D · '+nombre(total,'résultat')+' · '+nombre(d.revisions8.length,'rappel')+' · '+calendrier;
  }
  async function importer(fichier){
   try{
@@ -2109,5 +2233,5 @@ const orientation=(()=>{
   }
  }catch{}
 })();
-</script><script src="reprendre.js" defer></script>
+</script>
 </body></html>

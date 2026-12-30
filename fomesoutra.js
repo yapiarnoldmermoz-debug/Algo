@@ -30,7 +30,7 @@ const fomesoutra=(()=>{
   const bandeau=element('span','fs-tete');
   bandeau.append(element('span','fs-pdf','PDF'),element('span','fs-genre',genre));
   const details=element('span','fs-details',pages+' p. · '+poids(octets));
-  const consigne=local?langue('Lire ici','Read here'):langue('Ouvrir le PDF','Open PDF');
+  const consigne=local?langue('Lire ici','Read here'):langue('Ouvrir sur Fomesoutra','Open on Fomesoutra');
   action.append(bandeau);
   if(contexte)action.append(element('span','fs-contexte',contexte));
   action.append(element('strong','fs-titre',titre),details,element('span','fs-ouvrir',consigne));
@@ -98,7 +98,7 @@ const fomesoutra=(()=>{
    const cible=support?guide(debut):surPlace?ouvrir(fichier,depart):source(fichier,depart);
    const a=lien('',cible,'fs-lecon',!surPlace);
    if(!surPlace)externe=true;
-   const info=surPlace?'Lire · p. '+depart:fichier===fiche||debut===1&&fin===documents[id][3]?'PDF':'p. '+debut;
+   const info=surPlace?langue('Lire ici','Read here')+' · p. '+depart:'Fomesoutra'+(fichier===fiche||debut===1&&fin===documents[id][3]?'':' · p. '+debut);
    a.append(element('span','fs-num',String(i+1).padStart(2,'0')),element('span','fs-notion',nom),element('span','fs-page',info));
    a.title=nom+' · '+(support?'AlgoEntraîne':surPlace?'Dans ma bibliothèque':'Fomesoutra')+' · '+(ici||support?'p. '+depart:fichier===fiche?'Fiche individuelle':'p. '+debut+'–'+fin);
    item.append(a);liste.append(item);

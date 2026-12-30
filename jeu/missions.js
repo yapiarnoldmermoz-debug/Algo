@@ -18,7 +18,8 @@ const missionsChercheur=(()=>{
   if(e.id==='analyse'&&!etudes.includes('.ssmt.'))return [];
   return missionsLivres[e.id]||[];
  }
- function disponible(e){return livre(e).length||e.chapitre||e.liens?.some(([,href])=>extrait(href))}
+ const fiche=s=>ficheParcours(orientation.code([...semestre,s]));
+ function disponible(e){return livre(e).length||e.chapitre||e.liens?.some(([,href])=>extrait(href))||!!fiche(e)}
  const matiere=dernier?.liens?dernier:sujets.find(e=>orientation.code([...semestre,e])===dernierChoix)||sujets.find(s=>s.chapitre)||sujets.find(disponible)||sujets[0];
  el('parcoursActif').textContent=semestre.map(e=>e.nom).join(' · ')||'Aucun parcours sélectionné';
  el('matieresJeu').hidden=!sujets.length;
@@ -42,6 +43,8 @@ const missionsChercheur=(()=>{
    }));
   }
   const liste=[...livre(s)];
+  const exercice=fiche(s);
+  if(exercice)liste.push(exercice);
   for(const [,lien] of s.liens||[]){
    const ref=extrait(lien);if(!ref)continue;
    const [c,i]=ref;
@@ -94,6 +97,7 @@ const missionsChercheur=(()=>{
   let fini=false;
   function explication(){
    ajout('strong','Réponse · '+q.bon+(q.unite?' '+q.unite:''),info);
+   if(q.rappel)ajout('p',q.rappel,info);
    ajout('p',q.solution,info,'corrigeJeu');
   }
   function corriger(bon){
@@ -132,7 +136,7 @@ const missionsChercheur=(()=>{
     corriger(/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(valeur)&&Math.abs(Number(valeur)-q.bon)<=q.precision+1e-10);
    };
   }
-  ajout('a','Revoir le cours →').href=q.lien;
+  ajout('a',q.rappel?'Revoir la fiche →':'Revoir le cours →').href=q.lien;
  }
  choix.onchange=lancer;
  document.querySelectorAll('[data-fermer]').forEach(b=>b.onclick=()=>b.closest('dialog').close());

@@ -49,8 +49,39 @@
   });
  }
  const jeu=/^chercheur\.v1\.[a-zA-Z0-9.-]{1,110}$/,indice=/^jeu3d\.[a-zA-Z0-9.-]{1,110}$/;
+ function jour(v){
+  valider(/^\d{4}-\d\d-\d\d$/.test(texte(v,10))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v);
+  return v;
+ }
+ function heure(v){
+  valider(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(texte(v,5)));
+  return v;
+ }
+ function planning(plan){
+  if(plan===null)return null;
+  const lignes=tableau(objet(plan).lignes,112).map(l=>{
+   objet(l);const plage=texte(l.h,13).split(' – ');
+   valider(plage.length===2&&heure(plage[0])<heure(plage[1]));
+   return {m:texte(l.m,1024),j:jour(l.j),h:l.h,d:texte(l.d,240),ok:bool(l.ok)};
+  });
+  const r={lignes};
+  if(plan.config){
+   const c=objet(plan.config);
+   r.config={temps:selection(c.temps,['30','60','90','120']),nbJours:selection(c.nbJours,['3','7','14','28']),
+    matPlan:texte(c.matPlan,1024),heure:heure(c.heure),depart:jour(c.depart),priorite:texte(c.priorite,45)};
+   valider(lignes.length===Number(c.nbJours)*Number(c.temps)/30);
+  }
+  if(Object.hasOwn(plan,'ia'))r.ia=bool(plan.ia);
+  return r;
+ }
  function progres(k,v){
   if(k==='ae')return resultats(v);
+  if(k==='plan7')return planning(v);
+  if(k==='examens24'){
+   if(v===null)return null;
+   const dates=tableau(objet(v).dates,250).map(e=>({j:jour(e.j),h:heure(e.h),m:texte(e.m,80)}));
+   return {dates,infoA:bool(v.infoA)};
+  }
   if(k==='lecture10'){const x=lectureLocale.valider(v);valider(x);return x}
   if(k==='preferences7')return options(v);
   if(k==='revisions8')return rappels(v);
@@ -69,6 +100,11 @@
   if(indice.test(k))return entier(v,200);
   if(jeu.test(k)){
    const succes=tableau(v.succes,180).map(t=>{
+    const defi=/^([a-z0-9-]+)\/\.\/\?parcours=([a-zA-Z0-9.-]+)$/.exec(texte(t,140));
+    if(defi){
+     valider(parcours(defi[2])===k.slice('chercheur.v1.'.length)+'.'+defi[1]);
+     return t;
+    }
     valider(/^[a-z-]+\/(?:\.\/\?cours=[a-z]+&chapitre=\d{1,2}|cours-thermodynamique\.html#[a-z-]+|bibliotheque\.html\?livre=(analyse|algebre)-1&page=\d{1,3})$/.test(texte(t,140)));return t;
    });
    valider(new Set(succes).size===succes.length);
@@ -80,6 +116,7 @@
  }
  function prendre(){
   const dossier={ae:resultats(lire('ae',{})),preferences7:options(optionsAlgo),revisions8:rappels(lire('revisions8',[]))};
+  for(const k of ['plan7','examens24'])dossier[k]=progres(k,JSON.parse(stockage.getItem(k)));
   for(const k of ['parcoursScolaire1','lecture10','thermodynamique-gaz-1','bilanDevoirs8',...mat.map(c=>'flash6/cours/'+c)]){
    const v=k==='parcoursScolaire1'?stockage.getItem(k):lire(k,null);
    if(v!==null)dossier[k]=progres(k,v);
@@ -102,14 +139,15 @@
   return Array.from(new Uint8Array(h),n=>n.toString(16).padStart(2,'0')).join('');
  }
  async function preparer(donnees){
-  const contenu={format:'AlgoEntraine',version:1,cree:new Date().toISOString(),pdfInclus:false,donnees:verifier(donnees)};
+  const contenu={format:'AlgoEntraine',version:2,cree:new Date().toISOString(),pdfInclus:false,donnees:verifier(donnees)};
   const fichier=JSON.stringify({contenu,empreinte:await empreinte(contenu)});
   valider(new Blob([fichier]).size<=limite);return fichier;
  }
  async function verifierFichier(texteBrut){
   const {contenu,empreinte:somme}=JSON.parse(texteBrut);
-  valider(contenu?.format==='AlgoEntraine'&&contenu.version===1&&contenu.pdfInclus===false&&typeof contenu.cree==='string'&&Number.isFinite(Date.parse(contenu.cree)));
+  valider(contenu?.format==='AlgoEntraine'&&[1,2].includes(contenu.version)&&contenu.pdfInclus===false&&typeof contenu.cree==='string'&&Number.isFinite(Date.parse(contenu.cree)));
   valider(await empreinte(contenu)===somme);
+  for(const cle of ['plan7','examens24'])valider(Object.hasOwn(contenu.donnees,cle)===(contenu.version===2));
   return verifier(contenu.donnees);
  }
  function restaurer(nouveau,ancien,copie){
@@ -118,6 +156,8 @@
   try{
    stockage.setItem(cleCopie,copie);
    for(const cle of cles){
+    // Une sauvegarde v1 ne contient pas de planning. Garder celui de l'appareil.
+    if((cle==='plan7'||cle==='examens24')&&!Object.hasOwn(nouveau,cle))continue;
     originaux.set(cle,stockage.getItem(cle));
     let v=nouveau[cle];
     if(cle==='ae'){
@@ -127,7 +167,7 @@
     }
     if(cle==='preferences7'&&optionsAlgo.nomsGuides)v={...v,nomsGuides:optionsAlgo.nomsGuides};
     if(cle==='revisions8')v=[...v,...lire(cle,[]).filter(x=>x.id?.startsWith('pdf/'))].slice(-550);
-    if(v===undefined)stockage.removeItem(cle);
+    if(v==null)stockage.removeItem(cle);
     else stockage.setItem(cle,cle==='parcoursScolaire1'?v:JSON.stringify(v));
    }
   }catch{
@@ -141,7 +181,8 @@
   const points=Object.entries(d).filter(([k])=>jeu.test(k)).reduce((s,[,v])=>s+v.succes.length*10+(v.serveur?5:0),0);
   const nombre=(n,nom)=>n+' '+nom+(n>1?'s':'');
   const total=Object.keys(d.ae.best).length+Object.keys(d.bilanDevoirs8||{}).length;
-  return d.ae.xp+' XP · '+nombre(points,'point')+' en 3D · '+nombre(total,'résultat')+' · '+nombre(d.revisions8.length,'rappel');
+  const calendrier=Object.hasOwn(d,'plan7')?nombre(d.plan7?.lignes.length||0,'séance')+' · '+nombre(d.examens24?.dates.length||0,'examen'):'Ancien format · planning et examens actuels conservés';
+  return d.ae.xp+' XP · '+nombre(points,'point')+' en 3D · '+nombre(total,'résultat')+' · '+nombre(d.revisions8.length,'rappel')+' · '+calendrier;
  }
  async function importer(fichier){
   try{

@@ -168,6 +168,21 @@ function explication(x){
  if(x.sol)return x.sol.split('\n');
  const a=x.ans.split(' '),n=(x.d.match(/\d+/g)||[]).map(Number);
  switch(x.t){
+ case 'Fonction Puissance':return ['Pars de p = 1 puis multiplie par x, n fois.','Si n = 0, la boucle ne s’exécute pas et le résultat vaut 1.'];
+ case 'Fonction Cube':return ['La fonction retourne x * x * x.','Le programme principal lit n et affiche Cube(n).'];
+ case 'Procédure Convertir':return ['Les heures valent total div 3600, les minutes (total mod 3600) div 60 et les secondes total mod 60.','h, m et s sont en E/S : la procédure les renvoie au programme principal.'];
+ case 'Fonction EstPremier':return ['Un nombre premier est au moins égal à 2 et n’a aucun diviseur entre 2 et lui-même.','Teste chaque nombre de 2 à N avec la fonction.'];
+ case 'Fonctions PGCD et PPCM':return ['Euclide : remplace (a, b) par (b, a mod b) jusqu’à b = 0.','PPCM = (a × b) div PGCD(a, b).'];
+ case 'Procédures Echanger et Trier':return ['Echanger utilise une variable temporaire, avec a et b en E/S.','Trier compare chaque case aux suivantes et échange si la suivante est plus petite.'];
+ case "Somme et moyenne":return ["Cumule les éléments dans s.", "La moyenne vaut s / n."];
+ case "Nombre d’occurrences":return ["Lis x après le tableau.", "Ajoute 1 au compteur à chaque case égale à x."];
+ case "Maximum et sa position":return ["Commence avec la première case comme maximum.", "Utiliser > (et non ≥) garde la première position."];
+ case "Remplir, somme et maximum":return ["Chaque sous-programme parcourt les n cases.", "Le maximum part de T[1], même si les valeurs sont négatives."];
+ case "Procédure Echanger":return ["Garde a dans une variable temporaire.", "E/S renvoie les nouvelles valeurs à x et y."];
+ case "Fonction EstPair":return ["Un nombre est pair si son reste par 2 vaut 0.", "Compte les réponses Vrai."];
+ case "Plus grand de trois avec Max2":return ["Max2 renvoie le plus grand de deux nombres.", "Emboîte les appels : Max2(Max2(x, y), z)."];
+ case "Factorielle récursive":return ["Le cas de base est n = 0, qui vaut 1.", "Sinon, renvoie n × Factorielle(n − 1)."];
+ case "Gestion des notes":return ["La moyenne est la somme des notes divisée par n.", "Passe la moyenne comme seuil à NbSuperieures."];
  case 'Labyrinthe':return [true,false].map(l=>{const p=chemin("11","44",l,maze);return (l?'BFS, avec une file':'DFS, par exploration d’une branche')+' : '+p.map(s=>'('+[...s].join(', ')+')').join(' → ')+'. Le départ ne compte pas, soit '+(p.length-1)+' déplacements.'});
  case 'Chemin BFS':case 'Chemin DFS':return [raisons[x.t],'En remontant les prédécesseurs depuis le but, on obtient '+[...a].reverse().join(' ← ')+'. Inverse cet ordre pour donner le chemin demandé.'];
  case 'Table de vérité':return ['Trois variables donnent 2³ = 8 affectations possibles.',x.d.includes('⇒')?'Pour rendre l’implication fausse, impose le membre de gauche vrai et celui de droite faux. Une seule des huit lignes convient, donc sept sont vraies.':x.d.includes('NON C')?'C doit être faux. Pour A et B, les possibilités sont VV, VF et FV. Il reste trois cas.':'A doit être vrai. Pour B et C, on peut choisir VV, VF ou FV, soit trois cas.'];

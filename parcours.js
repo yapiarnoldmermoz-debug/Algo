@@ -109,6 +109,41 @@ const parcoursScolaire=(()=>{
    <div><button data-etape="0">${debut}</button>${liste.map((e,j)=>`<span aria-hidden="true">›</span>${j===liste.length-1?'<strong aria-current="step">'+e.nom+'</strong>':'<button data-etape="'+(j+1)+'">'+e.nom+'</button>'}`).join('')}</div>
   </nav>`;
  }
+ function entrainementLocal(liste){
+  const chemin=code(liste),q=ficheParcours(chemin);
+  if(!q)return;
+  const fiche=document.createElement('details');
+  fiche.className='fiche24';
+  fiche.innerHTML='<summary><span></span><strong></strong></summary><div><p></p><h3></h3><div class="choix24"></div><p role="status" hidden></p><a href="parcours.html"></a></div>';
+  fiche.querySelector('summary span').textContent=texte('Fiche et exercice','Study card and exercise');
+  fiche.querySelector('strong').textContent=q.titre;
+  fiche.querySelector('p').textContent=q.rappel;
+  fiche.querySelector('h3').textContent=q.question;
+  const reponses=fiche.querySelector('.choix24'),note=fiche.querySelector('[role=status]');
+  const options=[...q.options];
+  for(let i=options.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];
+  }
+  for(const reponse of options){
+   const b=document.createElement('button');b.type='button';b.textContent=reponse;
+   b.onclick=()=>{
+    const ok=reponse===q.bon;
+    note.hidden=false;
+    note.textContent=(ok?'Bravo ! ':'À revoir. ')+q.solution;
+    b.className=ok?'juste24':'erreur24';
+    if(ok){
+     for(const choix of reponses.children)choix.disabled=true;
+     window.mina?.('bravo');
+    }else{
+     b.disabled=true;
+     memoire.erreur('mission/'+code(liste.slice(0,-1))+'/'+liste.at(-1).id+'/0',liste.at(-1).nom,q.question,q.bon+' · '+q.solution);
+    }
+   };
+   reponses.append(b);
+  }
+  fiche.querySelector('a').textContent=texte('Jouer la mission en 3D →','Play the 3D mission →');
+  return fiche;
+ }
  function rendre(focus=false){
   const liste=actuel,avis=avertissement(liste),niveau=!liste.length;
   const zone=$('#app');
@@ -137,6 +172,8 @@ const parcoursScolaire=(()=>{
    </div>`;
   const choixPDF=fomesoutra.selection(code(liste));
   if(choixPDF)zone.querySelector('.zone-etudes').prepend(choixPDF);
+  const fiche=entrainementLocal(liste);
+  if(fiche)zone.querySelector('.zone-etudes').prepend(fiche);
   tableauDuJour(zone,liste);
   if(guide)zone.querySelector('.tete-parcours').append(guide);
   const direct=zone.querySelector('[data-chapitre]');
@@ -159,7 +196,7 @@ const parcoursScolaire=(()=>{
   $('#aidePhoto').onclick=()=>aidePhoto();
   $('#mentor').onclick=()=>ouvrirTuteur(C,0);
   $('#libre').onclick=()=>libre(['lx','py','web'].includes(C)?C:'algo');
-  calendrierAlgo($('#agenda7'));
+  installerCalendrier($('#agenda7'));
   if(focus){zone.querySelector('h1').focus({preventScroll:true});scrollTo(0,0)}
  }
  function aller(liste,avancer=false){

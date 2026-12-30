@@ -10,6 +10,16 @@
  const identite=p=>p.personnage==='teo'?'teo':'mina';
  window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>
   'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
+ let derniereTenue;
+ window.preparerTenue=()=>{
+  const nom=identite(pref),style=pref.tenues?.[nom];
+  if(!['azur','rose'].includes(style)||!('serviceWorker' in navigator))return;
+  const prefixe=(nom==='teo'?'teo-':'')+style+'-';
+  if(derniereTenue===prefixe)return;
+  derniereTenue=prefixe;
+  navigator.serviceWorker.ready.then(r=>r.active?.postMessage({type:'tenue',prefixe})).catch(()=>{derniereTenue=null});
+ };
+ preparerTenue();
  const repliques={
   fr:{
    bonjour:['Bienvenue ! On révise ensemble ?','Te revoilà ! Ça me fait trop plaisir !','Salut ! On commence par quoi ?'],
@@ -122,7 +132,7 @@
   b.querySelector('strong').textContent=typeof nom==='string'&&nom.trim()?nom.trim().slice(0,18):id==='teo'?'Téo':'Mina';
   b.querySelector('span').textContent=texte.replace(/ ([!?])/g,'\u00a0$1');
   const img=b.querySelector('img');
-  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(id,'repos','classique')};
+  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(id,image,'classique')};
   img.src=imagePersonnage(id,image,p.tenues?.[id]);
   const fermerBtn=b.querySelector('.guide-fermer');
   fermerBtn.ariaLabel=lang==='fr'?'Fermer':'Close';fermerBtn.onclick=fermer;

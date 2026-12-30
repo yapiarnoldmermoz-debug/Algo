@@ -117,3 +117,23 @@
 @keyframes decerner{0%{opacity:0;transform:translateY(-15px) rotateY(200deg) scale(.5)}68%{transform:scale(1.18)}100%{transform:none}}
 #references .sources8{background:var(--carte-nuit,#fff);padding:14px;border-radius:12px;margin:12px 0;border:1px solid var(--trait-nuit,#e2e6f5)}
 #references .sources8 h4{margin:0;color:var(--second-nuit,#3d3989)}#references .videos8 h4{color:var(--alerte-nuit,#a13447)}
+
+/* Fiche locale, commune aux exercices et aux missions du chercheur. */
+.fiche24{border:1px solid var(--trait-nuit,#d8daf8);border-radius:17px;background:var(--carte-nuit,white);margin:16px 0;overflow:hidden}
+.fiche24 summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;background:var(--pale-nuit,#eeefff);cursor:pointer;padding:14px 18px;list-style:none}
+.fiche24 summary::-webkit-details-marker{display:none}
+.fiche24 summary span{font-size:.84rem;font-weight:700;color:var(--lien-nuit,#4037b3)}
+.fiche24 summary strong{grid-column:1;color:var(--texte-nuit,#20284e)}
+.fiche24 summary:after{grid-area:1/2/3/3;content:"+";font-size:23px;color:var(--lien-nuit,#4037b3)}
+.fiche24[open] summary:after{content:"−"}
+.fiche24 summary:focus-visible{outline:3px solid var(--lien-nuit,#4037b3);outline-offset:-4px}
+.fiche24>div{padding:16px 18px;line-height:1.55;overflow-wrap:anywhere}
+.fiche24 p{margin:0 0 14px}
+.fiche24 h3{font-size:1.03rem;line-height:1.45;margin:12px 0}
+.choix24{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.choix24 button{flex:1 1 140px;white-space:normal;min-height:44px;background:var(--carte-nuit,#fff);padding:10px 13px;color:var(--lien-nuit,#4037b3);border:1px solid var(--trait-nuit,#bbc4ea);border-radius:12px;font:600 .94rem/1.4 system-ui}
+.choix24 button:not(:disabled):hover{background:var(--pale-nuit,#eeefff)}
+.choix24 .juste24,.choix24 .erreur24{opacity:1;background:#d4fff0;color:#07564d;border-color:#4db69b}
+.choix24 .erreur24{background:#fff2eb;color:#8e3c0f;border-color:#d87b49}
+.fiche24 [role=status]{padding:14px;background:var(--pale-nuit,#edf2ff);border-radius:12px}
+.fiche24 a{font-weight:650;color:var(--lien-nuit,#4037b3)}

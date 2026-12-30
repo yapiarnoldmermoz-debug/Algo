@@ -113,6 +113,7 @@
   const data={photo,avatar:form.querySelector('[aria-pressed=true]')?.dataset.avatar};
   for(const k of ['pseudo','classe','objectif'])data[k]=id(k).value.trim();
   optionsAlgo.personnage=form.elements.guide.value;optionsAlgo.tenues={...tenues};optionsAlgo.nomsGuides={...surnoms};
+  window.preparerTenue?.();
   try{
    stockage.setItem('profil7',JSON.stringify(data));stockage.setItem('preferences7',JSON.stringify(optionsAlgo));
    const message=manuel?'Profil enregistré dans ce navigateur.':'Modifications enregistrées sur cet appareil.';
@@ -257,6 +258,7 @@
   for(const n of ['profil','planning','calendrier','sauvegarde'])id(n).hidden=n!==actif;
   for(const a of document.querySelectorAll('.sous-menu a'))a.setAttribute('aria-current',a.hash==='#'+actif?'page':'false');
   if(actif==='calendrier')calendrierAlgo(id('dates'));
+  else clearInterval(id('dates').minuteur);
   scrollTo(0,0);
  }
  addEventListener('hashchange',onglet);onglet();

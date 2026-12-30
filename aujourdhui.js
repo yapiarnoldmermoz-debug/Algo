@@ -61,6 +61,7 @@ function tableauDuJour(zone,liste){
   const barre=document.createElement('progress');
   barre.max=100;barre.value=lecture.avance;barre.setAttribute('aria-hidden','true');
   el.querySelector('span').append(barre);
+  panneau.prepend(el);
  }
  if(panneau.childElementCount)portail.querySelector('.tete-parcours').after(panneau);
 }

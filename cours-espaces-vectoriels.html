@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-NPaRJlvMxXdlNL7N9MP5XctaeSWEm/wwzLId/tP80E4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-vYj1K306pUya5JmbK2egH+Lsy1nbvDQ2eQTZEASchiY=' 'sha256-yInoquzLdiQHqbIQjWOtBI0rjHbCuq8uaY5MCytzZsg=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-ufszvEjL+1fMDZOaP66RI32HY0e8bCvqtDIal10UiWA=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -222,6 +222,17 @@ html.calme *,html.calme ::before,html.calme ::after{animation:none!important;tra
 .compteurs>div{border-radius:11px;background:#ffffff19;padding:10px 0;border:1px solid #ffffff25}
 .compteurs b{display:block;color:white;font-size:clamp(1.18rem,4.5vw,1.9rem);line-height:1.25}
 .compteurs>div:last-child b{color:#ffda89}
+.calendrier7 .liensCal [hidden]{display:none!important}
+.calendrier7 .mesExamens{background:var(--pale-nuit,#f3f5ff);border:1px solid var(--trait-nuit,#dce1f4);border-radius:14px;padding:0 14px;margin:14px 0}
+.calendrier7 .mesExamens summary{cursor:pointer;padding:12px 0;color:var(--lien-nuit,#4036ac);font-size:15px;font-weight:700}
+.calendrier7 .mesExamens form{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding-bottom:14px}
+.calendrier7 .mesExamens form label,#monEspace .mesExamens form label{flex:1 1 138px;margin:0;font-size:14px;font-weight:600;min-width:0;text-align:left}
+.calendrier7 .mesExamens input{display:block;width:100%;min-width:0;margin:5px 0 0;border-radius:10px;padding:10px;background:var(--carte-nuit,white);color:var(--texte-nuit,#222959);border:1px solid var(--trait-nuit,#dce1f4);min-height:44px;font:inherit}
+.calendrier7 .mesExamens form button,#monEspace .mesExamens form button{min-height:44px;background:#4338c4;color:white;font-weight:650}
+.calendrier7 .choixPromo,#monEspace .calendrier7 label.choixPromo{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.calendrier7 .choixPromo input{flex:none;accent-color:#4139c3;width:18px;height:18px}
+.calendrier7 .rendezVous{overflow-wrap:anywhere}
+.calendrier7 .rendezVous button{margin-top:7px}
 </style><style data-source="compagnons.css">
 .mina{position:relative;display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:6px 12px 6px 6px;min-height:83px;background:linear-gradient(100deg,var(--pale-nuit,#efedff),var(--carte-nuit,#fff) 80%);border:1px solid var(--trait-nuit,#d7d6fa);border-radius:19px;color:var(--texte-nuit,#252553);margin:13px 0 17px;font:500 15px/1.46 system-ui,sans-serif;text-align:left;z-index:1}
 .mina img{object-fit:contain;flex:none;margin:-12px 0;filter:drop-shadow(0 4px 3px #39316924)}
@@ -355,6 +366,7 @@ dialog .mina.bravo{scroll-margin-block:16px}
 @media print{.deplier9{display:none!important}.plan9>.deplier9[aria-expanded=false]~a{display:flex!important}}
 body:has(#accueil:not(.portail)) .site-top #navigation #maison:not(:hover){background:transparent;color:var(--second-nuit,#495672)}
 body:has(#accueil:not(.portail)) .site-top #navigation #cours{background:var(--pale-nuit,#efefff);color:var(--lien-nuit,var(--a))}
+
 @media (max-width:700px){
 #compression > small,
 #debut > span.rubrique,
@@ -389,7 +401,6 @@ div > span.kicker,
 span > small{font-size:14px!important}
 button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),summary{min-height:44px}
 }
-
 </style><style data-source="interface10.css">
 /* Navigation et personnalisation */
 :root{--accent10:#4538be;--pale10:#eeefff;--halo10:#6557dc;--second10:#057265;--vert10:#dcf7f1}
@@ -860,6 +871,16 @@ const stockage=(()=>{
  const identite=p=>p.personnage==='teo'?'teo':'mina';
  window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>
   'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
+ let derniereTenue;
+ window.preparerTenue=()=>{
+  const nom=identite(pref),style=pref.tenues?.[nom];
+  if(!['azur','rose'].includes(style)||!('serviceWorker' in navigator))return;
+  const prefixe=(nom==='teo'?'teo-':'')+style+'-';
+  if(derniereTenue===prefixe)return;
+  derniereTenue=prefixe;
+  navigator.serviceWorker.ready.then(r=>r.active?.postMessage({type:'tenue',prefixe})).catch(()=>{derniereTenue=null});
+ };
+ preparerTenue();
  const repliques={
   fr:{
    bonjour:['Bienvenue ! On révise ensemble ?','Te revoilà ! Ça me fait trop plaisir !','Salut ! On commence par quoi ?'],
@@ -972,7 +993,7 @@ const stockage=(()=>{
   b.querySelector('strong').textContent=typeof nom==='string'&&nom.trim()?nom.trim().slice(0,18):id==='teo'?'Téo':'Mina';
   b.querySelector('span').textContent=texte.replace(/ ([!?])/g,'\u00a0$1');
   const img=b.querySelector('img');
-  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(id,'repos','classique')};
+  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(id,image,'classique')};
   img.src=imagePersonnage(id,image,p.tenues?.[id]);
   const fermerBtn=b.querySelector('.guide-fermer');
   fermerBtn.ariaLabel=lang==='fr'?'Fermer':'Close';fermerBtn.onclick=fermer;
@@ -1393,5 +1414,5 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
 <section id="partie-6"><h2><span>6</span>Intersection, somme, supplémentaires</h2><p>F∩G est toujours un sev ; F∪G ne l’est que si l’un contient l’autre. F+G = {f+g} est le plus petit sev contenant F et G. Formule de Grassmann : dim(F+G) = dim F + dim G − dim(F∩G).</p><p>E = F⊕G (supplémentaires) signifie que tout vecteur se découpe d’une <b>seule</b> façon en f+g. Il faut F∩G = {0} et F+G = E. En dimension finie, il suffit de F∩G = {0} et dim F + dim G = dim E.</p><div class="b"><b>E : x+y+z = 0 et F = Vect((1,1,1))</b><ol><li>α(1,1,1) ∈ E donne 3α = 0 : intersection {0}.</li><li>dim E + dim F = 2+1 = 3, donc ℝ³ = E⊕F.</li><li>Découpage de w = (x,y,z) : α = (x+y+z)/3, f = α(1,1,1), e = w−f.</li></ol></div></section>
 <section id="partie-7"><h2><span>7</span>Applications linéaires</h2><p>f est linéaire si f(u+λv) = f(u)+λf(v). Le <b>noyau</b> Ker f regroupe les vecteurs envoyés sur 0. L’<b>image</b> Im f regroupe les résultats obtenus. f est injective si Ker f = {0}. Théorème du rang : dim E = dim Ker f + dim Im f.</p><div class="b"><b>f(x,y,z) = (x−y, y−z)</b><ol><li>Ker f : x = y et y = z, donc Ker f = Vect((1,1,1)).</li><li>dim Im f = 3−1 = 2 = dim ℝ² : f est surjective.</li><li>Ker f ≠ {0} : f n’est pas injective.</li></ol></div><p><b>Matrice de f</b> : ses colonnes sont les images des vecteurs de la base. Ici les lignes sont (1,−1,0) et (0,1,−1).</p></section>
 <div class="finCours"><a href="#">↑ Haut de page</a><a class="principal" href="devoirs.html">S’entraîner avec un devoir →</a></div></div></div></main><script>document.getElementById('flashLong').onclick=()=>reviserCartes(document.querySelector('h1').textContent,
-  [["Qu’est-ce qu’une base ?","Une famille libre qui engendre tout l’espace."],["Qu’est-ce que la dimension en dimension finie ?","Le nombre de vecteurs de n’importe quelle base."],["Comment montrer qu’un ensemble est un sous-espace ?","Vérifie qu’il contient zéro et qu’il est stable par addition et multiplication par un scalaire."],["Quand une somme de deux sous-espaces est-elle directe ?","Lorsque leur intersection ne contient que le vecteur nul."]].map(([q,r])=>({q,r})),location.pathname)</script><script src="reprendre.js" defer></script>
+  [["Qu’est-ce qu’une base ?","Une famille libre qui engendre tout l’espace."],["Qu’est-ce que la dimension en dimension finie ?","Le nombre de vecteurs de n’importe quelle base."],["Comment montrer qu’un ensemble est un sous-espace ?","Vérifie qu’il contient zéro et qu’il est stable par addition et multiplication par un scalaire."],["Quand une somme de deux sous-espaces est-elle directe ?","Lorsque leur intersection ne contient que le vecteur nul."]].map(([q,r])=>({q,r})),location.pathname)</script>
 </body></html>

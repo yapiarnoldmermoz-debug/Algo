@@ -83,7 +83,7 @@ function home(){
  $("[data-x]").onclick=()=>start('x');$("#grand").onclick=()=>start('g');
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));
  $("#revoir8").onclick=memoire.ouvrir;
- panneau();progres();calendrierAlgo($("#agenda7"));
+ panneau();progres();installerCalendrier($("#agenda7"));
 }
 function retourEspace(){
  if(new URLSearchParams(location.search).get('catalogue')==='1'){home();scrollTo(0,0)}

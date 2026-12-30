@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-NPaRJlvMxXdlNL7N9MP5XctaeSWEm/wwzLId/tP80E4=' 'sha256-Lfrui4hCNCLtBleWQYK/bXLL9tDQF2emJ5o+J7ErTmU=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-7avimRKxwgP0F3SvS2zgUPmUgwNcq2kvXtwbbmBTE04='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-yInoquzLdiQHqbIQjWOtBI0rjHbCuq8uaY5MCytzZsg=' 'sha256-Lfrui4hCNCLtBleWQYK/bXLL9tDQF2emJ5o+J7ErTmU=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-qaSEnktbXJ1CO6x7rVgmnS5XWA+hsZhzNaNOD6n2hVI=' 'sha256-7avimRKxwgP0F3SvS2zgUPmUgwNcq2kvXtwbbmBTE04='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Parcours du chercheur · AlgoEntraîne</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français.">
 <link rel="icon" href="icon-192.png"><style data-source="jeu.css">
 *{box-sizing:border-box}
@@ -290,6 +290,16 @@ const stockage=(()=>{
  const identite=p=>p.personnage==='teo'?'teo':'mina';
  window.imagePersonnage=(nom,action='repos',style=pref.tenues?.[nom])=>
   'mina/'+(nom==='teo'?'teo-':'')+(['azur','rose'].includes(style)?style+'-':'')+action+'.webp';
+ let derniereTenue;
+ window.preparerTenue=()=>{
+  const nom=identite(pref),style=pref.tenues?.[nom];
+  if(!['azur','rose'].includes(style)||!('serviceWorker' in navigator))return;
+  const prefixe=(nom==='teo'?'teo-':'')+style+'-';
+  if(derniereTenue===prefixe)return;
+  derniereTenue=prefixe;
+  navigator.serviceWorker.ready.then(r=>r.active?.postMessage({type:'tenue',prefixe})).catch(()=>{derniereTenue=null});
+ };
+ preparerTenue();
  const repliques={
   fr:{
    bonjour:['Bienvenue ! On révise ensemble ?','Te revoilà ! Ça me fait trop plaisir !','Salut ! On commence par quoi ?'],
@@ -402,7 +412,7 @@ const stockage=(()=>{
   b.querySelector('strong').textContent=typeof nom==='string'&&nom.trim()?nom.trim().slice(0,18):id==='teo'?'Téo':'Mina';
   b.querySelector('span').textContent=texte.replace(/ ([!?])/g,'\u00a0$1');
   const img=b.querySelector('img');
-  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(id,'repos','classique')};
+  img.onerror=()=>{img.onerror=null;img.src=imagePersonnage(id,image,'classique')};
   img.src=imagePersonnage(id,image,p.tenues?.[id]);
   const fermerBtn=b.querySelector('.guide-fermer');
   fermerBtn.ariaLabel=lang==='fr'?'Fermer':'Close';fermerBtn.onclick=fermer;
@@ -895,7 +905,156 @@ function sourcesCours(c,i){
  '<small>Liens externes à ouvrir avec une connexion. '+(videos.length?'Fais une pause avant chaque résultat et essaie de le prévoir.':'Lis un exemple, ferme la page puis refais-le de mémoire.')+'</small>';
 }
 </script>
-<script src="jeu/progression.js"></script><script src="jeu/missions.js"></script><script src="jeu/moteur.js?v=13"></script><script data-source="salles.js">
+<script data-source="fiches-parcours.js">
+// Fiches originales et exercices partagés par la matière et le jeu.
+// Une série commune à plusieurs classes garde la même notion pour un même niveau.
+const ficheParcours=(()=>{
+ const fiches=new Map();
+ function serie(niveaux,contenu){
+  for(const ligne of contenu.trim().split('\n')){
+   const [id,titre,rappel,question,bon,a,b,solution]=ligne.split('|');
+   for(const prefixe of niveaux.split(' ')){
+    fiches.set(prefixe+'.'+id,{titre,rappel,question,bon,options:[bon,a,b],solution});
+   }
+  }
+ }
+ const trouver=code=>{
+  const cle=code.replace(/^(lycee\.[^.]+)\.[^.]+\./,'$1.');
+  const f=fiches.get(cle);
+  return f?{...f,lien:'./?parcours='+code}:null;
+ };
+ serie('college.6e',`
+maths|Nombres entiers naturels|La position d’un chiffre détermine sa valeur. Dans 352, le 5 représente cinq dizaines.|Dans 4 706, combien vaut le chiffre 7 ?|700|70|7|En partant de la droite, on lit 6 unités, 0 dizaine, 7 centaines puis 4 milliers. Le 7 vaut 7 × 100.
+fr|Reconnaître le sujet|Le sujet commande l’accord du verbe. On peut poser la question « Qui est-ce qui… ? ».|Dans « Sous le manguier jouent deux enfants », quel est le sujet ?|deux enfants|le manguier|jouent|Qui joue ? Deux enfants. Le sujet est placé après le verbe et explique la terminaison au pluriel.
+hg|Lire une carte|La légende explique les symboles. L’échelle relie une distance sur la carte à la distance réelle.|Sur une carte, 1 cm représente 2 km. Deux villes sont séparées de 4 cm. Quelle distance cela représente-t-il ?|8 km|6 km|2 km|Chaque centimètre représente 2 km. Quatre segments de 1 cm représentent donc 4 × 2 = 8 km.
+svt|Les organes de la plante|Les racines absorbent de l’eau et des sels minéraux. Les feuilles captent la lumière.|Quel organe absorbe principalement l’eau du sol ?|Les racines|Les fleurs|Les fruits|Les racines sont au contact du sol. Leurs poils absorbants augmentent la surface des échanges avec l’eau du sol.
+pc|Mesurer le volume|Sur une éprouvette graduée, la valeur d’un intervalle se calcule en divisant l’écart entre deux repères par le nombre d’intervalles.|Entre 20 et 30 mL, il y a 5 intervalles égaux. Combien vaut un intervalle ?|2 mL|5 mL|10 mL|Les repères sont distants de 10 mL. On partage cet écart en 5, ce qui donne 2 mL par intervalle.
+edhc|Respecter le bien commun|Un équipement collectif est à la disposition de tous. Chacun peut contribuer à son entretien.|Tu remarques une fuite au robinet de l’école. Que faire ?|Prévenir le responsable|Laisser couler|Cacher le problème|Signaler la fuite permet de la faire réparer et de protéger la réserve d’eau de toute l’école.
+eps|Se préparer à courir|L’échauffement augmente progressivement l’effort avant une activité plus intense.|Par quoi commencer une séance de course ?|Une marche puis un trot léger|Un sprint maximal|Une course chronométrée à fond|La progression donne aux muscles et à la respiration le temps de s’adapter avant l’effort intense.
+arts|Couleurs primaires en peinture|Dans la palette traditionnelle rouge, jaune et bleu, le mélange de deux primaires donne une couleur secondaire.|En mélangeant de la peinture bleue et jaune, quelle couleur cherche-t-on ?|Vert|Orange|Violet|Le bleu et le jaune forment du vert. Le dosage des deux pigments fait varier sa nuance.
+`);
+ serie('college.5e',`
+maths|Comparer deux fractions|Pour comparer des fractions, on peut les exprimer avec un même dénominateur.|Quel signe placer entre 3/4 et 5/8 ?|>|<|=|Multiplier le haut et le bas de 3/4 par 2 donne 6/8. Six huitièmes dépassent cinq huitièmes.
+fr|Accorder avec être|Avec l’auxiliaire être, le participe passé d’un verbe comme arriver s’accorde avec le sujet.|Complète « Les joueuses sont … à midi ».|arrivées|arrivés|arrivé|Le sujet « les joueuses » est féminin pluriel. On ajoute e puis s à arrivé.
+hg|Lire une chronologie|Le premier siècle va de l’an 1 à l’an 100. Chaque siècle suivant commence par une année terminée par 01.|À quel siècle appartient l’année 1453 ?|XVe siècle|XIVe siècle|XVIe siècle|Le XVe siècle va de 1401 à 1500 inclus. L’année 1453 se situe dans cet intervalle.
+svt|Les chaînes alimentaires|Une flèche allant de l’aliment vers son consommateur indique un transfert de matière.|Dans « herbe → criquet → grenouille », quel est le consommateur primaire ?|Le criquet|La grenouille|L’herbe|L’herbe est le producteur. Le criquet mange l’herbe directement, puis la grenouille mange le criquet.
+pc|Circuit en série|Un circuit en série présente une seule boucle. Le courant circule lorsque la boucle est fermée.|On ouvre l’interrupteur d’un circuit en série à deux lampes. Que se passe-t-il ?|Les deux lampes s’éteignent|Une seule s’éteint|Les deux brillent davantage|Ouvrir l’interrupteur coupe le seul chemin du courant. Les deux lampes sont donc privées de courant.
+edhc|Régler un désaccord|La médiation aide les personnes en désaccord à exprimer leur point de vue et à trouver un accord.|Quelle est la première action d’un médiateur ?|Écouter chaque partie|Choisir un camp|Imposer une sanction|Écouter chaque personne permet de comprendre les faits avant de chercher une solution commune.
+eps|Course de relais|En relais, le témoin change de main dans une zone définie par le règlement.|Où faut-il transmettre le témoin ?|Dans la zone de transmission|Après la ligne d’arrivée|Au départ uniquement|Le receveur adapte son départ pour que le passage du témoin soit réalisé dans la zone autorisée.
+arts|Le rythme musical|La pulsation sert de repère régulier. Une blanche vaut deux noires.|Dans une mesure à 4/4, combien de blanches occupent la mesure entière ?|2|4|1|La mesure contient quatre temps de noire. Chaque blanche en occupe deux, donc 4 ÷ 2 = 2.
+`);
+ serie('college.4e',`
+maths|Calcul littéral|Pour développer un produit, on multiplie chaque terme de la parenthèse par le facteur extérieur.|Quelle expression est égale à 3(2x − 5) ?|6x − 15|6x − 5|5x − 8|On obtient 3 × 2x = 6x et 3 × (−5) = −15. Le signe négatif est conservé.
+fr|Les propositions relatives|Le pronom relatif « qui » est sujet dans la relative. « Que » peut être complément d’objet direct.|Complète « Le livre … tu lis me plaît ».|que|qui|dont|Tu lis quoi ? Le livre. Le pronom remplace le complément d’objet direct du verbe lire.
+hg|Densité de population|La densité moyenne est le nombre d’habitants divisé par la superficie en kilomètres carrés.|Une commune de 72 000 habitants couvre 300 km². Quelle est sa densité moyenne ?|240 hab./km²|24 hab./km²|2 400 hab./km²|On divise 72 000 par 300. On obtient 240 habitants par kilomètre carré en moyenne.
+svt|Les échanges respiratoires|Dans les alvéoles pulmonaires, des gaz passent entre l’air et le sang.|Quel gaz passe principalement de l’air alvéolaire vers le sang ?|Le dioxygène|Le dioxyde de carbone|La vapeur d’eau|Le dioxygène traverse la paroi des alvéoles vers les capillaires. Le dioxyde de carbone suit principalement le trajet inverse.
+pc|Masse volumique|La masse volumique est le quotient de la masse par le volume. Les unités suivent celles des deux mesures.|Un solide de 120 g occupe 40 cm³. Quelle est sa masse volumique ?|3 g/cm³|80 g/cm³|4 800 g/cm³|Le quotient 120 ÷ 40 vaut 3. Chaque centimètre cube du solide a une masse moyenne de 3 g.
+edhc|Vie privée|Le droit à l’image invite à obtenir un accord avant de diffuser une photo permettant d’identifier une personne.|Avant de publier une photo de classe, que faut-il vérifier ?|Les autorisations nécessaires|Le nombre de vues prévu|La couleur du fond|Il faut respecter le choix des personnes photographiées et obtenir les autorisations requises pour les mineurs.
+eps|Allure moyenne|La vitesse moyenne se calcule en divisant la distance par la durée dans des unités compatibles.|Un élève parcourt 600 m en 150 secondes. Quelle est sa vitesse moyenne ?|4 m/s|2,5 m/s|6 m/s|La distance est en mètres et la durée en secondes. Le quotient 600 ÷ 150 donne 4 m/s.
+arts|Profondeur du dessin|La superposition permet de distinguer les plans d’une image.|Un arbre masque une partie d’une maison. Quel élément paraît le plus proche ?|L’arbre|La maison|Les deux sont forcément au même plan|Le contour de l’arbre interrompt celui de la maison. Cet indice place l’arbre devant elle.
+lv2|Se présenter|En espagnol, « me llamo » permet de donner son nom. En allemand, on emploie « ich heiße ».|Que signifient « Me llamo Ana » et « Ich heiße Ana » ?|Je m’appelle Ana|Je cherche Ana|Voici ma sœur|Dans les deux expressions, la personne qui parle donne son propre prénom.
+`);
+ serie('college.3e',`
+maths|Le théorème de Pythagore|Dans un triangle rectangle, le carré de l’hypoténuse est la somme des carrés des deux autres côtés.|Les côtés de l’angle droit mesurent 6 cm et 8 cm. Quelle est la longueur de l’hypoténuse ?|10 cm|14 cm|100 cm|On calcule 6² + 8² = 36 + 64 = 100. La longueur cherchée est la racine carrée positive de 100.
+fr|Argumenter|La thèse est la position défendue. Un argument indique pourquoi cette position est raisonnable.|Dans « Lisons davantage, car la lecture enrichit notre vocabulaire », quel est l’argument ?|La lecture enrichit notre vocabulaire|Lisons davantage|Le mot « car »|« Car » introduit la justification. L’enrichissement du vocabulaire est la raison donnée pour lire davantage.
+hg|La Côte d’Ivoire indépendante|Une chronologie distingue la date d’un événement de sa commémoration annuelle.|Quelle est la date de l’indépendance de la Côte d’Ivoire ?|7 août 1960|7 août 1958|1er janvier 1960|La proclamation a eu lieu le 7 août 1960. La fête nationale commémore cette date chaque année.
+svt|Lire un schéma de génétique|Dans un modèle à deux allèles, un individu de génotype Aa reçoit un allèle de chaque parent.|Quel est le terme associé au génotype Aa ?|Hétérozygote|Homozygote|Sans allèle|A et a sont deux versions différentes du même gène. Un homozygote porterait deux versions identiques.
+pc|Loi d’Ohm|Pour un conducteur ohmique, la tension U est égale à la résistance R multipliée par l’intensité I.|Quelle tension mesure-t-on pour R = 20 Ω et I = 0,3 A ?|6 V|60 V|0,015 V|U = R × I = 20 × 0,3 = 6. Un ohm multiplié par un ampère donne un volt.
+edhc|Le vote secret|Le secret du vote protège la liberté de choix de chaque électeur.|Quel dispositif garantit directement la confidentialité du choix ?|L’isoloir|La liste des candidats|L’affiche de campagne|Dans l’isoloir, chacun peut choisir son bulletin à l’abri des regards et des pressions.
+eps|Gérer son allure|Un temps de passage sert à répartir un effort sur plusieurs portions égales.|Pour parcourir 1 200 m en 6 min à allure constante, quel temps viser par 400 m ?|2 min|3 min|1 min 30 s|La distance comporte trois portions de 400 m. Six minutes divisées par trois donnent deux minutes par portion.
+arts|La perspective|Dans une perspective frontale, les lignes de profondeur parallèles convergent vers un point de fuite.|Où se situe le point de fuite de rails horizontaux vus de face ?|Sur la ligne d’horizon|Toujours en bas de la feuille|Au premier plan|Les rails sont parallèles au sol et s’éloignent de l’observateur. Leur prolongement dessiné rejoint la ligne d’horizon.
+lv2|Exprimer son âge|Pour donner son âge, on emploie « tener » en espagnol et « sein » en allemand.|Que signifient « Tengo quince años » et « Ich bin fünfzehn Jahre alt » ?|J’ai quinze ans|J’ai cinq ans|J’aurai seize ans|Quince et fünfzehn désignent tous deux quinze. Les langues utilisent ici des verbes différents.
+`);
+ serie('lycee.2nde',`
+maths|Image d’un nombre|Pour calculer f(a), on remplace chaque x de la formule par a, entre parenthèses si nécessaire.|Si f(x) = x² − 3x, que vaut f(−2) ?|10|−2|2|Le carré de −2 vaut 4. Le second terme vaut −3 × (−2) = 6. On obtient 4 + 6.
+fr|Comparer et évoquer|Une comparaison rapproche deux éléments grâce à un outil tel que « comme ». Une métaphore les rapproche directement.|Quelle figure reconnaît-on dans « La ville est une fournaise » ?|Une métaphore|Une comparaison avec outil|Une anaphore|Le mot fournaise évoque la chaleur de la ville par assimilation directe. Aucun outil de comparaison ne les relie.
+hg|Échelle cartographique|Une échelle de 1 pour 50 000 indique que 1 cm sur la carte représente 50 000 cm sur le terrain.|À l’échelle 1/50 000, combien représentent 6 cm ?|3 km|30 km|300 m|6 × 50 000 = 300 000 cm. On divise par 100 000 pour obtenir 3 km.
+svt|Organisation cellulaire|Le noyau d’une cellule eucaryote contient la majeure partie de son ADN.|Dans quel compartiment d’une cellule végétale se trouve la majeure partie de l’ADN ?|Le noyau|La vacuole|La paroi|Les chromosomes nucléaires portent la majeure partie de l’ADN. Les chloroplastes et mitochondries en possèdent également une petite quantité.
+pc|Quantité de matière|Pour un corps pur de masse m et de masse molaire M, n = m/M.|Combien de moles représentent 9 g d’eau si M = 18 g/mol ?|0,5 mol|2 mol|162 mol|Le quotient 9 g ÷ 18 g/mol donne 0,5 mol. Les unités de masse se simplifient.
+edhc|Participation citoyenne|Un représentant recueille les avis du groupe et rend compte de ses démarches.|Avant un conseil de classe, comment préparer une intervention représentative ?|Recueillir et synthétiser les avis|Présenter uniquement son cas|Répéter une rumeur|Une consultation fait apparaître les points communs et les divergences. Le délégué peut alors présenter une synthèse fidèle.
+eps|Vitesse et unités|Une heure contient 3 600 secondes et un kilomètre contient 1 000 mètres.|Une vitesse de 5 m/s correspond à quelle vitesse en km/h ?|18 km/h|1,39 km/h|50 km/h|En une heure on parcourt 5 × 3 600 = 18 000 mètres, soit 18 km.
+lv2|Exprimer la cause|« Porque » en espagnol et « weil » en allemand introduisent souvent une raison.|Quel lien logique ces mots expriment-ils dans une réponse à « pourquoi » ?|La cause|La concession|La comparaison|Les deux conjonctions introduisent une justification. Elles correspondent ici à « parce que ».
+`);
+ serie('lycee.1re',`
+fr|Distinguer l’auteur du narrateur|Le narrateur est la voix qui raconte le récit. Il peut aussi être un personnage de l’histoire.|« Je quittai le village avant le jour. » Quel indice désigne un narrateur personnage ?|Le pronom « je » sujet de l’action|Le complément « avant le jour »|Le nom « village »|Le narrateur accomplit lui-même l’action de quitter le village. Ce seul indice ne permet pas de l’identifier à l’auteur.
+hg|Accroissement naturel|Le taux d’accroissement naturel est la différence entre les taux de natalité et de mortalité.|Avec 31 ‰ de natalité et 9 ‰ de mortalité, quel est le taux d’accroissement naturel en pourcentage ?|2,2 %|22 %|4 %|31 − 9 = 22 pour mille. En divisant par dix, on obtient 2,2 pour cent. Les migrations sont exclues du calcul.
+svt|Photosynthèse|Les végétaux chlorophylliens utilisent de l’énergie lumineuse pour produire de la matière organique à partir de matière minérale.|Quelle est la source du carbone incorporé lors de la photosynthèse ?|Le dioxyde de carbone|Le dioxygène|La lumière|Le CO₂ fournit des atomes de carbone. La lumière apporte l’énergie nécessaire aux transformations.
+pc|Énergie cinétique|À masse constante, l’énergie cinétique dépend du carré de la vitesse, selon E = mv²/2.|Si la vitesse double, par quel facteur l’énergie cinétique est-elle multipliée ?|4|2|8|Remplacer v par 2v transforme v² en 4v². La masse et le facteur 1/2 sont inchangés.
+edhc|Vérifier une information|Avant de partager une affirmation, on identifie sa source et on recherche une confirmation indépendante.|Quel indice apporte la confirmation la plus solide ?|Deux sources indépendantes documentées|Cent partages du même message|Une publication anonyme en majuscules|Les reprises d’un même message ont une origine commune. Deux enquêtes indépendantes apportent des éléments distincts à comparer.
+eps|Estimer un temps de passage|On peut programmer une allure régulière en divisant la durée visée par la distance, puis en multipliant par la longueur du tour.|Pour courir 1 500 m en 5 minutes, combien de secondes par 300 m à allure constante ?|60 s|75 s|90 s|1 500 m correspondent à cinq fractions de 300 m. Les 300 secondes disponibles se répartissent en cinq fois 60 secondes.
+lv2|Exprimer une opposition|« Pero » en espagnol et « aber » en allemand introduisent un contraste.|Dans une phrase qui oppose deux idées, quelle traduction convient ?|Mais|Donc|Puisque|« Mais » relie ici deux propositions dont la seconde nuance ou contredit la première.
+philo|Construire un argument|Une prémisse sert de point de départ à un raisonnement. La conclusion est ce qu’on en déduit.|Tous les hommes sont mortels. Socrate est un homme. Que peut-on conclure ?|Socrate est mortel|Tous les mortels sont des hommes|Socrate est le seul homme|La propriété générale s’applique à Socrate parce qu’il appartient au groupe des hommes. Inverser l’implication serait injustifié.
+`);
+ serie('lycee.tle',`
+fr|Analyser une concession|Concéder, c’est admettre une partie de l’argument adverse avant de préciser sa propre thèse.|Dans « Certes, ce projet coûte cher, mais il est indispensable », quelle idée est concédée ?|Le coût élevé du projet|La nécessité du projet|L’abandon du projet|« Certes » reconnaît l’objection du coût. « Mais » introduit la thèse maintenue par le locuteur.
+hg|Évolution d’un indicateur|Le taux de variation est la différence entre la valeur finale et la valeur initiale, divisée par la valeur initiale.|Une production passe de 80 à 100 tonnes. Quelle est sa hausse relative ?|25 %|20 %|125 %|L’augmentation de 20 tonnes se rapporte aux 80 tonnes de départ. Le quotient 20/80 vaut 0,25.
+svt|Transmission génétique|Pour un gène à deux allèles, chaque parent hétérozygote Aa transmet A ou a avec la même probabilité.|Si les transmissions sont indépendantes, quelle est la probabilité d’obtenir aa avec deux parents Aa ?|1/4|1/2|3/4|Chacun doit transmettre a. On multiplie les deux probabilités de 1/2, ce qui donne 1/4.
+pc|Le mouvement uniformément accéléré|Sur un axe, une accélération constante donne v(t) = v₀ + at.|Avec v₀ = 2 m/s et a = 3 m/s², quelle vitesse obtient-on après 4 s ?|14 m/s|20 m/s|12 m/s|En quatre secondes, la vitesse gagne 12 m/s. On ajoute les 2 m/s de la vitesse initiale.
+edhc|Séparation des pouvoirs|Distinguer les fonctions législative, exécutive et judiciaire limite la concentration des pouvoirs.|Quelle fonction consiste à trancher un litige en appliquant le droit ?|La fonction judiciaire|La fonction législative|La fonction exécutive|Le juge tranche un litige. Le législateur adopte les lois et l’exécutif veille à leur mise en œuvre.
+eps|Évaluer sa régularité|Pour des distances identiques, on peut comparer la dispersion des temps à l’aide de leur étendue.|Les temps sont 74, 78, 73 et 75 secondes. Quelle est leur étendue ?|5 s|4 s|75 s|On retranche le minimum du maximum. L’écart vaut 78 − 73 = 5 secondes.
+lv2|Exprimer une condition|Pour introduire une hypothèse, l’espagnol emploie notamment « si » et l’allemand peut employer « wenn ».|Quel rapport logique exprime « Si tu révises, tu progresseras » ?|Une condition|Une opposition|Une comparaison|La première proposition présente l’hypothèse dont dépend la progression annoncée dans la seconde.
+philo|Tester une thèse universelle|Une proposition de la forme « Tous les A sont B » porte sur chaque cas de la classe A.|Que suffit-il de trouver pour réfuter cette proposition ?|Un A qui ne soit pas B|Dix A qui soient B|Un B qui soit A|Un seul contre-exemple contredit le quantificateur universel. Des exemples favorables supplémentaires ne suffisent pas à démontrer la thèse.
+`);
+ serie('universite.l1.ssmt.s1 universite.l1.mi.s1',`
+mecanique|Vitesse instantanée|La vitesse sur un axe est la dérivée de la position par rapport au temps.|La position en mètres est x(t) = 2t² + 3t pour t en secondes. Que vaut v(2) ?|11 m/s|14 m/s|7 m/s|La dérivée vaut 4t + 3. Pour t = 2 s, on obtient 8 + 3 = 11 m/s. La valeur 14 est la position en mètres.
+`);
+ serie('universite.l1.ssmt.s1 universite.l1.mi.s2',`
+tp-physique|Mesure et dispersion|Répéter une mesure permet d’estimer sa moyenne et d’observer sa dispersion.|Trois mesures donnent 9,8 cm, 10,0 cm et 10,2 cm. Quelle est la moyenne ?|10,0 cm|0,4 cm|9,9 cm|La somme des mesures vaut 30,0 cm. La moyenne est cette somme divisée par trois. La différence de 0,4 cm est l’étendue.
+`);
+ serie('universite.l1.ssmt.s2 universite.l1.mi.s2',`
+optique|Réfraction de la lumière|Les angles se mesurent par rapport à la normale. La loi de Snell-Descartes s’écrit n₁ sin i = n₂ sin r.|De l’air (n₁ = 1) au verre (n₂ = 1,5), pour i = 30°, que vaut sin r ?|1/3|3/4|1/2|Comme sin 30° = 1/2, on obtient sin r = 0,5/1,5 = 1/3. Le rayon se rapproche de la normale.
+`);
+ serie('universite.l1.ssmt.s1',`
+atomistique|Compter les électrons|Le numéro atomique Z est le nombre de protons. Former un cation correspond à une perte d’électrons.|L’aluminium a pour numéro atomique 13. Combien d’électrons possède l’ion Al³⁺ ?|10|13|16|L’atome neutre possède 13 électrons. L’ion de charge +3 en a perdu trois, il lui en reste donc dix.
+electricite|Force électrostatique|Pour deux charges ponctuelles fixes dans le même milieu, la force varie comme l’inverse du carré de la distance.|Que devient l’intensité de la force si la distance triple ?|Elle est divisée par 9|Elle est divisée par 3|Elle est multipliée par 9|Le dénominateur passe de r² à (3r)² = 9r². Les charges restant constantes, la force vaut F/9.
+securite|Se repérer au laboratoire|Les pictogrammes et les consignes du laboratoire indiquent les risques et les précautions à respecter.|Un récipient n’a plus d’étiquette. Quelle est la conduite appropriée ?|Le laisser fermé et prévenir l’encadrant|Le reconnaître à son odeur|L’utiliser comme de l’eau|Une apparence familière ne permet pas une identification sûre. Il faut signaler le récipient et attendre les consignes du responsable.
+`);
+ serie('universite.l1.ssmt.s2',`
+cinetique|Temps de demi-réaction|Pour une disparition d’ordre un, la concentration est divisée par deux à chaque demi-vie.|Quelle fraction de la concentration initiale reste après trois demi-vies ?|1/8|1/6|3/8|Les trois divisions donnent successivement 1/2, 1/4 puis 1/8 de la concentration initiale.
+circuits|Résistances en parallèle|Pour des résistances montées en parallèle, les inverses des résistances s’additionnent.|Quelle résistance équivaut à 6 Ω et 3 Ω en parallèle ?|2 Ω|9 Ω|4,5 Ω|On calcule 1/R = 1/6 + 1/3 = 1/2. En inversant, on trouve 2 Ω, une valeur inférieure à 3 Ω.
+expression|Présenter un résultat|Dans un compte rendu, le résultat décrit ce qui a été observé. L’interprétation propose une explication.|Quelle phrase présente une observation chiffrée ?|La température est passée de 20 à 24 °C.|La réaction semble rapide.|Le dispositif est probablement défectueux.|Les deux températures sont mesurables et vérifiables. Les autres phrases demandent des données supplémentaires ou une justification.
+environnement|Économiser une ressource|Une consommation totale dépend du débit et de la durée d’utilisation. Pour comparer deux scénarios, on garde la durée constante.|Un débit passe de 12 à 8 L/min pendant 5 minutes. Quelle économie réalise-t-on ?|20 L|4 L|40 L|Le débit diminue de 4 litres par minute. Sur cinq minutes, cette baisse représente 4 × 5 = 20 litres.
+tp-chimie|La dilution|Lors d’une dilution sans réaction, la quantité de soluté se conserve. On écrit C₁V₁ = C₂V₂.|On dilue 10 mL d’une solution à 0,5 mol/L pour obtenir 100 mL au total. Quelle concentration finale obtient-on ?|0,05 mol/L|0,5 mol/L|5 mol/L|Le volume final vaut dix fois le volume prélevé. C₂ = 0,5 × 10/100 = 0,05 mol/L.
+`);
+ serie('universite.l1.mi.s1',`
+architecture|Numération binaire|Les positions binaires correspondent à des puissances de deux, en commençant par 2⁰ à droite.|Quelle est la valeur décimale du nombre binaire 10110 ?|22|26|14|Les positions non nulles apportent 16, 4 et 2 unités. Leur somme donne 22.
+bureautique|Référence absolue|Dans un tableur, le signe $ fige la ligne ou la colonne qui le suit lors de la recopie.|On recopie =A2*$B$1 une ligne plus bas. Quelle formule obtient-on ?|=A3*$B$1|=A3*$B$2|=A2*$B$2|La référence A2 est relative et devient A3. Les deux signes $ maintiennent la colonne B et la ligne 1.
+economie|Coût d’opportunité|Le coût d’opportunité est la valeur de la meilleure option abandonnée lorsqu’on effectue un choix.|Un local gratuit pour son propriétaire pourrait être loué 80 000 F CFA par mois. Quel revenu mensuel abandonne-t-il en l’occupant lui-même ?|80 000 F CFA|0 F CFA|960 000 F CFA|L’usage personnel empêche d’encaisser le loyer mensuel de 80 000 F CFA. La valeur de 960 000 correspond à une année.
+`);
+ serie('universite.l1.mi.s2',`
+electro|Loi des nœuds|En régime permanent, la somme des intensités entrantes dans un nœud est égale à la somme des intensités sortantes.|Deux courants de 2 A et 0,8 A entrent. Un courant de 1,3 A sort. Quelle est l’intensité de l’unique autre courant sortant ?|1,5 A|4,1 A|0,5 A|Les entrées totalisent 2,8 A. En retirant 1,3 A, on trouve 1,5 A pour équilibrer le nœud.
+statistique|Moyenne pondérée|Pour des valeurs regroupées par effectif, on divise la somme des produits valeur × effectif par l’effectif total.|Deux étudiants ont 10 et trois ont 15. Quelle est la moyenne du groupe sur 20 ?|13|12,5|14|Le total est 2 × 10 + 3 × 15 = 65. Diviser par les cinq étudiants donne 13.
+`);
+ serie('universite.l2.mi.s1',`
+electromagnetisme|Flux magnétique|Dans un champ uniforme, le flux à travers une surface plane orientée vaut BS cos θ, où θ est l’angle avec la normale.|Si le champ est parallèle au plan de la surface, quel est le flux ?|0|BS|−BS|Le champ fait un angle de 90° avec la normale. Son cosinus est nul et le flux l’est aussi.
+geometrie|Milieu d’un segment|Dans un repère affine, les coordonnées du milieu sont les moyennes des coordonnées correspondantes.|Quel est le milieu du segment joignant A(−2, 5) et B(6, −1) ?|(2, 2)|(4, 4)|(4, −3)|La première coordonnée vaut (−2 + 6)/2 = 2. La seconde vaut (5 − 1)/2 = 2.
+`);
+ serie('universite.l2.mi.s2',`
+calcul|Méthode de Newton|Près d’une racine simple, on approche la courbe par sa tangente. Si f′(xₙ) est non nul, xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ).|Avec f(x) = x² − 2 et x₀ = 1, quel est le premier itéré ?|1,5|0,5|2|On calcule f(1) = −1 et f′(1) = 2. La formule donne x₁ = 1 − (−1)/2 = 1,5. C’est une première approximation de √2.
+fonctions|Dérivée partielle|Pour dériver par rapport à x, on garde les autres variables constantes.|Si f(x,y) = x²y + y³, que vaut ∂f/∂x au point (2,3) ?|12|31|4|La dérivée de x²y par rapport à x vaut 2xy et celle de y³ vaut zéro. Au point indiqué, 2 × 2 × 3 = 12.
+lecture|Croiser deux sources|Une synthèse rapproche les idées sur un même thème en respectant la portée de chaque document.|Un texte rapporte une hausse des inscriptions, un autre une stabilité des réussites. Quelle synthèse est justifiée ?|Les inscriptions progressent tandis que le nombre de réussites reste stable.|Les inscriptions expliquent les échecs.|La réussite augmente autant que les inscriptions.|Les sources décrivent deux évolutions distinctes. On peut les comparer sans en déduire une relation de cause à effet.
+quantique|Probabilité de mesure|Dans une base orthonormée d’états mesurables, la probabilité d’une issue est le module au carré de son amplitude.|Si ψ = (3/5)u + (4/5)v, avec u et v orthonormés, quelle est la probabilité de mesurer l’état v ?|16/25|4/5|9/25|L’amplitude associée à v vaut 4/5. Son carré vaut 16/25. Avec 9/25 pour u, on retrouve une probabilité totale de 1.
+systemes|Centre de masse|Sur un axe, l’abscisse du centre de masse est la somme des produits masse × position divisée par la masse totale.|Une masse de 2 kg est en x = 0 et une autre de 1 kg en x = 6 m. Où se trouve leur centre de masse ?|2 m|3 m|4 m|On obtient (2 × 0 + 1 × 6)/(2 + 1) = 2 m. Le point se trouve plus près de la masse la plus lourde.
+thermo|Premier principe|Pour un système fermé sans variation d’énergie mécanique, avec chaleur et travail reçus comptés positivement, ΔU = Q + W.|Le système reçoit 500 J de chaleur et fournit 120 J de travail. Quelle est la variation de son énergie interne ?|+380 J|+620 J|−380 J|La chaleur reçue est positive. Le travail fourni au milieu extérieur vaut −120 J dans cette convention. La somme donne 380 J.
+tp|Incertitude relative|L’incertitude relative s’obtient en rapportant l’incertitude absolue à la valeur mesurée non nulle.|Une longueur mesurée vaut 25,0 cm avec une incertitude de 0,5 cm. Quel est le pourcentage d’incertitude relative ?|2 %|0,02 %|5 %|On calcule 0,5/25,0 = 0,02 puis on multiplie par 100 pour obtenir 2 %.
+`);
+ serie('universite.l3.mi.s1',`
+analyse|Module d’un complexe|Pour z = a + ib, le produit z multiplié par son conjugué vaut a² + b². Son module est la racine carrée de ce produit.|Quel est le module de (3 + 4i)/(1 − i) ?|5/√2|5/2|√2/5|Le module du numérateur vaut 5 et celui du dénominateur vaut √2. Le module du quotient est le quotient des modules.
+didactique|Diagnostiquer une erreur|Un contre-exemple numérique permet de mettre en évidence une règle de calcul appliquée à tort.|Un élève affirme que (a+b)² = a²+b² pour tous les réels. Quel couple réfute la règle ?|a = 1 et b = 1|a = 0 et b = 3|a = 2 et b = 0|Avec 1 et 1, le premier membre vaut 4 et le second 2. Le terme oublié est 2ab, qui s’annule dans les deux autres exemples.
+milieux|Déformation longitudinale|En petites déformations, l’allongement relatif d’une barre vaut ΔL/L₀. Les deux longueurs doivent être dans la même unité.|Une barre de 2 m s’allonge de 1 mm. Quelle déformation mesure-t-on ?|0,0005|0,5|0,005|La longueur initiale vaut 2 000 mm. Le rapport 1/2 000 vaut 0,0005 et ne possède pas d’unité.
+recherche|Programmation linéaire|Sur un polygone réalisable compact, une fonction linéaire atteint son maximum en au moins un sommet.|Maximiser 3x + 2y pour x et y positifs ou nuls et x + y ≤ 4. Quel point choisir ?|(4,0)|(0,4)|(2,2)|Les trois sommets sont (0,0), (4,0) et (0,4). Les valeurs correspondantes sont 0, 12 et 8. Le sommet (4,0) est optimal.
+topologie|Adhérence dans ℝ|L’adhérence contient les points dont tout voisinage rencontre l’ensemble, y compris les points limites manquants.|Dans ℝ usuel, quelle est l’adhérence de ]0,1[ ?|[0,1]|]0,1[|ℝ|Tout voisinage de 0 ou de 1 rencontre l’intervalle ouvert. Pour tout point strictement extérieur à [0,1], il existe un voisinage disjoint.
+`);
+ serie('universite.l3.mi.s2',`
+analyse|Quadrature par les trapèzes|Sur un intervalle unique [a,b], la règle du trapèze donne (b−a)(f(a)+f(b))/2.|Pour f(x) = x² entre 0 et 2, quelle approximation donne un seul trapèze ?|4|8/3|2|La largeur vaut 2 et les hauteurs valent 0 et 4. Leur moyenne vaut 2, d’où une aire approchée de 4. La valeur exacte est 8/3.
+calcul|Différentielle|Pour une fonction différentiable, la différentielle appliquée à (h,k) est la combinaison linéaire des dérivées partielles avec h et k.|Pour f(x,y) = xy, que vaut df au point (2,3) appliquée au vecteur (1,−1) ?|1|−1|5|On a df(h,k) = yh + xk. En remplaçant x, y, h et k, on obtient 3 × 1 + 2 × (−1) = 1.
+mecanique|Coordonnée cyclique|Si le lagrangien ne dépend pas d’une coordonnée q, l’équation d’Euler-Lagrange donne d(∂L/∂q̇)/dt = 0.|Quelle quantité conserve-t-on lorsque q est cyclique ?|La quantité de mouvement généralisée ∂L/∂q̇|La coordonnée q elle-même|Toujours la vitesse q̇|Puisque ∂L/∂q = 0, la dérivée temporelle du moment conjugué est nulle. La vitesse peut néanmoins varier si elle intervient avec un coefficient variable.
+optimisation|Minimum d’une fonction quadratique|Une dérivée seconde strictement positive indique une stricte convexité sur l’intervalle étudié.|Où f(x) = x² − 6x + 11 atteint-elle son minimum sur ℝ ?|x = 3|x = 2|x = −3|La dérivée 2x − 6 s’annule pour x = 3. Comme f″ = 2, ce point est l’unique minimum. La valeur minimale est 2.
+stat|Erreur standard|Pour n observations indépendantes de même variance σ², l’écart-type de leur moyenne vaut σ/√n.|Si l’effectif passe de 25 à 100 pour le même σ, par quel facteur l’erreur standard est-elle multipliée ?|1/2|1/4|2|Elle passe de σ/5 à σ/10. Le rapport des deux erreurs vaut 1/2.
+`);
+ return trouver;
+})();
+</script><script src="jeu/progression.js"></script><script src="jeu/missions.js?v=24"></script><script src="jeu/moteur.js?v=13"></script><script data-source="salles.js">
 // Les déplacements directs et la 3D partagent les mêmes verrous et la même sauvegarde.
 const sallesJeu=(()=>{
  const id=k=>document.getElementById(k),plan=id('planSalles'),liste=id('destinations');

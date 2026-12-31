@@ -17,7 +17,7 @@ def tester(moteur, largeur, pixel):
     choix = t.tap if tactile else t.click
     erreurs, requetes = [], []
     t.on("pageerror", lambda err: erreurs.append(err.message))
-    t.on("request", lambda req: requetes.append(req.url) if req.url.endswith('itachi-vent.mp4') else None)
+    t.on("request", lambda req: requetes.append(req.url) if req.url.endswith('itachi-vent.mp4?v=30') else None)
 
     def ouvrir(chemin):
         t.goto(base + chemin, wait_until="domcontentloaded", timeout=40000)
@@ -31,7 +31,7 @@ def tester(moteur, largeur, pixel):
               v.videoWidth>0 && getComputedStyle(v).transform==='none'
         }""", arg=cible)
 
-    ouvrir('?apparence=anime&actualiser=29')
+    ouvrir('?apparence=anime&actualiser=30')
     choix('#liste27 [data-code=anime-002]')
     assert not requetes
     choix('#vent27')
@@ -44,7 +44,7 @@ def tester(moteur, largeur, pixel):
     assert not t.locator('video.film29').count()
     print(largeur, 'Aperçu depuis la galerie et annulation OK')
 
-    ouvrir('?apparence=itachi&actualiser=29')
+    ouvrir('?apparence=itachi&actualiser=30')
     joue('#plein29')
     choix('#sauver29')
     joue('.tete-parcours')
@@ -64,7 +64,7 @@ def tester(moteur, largeur, pixel):
     joue('.tete-parcours')
     print(largeur, 'Fond, bandeau, lecture silencieuse et arrêt du mouvement OK')
 
-    t.wait_for_function("()=>caches.match('decors/itachi-vent.mp4').then(r=>!!r?.ok)", timeout=42000)
+    t.wait_for_function("()=>caches.match('decors/itachi-vent.mp4?v=30').then(r=>!!r?.ok)", timeout=42000)
     contexte.set_offline(True)
     ouvrir('cours-thermodynamique.html')
     joue('#fond26')

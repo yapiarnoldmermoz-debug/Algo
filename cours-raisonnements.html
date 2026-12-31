@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-drL41A9JaoXPf54pGa+SWKkXpnjZn8KHBt8SGPPop6k=' 'sha256-6FU5Y5PL/q80LeXVcusSY9TdHH3WAjyHP32j4TDZeSQ=' 'sha256-xS6pHRpblZxsYciTaq1fCdpGPBFXMfkbr01rpkc/kG8=' 'sha256-TKex8jWeqrCGJNcHvSGPepGndDCbZ34q0O69D8hpWiE=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-sMTbl6Yy2+9MWlViTvL9e6OYL8e9wL5UC9Zk8eMTcf8=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-drL41A9JaoXPf54pGa+SWKkXpnjZn8KHBt8SGPPop6k=' 'sha256-6FU5Y5PL/q80LeXVcusSY9TdHH3WAjyHP32j4TDZeSQ=' 'sha256-6OQHT0WjoJVt2O6q5U/upBxSIJ4+jCqPLQTebxIO6ks=' 'sha256-TKex8jWeqrCGJNcHvSGPepGndDCbZ34q0O69D8hpWiE=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-sMTbl6Yy2+9MWlViTvL9e6OYL8e9wL5UC9Zk8eMTcf8=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -742,7 +742,7 @@ html.veille26 #fond26 i,html.veille26 .portail .tete-parcours::after,html.veille
  --marque:#096076;--ton:#09546e;--doux:#dcf3f7;--reflet:#92e4ef;--profond:#0b1930;--relief:#142845;--poudre:#203959;--ombre-scene:#15366217
 }
 [data-decor=itachi-vent]{
- --scene:url("decors/itachi-vent.webp");--base:#291522;--voile:#381825;
+ --scene:url("decors/itachi-vent.webp?v=30");--base:#291522;--voile:#381825;
  --papier:#faf6f7;--brume:#efdadb;--nuage:#f5d6c5;--bord-scene:#e8d8dc;--encre-scene:#341a28;
  --marque:#9f1f38;--ton:#901832;--doux:#fee6e9;--reflet:#ffbcc1;--profond:#180f18;--relief:#2b1a27;--poudre:#452738;--ombre-scene:#421a3116
 }
@@ -765,7 +765,7 @@ html.veille26 #fond26 i,html.veille26 .portail .tete-parcours::after,html.veille
 #portraits27 #vent27{margin-top:7px;background:#ffecbf;color:#381825;font-size:13px;min-height:37px;padding:7px 10px}
 #plein29{width:min(94vw,45dvh,470px);max-width:95vw;max-height:96dvh;box-sizing:border-box;border:0;border-radius:18px;background:#19131f;color:white;padding:0;overflow:auto}
 #plein29::backdrop{background:#0a0813db}
-#plein29 .ecran29{position:relative;height:min(70dvh,167vw,calc(96dvh - 116px));background:#100e17 url("decors/itachi-vent.webp") center/contain no-repeat}
+#plein29 .ecran29{position:relative;height:min(70dvh,167vw,calc(96dvh - 116px));background:#100e17 url("decors/itachi-vent.webp?v=30") center/contain no-repeat}
 #plein29 .actions29{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:7px 12px;font-size:14px}
 #plein29 #fin29{padding:5px 8px;background:#ffffff12;color:#fff;font-size:12px}
 #plein29 #sauver29{margin:0 12px 12px;width:calc(100% - 24px);background:#ffcdab;color:#3c1425}
@@ -1766,7 +1766,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionA
 // partagé entre le fond et le bandeau grâce à une URL blob (également hors ligne).
 function filmDecor29(fond){
  const cible='.portail .tete-parcours,#accueil:not(.portail) .hero,.bandeau,section.intro';
- const src='decors/itachi-vent.mp4';
+ const src='decors/itachi-vent.mp4?v=30';
  let fichier,chargement,actif=false;
  const creer=()=>{
   const v=document.createElement('video');
@@ -1774,7 +1774,7 @@ function filmDecor29(fond){
   v.setAttribute('aria-hidden','true');
   v.setAttribute('muted','');
   v.playsInline=true;v.muted=true;v.loop=true;v.disablePictureInPicture=true;
-  v.poster='decors/itachi-vent.webp';
+  v.poster='decors/itachi-vent.webp?v=30';
   v.addEventListener('error',()=>v.hidden=true);
   v.addEventListener('playing',()=>v.hidden=false);
   return v;

@@ -2,7 +2,7 @@
 // partagé entre le fond et le bandeau grâce à une URL blob (également hors ligne).
 function filmDecor29(fond){
  const cible='.portail .tete-parcours,#accueil:not(.portail) .hero,.bandeau,section.intro';
- const src='decors/itachi-vent.mp4';
+ const src='decors/itachi-vent.mp4?v=30';
  let fichier,chargement,actif=false;
  const creer=()=>{
   const v=document.createElement('video');
@@ -10,7 +10,7 @@ function filmDecor29(fond){
   v.setAttribute('aria-hidden','true');
   v.setAttribute('muted','');
   v.playsInline=true;v.muted=true;v.loop=true;v.disablePictureInPicture=true;
-  v.poster='decors/itachi-vent.webp';
+  v.poster='decors/itachi-vent.webp?v=30';
   v.addEventListener('error',()=>v.hidden=true);
   v.addEventListener('playing',()=>v.hidden=false);
   return v;

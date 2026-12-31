@@ -255,10 +255,22 @@ function reponseModele(x,c){
  const rep=x.c?(c==='py'?python(x):pseudo(x)):x.ans;
  return `<h4>Comment résoudre l’exercice</h4><ol class="calcul">${explication(x).map(l=>`<li>${esc(l)}</li>`).join('')}</ol><h4>${x.kind==='ia'?'Réponse attendue':'Une solution possible'}</h4><pre>${esc(rep)}</pre>${exemple}`;
 }
+function aRevoir(){try{const l=JSON.parse(localStorage.getItem('algo-arevoir'));return Array.isArray(l)?l:[]}catch{return[]}}
+function noter(c,i,x,ok){
+  if(!x.c)return;
+  const l=aRevoir().filter(e=>!(e.c===c&&e.i===i&&e.x.t===x.t));
+  if(!ok)l.unshift({c,i,x});
+  try{localStorage.setItem('algo-arevoir',JSON.stringify(l.slice(0,30)))}catch{}
+}
+function listerARevoir(c,i,refaire){
+  const boite=$('#arevoir'),l=aRevoir();
+  boite.innerHTML=l.length?`<h4>À revoir (${l.length})</h4>`+l.map((e,k)=>e.c===c&&e.i===i?`<button type="button" data-k="${k}">${esc(e.x.t)}</button>`:`<a href="index.html?cours=${encodeURIComponent(e.c)}&chapitre=${Number(e.i)+1}">${esc(e.x.t)}</a>`).join(' '):'';
+  boite.querySelectorAll('button').forEach(b=>b.onclick=()=>refaire(l[b.dataset.k].x));
+}
 function atelier(c,i){
  const zone=$('#atelier');
- const proposer=()=>{
-  const x=draw(i)[0],code=!!x.c||x.kind==='web'||x.kind==='sh';
+ const proposer=repris=>{
+  const x=repris||draw(i)[0],code=!!x.c||x.kind==='web'||x.kind==='sh';
   zone.innerHTML=`<h3>Exercice d’application · ${esc(x.t)}</h3><p class="enonce">${esc(x.d)}</p>
   ${x.c?`<p>Exemple d’entrée · <code>${esc(x.c[0][0])}</code></p>`:''}
   ${aideExercice(x,c,i)}
@@ -266,7 +278,8 @@ function atelier(c,i){
   <textarea id="essai" rows="${code?7:3}" spellcheck="false" autocapitalize="off" aria-label="Réponse à l’exercice"></textarea>
   <button id="verifier" class="p">Vérifier ma réponse</button> <button id="aider">${icone('tuteur')} Un indice</button><pre role="status" hidden id="verdict"></pre>
   <details><summary>Voir le corrigé pas à pas</summary>${reponseModele(x,c)}</details>
-  <button id="autre">Autre exercice du chapitre</button>`;
+  <button id="autre">Autre exercice du chapitre</button><div id="arevoir"></div>`;
+   listerARevoir(c,i,proposer);
   const champ=$('#essai'),out=$('#verdict'),bouton=$('#verifier');
   symboles(champ,x.kind==='ia'?'math':c);
   zone.sujet=x;
@@ -280,17 +293,17 @@ function atelier(c,i){
      let n=0;
      for(const [input,expected] of x.c){
       const result=await (c==='py'?python_run(val,input.split(' ')):run(val,input));
-      if(!same(result,expected)){out.textContent=`Entrées : ${input}\nTa sortie : ${result||'(vide)'}\nSortie attendue : ${expected}`;return}
+      if(!same(result,expected)){noter(c,i,x,false);listerARevoir(c,i,proposer);out.textContent=`Entrées : ${input}\nTa sortie : ${result||'(vide)'}\nSortie attendue : ${expected}`;return}
       n++;
      }
-     out.textContent=`Bravo, les ${n} jeux de données passent les tests.`;
+     out.textContent=`Bravo, les ${n} jeux de données passent les tests.`;noter(c,i,x,true);listerARevoir(c,i,proposer);
     }else if(x.need){
      const tests=await grade(x,val);out.textContent=tests.map(([label,ok])=>(ok?'✓ ':'À revoir · ')+label).join('\n')
     }else{
      const ok=x.rx?new RegExp('^(?:'+x.rx+')$').test(val.trim().replace(/\s+/g,' ')):juste(x,val);
      out.textContent=ok?'Bonne réponse !':'La réponse ne correspond pas au corrigé. Vérifie l’ordre et le format des valeurs.';
     }
-   }catch(e){out.textContent=e.message}finally{bouton.disabled=false}
+   }catch(e){out.textContent=e.message;noter(c,i,x,false);listerARevoir(c,i,proposer)}finally{bouton.disabled=false}
   };
   $('#autre').onclick=()=>{proposer();zone.scrollIntoView({block:'start'})};
  };proposer();

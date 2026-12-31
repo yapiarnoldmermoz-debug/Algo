@@ -131,3 +131,10 @@ dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
  #viseur{width:5px;height:5px;box-shadow:0 0 0 2px #05233796,0 0 0 6px #ffffff42,0 0 5px #081420}
  .objectif{background:linear-gradient(105deg,#0c2639f2,#132438ce);font-size:14px}
 }
+/* Les décors n’ajoutent aucun calque sur le rendu WebGL. */
+:root[data-decor]{--nuit:var(--jeu-fond);--vert:var(--jeu-clair)}
+[data-decor] #chargement{background:radial-gradient(ellipse at 50% 155%,var(--jeu-accent),var(--jeu-fond) 72%)}
+[data-decor] :is(.entete,.totalJeu,.gainJeu,.objectif){background:linear-gradient(115deg,var(--jeu-fond) 10%,var(--jeu-accent))}
+[data-decor] .contenu :is(label,a){color:var(--jeu-accent)}
+[data-decor] .commande:hover{background:var(--jeu-accent)}
+[data-decor] #agir{background:var(--jeu-clair);color:var(--jeu-fond);border-color:white}

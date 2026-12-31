@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src-attr 'none'; script-src 'sha256-bhoZGqcyVXehwQQYTFhsgrke1I7Y+sxmjOQf12Ug5xo='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src-attr 'none'; script-src 'sha256-GP+6Qmp1GxEQswPVQM7879uQe3VLDbmv5tDPNdVDRNs=' 'sha256-bhoZGqcyVXehwQQYTFhsgrke1I7Y+sxmjOQf12Ug5xo='">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#229bad">
 <link rel="icon" href="data:,">
@@ -90,6 +90,44 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.4 monospace}
 #retourAlgo:focus-visible{outline:3px solid white;outline-offset:4px}
 body:not([data-ecran=menu]) #retourAlgo{display:none}
 </style>
+<style data-source="decors-iles.css">
+:root[data-decor]{--bleu:var(--jeu-fond);--ombre:var(--jeu-fond)}
+[data-decor] #menu h1{--b:var(--jeu-fond)}
+[data-decor] :is(.rond,.pastille,#record,#clavier,#annonce,#fps){background:linear-gradient(120deg,var(--jeu-fond),var(--jeu-accent))}
+[data-decor] .primaire{background:linear-gradient(#fffce4,var(--jeu-clair) 83%)}
+</style>
+<script data-source="decors-jeux.js">
+// Les jeux gardent leur scène 3D. Seuls les menus reprennent le décor du profil.
+(()=>{
+ const racine=document.documentElement;
+ const teintes={
+  cosmos:['#211855','#5b41c6','#ddd6ff'],ocean:['#063051','#03669b','#a9efff'],
+  foret:['#073d37','#11775e','#b6ffcf'],horizon:['#4a1d41','#ae412c','#ffe294'],
+  sakura:['#521839','#ac306c','#ffd2e6']
+ };
+ function choisir(){
+  try{
+   if(typeof stockage!=='undefined')return JSON.parse(stockage.getItem('preferences7'))?.decor;
+   // L’export autonome d’Îles du Vent ne charge pas le gestionnaire de profil.
+   const compte=JSON.parse(sessionStorage.getItem('algo.session'));
+   const prefixe=compte?.fin>Date.now()&&/^\d{8,40}$/.test(compte.id)?'algo.'+compte.id+'.':'';
+   return JSON.parse(localStorage.getItem(prefixe+'preferences7'))?.decor;
+  }catch{return 'classique'}
+ }
+ function appliquer(){
+  const decor=choisir()||'cosmos';
+  if(!Object.hasOwn(teintes,decor)){racine.removeAttribute('data-decor');return}
+  const [base,accent,clair]=teintes[decor];
+  racine.dataset.decor=decor;
+  racine.style.setProperty('--jeu-fond',base);
+  racine.style.setProperty('--jeu-accent',accent);
+  racine.style.setProperty('--jeu-clair',clair);
+ }
+ appliquer();
+ addEventListener('pageshow',e=>{if(e.persisted)appliquer()});
+ addEventListener('storage',e=>{if(!e.key||e.key.endsWith('preferences7'))appliquer()});
+})();
+</script>
 </head>
 <body data-ecran="menu">
 <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

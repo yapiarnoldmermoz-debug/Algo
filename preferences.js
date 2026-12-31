@@ -1,17 +1,49 @@
 (()=>{
- const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:true,personnage:'mina',theme:'auto',couleur:'violet',tableau:true};
+ const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:true,personnage:'mina',theme:'auto',couleur:'accord',decor:'cosmos',mouvement:true,tableau:true};
  const pref=window.optionsAlgo={...defaut};
  try{Object.assign(pref,JSON.parse(stockage.getItem('preferences7')))}catch{}
  const doc=document.documentElement;
  window.languesPDF={fr:'Français',en:'English',es:'Español',pt:'Português',de:'Deutsch',it:'Italiano'};
  const systeme=matchMedia('(prefers-color-scheme: dark)');
- function apparence(theme,couleur){
-  doc.classList.toggle('nuit',theme==='sombre'||theme==='auto'&&systeme.matches);
-  doc.dataset.couleur=['bleu','lagon'].includes(couleur)?couleur:'violet';
+ const decors={cosmos:'Cosmos',ocean:'Océan',foret:'Forêt',horizon:'Horizon',sakura:'Sakura',classique:'Classique'};
+ const reduire=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!Object.hasOwn(decors,pref.decor))pref.decor=defaut.decor;
+ const fond=document.createElement('div');
+ fond.id='fond26';fond.setAttribute('aria-hidden','true');
+ for(let i=0;i<12;i++)fond.append(document.createElement('i'));
+ document.body.append(fond);
+ const teinte=document.querySelector('meta[name="theme-color"]');
+ function apparence(p){
+  doc.classList.toggle('calme',!p.animation);
+  doc.classList.toggle('nuit',p.theme==='sombre'||p.theme==='auto'&&systeme.matches);
+  doc.dataset.couleur=['bleu','lagon','violet'].includes(p.couleur)?p.couleur:'accord';
+  doc.dataset.decor=p.decor;
+  doc.classList.toggle('paysage26',p.decor!=='classique');
+  doc.classList.toggle('pause26',!p.mouvement||!p.animation||reduire.matches);
+  if(teinte)teinte.content=({cosmos:'#201a54',ocean:'#06325c',foret:'#053933',horizon:'#431a4d',sakura:'#501b46'})[p.decor]||'#312e81';
  }
- const reinitialiser=()=>apparence(pref.theme,pref.couleur);
- systeme.addEventListener?.('change',reinitialiser);
+ const reinitialiser=()=>apparence(pref);
+ // Un retour depuis le cache de navigation doit reprendre les choix faits sur une autre page.
+ const relireAspect=()=>{
+  try{
+   const autre=JSON.parse(stockage.getItem('preferences7'))||{};
+   for(const k of ['theme','couleur','decor','animation','mouvement']){
+    const valeur=autre[k]??defaut[k];
+    if(typeof valeur===typeof defaut[k]&&(k!=='decor'||Object.hasOwn(decors,valeur)))pref[k]=valeur;
+   }
+   reinitialiser();
+  }catch{}
+ };
+ addEventListener('pageshow',e=>{if(e.persisted&&!boite.open)relireAspect()});
+ addEventListener('storage',e=>{if(!boite.open&&e.key===stockage.prefix+'preferences7')relireAspect()});
+ document.addEventListener('visibilitychange',()=>doc.classList.toggle('veille26',document.hidden));
+ reinitialiser();
  const vocabulaire={
+ 'Système':'System','Décor du site':'Site scenery','Océan':'Ocean','Forêt':'Forest','Horizon':'Sunset','Classique':'Classic',
+ 'Animer le fond':'Animate background','Mode':'Mode','Accent':'Accent','Assorti':'Matching',
+ 'Le décor classique est fixe.':'The classic background is static.',
+ 'Les mouvements sont réduits sur cet appareil.':'Reduced motion is enabled on this device.',
+ 'Active les animations du site pour animer le décor.':'Enable site animations to animate the scenery.',
  'Tester la victoire':'Try the celebration','Écouter la voix et voir la danse':'Preview voice and dance',
  'Tu peux comparer les voix et ajouter tes répliques dans Mon profil.':'Compare voices and add your own clips in My profile.',
  'Afficher mes révisions sur l’accueil':'Show my studies on the home page','Apprendre':'Learn','Pratiquer':'Practice','Explorer':'Explore','Mon espace':'My space','Quitter':'Exit','Thème':'Theme','Comme mon appareil':'Match my device','Clair':'Light','Sombre':'Dark','Couleur principale':'Accent color','Violet':'Purple','Bleu':'Blue','Lagon':'Teal','Tous les cours':'All courses',
@@ -95,7 +127,7 @@
  });
  function appliquer(){
   reinitialiser();
-  doc.lang=pref.interface;doc.classList.toggle('calme',!pref.animation);doc.style.setProperty('--taille-code',pref.taille+'px');
+  doc.lang=pref.interface;doc.style.setProperty('--taille-code',pref.taille+'px');
   obs.disconnect();langue(document.body);
   if(pref.interface==='en')obs.observe(document.body,{childList:true,subtree:true});
  }
@@ -103,9 +135,14 @@
  const boite=document.createElement('dialog');boite.id='prefs';
  boite.innerHTML=`<form><div class="pref-titre"><h2>Paramètres</h2><button type="button" aria-label="Fermer">×</button></div>
  <div class="pref-options">
+ <fieldset class="galerie26">
+  <legend>Décor du site</legend><div class="liste26">${Object.entries(decors).map(([cle,nom])=>`<label data-decor="${cle}"><input type="radio" name="decor" value="${cle}"><i aria-hidden="true"></i><span>${nom}</span></label>`).join('')}</div>
+  <label class="animer26">Animer le fond<input type="checkbox" name="mouvement" role="switch" aria-describedby="infoFond26"></label>
+  <small class="motifInfo26" id="infoFond26" role="status"></small>
+ </fieldset>
  <div class="aspect10">
- <label>Thème<select name="theme"><option value="auto">Comme mon appareil</option><option value="clair">Clair</option><option value="sombre">Sombre</option></select></label>
- <label>Couleur principale<select name="couleur"><option value="violet">Violet</option><option value="bleu">Bleu</option><option value="lagon">Lagon</option></select></label>
+ <label>Mode<select name="theme"><option value="auto">Système</option><option value="clair">Clair</option><option value="sombre">Sombre</option></select></label>
+ <label>Accent<select name="couleur"><option value="accord">Assorti</option><option value="violet">Violet</option><option value="bleu">Bleu</option><option value="lagon">Lagon</option></select></label>
  </div>
  <label class="pref-ligne">Afficher mes révisions sur l’accueil<input type="checkbox" name="tableau"></label>
  <label>Langue de l’interface<select name="interface"><option value="fr">Français</option><option value="en">English</option></select></label><small>Leçons et exercices restent dans leur langue d’origine.</small>
@@ -132,7 +169,21 @@
   window.mina.essayer(essai,{personnage:champs.personnage.value,animation:champs.animation.checked,voix:champs.voix.checked,interface:champs.interface.value});
   essai.scrollIntoView({block:'nearest'});
  };
- champs.theme.onchange=champs.couleur.onchange=()=>apparence(champs.theme.value,champs.couleur.value);
+ function apercu(){
+  const decor=champs.decor.value,animation=champs.animation.checked;
+  const note=reduire.matches?'Les mouvements sont réduits sur cet appareil.':decor==='classique'?'Le décor classique est fixe.':
+   !animation?'Active les animations du site pour animer le décor.':'';
+  champs.mouvement.disabled=!!note;
+  document.getElementById('infoFond26').textContent=note;
+  for(const radio of champs.decor)radio.closest('label').classList.toggle('choisi26',radio.checked);
+  apparence({theme:champs.theme.value,couleur:champs.couleur.value,decor,animation,mouvement:champs.mouvement.checked});
+ }
+ formulaire.addEventListener('change',e=>{
+  if(['theme','couleur','decor','animation','mouvement'].includes(e.target.name))apercu();
+ });
+ const actualiser=()=>boite.open?apercu():reinitialiser();
+ systeme.addEventListener?.('change',actualiser);
+ reduire.addEventListener?.('change',actualiser);
  boite.addEventListener('close',reinitialiser);
  for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
  boite.querySelector('.pref-titre button').onclick=()=>boite.close();
@@ -140,7 +191,7 @@
   for(const cle of Object.keys(defaut)){
    const e=champs[cle];if(e.type==='checkbox')e.checked=pref[cle];else e.value=pref[cle];
   }
-  resetEssai();boite.showModal();
+  resetEssai();apercu();boite.showModal();boite.querySelector('.pref-options').scrollTop=0;
  };
  formulaire.onsubmit=e=>{
   e.preventDefault();
@@ -155,6 +206,12 @@
  appliquer();
  addEventListener('DOMContentLoaded',()=>{
   if(pref.interface==='en')langue(document.body);
+  const lien=new URL(location.href);
+  if(lien.searchParams.get('apparence')==='1'&&!document.querySelector('dialog[open]')){
+   btn.click();
+   lien.searchParams.delete('apparence');
+   try{history.replaceState(history.state,'',lien)}catch{}
+  }
   if(document.querySelector('#accueil'))mina('bonjour');
   if(document.querySelector('.lecture-longue'))mina('courage');
  });

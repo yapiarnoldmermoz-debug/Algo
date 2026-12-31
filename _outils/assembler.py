@@ -57,3 +57,18 @@ for page in root.glob("*.html"):
     markup = re.sub(r'<header class="site-top">.*?</header>', lambda m:header, markup, flags=re.S)
     markup = re.sub(r'<(script|style) data-source="([\w.-]+)">.*?</\1>', include, markup, flags=re.S)
     page.write_text(politique(markup,page), encoding="utf-8")
+
+# Conserver les restrictions de l'export autonome, en ajoutant uniquement
+# l'empreinte du petit script local qui applique la couleur des menus.
+iles = root / "iles-du-vent/index.html"
+if iles.is_file():
+    texte = iles.read_text(encoding="utf-8")
+    if 'data-source="decors-jeux.js"' not in texte:
+        texte = texte.replace('</head>', '<style data-source="decors-iles.css"></style>\n'
+                              '<script data-source="decors-jeux.js"></script>\n</head>', 1)
+    texte = re.sub(r'<(script|style) data-source="([\w.-]+)">.*?</\1>', include, texte, flags=re.S)
+    scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", texte, flags=re.S)
+    empreintes = ["'sha256-"+base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()+"'" for js in scripts]
+    texte = re.sub(r"script-src(?: 'sha256-[a-zA-Z0-9+/=]+')+(?=\")",
+                   "script-src "+" ".join(empreintes), texte, count=1)
+    iles.write_text(texte, encoding="utf-8")

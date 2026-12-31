@@ -24,7 +24,9 @@
   const resultat={interface:selection(v.interface,['fr','en']),pdf:selection(v.pdf,['',...Object.keys(languesPDF)]),taille:selection(v.taille,['14','16','18','20']),guide:bool(v.guide),voix:bool(v.voix),animation:bool(v.animation),personnage:selection(v.personnage,['mina','teo']),tenues};
   // Conserver le format et l’ordre des champs des sauvegardes antérieures.
   if(Object.hasOwn(v,'theme'))resultat.theme=selection(v.theme,['auto','clair','sombre']);
-  if(Object.hasOwn(v,'couleur'))resultat.couleur=selection(v.couleur,['violet','bleu','lagon']);
+  if(Object.hasOwn(v,'couleur'))resultat.couleur=selection(v.couleur,['accord','violet','bleu','lagon']);
+  if(Object.hasOwn(v,'decor'))resultat.decor=selection(v.decor,['cosmos','ocean','foret','horizon','sakura','classique']);
+  if(Object.hasOwn(v,'mouvement'))resultat.mouvement=bool(v.mouvement);
   if(Object.hasOwn(v,'tableau'))resultat.tableau=bool(v.tableau);
   return resultat;
  };

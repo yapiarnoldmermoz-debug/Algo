@@ -50,18 +50,18 @@ body.concentration .bandeau>div{max-width:none;width:auto}
  :root{--barre10:calc(68px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--barre10)}
  body:has(.site-top):not(.concentration){padding-bottom:var(--barre10)}
  body .site-top #navigation{
-  position:fixed;inset:auto 0 0;z-index:16;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;height:var(--barre10);
+  position:fixed;inset:auto 0 0;z-index:16;display:grid;grid-template-columns:.88fr 1.03fr 1fr .95fr 1.14fr;width:100%;height:var(--barre10);
   padding:6px max(4px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
   border-top:1px solid var(--line);background:var(--card);box-shadow:0 -5px 21px #1a224809
  }
  .site-top #navigation .groupe10{position:static}
- .site-top #navigation .racine10{justify-content:center;flex-direction:column;gap:4px;padding:4px 0;width:100%;height:54px;min-width:0;font-size:clamp(10px,2.85vw,13px);letter-spacing:-.025em}
+ .site-top #navigation .racine10{justify-content:center;flex-direction:column;gap:4px;padding:4px 0;width:100%;height:54px;min-width:0;font-size:clamp(10px,3.07vw,13px);letter-spacing:-.025em}
  .site-top #navigation button.racine10:after{display:none}
  .site-top #navigation .sous10{inset:auto 9px calc(100% + 7px);max-width:440px;min-width:0;margin:auto;padding:10px}
  .site-top #navigation .sous10 a{font-size:16px;padding-block:13px}
  body .mina.toast{bottom:calc(var(--barre10) + 8px)}
 }
-@media(max-width:359px){.site-top #navigation .racine10{font-size:9.5px}.site-top{gap:4px;padding-inline:8px}.site-top b{font-size:15px}}
+@media(max-width:359px){.site-top #navigation .racine10{font-size:10.25px}.site-top{gap:4px;padding-inline:8px}.site-top b{font-size:15px}}
 /* Deux raccourcis au maximum. */
 #jour10{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:15px;margin:18px 0 0}
 #jour10>:is(a,button){display:flex;align-items:center;gap:15px;min-width:0;padding:17px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;font:inherit;text-align:left;box-shadow:0 4px 12px #1b234306;transition:border-color .18s,box-shadow .18s}

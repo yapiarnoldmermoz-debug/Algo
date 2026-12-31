@@ -25,7 +25,7 @@
   portraits27.habiller(doc,portrait);
   doc.dataset.decor=p.decor;
   doc.classList.toggle('paysage26',p.decor!=='classique');
-  doc.classList.toggle('pause26',!!portrait||!p.mouvement||!p.animation||reduire.matches);
+  doc.classList.toggle('pause26',!!portrait||!p.mouvement||!p.animation||reduire.matches||!!navigator.connection?.saveData);
   const lecture=p.decor==='itachi-vent'&&!doc.classList.contains('pause26');
   if(lecture&&!film)film=filmDecor29(fond);
   film?.(lecture);

@@ -1,6 +1,6 @@
 // Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v26';
+const version=prefix+'v27';
 const root=self.registration.scope;
 const essentiel=['fonds-fomesoutra.js?v=19','index.html','bac.html','profil.html','commun.css','devoirs.html','bibliotheque.html',
   'cours-thermodynamique.html','cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];
@@ -18,6 +18,9 @@ const scans=['moteurs/peerjs.min.js',...tenues.flatMap(t=>['bonjour','courage','
  'langues/worker/bergamot-translator-worker.js','langues/worker/bergamot-translator-worker.wasm',
  ...['alg','algo','py','web','proba','lx','en','hyg','ia','algebre-1','python-lycee','analyse-1','python2'].map(s=>'supports/'+s+'.pdf'),
  'ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-lstm.wasm.js','ocr/fra.traineddata.gz'];
+// Uniquement les portraits consultés. Une nouvelle installation ne charge pas la galerie.
+const portrait=nom=>typeof nom==='string'&&/^(?:00[1-9]|0[1-9][0-9]|1[0-4][0-9]|15[0-8])\.(?:jpg|png|gif|webp)$/.test(nom);
+const repertoire=url('decors/anime/');
 const autorises=new Set([...essentiel,...outils,...scans].map(url));
 const ouvrir=()=>caches.open(version);
 const demande=path=>new Request(url(path),{cache:'reload'});
@@ -46,6 +49,13 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 
 // Préparer hors ligne uniquement la tenue choisie, sans recevoir de données du profil.
 self.addEventListener('message',event=>{
+  if(event.data?.type==='portrait'&&portrait(event.data.fichier)){
+    const adresse=repertoire+event.data.fichier;
+    event.waitUntil(ouvrir().then(async cache=>{
+      if(!await cache.match(adresse))await cache.add(adresse);
+    }).catch(()=>{}));
+    return;
+  }
   if(event.data?.type!=='tenue'||!tenues.includes(event.data.prefixe))return;
   event.waitUntil((async()=>{
     const cache=await ouvrir();
@@ -62,7 +72,7 @@ self.addEventListener('fetch',event=>{
   const relance=u.searchParams.has('actualiser');
   if(req.mode==='navigate'){u.search='';u.hash='';}
   const key=u.href===root?url('index.html'):u.href;
-  if(!autorises.has(key))return;
+  if(!autorises.has(key)&&!(req.destination==='image'&&key.startsWith(repertoire)&&portrait(key.slice(repertoire.length))))return;
   const local=ouvrir().then(c=>c.match(key)).catch(()=>undefined);
   if(req.mode==='navigate'&&key!==url("bac.html")){
     // Si le réseau se fige, rouvrir rapidement la dernière copie valide.

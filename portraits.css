@@ -1,0 +1,184 @@
+/* Les portraits sont des illustrations statiques, distinctes des décors animés. */
+:root.paysage26.portrait27{
+ --base:var(--base27);--marque:var(--ton27);--ton:var(--ton27);--reflet:var(--reflet27);
+ --papier:#f7f7fc;--encre-scene:#202137;--brume:#e4e4f8;--nuage:#ebebf8;--bord-scene:#dddfee;
+ --doux:#f1eefc;--profond:#151424;--relief:#232239;--poudre:#32304a;--ombre-scene:#13103212;
+ --menthe:#fff4d2;--scene:linear-gradient(115deg,var(--base27),var(--ton27))
+}
+@supports (color:color-mix(in srgb,white 50%,black)){
+ :root.paysage26.portrait27{
+  --papier:color-mix(in srgb,var(--vif27) 6%,#fbfbff);--encre-scene:color-mix(in srgb,var(--base27) 65%,#14152a);
+  --brume:color-mix(in srgb,var(--vif27) 24%,#fff);--nuage:color-mix(in srgb,var(--reflet27) 36%,#fff);
+  --doux:color-mix(in srgb,var(--vif27) 16%,#fff);--bord-scene:color-mix(in srgb,var(--ton27) 15%,#f6f7ff);
+  --profond:color-mix(in srgb,var(--base27) 42%,#0c0d18);--relief:color-mix(in srgb,var(--base27) 42%,#22232e);
+  --poudre:color-mix(in srgb,var(--ton27) 36%,var(--relief))
+ }
+ :root.portrait27.paysage26.nuit{--brume:var(--poudre);--nuage:color-mix(in srgb,var(--reflet) 14%,var(--profond))}
+}
+html.portrait27 #fond26 i,.portrait27 .portail .tete-parcours::after{display:none}
+.portrait27 #fond26:before{
+ inset:0;opacity:.19;height:auto;
+ background:var(--photo27) calc(50% + 44vw) 32vh / auto 78vh no-repeat;
+ mask-image:linear-gradient(to left,#000 0%,#0004 18%,transparent 38%)
+}
+.portrait27.nuit #fond26:before{opacity:.23}
+.portrait27 #fond26:after{opacity:.12;mask-image:linear-gradient(104deg,#000,transparent 18%,transparent 84%,#000)}
+/* Trame et diagonales du bandeau, sans déplacer l'illustration. */
+:root.portrait27 :is(.bandeau,section.intro,#accueil:not(.portail) .hero,#accueil.portail .tete-parcours),#portraits27 .bande27,.portrait27 #prefs .pref-titre{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+  linear-gradient(110deg,var(--base27) 10%,transparent 66%),
+  linear-gradient(112deg,transparent 43%,#ffffff17 43% 44%,transparent 44% 47%,#ffffff15 47% 55%,transparent 55% 76%,#ffffff12 76% 77%,transparent 77%),
+  radial-gradient(circle,#ffffff2e 1px,transparent 1.5px) 0 0/9px 9px,
+  linear-gradient(110deg,var(--base27),var(--ton27) 75%,var(--base27));
+}
+:root.portrait27 :is(.bandeau,section.intro,#accueil:not(.portail) .hero,#accueil.portail .tete-parcours)::before,
+#portraits27.avec27 .bande27:before,.portrait27 #prefs .pref-titre:before{
+ content:"";position:absolute;inset:0 7% 0 auto;width:34%;border-radius:0;z-index:-1;pointer-events:none;
+ opacity:1;mask-image:none;animation:none!important;transition:none!important;
+ clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);
+ background:var(--photo27) var(--cadre27) no-repeat,
+  linear-gradient(108deg,transparent 11%,#fffc 11% 13%,transparent 13% 85%,#fff9 85% 87%,transparent 87%),
+  radial-gradient(circle at 50% 52%,#fff6d8 0 33%,#fff5 33.5% 38%,transparent 38.5%),
+  radial-gradient(circle,#fff8 1.3px,transparent 1.7px) center/8px 8px,
+  linear-gradient(125deg,var(--reflet27),var(--vif27));
+}
+:root.portrait27 #accueil.portail .tete-parcours:before{width:29%;right:13%}
+:root.portrait27 #accueil.portail .tete-parcours:has(.mina:not([hidden])):before{width:23%;right:35%}
+:root.portrait27 #accueil.portail .hero h1{max-width:min(38vw,430px)}
+:root.portrait27 #accueil.portail .hero p{max-width:min(37vw,412px)}
+:root.portrait27 #accueil.portail .tete-parcours .mina{flex-basis:33%;position:relative}
+:root.portrait27 :is(.bandeau .art-page,section.intro>svg){display:none}
+:root.portrait27 #monEspace .bandeau.compact::before{right:17%;width:27%}
+:root.portrait27 :is(.bandeau,.intro) > div:first-of-type{max-width:56%}
+:root.portrait27 #prefs .pref-titre:before{width:32%;right:16%}
+:root.portrait27 body.concentration .bandeau::before,
+:root.portrait27 body:has(#end:not([hidden]),#quit,#v:not([hidden])) .bandeau::before{display:none}
+@media(max-width:940px){
+ :root.portrait27 #accueil.portail .tete-parcours .mina{flex-basis:34%}
+ :root.portrait27 #accueil.portail .tete-parcours .mina img{width:53px}
+ :root.portrait27 :is(.bandeau,section.intro,#accueil:not(.portail) .hero)::before{right:1%;width:39%}
+}
+@media(max-width:720px){
+ :root.portrait27 .atelier-code .bandeau .outils-titre{margin-top:35px}
+ :root.portrait27 #app .atelier-code .bandeau:before{height:83px}
+ :root.portrait27 #accueil.portail .hero p{text-wrap:balance}
+ :root.paysage26.portrait27 #monEspace .bandeau.compact::before{inset:auto 21% 0 auto;height:100%;width:29%;mask-image:none}
+ :root.portrait27 #accueil.portail .tete-parcours:before,:root.portrait27 #accueil.portail .tete-parcours:has(.mina:not([hidden])):before{
+  width:36%;right:-1%;height:100%;max-height:144px
+ }
+ :root.portrait27 #accueil.portail .tete-parcours:has(.mina:not([hidden])):before{
+  mask-image:linear-gradient(#000 0 72%,transparent 99%)
+ }
+ :root.portrait27 #accueil.portail .hero :is(h1,p,.kicker){max-width:65%;display:block}
+ :root.portrait27 #accueil.portail .hero h1{font-size:clamp(20px,5.8vw,28px);text-wrap:balance}
+ :root.portrait27 #accueil.portail .tete-parcours{min-height:117px}
+ :root.portrait27 #accueil.portail .tete-parcours .mina{margin-top:18px}
+ :root.portrait27 :is(.bandeau,section.intro,#accueil:not(.portail) .hero)::before{
+  height:min(100%,127px);width:32%;right:-1%;mask-image:linear-gradient(#000 73%,transparent)
+ }
+ :root.portrait27 :is(.bandeau,.intro) > div:first-of-type{max-width:100%}
+ :root.portrait27 :is(.bandeau,section.intro,#accueil:not(.portail) .hero) :is(h1,.kicker,p){
+  max-width:69%;overflow-wrap:anywhere
+ }
+ :root.portrait27 #monEspace .bandeau.compact h1{max-width:44vw}
+ :root.portrait27 #monEspace .bandeau.compact #portrait{width:17vw;height:17vw;max-width:75px;max-height:75px;object-fit:contain}
+ .portrait27 #fond26:before{opacity:.09;background-size:auto 59vh}
+}
+@media(max-width:365px){
+ :root.portrait27 #prefs .pref-titre:before{right:14%;width:27%}
+ :root.portrait27 #prefs h2{font-size:19px}
+}
+/* Entrée compacte dans les préférences */
+#prefs #ouvrir27{
+ width:100%;display:flex;align-items:center;gap:12px;padding:7px 13px 7px 7px;text-align:left;
+ border:1px solid var(--line);border-radius:14px;cursor:pointer;color:var(--ink);background:var(--card);margin:12px 0 2px;
+ white-space:normal;font:650 15px/1.3 system-ui
+}
+#prefs #ouvrir27:is(:hover,.actif27){border-color:var(--accent10);background:var(--pale10)}
+#prefs #ouvrir27 i,#liste27 i{
+ display:block;background:var(--photo27) var(--cadre27) no-repeat,
+ radial-gradient(circle at center,#fff7dd 0 36%,transparent 36.5%),
+ radial-gradient(circle,#fffc 1.1px,transparent 1.3px) 0 0/7px 7px,
+ linear-gradient(125deg,var(--reflet27),var(--vif27))
+}
+#prefs #ouvrir27 i{flex:none;width:66px;height:51px;border-radius:9px}
+#prefs #ouvrir27 b{margin-left:auto;color:var(--accent10);font-size:25px}
+#prefs #ouvrir27 small{font:500 13px/1.4 system-ui;margin-top:3px}
+#prefs #ouvrir27 span{overflow-wrap:anywhere}
+#prefs #ouvrir27 strong{font-size:15px}
+/* Choix indépendant du reste du formulaire, avec les contrôles toujours accessibles. */
+#portraits27{
+ width:min(806px,95vw);max-width:96vw;max-height:min(94vh,890px);max-height:min(94dvh,890px);
+ padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);
+ box-shadow:0 24px 80px #10113265;font:500 15px/1.4 system-ui;
+ --base27:#191640;--ton27:#5540bf
+}
+#portraits27[open]{display:flex;flex-direction:column;overflow:hidden}
+#portraits27::backdrop{background:#11142c9e;backdrop-filter:blur(5px)}
+#portraits27 .bande27{
+ color:white;display:flex;justify-content:space-between;align-items:center;
+ min-height:128px;gap:6px;padding:21px 23px;flex:none
+}
+#portraits27:not(.avec27) .bande27:before{
+ content:'';position:absolute;inset:0 10% 0 auto;z-index:-1;width:34%;
+ background:radial-gradient(circle closest-side,#ffe58b 0 57%,#f3ae7188 58% 65%,transparent 66%),
+ repeating-linear-gradient(112deg,transparent 0 18px,#fff2 18px 22px,transparent 22px 39px)
+}
+#portraits27.avec27 .bande27:before{width:34%;right:11%}
+#portraits27 .detail27{max-width:57%}
+#portraits27 :is(h2,strong,small){display:block;overflow-wrap:anywhere;line-height:1.28}
+#portraits27 h2{font:750 12px/1.3 system-ui;background:none;margin:0 0 7px;color:#fff4ce;letter-spacing:1.5px;text-transform:uppercase;padding:0}
+#portraits27 #nom27{color:white;font-size:clamp(20px,3.7vw,27px);letter-spacing:-.75px;font-weight:800}
+#portraits27 #serie27,#portraits27 #source27{font-size:13px;color:white;line-height:1.45}
+#portraits27 #source27{text-decoration:underline;text-underline-offset:3px;margin-left:13px;white-space:nowrap}
+#portraits27 :is(button,input,select){font:inherit;margin:0;min-width:0;transition:none!important;animation:none!important;box-shadow:none;cursor:pointer;border:1px solid var(--line);border-radius:11px;color:var(--ink);background:var(--card)}
+#portraits27 :is(button,input,select):focus-visible{outline:3px solid var(--accent10);outline-offset:2px}
+#portraits27 #fermer27{background:#100f2b66;color:white;border-color:#ffffff70;min-width:39px;height:39px;padding:0;border-radius:50%;flex:none;font-size:26px;line-height:1;align-self:flex-start}
+#portraits27 #fermer27:focus-visible,#portraits27 a:focus-visible{outline:3px solid white;outline-offset:2px}
+#portraits27 .outils27{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;padding:16px 22px 6px;flex:none}
+#portraits27 .outils27 label{position:relative;display:block;margin:0}
+#portraits27 .outils27 svg{position:absolute;top:14px;left:13px;color:var(--mut)}
+#portraits27 .outils27 :is(input,select){font-size:16px;width:100%;padding:8px 12px;height:46px}
+#portraits27 #recherche27{cursor:text;padding-left:40px}
+#portraits27 #liste27{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:13px;overflow:auto;overscroll-behavior:contain;
+ padding:10px 22px 18px;min-height:0;scrollbar-width:thin
+}
+#liste27 .vide27{grid-column:1/-1;padding:26px 0;margin:0;text-align:center}
+#portraits27 #liste27 button{display:flex;flex-direction:column;align-items:stretch;position:relative;padding:4px 4px 10px;text-align:left;border-radius:14px;white-space:normal}
+#portraits27 #liste27 button:hover:not(:disabled){border-color:var(--accent10)}
+#portraits27 #liste27 button[aria-pressed=true]{border-color:var(--accent10);box-shadow:inset 0 0 0 1.5px var(--accent10);background:var(--pale10)}
+#portraits27 #liste27 button[aria-pressed=true]:after{content:'✓';position:absolute;right:9px;top:9px;display:grid;place-items:center;border-radius:50%;height:23px;width:23px;color:white;background:#1c1e39;font-size:15px;font-weight:750}
+#liste27 i{flex:none;height:clamp(83px,12vh,128px);border-radius:10px}
+#portraits27 #liste27 strong{font-size:14px;font-weight:710;margin:8px 6px 0;color:var(--ink);letter-spacing:-.3px}
+#portraits27 #liste27 small{font-size:12px;font-weight:500;margin:3px 6px 0;color:var(--mut)}
+#portraits27 .bas27{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;flex:none}
+#portraits27 .pagination27{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700}
+#portraits27 .pagination27 button{width:44px;height:44px;padding:0;font-size:26px;line-height:1}
+#portraits27 #page27{min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+#portraits27 #appliquer27{min-height:45px;padding:9px 19px;color:white;background:var(--a);border-color:transparent;font-weight:700}
+#portraits27 button:disabled{cursor:default;opacity:.56}
+@media(max-width:660px){
+ #portraits27 .outils27{grid-template-columns:1fr;gap:8px;padding:12px 13px 4px}
+ #portraits27 .bande27{padding:14px;min-height:117px}
+ #portraits27 h2{font-size:11px;letter-spacing:.9px}
+ #portraits27 .detail27{max-width:61%}
+ #portraits27.avec27 .bande27:before{width:42%;right:-2%}
+ #portraits27 #liste27{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 13px 14px}
+ #portraits27 #liste27 i{height:91px}
+ #portraits27 .bas27{padding:10px 12px;gap:8px}
+ #portraits27 .pagination27{gap:2px;font-size:13px}
+ #portraits27 #page27{min-width:50px}
+ #portraits27 #appliquer27{font-size:14px;padding-inline:8px;flex:1}
+ #portraits27 #fermer27{background:#141632d9;position:relative;top:-6px;right:-6px}
+ #portraits27 #source27{display:block;width:fit-content;margin-left:0}
+ #portraits27 #source27[hidden]{display:none}
+}
+@media(max-height:540px){
+ #portraits27[open]{display:block;overflow:auto;scrollbar-width:thin}
+ #portraits27 .bande27{min-height:88px;padding-block:9px}
+ #portraits27 .bas27{position:sticky;bottom:0;background:var(--card)}
+}
+@media(forced-colors:active){#portraits27 #liste27 button[aria-pressed=true]{outline:3px solid Highlight}}
+@media print{.portrait27 :is(.bandeau,.intro,.tete-parcours,.hero)::before{display:none!important}}

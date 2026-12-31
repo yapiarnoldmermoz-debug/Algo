@@ -7,7 +7,8 @@
  const systeme=matchMedia('(prefers-color-scheme: dark)');
  const decors={cosmos:'Cosmos',ocean:'Océan',foret:'Forêt',horizon:'Horizon',sakura:'Sakura',classique:'Classique'};
  const reduire=matchMedia('(prefers-reduced-motion: reduce)');
- if(!Object.hasOwn(decors,pref.decor))pref.decor=defaut.decor;
+ const decorValide=k=>Object.hasOwn(decors,k)||!!portraits27.choisir(k);
+ if(!decorValide(pref.decor))pref.decor=defaut.decor;
  const fond=document.createElement('div');
  fond.id='fond26';fond.setAttribute('aria-hidden','true');
  for(let i=0;i<12;i++)fond.append(document.createElement('i'));
@@ -17,19 +18,29 @@
   doc.classList.toggle('calme',!p.animation);
   doc.classList.toggle('nuit',p.theme==='sombre'||p.theme==='auto'&&systeme.matches);
   doc.dataset.couleur=['bleu','lagon','violet'].includes(p.couleur)?p.couleur:'accord';
+  const portrait=portraits27.choisir(p.decor);
+  doc.classList.toggle('portrait27',!!portrait);
+  portraits27.habiller(doc,portrait);
   doc.dataset.decor=p.decor;
   doc.classList.toggle('paysage26',p.decor!=='classique');
-  doc.classList.toggle('pause26',!p.mouvement||!p.animation||reduire.matches);
-  if(teinte)teinte.content=({cosmos:'#201a54',ocean:'#06325c',foret:'#053933',horizon:'#431a4d',sakura:'#501b46'})[p.decor]||'#312e81';
+  doc.classList.toggle('pause26',!!portrait||!p.mouvement||!p.animation||reduire.matches);
+  if(teinte)teinte.content=portrait?.base||({cosmos:'#201a54',ocean:'#06325c',foret:'#053933',horizon:'#431a4d',sakura:'#501b46'})[p.decor]||'#312e81';
  }
- const reinitialiser=()=>apparence(pref);
+ let dernierPortrait;
+ const reinitialiser=()=>{
+  apparence(pref);
+  const fichier=portraits27.choisir(pref.decor)?.fichier;
+  if(!fichier||fichier===dernierPortrait||!('serviceWorker' in navigator))return;
+  dernierPortrait=fichier;
+  navigator.serviceWorker.ready.then(r=>r.active?.postMessage({type:'portrait',fichier})).catch(()=>{dernierPortrait=null});
+ };
  // Un retour depuis le cache de navigation doit reprendre les choix faits sur une autre page.
  const relireAspect=()=>{
   try{
    const autre=JSON.parse(stockage.getItem('preferences7'))||{};
    for(const k of ['theme','couleur','decor','animation','mouvement']){
     const valeur=autre[k]??defaut[k];
-    if(typeof valeur===typeof defaut[k]&&(k!=='decor'||Object.hasOwn(decors,valeur)))pref[k]=valeur;
+    if(typeof valeur===typeof defaut[k]&&(k!=='decor'||decorValide(valeur)))pref[k]=valeur;
    }
    reinitialiser();
   }catch{}
@@ -39,6 +50,7 @@
  document.addEventListener('visibilitychange',()=>doc.classList.toggle('veille26',document.hidden));
  reinitialiser();
  const vocabulaire={
+ 'Les portraits sont fixes.':'Character images are still.',
  'Système':'System','Décor du site':'Site scenery','Océan':'Ocean','Forêt':'Forest','Horizon':'Sunset','Classique':'Classic',
  'Animer le fond':'Animate background','Mode':'Mode','Accent':'Accent','Assorti':'Matching',
  'Le décor classique est fixe.':'The classic background is static.',
@@ -137,6 +149,7 @@
  <div class="pref-options">
  <fieldset class="galerie26">
   <legend>Décor du site</legend><div class="liste26">${Object.entries(decors).map(([cle,nom])=>`<label data-decor="${cle}"><input type="radio" name="decor" value="${cle}"><i aria-hidden="true"></i><span>${nom}</span></label>`).join('')}</div>
+  <button id="ouvrir27" type="button" aria-haspopup="dialog" aria-controls="portraits27" translate="no"><i aria-hidden="true"></i><span><strong></strong><small></small></span><b aria-hidden="true">›</b></button>
   <label class="animer26">Animer le fond<input type="checkbox" name="mouvement" role="switch" aria-describedby="infoFond26"></label>
   <small class="motifInfo26" id="infoFond26" role="status"></small>
  </fieldset>
@@ -169,9 +182,16 @@
   window.mina.essayer(essai,{personnage:champs.personnage.value,animation:champs.animation.checked,voix:champs.voix.checked,interface:champs.interface.value});
   essai.scrollIntoView({block:'nearest'});
  };
- function apercu(){
-  const decor=champs.decor.value,animation=champs.animation.checked;
-  const note=reduire.matches?'Les mouvements sont réduits sur cet appareil.':decor==='classique'?'Le décor classique est fixe.':
+ const valeurDecor=()=>champs.decor.value||pref.decor;
+ const galerie=galeriePortraits27({
+  bouton:boite.querySelector('#ouvrir27'),langue:()=>pref.interface,actuel:valeurDecor,
+  previsualiser:code=>apercu(code),annuler:()=>apercu(),
+  enregistrer:code=>{apercu(code);sauver(code)}
+ });
+ function apercu(decor=valeurDecor()){
+  const animation=champs.animation.checked;
+  galerie.afficherBouton(decor);
+  const note=portraits27.choisir(decor)?'Les portraits sont fixes.':reduire.matches?'Les mouvements sont réduits sur cet appareil.':decor==='classique'?'Le décor classique est fixe.':
    !animation?'Active les animations du site pour animer le décor.':'';
   champs.mouvement.disabled=!!note;
   document.getElementById('infoFond26').textContent=note;
@@ -189,15 +209,19 @@
  boite.querySelector('.pref-titre button').onclick=()=>boite.close();
  btn.onclick=()=>{
   for(const cle of Object.keys(defaut)){
-   const e=champs[cle];if(e.type==='checkbox')e.checked=pref[cle];else e.value=pref[cle];
+   const e=champs[cle];
+   if(e.type==='checkbox')e.checked=pref[cle];
+   else if(cle==='decor'){for(const radio of e)radio.checked=radio.value===pref.decor}
+   else e.value=pref[cle];
   }
   resetEssai();apercu();boite.showModal();boite.querySelector('.pref-options').scrollTop=0;
  };
- formulaire.onsubmit=e=>{
-  e.preventDefault();
+ formulaire.onsubmit=e=>{e.preventDefault();sauver(valeurDecor())};
+ function sauver(decor){
   for(const cle of Object.keys(defaut)){
    const x=champs[cle];pref[cle]=x.type==='checkbox'?x.checked:x.value;
   }
+  pref.decor=decor;
   try{stockage.setItem('preferences7',JSON.stringify(pref))}catch{}
   appliquer();boite.close();
   window.mina.fermer();
@@ -207,8 +231,10 @@
  addEventListener('DOMContentLoaded',()=>{
   if(pref.interface==='en')langue(document.body);
   const lien=new URL(location.href);
-  if(lien.searchParams.get('apparence')==='1'&&!document.querySelector('dialog[open]')){
+  const vue=lien.searchParams.get('apparence');
+  if(['1','anime'].includes(vue)&&!document.querySelector('dialog[open]')){
    btn.click();
+   if(vue==='anime')galerie.ouvrir();
    lien.searchParams.delete('apparence');
    try{history.replaceState(history.state,'',lien)}catch{}
   }

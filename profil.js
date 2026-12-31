@@ -20,13 +20,108 @@
  };
  form.elements.guide.value=optionsAlgo.personnage;
  const voix=window.mina.voix,selectVoix=id('voixPersonnage'),dispo=id('dispoVoix');
+ // Les essais ne modifient jamais le personnage du profil.
+ const qui=()=>form.elements.guide.value,autre=()=>qui()==='mina'?'teo':'mina';
+ const langueVoix=()=>optionsAlgo.interface==='en'?'en':'fr';
+ const typeSon=id('typeSon'),mesSons=id('mesSons'),fichierSon=id('fichierSon'),etatSon=id('etatSon');
+ const types=['bonjour','courage','bravo','objectif'];
+ function essaiVoix(nom,type=mesSons.open?typeSon.value:'bravo',local=false){
+  const zone=id('essaiProfil');
+  zone.querySelector('small').textContent='';
+  window.mina.essayer(zone,{personnage:nom,tenues,nomsGuides:surnoms,voix:true},type,local);
+  zone.scrollIntoView({block:'nearest'});
+ }
+ let verification=0,occupe=false;
+ function interfaceSon(){
+  const fr=langueVoix()==='fr',nom=qui()==='teo'?'Téo':'Mina',compare=autre()==='teo'?'Téo':'Mina';
+  id('testerPersonnage').textContent=(fr?'Écouter ':'Hear ')+nom;
+  id('comparerVoix').textContent=(fr?'Comparer avec ':'Compare with ')+compare;
+  id('titreSons').textContent=(fr?'Mes répliques pour ':'My clips for ')+nom;
+  id('momentSon').textContent=fr?'Moment':'Event';
+  const moment=typeSon.value||'bravo';
+  const libelles=fr?['Accueil','Encouragement','Réussite','Objectif atteint']:['Welcome','Encouragement','Success','Goal reached'];
+  typeSon.replaceChildren(...types.map((v,i)=>new Option(libelles[i],v)));
+  typeSon.value=moment;
+  id('infoSon').textContent=fr?'Choisis un extrait qui dit cette phrase. MP3, M4A, OGG ou WAV · 8 s et 2 Mo maximum. Il reste dans ce navigateur, sans envoi ni export.':'Choose a clip that says this line. MP3, M4A, OGG or WAV · 8 s and 2 MB maximum. Saved in this browser only. Never uploaded or exported.';
+  id('retirerSon').textContent=fr?'Supprimer':'Remove';
+  id('jouerSon').textContent=fr?'Écouter la réplique':'Play clip';
+  if(mesSons.open)verifierSon();
+ }
+ function bloquerSon(bloque){
+  for(const k of ['ajouterSon','retirerSon','jouerSon'])id(k).disabled=bloque;
+ }
+ async function verifierSon(message=''){
+  const no=++verification,lang=langueVoix(),fr=lang==='fr';
+  id('phraseSon').textContent=fr?'« '+voix.phrase(lang,typeSon.value).replace(/ ([!?])/g,' $1')+' »':'“'+voix.phrase(lang,typeSon.value)+'”';
+  etatSon.textContent=message;
+  bloquerSon(true);
+  try{
+   const f=await voix.extrait(qui(),lang,typeSon.value);
+   if(no!==verification)return;
+   id('ajouterSon').textContent=f?(fr?'Remplacer':'Replace'):(fr?'Importer ma réplique':'Import clip');
+   id('retirerSon').hidden=id('jouerSon').hidden=!f;
+   if(f&&!message)etatSon.textContent=selectVoix.value==='perso'?(fr?'Réplique active.':'Clip enabled.'):
+    (fr?'Enregistrée. Sélectionne « Mes répliques » pour l’utiliser.':'Saved. Select “My clips” to use it.');
+   bloquerSon(occupe);
+  }catch{
+   if(no===verification)etatSon.textContent=fr?'Stockage local indisponible.':'Local storage unavailable.';
+  }
+ }
+ function verifierFichierSon(f){
+  if(!f?.size||f.size>2*1024*1024||!/[.](mp3|m4a|ogg|wav)$/i.test(f.name))return Promise.resolve(false);
+  // Vérifier le décodage et la durée avant de toucher à une ancienne réplique.
+  return new Promise(resolve=>{
+   const lecteur=new Audio(),url=URL.createObjectURL(f);
+   const fin=valide=>{
+    clearTimeout(delai);lecteur.oncanplay=lecteur.onerror=null;
+    lecteur.removeAttribute('src');lecteur.load();URL.revokeObjectURL(url);resolve(valide);
+   };
+   const delai=setTimeout(()=>fin(false),9000);
+   lecteur.oncanplay=()=>fin(lecteur.duration>0&&lecteur.duration<=8);
+   lecteur.onerror=()=>fin(false);lecteur.preload='auto';lecteur.src=url;lecteur.load();
+  });
+ }
+ async function changerSon(f){
+  if(occupe)return;
+  const nom=qui(),lang=langueVoix(),moment=typeSon.value,fr=lang==='fr';
+  const courant=()=>nom===qui()&&lang===langueVoix()&&moment===typeSon.value;
+  occupe=true;bloquerSon(true);let message='';
+  try{
+   if(f&&!await verifierFichierSon(f)){
+    message=fr?'Audio refusé. Vérifie le format, la durée et la taille.':'Check the audio format, duration and size.';
+    return;
+   }
+   const ancien=await voix.extrait(nom,lang,moment);
+   if(!courant())return;
+   if(ancien&&!confirm(f?(fr?'Remplacer cette réplique ?':'Replace this clip?'):(fr?'Supprimer cette réplique ?':'Delete this clip?')))return;
+   window.mina.fermer();
+   await voix.extrait(nom,lang,moment,f?f.slice(0,f.size,f.type):null);
+   if(f)voix.enregistrer(nom,lang,'perso');
+   else if(voix.choix(nom,lang)==='perso'){
+    const reste=await Promise.all(types.map(t=>voix.extrait(nom,lang,t)));
+    if(!reste.some(Boolean))voix.enregistrer(nom,lang,'auto');
+   }
+   message=f?(fr?'Réplique enregistrée et activée.':'Clip saved and enabled.'):(fr?'Réplique supprimée.':'Clip removed.');
+   afficherVoix();
+  }catch{message=fr?'Modification impossible. Vérifie le stockage disponible.':'Could not update the clip. Check available storage.'}
+  finally{occupe=false;verifierSon(courant()?message:'')}
+ }
+ mesSons.ontoggle=()=>{if(mesSons.open)verifierSon()};
+ typeSon.onchange=()=>{window.mina.fermer();verifierSon()};
+ id('ajouterSon').onclick=()=>fichierSon.click();
+ fichierSon.onchange=()=>{const f=fichierSon.files[0];fichierSon.value='';if(f)changerSon(f)};
+ id('retirerSon').onclick=()=>changerSon(null);
+ id('jouerSon').onclick=()=>essaiVoix(qui(),typeSon.value,true);
+ id('testerPersonnage').onclick=()=>essaiVoix(qui());
+ id('comparerVoix').onclick=()=>essaiVoix(autre());
  function afficherVoix(){
   const nom=form.elements.guide.value,lang=optionsAlgo.interface==='en'?'en':'fr',fr=lang==='fr';
   const choix=voix.choix(nom,lang),liste=voix.liste(lang);
-  const active=voix.selection(nom,liste,choix);
+  const duo=voix.repartir(liste,lang),active=duo[nom],publie=types.some(t=>voix.site(nom,lang,t));
   id('titreVoix').textContent=fr?(nom==='teo'?'Voix de Téo':'Voix de Mina'):(nom==='teo'?'Téo’s voice':'Mina’s voice');
   selectVoix.replaceChildren(new Option(fr?'Automatique':'Automatic','auto'),
-   new Option(fr?'Voix d’enfant uniquement':'Child voice only','enfant'));
+   new Option(fr?'Voix d’enfant uniquement':'Child voice only','enfant'),
+   new Option(fr?'Mes répliques':'My clips','perso'));
   for(const jeune of [true,false]){
    const groupe=document.createElement('optgroup');
    groupe.label=jeune?(fr?'Voix indiquées comme enfants':'Labelled as child voices'):(fr?'Autres voix':'Other voices');
@@ -35,10 +130,14 @@
    }
    if(groupe.childElementCount)selectVoix.append(groupe);
   }
-  if(!active&&choix!=='auto'&&choix!=='enfant')selectVoix.add(new Option(fr?'Voix indisponible':'Unavailable voice',choix));
+  if(!active&&!['auto','enfant','perso'].includes(choix))selectVoix.add(new Option(fr?'Voix indisponible':'Unavailable voice',choix));
   selectVoix.value=choix;
   dispo.classList.toggle('enfant',!!active&&voix.enfant(active));
-  if(active&&voix.enfant(active)){
+  if(choix==='perso'){
+   dispo.textContent=fr?'Tes fichiers sont prioritaires. Pour les phrases sans fichier, la voix reste automatique.':'Your clips take priority. Other lines use an automatic voice.';
+  }else if(choix==='auto'&&publie){
+   dispo.textContent=fr?'Les répliques du site sont prioritaires. Les autres utilisent la voix de ton appareil.':'Site recordings take priority over device voices when available.';
+  }else if(active&&voix.enfant(active)){
    dispo.textContent=active.name+(fr?' · Voix indiquée comme enfant par ton appareil.':' · Labelled as a child voice by your device.');
   }else if(choix==='enfant'){
    dispo.textContent=fr?'Aucune voix d’enfant indiquée en français. Les messages et les danses restent actifs sans voix.':'No English voice labelled as a child. Messages and dances continue without speech.';
@@ -49,12 +148,16 @@
   }else{
    dispo.textContent=fr?'Cette voix sera utilisée à sa hauteur naturelle.':'This voice will use its natural pitch.';
   }
+  if(duo.commune&&choix!=='perso'&&!publie)dispo.textContent+=fr?' Mina et Téo partagent la même voix sur cet appareil.':' Mina and Téo share the same voice on this device.';
+  if(choix==='auto'&&!liste.length&&!publie)dispo.textContent=fr?'Aucune voix française détectée. Essai avec la voix par défaut.':'No English voice detected. Trying the default voice.';
+  if(!optionsAlgo.guide||!optionsAlgo.voix)dispo.textContent+=fr?' Les voix sont désactivées hors de cet essai dans les réglages.':'Speech is disabled outside this preview in settings.';
+  interfaceSon();
  }
  selectVoix.onchange=()=>{
   window.mina.fermer();id('essaiProfil').querySelector('small').textContent='';
   try{
    voix.enregistrer(form.elements.guide.value,optionsAlgo.interface==='en'?'en':'fr',selectVoix.value);
-   afficherVoix();
+   afficherVoix();if(selectVoix.value==='perso')mesSons.open=true;
   }catch{
    afficherVoix();dispo.textContent=optionsAlgo.interface==='en'?'Could not save this voice.':'Impossible de mémoriser cette voix.';
   }
@@ -83,12 +186,6 @@
  for(const k of ['pseudo','classe','objectif'])id(k).value=profil[k]||'';
  if(compte&&typeof profil.pseudo!=='string')id('pseudo').value=compte.prenom||'';
  // Écriture immédiate, y compris quand Android ferme la page sans événement de sortie.
- id('testerPersonnage').onclick=()=>{
-  const zone=id('essaiProfil');
-  zone.querySelector('small').textContent='';
-  window.mina.essayer(zone,{personnage:form.elements.guide.value,tenues,nomsGuides:surnoms,voix:true});
-  zone.scrollIntoView({block:'nearest'});
- };
  for(const k of ['pseudo','classe','objectif'])id(k).oninput=()=>enregistrer();
  id('photo').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
@@ -259,7 +356,8 @@
   for(const a of document.querySelectorAll('.sous-menu a'))a.setAttribute('aria-current',a.hash==='#'+actif?'page':'false');
   if(actif==='calendrier')calendrierAlgo(id('dates'));
   else clearInterval(id('dates').minuteur);
-  scrollTo(0,0);
+  if(location.hash==='#choixVoix')requestAnimationFrame(()=>id('choixVoix').scrollIntoView({block:'center'}));
+  else scrollTo(0,0);
  }
  addEventListener('hashchange',onglet);onglet();
 })();

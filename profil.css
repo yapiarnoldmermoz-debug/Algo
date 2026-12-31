@@ -85,3 +85,11 @@
 #monEspace #autoProfil{margin:-9px 0 14px;display:flex;align-items:baseline;gap:7px}
 #autoProfil::before{content:"";background:#16a187;flex:none;width:8px;height:8px;border-radius:100%}
 #autoProfil.erreur::before{background:#e85c30}
+#monEspace .duoVoix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#monEspace .duoVoix button,#monEspace .duoVoix #testerPersonnage{margin:0;line-height:1.3;min-height:46px;padding:8px}
+#monEspace .duoVoix #testerPersonnage{background:var(--lien-nuit,#463cb7);color:var(--carte-nuit,white)}
+#mesSons{background:var(--surface-nuit,#f4f6ff);border-radius:12px;padding:12px 14px;margin-top:12px}
+#mesSons summary{cursor:pointer;font-weight:650;font-size:14px;color:var(--lien-nuit,#4135ad)}
+#mesSons p{font-size:15px;font-weight:600;margin:10px 0;line-height:1.45}
+#mesSons>div{display:flex;gap:8px;flex-wrap:wrap}
+#mesSons #etatSon:empty{display:none}

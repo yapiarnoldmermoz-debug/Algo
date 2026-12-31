@@ -74,6 +74,7 @@ function dessinPage(nom){
    ['Mes PDF privés','Bibliothèque','bibliotheque.html#prive'],['Cours pour tous','Bibliothèque','bibliotheque.html','livres pdf'],
    ['Communauté','Entraide','communaute.html','aide message binome'],
    ['Mon profil','Mon espace','profil.html','avatar guide connexion google gmail compte invité deconnexion'],
+   ['Voix de Mina et Téo','Mon espace','profil.html#choixVoix','guide voix enfant personnage répliques audio importer son'],
    ['Thermodynamique','Physique-Chimie · L1','cours-thermodynamique.html','gaz parfaits'],
    ['Récurrence et contraposée','Logique','cours-raisonnements.html'],['Espaces vectoriels','Algèbre · Cours détaillé','cours-espaces-vectoriels.html']
   ];

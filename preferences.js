@@ -13,7 +13,7 @@
  systeme.addEventListener?.('change',reinitialiser);
  const vocabulaire={
  'Tester la victoire':'Try the celebration','Écouter la voix et voir la danse':'Preview voice and dance',
- 'La voix dépend des langues installées sur ton appareil.':'The voice depends on the languages installed on your device.',
+ 'Tu peux comparer les voix et ajouter tes répliques dans Mon profil.':'Compare voices and add your own clips in My profile.',
  'Afficher mes révisions sur l’accueil':'Show my studies on the home page','Apprendre':'Learn','Pratiquer':'Practice','Explorer':'Explore','Mon espace':'My space','Quitter':'Exit','Thème':'Theme','Comme mon appareil':'Match my device','Clair':'Light','Sombre':'Dark','Couleur principale':'Accent color','Violet':'Purple','Bleu':'Blue','Lagon':'Teal','Tous les cours':'All courses',
  'Accueil':'Home','Cours':'Courses','Éditeur':'Editor','Devoirs':'Assignments','Bibliothèque':'Library','Paramètres':'Settings',
  'Espace de révision':'Study space','Que veux-tu travailler ?':'What would you like to study?',
@@ -116,7 +116,7 @@
  <label class="pref-ligne">Afficher le personnage<input type="checkbox" name="guide"></label>
  <label class="pref-ligne">Voix du personnage<input type="checkbox" name="voix"></label>
  <button id="essayerGuide" type="button">Tester la victoire</button>
- <div id="essaiGuide"><small>La voix dépend des langues installées sur ton appareil.</small></div>
+ <div id="essaiGuide"><small>Tu peux comparer les voix et ajouter tes répliques dans Mon profil.</small></div>
  </div><div class="bouton-pref"><button class="pref-ok">Enregistrer</button></div></form>`;
  document.body.append(boite);
  const formulaire=boite.querySelector('form'),champs=formulaire.elements;
@@ -124,7 +124,7 @@
  const resetEssai=()=>{
   if(essai.querySelector('.mina'))window.mina.fermer();
   essayer.disabled=!champs.guide.checked;
-  essai.querySelector('small').textContent=champs.interface.value==='en'?'The voice depends on the languages installed on your device.':'La voix dépend des langues installées sur ton appareil.';
+  essai.querySelector('small').textContent=champs.interface.value==='en'?'Compare voices and add your own clips in My profile.':'Tu peux comparer les voix et ajouter tes répliques dans Mon profil.';
   essai.querySelector('small').hidden=!champs.voix.checked||!champs.guide.checked;
  };
  for(const k of ['guide','voix','personnage','animation','interface'])champs[k].onchange=resetEssai;

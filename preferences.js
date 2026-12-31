@@ -34,6 +34,11 @@
   dernierPortrait=fichier;
   navigator.serviceWorker.ready.then(r=>r.active?.postMessage({type:'portrait',fichier})).catch(()=>{dernierPortrait=null});
  };
+ // Après une mise à jour, le nouveau cache doit aussi garder le décor enregistré.
+ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  const fichier=portraits27.choisir(pref.decor)?.fichier;
+  if(fichier)navigator.serviceWorker.controller?.postMessage({type:'portrait',fichier});
+ });
  // Un retour depuis le cache de navigation doit reprendre les choix faits sur une autre page.
  const relireAspect=()=>{
   try{

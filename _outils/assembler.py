@@ -50,6 +50,22 @@ def politique(markup,page):
     tag='<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="'+'; '.join(rules)+'">'
     return markup.replace(anchor,anchor+tag,1)
 
+# Le cache hors ligne accepte uniquement les fichiers référencés par la galerie.
+catalogue = (root / "catalogue-anime.js").read_text(encoding="utf-8")
+portraits = re.findall(r'^  \["([0-9]{3}\.(?:jpg|png|gif|webp))",', catalogue, re.M)
+if not portraits or len({nom[:3] for nom in portraits}) != len(portraits):
+    raise ValueError("Catalogue absent ou identifiants de portraits en double")
+for nom in portraits:
+    if not (root / "decors/anime" / nom).is_file():
+        raise FileNotFoundError(nom)
+worker = root / "sw.js"
+code, nb = re.subn(r"^const fichiersPortraits=.*$",
+                   "const fichiersPortraits=new Set('" + " ".join(portraits) + "'.split(' '));",
+                   worker.read_text(encoding="utf-8"), flags=re.M)
+if nb != 1:
+    raise ValueError("Liste des portraits introuvable dans sw.js")
+worker.write_text(code, encoding="utf-8")
+
 for page in root.glob("*.html"):
     if page.name=="bac.html":continue  # document isolé à politique dédiée
     markup = page.read_text(encoding="utf-8")

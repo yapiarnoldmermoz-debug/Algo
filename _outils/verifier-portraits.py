@@ -43,8 +43,8 @@ def tester(chrome, largeur, android):
     t.wait_for_selector('#liste27 button:enabled')
     assert t.locator('#liste27 button').count() == 12
     assert t.evaluate('document.querySelector("#liste27 i").offsetHeight') >= 80
-    assert t.locator('#filtre27 option').count() == 14
-    assert t.evaluate("portraits27.chercher('','').length") == 158
+    assert t.locator('#filtre27 option').count() == 18
+    assert t.evaluate("portraits27.chercher('','').length") == 237
     assert len(images) <= 12
     choix('#apres27')
     assert t.inner_text('#page27').startswith('2 /')
@@ -62,7 +62,35 @@ def tester(chrome, largeur, android):
     assert t.is_visible('#prefs[open]')
     choix('#prefs .pref-titre button')
     print(largeur, 'Galerie, pagination, recherche et annulation OK', flush=True)
-    aller('?apparence=anime&actualiser=27')
+    aller('?apparence=anime&actualiser=28')
+    for groupe, serie, total, mot, numero, domaine in [
+        (13, 'One Piece', 19, 'Mugiwara', 159, 'opflag.bn-ent.net'),
+        (14, 'Tokyo Ghoul', 21, 'Kaneki masque', 178, 'www.marv.jp'),
+        (15, 'Sakamoto Days', 18, 'Taro', 199, 'sakamotodays.jp'),
+        (16, 'Tokyo Revengers', 21, 'Manjiro', 217, 'tokyo-revengers-anime.com'),
+    ]:
+        assert t.evaluate("g=>portraits27.chercher('',g).length", str(groupe)) == total
+        t.fill('#recherche27', mot)
+        t.select_option('#filtre27', str(groupe))
+        carte(numero)
+        actif(f'anime-{numero:03}')
+        assert t.inner_text('#serie27') == serie
+        assert t.get_attribute('#source27', 'href').startswith(f'https://{domaine}/')
+        assert t.evaluate('document.querySelector("#portraits27").scrollWidth <= innerWidth')
+    t.fill('#recherche27', 'Takemichi blond')
+    carte(237)
+    choix('#appliquer27')
+    t.reload(wait_until='domcontentloaded')
+    actif('anime-237')
+    t.wait_for_function("caches.match('decors/anime/237.webp').then(r=>!!r?.ok)", timeout=35000)
+    contexte.set_offline(True)
+    aller('bibliotheque.html')
+    actif('anime-237')
+    assert t.evaluate("""async()=>{const i=new Image();i.src='decors/anime/237.webp';
+        await i.decode();return i.naturalWidth>0}""")
+    contexte.set_offline(False)
+    print(largeur, 'Quatre nouvelles séries, alias et dernier portrait hors ligne OK', flush=True)
+    aller('?apparence=anime&actualiser=28')
     t.select_option('#filtre27', '2')
     t.fill('#recherche27', 'Killua')
     assert t.locator('#liste27 button').count() == 1

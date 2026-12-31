@@ -62,7 +62,7 @@ def tester(chrome, largeur, android):
     assert t.is_visible('#prefs[open]')
     choix('#prefs .pref-titre button')
     print(largeur, 'Galerie, pagination, recherche et annulation OK', flush=True)
-    aller('?apparence=anime&actualiser=28')
+    aller('?apparence=anime&actualiser=29')
     for groupe, serie, total, mot, numero, domaine in [
         (13, 'One Piece', 19, 'Mugiwara', 159, 'opflag.bn-ent.net'),
         (14, 'Tokyo Ghoul', 21, 'Kaneki masque', 178, 'www.marv.jp'),
@@ -90,7 +90,7 @@ def tester(chrome, largeur, android):
         await i.decode();return i.naturalWidth>0}""")
     contexte.set_offline(False)
     print(largeur, 'Quatre nouvelles séries, alias et dernier portrait hors ligne OK', flush=True)
-    aller('?apparence=anime&actualiser=28')
+    aller('?apparence=anime&actualiser=29')
     t.select_option('#filtre27', '2')
     t.fill('#recherche27', 'Killua')
     assert t.locator('#liste27 button').count() == 1

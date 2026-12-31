@@ -2,9 +2,11 @@
 La navigation et les styles communs sont intégrés aux pages pour le mode hors ligne.
 """
 from pathlib import Path
+from animer_vent import construire
 import re, hashlib, base64
 
 root = Path(__file__).resolve().parents[1]
+construire(root / "decors")
 entete = (root / "_outils/entete.html").read_text(encoding="utf-8").strip()
 etat = '<span id="info"></span><span id="time"></span><button id="end" hidden>Soumettre ma copie</button>'
 

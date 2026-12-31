@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460">
+ <title>Ayo · Vent d’automne</title>
+ <defs>
+  <linearGradient id="sun" x2=".4" y2="1"><stop stop-color="#fff7bd"/><stop offset="1" stop-color="#ffa76b"/></linearGradient>
+  <linearGradient id="red" x1=".06" x2=".76" y2=".8"><stop stop-color="#ffb634"/><stop offset=".31" stop-color="#fc5424"/><stop offset=".72" stop-color="#d32337"/><stop offset="1" stop-color="#8c1843"/></linearGradient>
+  <linearGradient id="ink" x2=".6" y2="1"><stop stop-color="#314a70"/><stop offset=".7" stop-color="#121839"/><stop offset="1" stop-color="#0d102c"/></linearGradient>
+  <linearGradient id="gold" x1=".27" x2=".73" y2="1"><stop stop-color="#fff7af"/><stop offset=".53" stop-color="#ffbd48"/><stop offset="1" stop-color="#c15123"/></linearGradient>
+  <linearGradient id="hair" x1=".1" x2=".4" y2="1"><stop stop-color="#fffde0"/><stop offset=".5" stop-color="#f3faff"/><stop offset="1" stop-color="#91c7d7"/></linearGradient>
+  <linearGradient id="skin" x2="1" y2=".25"><stop stop-color="#ffc488"/><stop offset=".24" stop-color="#c47149"/><stop offset=".78" stop-color="#824051"/><stop offset="1" stop-color="#482747"/></linearGradient>
+  <path id="leaf" d="M0 0Q10 -11 28 -8Q23 2 0 0L20 -6Z"/>
+ </defs>
+ <!-- Soleil, cercles d’or et bancs de brume -->
+ <g fill="none" stroke="#ffdb84">
+  <circle cx="197" cy="213" r="165" opacity=".75" stroke-width="2"/>
+  <circle cx="197" cy="213" r="176" stroke-dasharray="50 19 1 5 1 6" opacity=".76" stroke-width="2"/>
+  <circle cx="197" cy="213" r="154" stroke="none" fill="url(#sun)"/>
+  <path d="M4 200H134M53 206H95M36 198H67M340 129H439M277 64H375" stroke-width="2"/>
+  <path fill="#fff6ba" stroke="none" d="M51 72L54 86L66 89L54 92L51 107L48 92L35 89L48 86ZM358 20L360 28L369 30L360 32L358 41L356 32L347 30L356 28ZM18 249L20 257L28 259L20 261L18 270L16 261L8 259L16 257Z"/>
+ </g>
+ <path fill="#ff8f51" opacity=".45" d="M63 294L91 270L124 277L145 252L175 349L108 339Z"/>
+ <path fill="#6f3452" opacity=".32" d="M72 297L125 288L231 276L190 370L112 342Z"/>
+ <g data-vent="vol" fill="#0b1833">
+  <g transform="translate(526 65) rotate(-12)"><path data-aile="a" d="M-34 -18Q-12 -18 0 -3Q6 -16 32 -17Q16 -15 8 -3L0 5L-8 -3Z"/></g>
+  <g transform="translate(604 41) scale(.62) rotate(8)"><path data-aile="b" d="M-34 -18Q-12 -18 0 -3Q6 -16 32 -17Q16 -15 8 -3L0 5L-8 -3Z"/></g>
+  <g transform="translate(485 106) scale(.48) rotate(-22)"><path data-aile="c" d="M-34 -18Q-12 -18 0 -3Q6 -16 32 -17Q16 -15 8 -3L0 5L-8 -3Z"/></g>
+ </g>
+ <!-- Doublure, extrémité de la cape et pans extérieurs -->
+ <g stroke="#241631" stroke-width="3" stroke-linejoin="round">
+  <path data-vent="bas" fill="#371336" d="M229 291C350 291 431 248 559 280C633 301 672 334 752 293C707 375 629 334 581 397C538 448 499 470 432 485L206 483Z"/>
+  <path data-vent="bas" fill="#711832" stroke="none" d="M308 392C438 298 603 308 670 327C608 332 562 362 531 402C470 472 390 443 311 459Z"/>
+  <path data-vent="cape" fill="url(#red)" d="M225 267C309 213 389 286 503 232C604 187 632 118 769 148C719 150 697 185 671 224C646 261 645 272 607 295C661 264 717 313 779 252C729 340 632 313 559 363C494 415 413 390 368 468L195 481Z"/>
+  <path data-vent="cape" stroke="none" fill="#872046" d="M246 292C346 258 404 335 529 277C580 250 646 139 738 148C644 168 684 277 548 318C593 308 658 266 711 293C606 283 558 400 425 347C366 334 326 300 246 292Z"/>
+  <path data-vent="cape" stroke="none" fill="#bd1e3b" d="M490 302C616 253 623 158 732 150C652 172 636 267 490 302Z"/>
+  <path data-vent="cape" stroke="none" fill="#ff7432" d="M329 259C430 275 482 262 563 206C483 289 438 284 329 259Z"/>
+  <path data-vent="cape" stroke="none" fill="#ffba47" d="M304 246C397 261 419 268 503 230C604 185 636 117 772 148C640 130 609 198 513 241C423 284 363 252 304 246Z"/>
+  <path data-vent="cape" stroke="none" fill="#ffce68" d="M415 311C602 351 608 177 709 166C622 186 604 361 415 311Z"/>
+  <path data-vent="cape" stroke="none" fill="#f84629" d="M484 382C598 364 617 278 717 304C600 305 626 359 484 382Z"/>
+  <path data-vent="cape" fill="none" stroke="#ffae49" stroke-width="4" d="M446 386C582 372 599 298 690 303C726 306 745 289 764 273"/>
+ </g>
+ <!-- Ceinture, col haut et veste à pans superposés -->
+ <path fill="url(#ink)" stroke="#160e2c" stroke-width="4" d="M160 244L237 224L325 274L369 335L427 482L79 478L119 376L163 328Z"/>
+ <path fill="#425981" d="M134 342L181 340L102 468L78 470Z"/>
+ <path fill="#131634" d="M91 460L155 335L189 346L128 460Z"/>
+ <path fill="url(#gold)" d="M111 460L167 351L174 350L120 460ZM125 460L145 424L130 460Z"/>
+ <path fill="#111333" d="M291 267C372 304 359 410 504 460L267 460Z"/>
+ <path data-vent="veste" fill="#293660" d="M315 286C367 347 378 392 492 390C553 391 601 375 659 401C595 379 536 422 475 425C401 434 380 349 315 286Z"/>
+ <path data-vent="veste" fill="#527398" d="M335 318C410 429 494 379 561 388C430 415 407 418 335 318Z"/>
+ <path data-vent="veste" fill="#101633" d="M338 343C410 466 532 382 594 414C513 402 479 457 406 437L367 454Z"/>
+ <!-- Nuque et profil -->
+ <g stroke="#29152d" stroke-linejoin="round" stroke-width="3">
+  <path fill="#713448" d="M181 206L195 280L287 267L260 155Z"/>
+  <path fill="#42203a" stroke="none" d="M176 231L197 269L248 210L257 178Z"/>
+  <path fill="url(#skin)" d="M135 127L147 169L144 183L125 202Q123 205 138 210L136 219L144 223L140 229L147 238Q148 253 160 252L201 238L229 213L256 170L244 95Z"/>
+ </g>
+ <path fill="#74304a" d="M139 150L147 169L163 154L193 185L214 164L198 207L231 174L241 128Z"/>
+ <path fill="#ffbd79" d="M145 179L146 188L129 203L143 205L134 206L126 203ZM148 236L157 247L185 242L158 251L151 248Z"/>
+ <path fill="#753442" d="M135 208L149 204L144 211ZM140 228L155 226L146 232Z"/>
+ <path d="M137 220L152 218L159 219" fill="none" stroke="#38152b" stroke-width="2.6"/>
+ <path fill="#ffe999" d="M159 199L191 188L172 199L161 201ZM170 204L183 198L175 205Z"/>
+ <!-- Œil et sourcil -->
+ <g transform="translate(0 176)"><g data-vent="oeil"><g transform="translate(0 -176)">
+  <path fill="#fff2dc" d="M151 171L179 165L164 180L154 180Z"/>
+  <path fill="#ec8f23" stroke="#34152b" stroke-width="2.5" d="M153 170L166 168Q166 181 159 181Q153 181 153 170Z"/>
+  <ellipse cx="157.5" cy="173" rx="3.1" ry="6.1" fill="#33122a"/><circle cx="162" cy="172" r="2.3" fill="white"/>
+  <path d="M149 168L184 162L178 168L157 171L151 174ZM157 181L172 177L163 182Z" fill="#2a1328"/>
+ </g></g></g>
+ <path d="M145 154L155 160L189 145L182 152L157 163L151 162Z" fill="#342034"/>
+ <!-- Oreille et boucle de laiton -->
+ <path fill="#b35745" stroke="#29152d" stroke-width="3" d="M217 176Q232 149 243 165Q251 182 225 200L215 196"/>
+ <path fill="#62253c" d="M225 174Q245 155 234 182L225 190L229 179Z"/>
+ <path fill="none" stroke="#ffd069" stroke-width="4" d="M237 168L246 173M234 175L243 180"/>
+ <circle fill="url(#gold)" cx="224" cy="198" r="6" stroke="#531e2a" stroke-width="2"/>
+ <g data-vent="pendant"><path fill="url(#gold)" d="M225 203L232 215L225 235L218 215Z"/><path fill="#23969c" d="M225 209L228 215L225 226L222 215Z"/></g>
+ <!-- Chevelure, des mèches longues vers les mèches de devant -->
+ <path data-vent="cheveux" stroke="#1a2546" stroke-width="3.5" stroke-linejoin="round" fill="#4b6589" d="M219 164Q267 109 366 107L325 134Q347 149 384 143Q342 171 301 164L336 194L302 184Q309 213 333 216Q288 221 265 193L276 223L253 208L259 244L231 207L243 172Q244 155 219 164Z"/>
+ <path data-vent="cheveux" fill="#97cbd3" d="M250 159Q302 151 316 180L295 173Q305 199 323 209Q279 199 267 179L277 205L249 183Z"/>
+ <path data-vent="cheveux" stroke="#253151" stroke-linejoin="round" stroke-width="3.5" fill="url(#hair)" d="M138 163Q118 142 125 122L95 149Q104 114 136 98L111 100Q127 76 170 69L146 50L191 57Q204 49 202 24L230 48L263 21L257 47Q300 48 329 23Q318 48 292 68Q338 75 379 52L344 88L420 84Q404 107 323 121Q342 136 367 135Q332 151 290 145L315 164L260 150L266 177L238 154L217 177L211 147L196 186L190 135L160 155L171 123Z"/>
+ <path data-vent="cheveux" fill="#7799b1" d="M195 166L200 117L179 135L211 94L213 126Q268 77 328 83L285 108Q335 97 394 93Q353 110 297 117Q308 135 348 137L275 133L297 156L255 141L263 170L237 150L218 171L213 143L226 116Z"/>
+ <path data-vent="cheveux" fill="#d5f2ed" d="M237 141L289 99L273 123L319 130L276 130L291 148L253 134L258 153Z"/>
+ <path fill="#fff" d="M134 97L157 81L197 68L177 86L198 75L168 104L170 91ZM206 83L237 60L223 79L271 60L230 86L241 73Z"/>
+ <path fill="#496281" d="M115 129L154 99L130 123L130 139L125 121ZM152 74L185 70L163 80ZM200 44L218 57L214 67ZM271 53L304 43L282 58L252 67Z"/>
+ <path data-vent="cheveux" fill="none" stroke="#fff4cf" stroke-width="3" d="M137 94Q166 58 203 60M257 83Q305 55 364 43M260 88Q329 67 446 70"/>
+ <path fill="#283859" d="M159 121L193 90L172 116L162 148L168 129L138 165Z"/>
+ <path fill="url(#gold)" stroke="#5a3234" stroke-width="2" d="M271 103L287 90L269 135L254 143ZM291 108L302 101L285 136L276 139Z"/>
+ <!-- Deux pans fins flottent au-dessus du manteau -->
+ <path data-vent="ruban" fill="#6c1938" stroke="#39172e" stroke-width="2" d="M272 230C368 210 383 137 501 178C570 201 615 117 684 126C552 150 602 256 472 220C387 191 376 262 275 268Z"/>
+ <path data-vent="ruban" fill="#f55433" d="M275 228C368 213 383 133 502 176C558 194 604 137 651 135C599 149 561 230 495 205C396 171 376 245 280 247Z"/>
+ <path data-vent="ruban" fill="#ffbf4a" d="M327 214C407 166 415 149 496 175C547 192 571 178 619 146C570 197 531 194 497 181C434 158 395 182 327 214Z"/>
+ <path data-vent="fanion" fill="#f99926" d="M284 247C435 254 460 148 544 112C648 62 706 123 773 47C725 122 623 77 551 126C456 183 454 309 285 269Z"/>
+ <path data-vent="fanion" fill="#fff499" d="M474 157C524 100 583 82 645 87C558 90 545 112 474 157Z"/>
+ <!-- Écharpe retenue par le fermoir -->
+ <path fill="url(#red)" stroke="#421732" stroke-linejoin="round" stroke-width="4" d="M131 231Q163 260 232 224L284 203L301 222Q341 207 369 204L327 252Q335 257 339 272L279 308L196 312L135 334Q144 296 123 269L141 268Z"/>
+ <path fill="#8a1636" d="M144 265Q207 267 273 219Q232 268 163 275L212 285Q270 243 337 222L293 256L322 254Q266 283 244 305L185 306L139 323L145 302L175 295L141 282Z"/>
+ <path fill="#ffbe49" d="M134 235Q166 259 229 223L287 202L243 225Q177 263 140 252ZM165 283L232 270L196 284L252 268L180 292ZM281 247Q333 203 375 202L344 211Z"/>
+ <path fill="#551635" d="M135 327L168 305L227 294L260 279L243 309L179 317L133 342Z"/>
+ <path data-vent="revers" fill="url(#red)" stroke="#37132c" stroke-width="3" d="M226 303C284 290 297 242 339 241C345 365 438 331 511 424C445 375 390 413 327 374L357 477L292 468Z"/>
+ <path data-vent="revers" fill="#ff8e31" d="M290 279L336 243C339 338 440 353 485 399C406 348 318 350 290 279Z"/>
+ <path data-vent="revers" fill="#781738" d="M272 300C348 354 362 369 430 383C371 375 325 379 312 356L335 445L264 396Z"/>
+ <!-- Épaulière et soleil stylisé -->
+ <path fill="url(#ink)" stroke="#0d1127" stroke-width="5" d="M144 460L172 376Q175 326 223 310L293 284L375 374L324 410L349 471Z"/>
+ <path fill="#4c6691" d="M176 383Q170 313 288 289L316 318L257 300L197 333Z"/>
+ <path fill="#162342" stroke="#10142e" stroke-width="4" d="M173 345L268 298L338 336L365 380L253 358L148 402Z"/>
+ <path fill="url(#gold)" d="M173 344L269 295L339 335L266 305L164 369ZM146 402L253 357L364 380L255 365Z"/>
+ <path fill="#3a5275" d="M159 413L242 380L336 396L247 392L144 442ZM192 444L238 410L331 428L246 422Z"/>
+ <path fill="#7994aa" d="M179 352L252 322L192 360L168 388Z"/>
+ <circle cx="264" cy="320" r="40" fill="#451b32" stroke="#f28c32" stroke-width="4"/>
+ <circle cx="264" cy="320" r="33" fill="#172441" stroke="url(#gold)" stroke-width="5"/>
+ <path fill="url(#gold)" d="M264 288L272 311L294 320L272 328L264 352L255 328L233 320L256 311Z"/>
+ <circle cx="264" cy="320" r="7" fill="#226c84" stroke="#fff2ac" stroke-width="2"/>
+ <path d="M239 344Q217 392 143 393Q103 393 83 436" fill="none" stroke="#ffb743" stroke-width="5"/>
+ <g data-vent="feuilles" fill="#ffb440">
+  <use href="#leaf" x="30" y="357"/><use href="#leaf" x="395" y="153"/><use href="#leaf" x="650" y="72"/><use href="#leaf" x="554" y="417"/>
+ </g>
+</svg>

@@ -1,5 +1,5 @@
 // Le sélecteur garde le choix provisoire séparé des préférences enregistrées.
-function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregistrer}){
+function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionAnimee,enregistrer}){
  const catalogue=portraits27,parPage=12;
  const zone=document.createElement('dialog');
  zone.id='portraits27';
@@ -10,6 +10,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
    <div class="detail27">
     <h2 id="titre27"></h2><strong id="nom27"></strong>
     <div><span id="serie27"></span><a id="source27" target="_blank" rel="noopener noreferrer"></a></div>
+   <button id="vent27" type="button" hidden></button>
    </div>
    <button type="button" id="fermer27">×</button>
   </div>
@@ -38,6 +39,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
   id('fermer').ariaLabel=texte('Fermer sans enregistrer','Close without saving');
   id('avant').ariaLabel=texte('Page précédente','Previous page');
   id('apres').ariaLabel=texte('Page suivante','Next page');
+  id('vent').textContent=texte('Voir la version animée','View animated version');
   id('source').textContent=texte('Site officiel','Official site');
   champ.placeholder=texte('Chercher un personnage…','Find a character…');
   champ.ariaLabel=texte('Rechercher un personnage ou une série','Find a character or series');
@@ -61,6 +63,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
   ok.disabled=!p;
   id('nom').textContent=p?.titre||texte('Choisis ton personnage','Choose a character');
   id('serie').textContent=p?.serie||texte('Aperçu avant enregistrement','Preview before saving');
+  id('vent').hidden=!['anime-002','anime-006'].includes(p?.code);
   id('source').hidden=!p;
   if(p)id('source').href=p.source;
   else id('source').removeAttribute('href');
@@ -124,6 +127,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
  function fermer(){
   zone.close();liste.replaceChildren();selection=null;
  }
+ id('vent').onclick=()=>{fermer();versionAnimee()};
  id('fermer').onclick=()=>{fermer();annuler()};
  zone.oncancel=e=>{e.preventDefault();id('fermer').click()};
  ok.onclick=()=>{

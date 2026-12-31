@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-drL41A9JaoXPf54pGa+SWKkXpnjZn8KHBt8SGPPop6k=' 'sha256-FiINmuNSwwiuvJuPidbI/NTkYM1svoVdDpeUNYmxcLI=' 'sha256-POkZ3nKnCp3w97gX2g0x8vqiPA8ase8zfjvx5LOV6Ws=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-sMTbl6Yy2+9MWlViTvL9e6OYL8e9wL5UC9Zk8eMTcf8=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-drL41A9JaoXPf54pGa+SWKkXpnjZn8KHBt8SGPPop6k=' 'sha256-6FU5Y5PL/q80LeXVcusSY9TdHH3WAjyHP32j4TDZeSQ=' 'sha256-xS6pHRpblZxsYciTaq1fCdpGPBFXMfkbr01rpkc/kG8=' 'sha256-TKex8jWeqrCGJNcHvSGPepGndDCbZ34q0O69D8hpWiE=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-sMTbl6Yy2+9MWlViTvL9e6OYL8e9wL5UC9Zk8eMTcf8=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -734,6 +734,135 @@ body.concentration .bandeau:before,body:has(#end:not([hidden]),#quit,#v:not([hid
  .paysage26 :is(.bandeau,.intro)>div:first-of-type{max-width:63%}
 }
 html.veille26 #fond26 i,html.veille26 .portail .tete-parcours::after,html.veille26 :is(.bandeau,section.intro,.hero,.tete-parcours)::before{animation-play-state:paused!important}
+
+/* Fonds illustrés. L’affiche reste visible si la lecture est interrompue. */
+[data-decor=vent]{
+ --scene:url("decors/vent.svg");--motif:url("decors/vent-motifs.svg");--base:#122748;--voile:#0e2545;
+ --papier:#f2f7fc;--brume:#d2e8ef;--nuage:#ffe5cc;--bord-scene:#cfdeec;--encre-scene:#162342;
+ --marque:#096076;--ton:#09546e;--doux:#dcf3f7;--reflet:#92e4ef;--profond:#0b1930;--relief:#142845;--poudre:#203959;--ombre-scene:#15366217
+}
+[data-decor=itachi-vent]{
+ --scene:url("decors/itachi-vent.webp");--base:#291522;--voile:#381825;
+ --papier:#faf6f7;--brume:#efdadb;--nuage:#f5d6c5;--bord-scene:#e8d8dc;--encre-scene:#341a28;
+ --marque:#9f1f38;--ton:#901832;--doux:#fee6e9;--reflet:#ffbcc1;--profond:#180f18;--relief:#2b1a27;--poudre:#452738;--ombre-scene:#421a3116
+}
+:root{--ayo:url("decors/ayo.svg")}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-decor=vent]:not(.calme,.pause26,.veille26):not(:has(body.concentration,#end:not([hidden]),#quit,#v:not([hidden]))){--ayo:url("decors/ayo-vent.svg")}
+}
+:root:is([data-decor=vent],[data-decor=itachi-vent]){--menthe:#ffdc94}
+#prefs .titre29{margin:14px 0 7px;font:700 14px/1.3 system-ui;color:var(--ink)}
+#prefs .vivants29{grid-template-columns:repeat(2,minmax(0,1fr))}
+#prefs .vivants29 label{padding:3px 3px 7px;font-size:clamp(11px,3vw,13px)}
+#prefs .vivants29 i{position:relative;isolation:isolate;display:block;height:clamp(75px,11vh,108px);overflow:hidden;pointer-events:none}
+#prefs .vivants29 i.ayo29{background:var(--ayo) center bottom/auto 100% no-repeat,var(--scene) center/cover}
+#prefs .vivants29 i.film-carte29{background:var(--scene) 50% 46%/cover}
+#prefs #details29:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:6px 0}
+#prefs #details29 a{font-size:12px;font-weight:600;color:var(--accent10)}
+#portraits27 #vent27,#prefs #agrandir29,#plein29 button{
+ border:0;background:var(--a);color:#fff;font:650 14px/1.3 system-ui;border-radius:11px;padding:10px 12px;cursor:pointer;min-height:42px;white-space:normal
+}
+#portraits27 #vent27{margin-top:7px;background:#ffecbf;color:#381825;font-size:13px;min-height:37px;padding:7px 10px}
+#plein29{width:min(94vw,45dvh,470px);max-width:95vw;max-height:96dvh;box-sizing:border-box;border:0;border-radius:18px;background:#19131f;color:white;padding:0;overflow:auto}
+#plein29::backdrop{background:#0a0813db}
+#plein29 .ecran29{position:relative;height:min(70dvh,167vw,calc(96dvh - 116px));background:#100e17 url("decors/itachi-vent.webp") center/contain no-repeat}
+#plein29 .actions29{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:7px 12px;font-size:14px}
+#plein29 #fin29{padding:5px 8px;background:#ffffff12;color:#fff;font-size:12px}
+#plein29 #sauver29{margin:0 12px 12px;width:calc(100% - 24px);background:#ffcdab;color:#3c1425}
+@media(max-height:540px){#plein29{width:min(94vw,370px)}}
+video.film29{position:absolute;transform:none;border-radius:0;margin:0;background:transparent;display:block;pointer-events:none;user-select:none;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+video.film29[hidden]{display:none}
+#plein29 video.film29{object-fit:contain}
+:root[data-decor=itachi-vent] #fond26 i,:root[data-decor=itachi-vent] #fond26:after,
+:root:is([data-decor=vent],[data-decor=itachi-vent]) .tete-parcours::after{display:none}
+:root[data-decor=itachi-vent] #fond26:before,:root[data-decor=itachi-vent] #fond26 video{
+ inset:0 0 0 auto;width:max(48vw,57vh);height:100%;opacity:.24;
+ background:var(--scene) center/cover;object-position:center;
+ mask-image:linear-gradient(90deg,transparent,#000 48%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 48%)
+}
+#fond26:has(video.film29:not([hidden])):before{display:none}
+:root[data-decor=vent] #fond26:before{height:100%;background:var(--ayo) right -6vh bottom 15vh / auto 48vh no-repeat,var(--scene) center bottom/auto 66vh no-repeat;opacity:.22}
+:root[data-decor=vent] #fond26:after{background:url("decors/vent-fleurs.svg") left bottom/contain no-repeat;inset:auto auto 0 0;width:clamp(145px,21vw,384px);aspect-ratio:32/31;mask-image:none;opacity:.64;transform-origin:bottom left}
+@keyframes brise29{from{transform:skewX(2deg)}to{transform:skewX(-4deg)}}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-decor=vent]:not(.pause26,.veille26) #fond26:after{animation:brise29 2.8s ease-in-out infinite alternate}
+}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours){
+ --largeur29:48%;--droite29:0%;--haut29:100%;
+ isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(90deg,var(--base) 2%,var(--voile) 25%,transparent 85%),var(--scene) center/cover
+}
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours){
+ background:linear-gradient(103deg,#241625 6%,#421827 55%,#5a1728 100%)
+}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro)>:is(.art-page,svg){display:none}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours)::before,
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,.hero,.tete-parcours) video.film29{
+ position:absolute;content:'';width:var(--largeur29);height:var(--haut29);inset:0 var(--droite29) auto auto;opacity:1;
+ border-radius:0;pointer-events:none;z-index:-1;background:var(--ayo) center bottom/contain no-repeat;
+ animation:none!important;transform:none;mask-image:none
+}
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours)::before,
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,.hero,.tete-parcours) video.film29{
+ background:var(--scene) center 46%/cover;mask-image:linear-gradient(90deg,transparent,#000 24%);
+ object-position:50% 46%
+}
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours):has(>video.film29:not([hidden]))::before{display:none}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .tete-parcours:has(.mina:not([hidden])){
+ --largeur29:29%;--droite29:32%
+}
+@media(min-width:721px){
+ :root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours){
+  --largeur29:min(37%,242px);--droite29:8%
+ }
+ :root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden])){
+  --largeur29:min(29%,242px);--droite29:max(32%,calc(46.5% - 121px))
+ }
+ :root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours)::before,
+ :root[data-decor=itachi-vent] :is(.bandeau,section.intro,.hero,.tete-parcours) video.film29{
+  mask-image:linear-gradient(90deg,transparent,#000 21% 79%,transparent)
+ }
+}
+:root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden])) video.film29,
+:root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden]))::before{
+ mask-image:linear-gradient(90deg,transparent,#000 24% 80%,transparent)
+}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .hero :is(h1,p){max-width:min(35vw,410px)}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .mina{flex-basis:31%;position:relative}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) #monEspace .bandeau.compact{--largeur29:28%;--droite29:17%}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) .bandeau :is(.outils-titre,button,a){position:relative}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro)>div:first-of-type{max-width:52%}
+:root[data-decor=vent] #prefs .pref-titre{background:var(--ayo) 76% 100% / auto 100% no-repeat,linear-gradient(90deg,var(--base),transparent),var(--scene) center/cover}
+:root[data-decor=itachi-vent] #prefs .pref-titre{background:linear-gradient(90deg,var(--base) 26%,transparent 68%,#28132199),var(--scene) 77% 45%/47% auto no-repeat,var(--base)}
+@media(max-width:940px){
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .tete-parcours .mina img{width:54px}
+}
+@media(max-width:720px){
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours),
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .tete-parcours:has(.mina:not([hidden])){
+  --largeur29:46%;--droite29:0%;--haut29:min(100%,146px)
+ }
+ :root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden])) video.film29,
+ :root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden]))::before{
+  mask-composite:intersect;
+  mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000 75%,transparent)
+ }
+ :root[data-decor=vent] #accueil.portail .tete-parcours::before{background-position:0 0;background-size:auto 100%;mask-image:linear-gradient(#000 77%,transparent)}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .hero :is(h1,p,.kicker){max-width:60%;text-wrap:balance}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .hero h1{font-size:clamp(20px,5.8vw,28px)}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .mina{margin-top:17px}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro)>div:first-of-type{max-width:100%}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro) :is(h1,p,.kicker){max-width:60%;overflow-wrap:anywhere}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #monEspace .bandeau.compact h1{max-width:44vw}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #monEspace .bandeau.compact #portrait{width:17vw;height:17vw;max-width:75px;max-height:75px;object-fit:contain}
+ :root[data-decor=itachi-vent] #fond26:before,:root[data-decor=itachi-vent] #fond26 video{width:100%;opacity:.22;mask-image:none}
+ :root[data-decor=vent] #fond26:after{opacity:.26}
+}
+:root[data-decor=itachi-vent] body.concentration #fond26,
+:root[data-decor=vent] body.concentration #fond26{display:none}
+@media(max-width:360px){
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .hero .kicker{font-size:10px;letter-spacing:1px}
+}
+@media print{.film29{display:none!important}}
 </style><style data-source="portraits.css">
 /* Les portraits sont des illustrations statiques, distinctes des décors animés. */
 :root.paysage26.portrait27{
@@ -1493,7 +1622,7 @@ const portraits27=(()=>{
 })();
 </script><script data-source="portraits.js">
 // Le sélecteur garde le choix provisoire séparé des préférences enregistrées.
-function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregistrer}){
+function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionAnimee,enregistrer}){
  const catalogue=portraits27,parPage=12;
  const zone=document.createElement('dialog');
  zone.id='portraits27';
@@ -1504,6 +1633,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
    <div class="detail27">
     <h2 id="titre27"></h2><strong id="nom27"></strong>
     <div><span id="serie27"></span><a id="source27" target="_blank" rel="noopener noreferrer"></a></div>
+   <button id="vent27" type="button" hidden></button>
    </div>
    <button type="button" id="fermer27">×</button>
   </div>
@@ -1532,6 +1662,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
   id('fermer').ariaLabel=texte('Fermer sans enregistrer','Close without saving');
   id('avant').ariaLabel=texte('Page précédente','Previous page');
   id('apres').ariaLabel=texte('Page suivante','Next page');
+  id('vent').textContent=texte('Voir la version animée','View animated version');
   id('source').textContent=texte('Site officiel','Official site');
   champ.placeholder=texte('Chercher un personnage…','Find a character…');
   champ.ariaLabel=texte('Rechercher un personnage ou une série','Find a character or series');
@@ -1555,6 +1686,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
   ok.disabled=!p;
   id('nom').textContent=p?.titre||texte('Choisis ton personnage','Choose a character');
   id('serie').textContent=p?.serie||texte('Aperçu avant enregistrement','Preview before saving');
+  id('vent').hidden=!['anime-002','anime-006'].includes(p?.code);
   id('source').hidden=!p;
   if(p)id('source').href=p.source;
   else id('source').removeAttribute('href');
@@ -1618,6 +1750,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
  function fermer(){
   zone.close();liste.replaceChildren();selection=null;
  }
+ id('vent').onclick=()=>{fermer();versionAnimee()};
  id('fermer').onclick=()=>{fermer();annuler()};
  zone.oncancel=e=>{e.preventDefault();id('fermer').click()};
  ok.onclick=()=>{
@@ -1628,6 +1761,113 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
  bouton.onclick=ouvrir;
  return {ouvrir,afficherBouton};
 }
+</script><script data-source="film-decor.js">
+// La vidéo décorative est locale, sans piste audio. Un seul téléchargement par page,
+// partagé entre le fond et le bandeau grâce à une URL blob (également hors ligne).
+function filmDecor29(fond){
+ const cible='.portail .tete-parcours,#accueil:not(.portail) .hero,.bandeau,section.intro';
+ const src='decors/itachi-vent.mp4';
+ let fichier,chargement,actif=false;
+ const creer=()=>{
+  const v=document.createElement('video');
+  v.className='film29';
+  v.setAttribute('aria-hidden','true');
+  v.setAttribute('muted','');
+  v.playsInline=true;v.muted=true;v.loop=true;v.disablePictureInPicture=true;
+  v.poster='decors/itachi-vent.webp';
+  v.addEventListener('error',()=>v.hidden=true);
+  v.addEventListener('playing',()=>v.hidden=false);
+  return v;
+ };
+ const plan=creer(),illustration=creer();
+ // Garder la même phase de la boucle quand l’aperçu redevient un bandeau.
+ for(const [v,autre] of [[plan,illustration],[illustration,plan]]){
+  v.addEventListener('play',()=>{
+   if(autre.isConnected&&autre.readyState>=2&&Math.abs(autre.currentTime-v.currentTime)>.15){
+    v.currentTime=autre.currentTime;
+   }
+  });
+ }
+ const visibles=new Set();
+ const observation='IntersectionObserver' in window?new IntersectionObserver(entrees=>{
+  for(const e of entrees){
+   if(e.isIntersecting)visibles.add(e.target);else visibles.delete(e.target);
+  }
+  lecture();
+ }):null;
+ function lecture(){
+  for(const video of [plan,illustration]){
+   if(!fichier||!actif||document.hidden||!video.isConnected||
+     (observation&&!visibles.has(video))||!video.parentElement.getClientRects().length){
+    video.pause();continue;
+   }
+   if(!video.src)video.src=fichier;
+   if(video.paused)video.play().catch(()=>{}); // le navigateur peut imposer l’affiche fixe
+  }
+ }
+ function placer(video,lieu){
+  if(video.parentElement===lieu)return;
+  observation?.unobserve(video);
+  visibles.delete(video);video.pause();video.remove();
+  if(lieu){
+   lieu.append(video);
+   observation?.observe(video);
+  }
+ }
+ function placerPlans(){
+  if(!actif)return;
+  const plein=document.querySelector('#plein29[open] .ecran29');
+  const reglages=document.querySelector('#prefs[open] .film-carte29');
+  const examen=document.body.classList.contains('concentration')||document.querySelector('#end:not([hidden]),#quit,#v:not([hidden])');
+  const bandeau=examen?null:Array.from(document.querySelectorAll(cible)).find(el=>el.getClientRects().length);
+  placer(plan,plein||reglages||examen?null:fond);
+  placer(illustration,plein||reglages||bandeau||null);
+  lecture();
+ }
+ const suivi=new MutationObserver(liste=>{
+  // Ne pas redessiner pendant la frappe dans un éditeur.
+  const pertinent=m=>{
+   if(m.type==='attributes')return m.attributeName!=='class'||m.target===document.body||m.target.id==='accueil';
+   return [...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1&&
+    n!==plan&&n!==illustration&&(n.matches(cible)||n.querySelector(cible)));
+  };
+  if(liste.some(pertinent))placerPlans();
+ });
+ function arreter(){
+  suivi.disconnect();observation?.disconnect();visibles.clear();
+  for(const v of [plan,illustration]){
+   v.pause();v.remove();
+   if(v.hasAttribute('src')){v.removeAttribute('src');v.load()}
+  }
+  chargement?.abort();chargement=null;
+  if(fichier)URL.revokeObjectURL(fichier);
+  fichier=null;
+ }
+ function actualiser(jouer){
+  if(!jouer){
+   if(actif)arreter();
+   actif=false;return;
+  }
+  if(!actif){
+   actif=true;
+   suivi.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden','class']});
+  }
+  placerPlans();
+  if(chargement||fichier)return;
+  const requete=chargement=new AbortController();
+  fetch(src,{signal:requete.signal}).then(r=>{
+   if(!r.ok)throw Error('Indisponible');
+   return r.blob();
+  }).then(blob=>{
+   if(!actif||chargement!==requete)return;
+   fichier=URL.createObjectURL(blob);lecture();
+  }).catch(()=>{}).finally(()=>{if(chargement===requete)chargement=null});
+ }
+ document.addEventListener('visibilitychange',lecture);
+ window.addEventListener('pageshow',placerPlans);
+ window.addEventListener('online',()=>{if(actif&&!fichier)actualiser(true)});
+ return actualiser;
+}
 </script><script data-source="preferences.js">
 (()=>{
  const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:true,personnage:'mina',theme:'auto',couleur:'accord',decor:'cosmos',mouvement:true,tableau:true};
@@ -1637,13 +1877,15 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
  window.languesPDF={fr:'Français',en:'English',es:'Español',pt:'Português',de:'Deutsch',it:'Italiano'};
  const systeme=matchMedia('(prefers-color-scheme: dark)');
  const decors={cosmos:'Cosmos',ocean:'Océan',foret:'Forêt',horizon:'Horizon',sakura:'Sakura',classique:'Classique'};
+ const vivants={'itachi-vent':'Itachi · Corbeaux',vent:'Ayo · Vent d’automne'};
  const reduire=matchMedia('(prefers-reduced-motion: reduce)');
- const decorValide=k=>Object.hasOwn(decors,k)||!!portraits27.choisir(k);
+ const decorValide=k=>Object.hasOwn(decors,k)||Object.hasOwn(vivants,k)||!!portraits27.choisir(k);
  if(!decorValide(pref.decor))pref.decor=defaut.decor;
  const fond=document.createElement('div');
  fond.id='fond26';fond.setAttribute('aria-hidden','true');
  for(let i=0;i<12;i++)fond.append(document.createElement('i'));
  document.body.append(fond);
+ let film;
  const teinte=document.querySelector('meta[name="theme-color"]');
  function apparence(p){
   doc.classList.toggle('calme',!p.animation);
@@ -1655,7 +1897,10 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
   doc.dataset.decor=p.decor;
   doc.classList.toggle('paysage26',p.decor!=='classique');
   doc.classList.toggle('pause26',!!portrait||!p.mouvement||!p.animation||reduire.matches);
-  if(teinte)teinte.content=portrait?.base||({cosmos:'#201a54',ocean:'#06325c',foret:'#053933',horizon:'#431a4d',sakura:'#501b46'})[p.decor]||'#312e81';
+  const lecture=p.decor==='itachi-vent'&&!doc.classList.contains('pause26');
+  if(lecture&&!film)film=filmDecor29(fond);
+  film?.(lecture);
+  if(teinte)teinte.content=portrait?.base||({cosmos:'#201a54',ocean:'#06325c',foret:'#053933',horizon:'#431a4d',sakura:'#501b46',vent:'#122748','itachi-vent':'#291522'})[p.decor]||'#312e81';
  }
  let dernierPortrait;
  const reinitialiser=()=>{
@@ -1669,6 +1914,9 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
  if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>{
   const fichier=portraits27.choisir(pref.decor)?.fichier;
   if(fichier)navigator.serviceWorker.controller?.postMessage({type:'portrait',fichier});
+  if(doc.dataset.decor==='itachi-vent'&&!doc.classList.contains('pause26')){
+   navigator.serviceWorker.controller?.postMessage({type:'film'});
+  }
  });
  // Un retour depuis le cache de navigation doit reprendre les choix faits sur une autre page.
  const relireAspect=()=>{
@@ -1686,6 +1934,9 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
  document.addEventListener('visibilitychange',()=>doc.classList.toggle('veille26',document.hidden));
  reinitialiser();
  const vocabulaire={
+ 'Fonds animés':'Live backgrounds','Itachi · Corbeaux':'Itachi · Crows','Ayo · Vent d’automne':'Ayo · Autumn wind',
+ 'Voir en grand':'Expand preview','Enregistrer ce décor':'Save background',
+ 'Fermer l’aperçu':'Close preview','Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.':'This portrait is still. Choose “Itachi · Crows” for motion.',
  'Les portraits sont fixes.':'Character images are still.',
  'Système':'System','Décor du site':'Site scenery','Océan':'Ocean','Forêt':'Forest','Horizon':'Sunset','Classique':'Classic',
  'Animer le fond':'Animate background','Mode':'Mode','Accent':'Accent','Assorti':'Matching',
@@ -1785,6 +2036,9 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
  <div class="pref-options">
  <fieldset class="galerie26">
   <legend>Décor du site</legend><div class="liste26">${Object.entries(decors).map(([cle,nom])=>`<label data-decor="${cle}"><input type="radio" name="decor" value="${cle}"><i aria-hidden="true"></i><span>${nom}</span></label>`).join('')}</div>
+  <div class="titre29">Fonds animés</div>
+  <div class="liste26 vivants29">${Object.entries(vivants).map(([cle,nom])=>`<label data-decor="${cle}"><input type="radio" name="decor" value="${cle}"><i class="${cle==='itachi-vent'?'film-carte29':'ayo29'}" aria-hidden="true"></i><span>${nom}</span></label>`).join('')}</div>
+  <div id="details29" hidden><button type="button" id="agrandir29">Voir en grand</button><a href="https://www.tiktok.com/@noname_999991/video/7646649700447440136" target="_blank" rel="noopener noreferrer" translate="no">@noname_999991</a></div>
   <button id="ouvrir27" type="button" aria-haspopup="dialog" aria-controls="portraits27" translate="no"><i aria-hidden="true"></i><span><strong></strong><small></small></span><b aria-hidden="true">›</b></button>
   <label class="animer26">Animer le fond<input type="checkbox" name="mouvement" role="switch" aria-describedby="infoFond26"></label>
   <small class="motifInfo26" id="infoFond26" role="status"></small>
@@ -1805,6 +2059,14 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
  <div id="essaiGuide"><small>Tu peux comparer les voix et ajouter tes répliques dans Mon profil.</small></div>
  </div><div class="bouton-pref"><button class="pref-ok">Enregistrer</button></div></form>`;
  document.body.append(boite);
+ const plein=document.createElement('dialog');plein.id='plein29';plein.setAttribute('aria-labelledby','titrePlein29');
+ plein.innerHTML=`<div class="ecran29" aria-hidden="true"></div>
+  <div class="actions29"><strong id="titrePlein29">Itachi · Corbeaux</strong><button type="button" id="fin29">Fermer l’aperçu</button></div>
+  <button type="button" id="sauver29">Enregistrer ce décor</button>`;
+ document.body.append(plein);
+ boite.querySelector('#agrandir29').onclick=()=>plein.showModal();
+ plein.querySelector('#fin29').onclick=()=>plein.close();
+ plein.querySelector('#sauver29').onclick=()=>{plein.close();sauver('itachi-vent')};
  const formulaire=boite.querySelector('form'),champs=formulaire.elements;
  const essai=document.getElementById('essaiGuide'),essayer=document.getElementById('essayerGuide');
  const resetEssai=()=>{
@@ -1822,12 +2084,14 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
  const galerie=galeriePortraits27({
   bouton:boite.querySelector('#ouvrir27'),langue:()=>pref.interface,actuel:valeurDecor,
   previsualiser:code=>apercu(code),annuler:()=>apercu(),
+  versionAnimee:()=>{champs.decor.value='itachi-vent';apercu();plein.showModal()},
   enregistrer:code=>{apercu(code);sauver(code)}
  });
  function apercu(decor=valeurDecor()){
   const animation=champs.animation.checked;
   galerie.afficherBouton(decor);
-  const note=portraits27.choisir(decor)?'Les portraits sont fixes.':reduire.matches?'Les mouvements sont réduits sur cet appareil.':decor==='classique'?'Le décor classique est fixe.':
+  boite.querySelector('#details29').hidden=decor!=='itachi-vent';
+  const note=['anime-002','anime-006'].includes(decor)?'Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.':portraits27.choisir(decor)?'Les portraits sont fixes.':reduire.matches?'Les mouvements sont réduits sur cet appareil.':decor==='classique'?'Le décor classique est fixe.':
    !animation?'Active les animations du site pour animer le décor.':'';
   champs.mouvement.disabled=!!note;
   document.getElementById('infoFond26').textContent=note;
@@ -1868,9 +2132,14 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,enregist
   if(pref.interface==='en')langue(document.body);
   const lien=new URL(location.href);
   const vue=lien.searchParams.get('apparence');
-  if(['1','anime'].includes(vue)&&!document.querySelector('dialog[open]')){
+  if(['1','anime','itachi','vent'].includes(vue)&&!document.querySelector('dialog[open]')){
    btn.click();
    if(vue==='anime')galerie.ouvrir();
+   if(vue==='itachi'||vue==='vent'){
+    champs.decor.value=vue==='itachi'?'itachi-vent':'vent';
+    apercu();
+    if(vue==='itachi')plein.showModal();
+   }
    lien.searchParams.delete('apparence');
    try{history.replaceState(history.state,'',lien)}catch{}
   }

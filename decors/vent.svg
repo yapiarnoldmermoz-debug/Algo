@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="ciel" x2=".12" y2="1"><stop stop-color="#121833"/><stop offset=".44" stop-color="#16446a"/><stop offset=".75" stop-color="#438591"/><stop offset="1" stop-color="#ffaf6c"/></linearGradient>
+  <linearGradient id="brume" x2="0" y2="1"><stop stop-color="#21385e"/><stop offset=".9" stop-color="#497293"/></linearGradient>
+  <path id="pin" fill="#0d203e" d="M0 0L-4 -67L-25 -51L-15 -65L-28 -59L-11 -83L-21 -75L-8 -101L-16 -96L-4 -118L-9 -114L0 -148L10 -112L6 -114L18 -91L9 -96L26 -75L12 -82L29 -55L16 -62L24 -51L3 -66L4 0Z"/>
+  <path id="etoile" fill="#ffeda9" d="M0 -9L2 -2L8 0L2 2L0 9L-2 2L-8 0L-2 -2Z"/>
+  <pattern id="constellation" width="276" height="139" patternUnits="userSpaceOnUse">
+   <g fill="#fffbd0"><circle cx="23" cy="103" r="1.8"/><circle cx="32" cy="22" r="1"/><circle cx="69" cy="97" r="1.1"/><circle cx="229" cy="42" r="1.5"/><circle cx="176" cy="72" r="1"/><circle cx="118" cy="46" r=".8"/><circle cx="198" cy="128" r="1.4"/></g>
+  </pattern>
+ </defs>
+ <path fill="url(#ciel)" d="M0 0H1200V260H0Z"/>
+ <path fill="url(#constellation)" opacity=".72" d="M0 0H1200V216H0Z"/>
+ <use href="#etoile" x="915" y="42"/><use href="#etoile" x="515" y="97"/><use href="#etoile" x="1134" y="93"/>
+ <path opacity=".25" fill="#b4eff6" d="M331 59L545 37L475 53L593 46L372 76L425 62ZM895 104L1067 90L1002 102L1186 94L970 115L1013 103ZM724 92L564 113L608 102L504 111L644 93L620 104Z"/>
+ <path fill="url(#brume)" d="M0 208L226 89L371 167L441 139L501 149L607 93L727 162L814 112L856 124L997 64L1063 105L1092 101L1200 144V260H0Z"/>
+ <path fill="#7fa4bc" opacity=".6" d="M917 102L997 64L1063 105L1018 90L1024 100L998 85L962 108L974 88L931 111ZM547 136L607 93L658 123L620 112L640 139L604 115L574 140L587 113Z"/>
+ <path fill="#233e62" d="M0 136L248 160L330 119L477 189L554 162L655 198L712 154L801 191L929 137L980 150L1112 117L1200 129V260H0Z"/>
+ <path fill="#8ad3d9" opacity=".4" d="M436 179L770 153L590 181L923 167L688 191L774 177ZM862 189L1184 144L1073 171L1151 166L1012 191L1062 174Z"/>
+ <path fill="#152c4b" d="M0 202L228 153L386 225L556 182L711 238L787 197L880 228L1200 147V260H0Z"/>
+ <g transform="translate(1168 252)"><use href="#pin"/><use href="#pin" transform="translate(-42 0) scale(.73)"/><use href="#pin" transform="translate(-112 26) scale(.66)"/><use href="#pin" transform="translate(37 20) scale(1.5)"/></g>
+ <path fill="#0d203e" d="M0 217L204 154L452 250L546 204L683 258L820 247L926 258L1200 184V260H0Z"/>
+</svg>

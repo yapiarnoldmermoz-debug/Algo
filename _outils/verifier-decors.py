@@ -36,7 +36,7 @@ def verifier(navigateur, largeur, pixel):
 
     ouvrir('?apparence=1', 'cosmos')
     page.wait_for_selector('#prefs[open]')
-    assert page.locator('#prefs [name=decor]').count() == 6
+    assert page.locator('#prefs [name=decor]').count() == 8
     choisir('classique')
     assert page.is_disabled(bouton) and not page.is_visible('#fond26')
     choisir('ocean')

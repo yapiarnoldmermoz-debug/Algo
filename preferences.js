@@ -6,13 +6,15 @@
  window.languesPDF={fr:'Français',en:'English',es:'Español',pt:'Português',de:'Deutsch',it:'Italiano'};
  const systeme=matchMedia('(prefers-color-scheme: dark)');
  const decors={cosmos:'Cosmos',ocean:'Océan',foret:'Forêt',horizon:'Horizon',sakura:'Sakura',classique:'Classique'};
+ const vivants={'itachi-vent':'Itachi · Corbeaux',vent:'Ayo · Vent d’automne'};
  const reduire=matchMedia('(prefers-reduced-motion: reduce)');
- const decorValide=k=>Object.hasOwn(decors,k)||!!portraits27.choisir(k);
+ const decorValide=k=>Object.hasOwn(decors,k)||Object.hasOwn(vivants,k)||!!portraits27.choisir(k);
  if(!decorValide(pref.decor))pref.decor=defaut.decor;
  const fond=document.createElement('div');
  fond.id='fond26';fond.setAttribute('aria-hidden','true');
  for(let i=0;i<12;i++)fond.append(document.createElement('i'));
  document.body.append(fond);
+ let film;
  const teinte=document.querySelector('meta[name="theme-color"]');
  function apparence(p){
   doc.classList.toggle('calme',!p.animation);
@@ -24,7 +26,10 @@
   doc.dataset.decor=p.decor;
   doc.classList.toggle('paysage26',p.decor!=='classique');
   doc.classList.toggle('pause26',!!portrait||!p.mouvement||!p.animation||reduire.matches);
-  if(teinte)teinte.content=portrait?.base||({cosmos:'#201a54',ocean:'#06325c',foret:'#053933',horizon:'#431a4d',sakura:'#501b46'})[p.decor]||'#312e81';
+  const lecture=p.decor==='itachi-vent'&&!doc.classList.contains('pause26');
+  if(lecture&&!film)film=filmDecor29(fond);
+  film?.(lecture);
+  if(teinte)teinte.content=portrait?.base||({cosmos:'#201a54',ocean:'#06325c',foret:'#053933',horizon:'#431a4d',sakura:'#501b46',vent:'#122748','itachi-vent':'#291522'})[p.decor]||'#312e81';
  }
  let dernierPortrait;
  const reinitialiser=()=>{
@@ -38,6 +43,9 @@
  if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>{
   const fichier=portraits27.choisir(pref.decor)?.fichier;
   if(fichier)navigator.serviceWorker.controller?.postMessage({type:'portrait',fichier});
+  if(doc.dataset.decor==='itachi-vent'&&!doc.classList.contains('pause26')){
+   navigator.serviceWorker.controller?.postMessage({type:'film'});
+  }
  });
  // Un retour depuis le cache de navigation doit reprendre les choix faits sur une autre page.
  const relireAspect=()=>{
@@ -55,6 +63,9 @@
  document.addEventListener('visibilitychange',()=>doc.classList.toggle('veille26',document.hidden));
  reinitialiser();
  const vocabulaire={
+ 'Fonds animés':'Live backgrounds','Itachi · Corbeaux':'Itachi · Crows','Ayo · Vent d’automne':'Ayo · Autumn wind',
+ 'Voir en grand':'Expand preview','Enregistrer ce décor':'Save background',
+ 'Fermer l’aperçu':'Close preview','Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.':'This portrait is still. Choose “Itachi · Crows” for motion.',
  'Les portraits sont fixes.':'Character images are still.',
  'Système':'System','Décor du site':'Site scenery','Océan':'Ocean','Forêt':'Forest','Horizon':'Sunset','Classique':'Classic',
  'Animer le fond':'Animate background','Mode':'Mode','Accent':'Accent','Assorti':'Matching',
@@ -154,6 +165,9 @@
  <div class="pref-options">
  <fieldset class="galerie26">
   <legend>Décor du site</legend><div class="liste26">${Object.entries(decors).map(([cle,nom])=>`<label data-decor="${cle}"><input type="radio" name="decor" value="${cle}"><i aria-hidden="true"></i><span>${nom}</span></label>`).join('')}</div>
+  <div class="titre29">Fonds animés</div>
+  <div class="liste26 vivants29">${Object.entries(vivants).map(([cle,nom])=>`<label data-decor="${cle}"><input type="radio" name="decor" value="${cle}"><i class="${cle==='itachi-vent'?'film-carte29':'ayo29'}" aria-hidden="true"></i><span>${nom}</span></label>`).join('')}</div>
+  <div id="details29" hidden><button type="button" id="agrandir29">Voir en grand</button><a href="https://www.tiktok.com/@noname_999991/video/7646649700447440136" target="_blank" rel="noopener noreferrer" translate="no">@noname_999991</a></div>
   <button id="ouvrir27" type="button" aria-haspopup="dialog" aria-controls="portraits27" translate="no"><i aria-hidden="true"></i><span><strong></strong><small></small></span><b aria-hidden="true">›</b></button>
   <label class="animer26">Animer le fond<input type="checkbox" name="mouvement" role="switch" aria-describedby="infoFond26"></label>
   <small class="motifInfo26" id="infoFond26" role="status"></small>
@@ -174,6 +188,14 @@
  <div id="essaiGuide"><small>Tu peux comparer les voix et ajouter tes répliques dans Mon profil.</small></div>
  </div><div class="bouton-pref"><button class="pref-ok">Enregistrer</button></div></form>`;
  document.body.append(boite);
+ const plein=document.createElement('dialog');plein.id='plein29';plein.setAttribute('aria-labelledby','titrePlein29');
+ plein.innerHTML=`<div class="ecran29" aria-hidden="true"></div>
+  <div class="actions29"><strong id="titrePlein29">Itachi · Corbeaux</strong><button type="button" id="fin29">Fermer l’aperçu</button></div>
+  <button type="button" id="sauver29">Enregistrer ce décor</button>`;
+ document.body.append(plein);
+ boite.querySelector('#agrandir29').onclick=()=>plein.showModal();
+ plein.querySelector('#fin29').onclick=()=>plein.close();
+ plein.querySelector('#sauver29').onclick=()=>{plein.close();sauver('itachi-vent')};
  const formulaire=boite.querySelector('form'),champs=formulaire.elements;
  const essai=document.getElementById('essaiGuide'),essayer=document.getElementById('essayerGuide');
  const resetEssai=()=>{
@@ -191,12 +213,14 @@
  const galerie=galeriePortraits27({
   bouton:boite.querySelector('#ouvrir27'),langue:()=>pref.interface,actuel:valeurDecor,
   previsualiser:code=>apercu(code),annuler:()=>apercu(),
+  versionAnimee:()=>{champs.decor.value='itachi-vent';apercu();plein.showModal()},
   enregistrer:code=>{apercu(code);sauver(code)}
  });
  function apercu(decor=valeurDecor()){
   const animation=champs.animation.checked;
   galerie.afficherBouton(decor);
-  const note=portraits27.choisir(decor)?'Les portraits sont fixes.':reduire.matches?'Les mouvements sont réduits sur cet appareil.':decor==='classique'?'Le décor classique est fixe.':
+  boite.querySelector('#details29').hidden=decor!=='itachi-vent';
+  const note=['anime-002','anime-006'].includes(decor)?'Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.':portraits27.choisir(decor)?'Les portraits sont fixes.':reduire.matches?'Les mouvements sont réduits sur cet appareil.':decor==='classique'?'Le décor classique est fixe.':
    !animation?'Active les animations du site pour animer le décor.':'';
   champs.mouvement.disabled=!!note;
   document.getElementById('infoFond26').textContent=note;
@@ -237,9 +261,14 @@
   if(pref.interface==='en')langue(document.body);
   const lien=new URL(location.href);
   const vue=lien.searchParams.get('apparence');
-  if(['1','anime'].includes(vue)&&!document.querySelector('dialog[open]')){
+  if(['1','anime','itachi','vent'].includes(vue)&&!document.querySelector('dialog[open]')){
    btn.click();
    if(vue==='anime')galerie.ouvrir();
+   if(vue==='itachi'||vue==='vent'){
+    champs.decor.value=vue==='itachi'?'itachi-vent':'vent';
+    apercu();
+    if(vue==='itachi')plein.showModal();
+   }
    lien.searchParams.delete('apparence');
    try{history.replaceState(history.state,'',lien)}catch{}
   }

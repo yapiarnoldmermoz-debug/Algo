@@ -1,18 +1,19 @@
 // Versionner ensemble la page et les ressources locales, sans toucher aux données des élèves.
 const prefix='algo-entrainement-';
-const version=prefix+'v28';
+const version=prefix+'v29';
 const root=self.registration.scope;
 const essentiel=['fonds-fomesoutra.js?v=19','index.html','bac.html','profil.html','commun.css','devoirs.html','bibliotheque.html',
   'cours-thermodynamique.html','cours-espaces-vectoriels.html','cours-raisonnements.html','qcm.js','symboles.js'];
 const tenues=['azur-','rose-','teo-azur-','teo-rose-'];
-const paysages=['cosmos','ocean','foret','horizon','sakura'].flatMap(d=>['decors/'+d+'.svg','decors/'+d+'-motifs.svg']);
-const outils=[...paysages,'supports/tp-physique.pdf','supports/tp-chimie.pdf','supports/expression.pdf','supports/cinetique.pdf','communaute.html','mina/teo-bonjour.webp','mina/teo-courage.webp','mina/teo-repos.webp','mina/teo-bravo.webp',
+const paysages=['cosmos','ocean','foret','horizon','sakura','vent'].flatMap(d=>['decors/'+d+'.svg','decors/'+d+'-motifs.svg']);
+const outils=[...paysages,'decors/ayo.svg','decors/ayo-vent.svg','decors/vent-fleurs.svg','decors/itachi-vent.webp','supports/tp-physique.pdf','supports/tp-chimie.pdf','supports/expression.pdf','supports/cinetique.pdf','communaute.html','mina/teo-bonjour.webp','mina/teo-courage.webp','mina/teo-repos.webp','mina/teo-bravo.webp',
   'moteurs/bash.js','moteurs/python.js','moteurs/katex.css','moteurs/katex.js',
   'pdf.min.mjs','pdf.worker.min.mjs','illustration.svg','univers.svg','mina/repos.webp','mina/bonjour.webp','mina/bravo.webp','mina/courage.webp','manifest.json','icon-192.png','icon-512.png'];
 const url=path=>new URL(path,root).href;
 // Le moteur de lecture des scans est mis en cache uniquement à la première utilisation.
 const jeu=['parcours.html','jeu/moteur.js?v=13','jeu/atelier-pc.js?v=13','jeu/rendu-pc.js?v=13','jeu/experience.js?v=13','jeu/missions.js?v=24','jeu/progression.js','jeu/informatique.glb','jeu/labo.glb'];
-const scans=['moteurs/peerjs.min.js',...tenues.flatMap(t=>['bonjour','courage','repos','bravo'].map(a=>'mina/'+t+a+'.webp')),
+const film='decors/itachi-vent.mp4';
+const scans=[film,'moteurs/peerjs.min.js',...tenues.flatMap(t=>['bonjour','courage','repos','bravo'].map(a=>'mina/'+t+a+'.webp')),
  ...jeu,'iles-du-vent/index.html',
  'langues/translator.js','langues/modeles.json','langues/worker/translator-worker.js',
  'langues/worker/bergamot-translator-worker.js','langues/worker/bergamot-translator-worker.wasm',
@@ -51,8 +52,9 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 
 // Préparer hors ligne uniquement la tenue choisie, sans recevoir de données du profil.
 self.addEventListener('message',event=>{
-  if(event.data?.type==='portrait'&&portrait(event.data.fichier)){
-    const adresse=repertoire+event.data.fichier;
+  const video=event.data?.type==='film';
+  if(video||(event.data?.type==='portrait'&&portrait(event.data.fichier))){
+    const adresse=video?url(film):repertoire+event.data.fichier;
     event.waitUntil(ouvrir().then(async cache=>{
       if(!await cache.match(adresse))await cache.add(adresse);
     }).catch(()=>{}));

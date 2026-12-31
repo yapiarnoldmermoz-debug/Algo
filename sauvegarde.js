@@ -25,7 +25,7 @@
   // Conserver le format et l’ordre des champs des sauvegardes antérieures.
   if(Object.hasOwn(v,'theme'))resultat.theme=selection(v.theme,['auto','clair','sombre']);
   if(Object.hasOwn(v,'couleur'))resultat.couleur=selection(v.couleur,['accord','violet','bleu','lagon']);
-  if(Object.hasOwn(v,'decor'))resultat.decor=portraits27.choisir(v.decor)?v.decor:selection(v.decor,['cosmos','ocean','foret','horizon','sakura','classique']);
+  if(Object.hasOwn(v,'decor'))resultat.decor=portraits27.choisir(v.decor)?v.decor:selection(v.decor,['cosmos','ocean','foret','horizon','sakura','classique','itachi-vent','vent']);
   if(Object.hasOwn(v,'mouvement'))resultat.mouvement=bool(v.mouvement);
   if(Object.hasOwn(v,'tableau'))resultat.tableau=bool(v.tableau);
   return resultat;

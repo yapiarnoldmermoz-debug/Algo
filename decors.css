@@ -193,3 +193,132 @@ body.concentration .bandeau:before,body:has(#end:not([hidden]),#quit,#v:not([hid
  .paysage26 :is(.bandeau,.intro)>div:first-of-type{max-width:63%}
 }
 html.veille26 #fond26 i,html.veille26 .portail .tete-parcours::after,html.veille26 :is(.bandeau,section.intro,.hero,.tete-parcours)::before{animation-play-state:paused!important}
+
+/* Fonds illustrés. L’affiche reste visible si la lecture est interrompue. */
+[data-decor=vent]{
+ --scene:url("decors/vent.svg");--motif:url("decors/vent-motifs.svg");--base:#122748;--voile:#0e2545;
+ --papier:#f2f7fc;--brume:#d2e8ef;--nuage:#ffe5cc;--bord-scene:#cfdeec;--encre-scene:#162342;
+ --marque:#096076;--ton:#09546e;--doux:#dcf3f7;--reflet:#92e4ef;--profond:#0b1930;--relief:#142845;--poudre:#203959;--ombre-scene:#15366217
+}
+[data-decor=itachi-vent]{
+ --scene:url("decors/itachi-vent.webp");--base:#291522;--voile:#381825;
+ --papier:#faf6f7;--brume:#efdadb;--nuage:#f5d6c5;--bord-scene:#e8d8dc;--encre-scene:#341a28;
+ --marque:#9f1f38;--ton:#901832;--doux:#fee6e9;--reflet:#ffbcc1;--profond:#180f18;--relief:#2b1a27;--poudre:#452738;--ombre-scene:#421a3116
+}
+:root{--ayo:url("decors/ayo.svg")}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-decor=vent]:not(.calme,.pause26,.veille26):not(:has(body.concentration,#end:not([hidden]),#quit,#v:not([hidden]))){--ayo:url("decors/ayo-vent.svg")}
+}
+:root:is([data-decor=vent],[data-decor=itachi-vent]){--menthe:#ffdc94}
+#prefs .titre29{margin:14px 0 7px;font:700 14px/1.3 system-ui;color:var(--ink)}
+#prefs .vivants29{grid-template-columns:repeat(2,minmax(0,1fr))}
+#prefs .vivants29 label{padding:3px 3px 7px;font-size:clamp(11px,3vw,13px)}
+#prefs .vivants29 i{position:relative;isolation:isolate;display:block;height:clamp(75px,11vh,108px);overflow:hidden;pointer-events:none}
+#prefs .vivants29 i.ayo29{background:var(--ayo) center bottom/auto 100% no-repeat,var(--scene) center/cover}
+#prefs .vivants29 i.film-carte29{background:var(--scene) 50% 46%/cover}
+#prefs #details29:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:6px 0}
+#prefs #details29 a{font-size:12px;font-weight:600;color:var(--accent10)}
+#portraits27 #vent27,#prefs #agrandir29,#plein29 button{
+ border:0;background:var(--a);color:#fff;font:650 14px/1.3 system-ui;border-radius:11px;padding:10px 12px;cursor:pointer;min-height:42px;white-space:normal
+}
+#portraits27 #vent27{margin-top:7px;background:#ffecbf;color:#381825;font-size:13px;min-height:37px;padding:7px 10px}
+#plein29{width:min(94vw,45dvh,470px);max-width:95vw;max-height:96dvh;box-sizing:border-box;border:0;border-radius:18px;background:#19131f;color:white;padding:0;overflow:auto}
+#plein29::backdrop{background:#0a0813db}
+#plein29 .ecran29{position:relative;height:min(70dvh,167vw,calc(96dvh - 116px));background:#100e17 url("decors/itachi-vent.webp") center/contain no-repeat}
+#plein29 .actions29{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:7px 12px;font-size:14px}
+#plein29 #fin29{padding:5px 8px;background:#ffffff12;color:#fff;font-size:12px}
+#plein29 #sauver29{margin:0 12px 12px;width:calc(100% - 24px);background:#ffcdab;color:#3c1425}
+@media(max-height:540px){#plein29{width:min(94vw,370px)}}
+video.film29{position:absolute;transform:none;border-radius:0;margin:0;background:transparent;display:block;pointer-events:none;user-select:none;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+video.film29[hidden]{display:none}
+#plein29 video.film29{object-fit:contain}
+:root[data-decor=itachi-vent] #fond26 i,:root[data-decor=itachi-vent] #fond26:after,
+:root:is([data-decor=vent],[data-decor=itachi-vent]) .tete-parcours::after{display:none}
+:root[data-decor=itachi-vent] #fond26:before,:root[data-decor=itachi-vent] #fond26 video{
+ inset:0 0 0 auto;width:max(48vw,57vh);height:100%;opacity:.24;
+ background:var(--scene) center/cover;object-position:center;
+ mask-image:linear-gradient(90deg,transparent,#000 48%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 48%)
+}
+#fond26:has(video.film29:not([hidden])):before{display:none}
+:root[data-decor=vent] #fond26:before{height:100%;background:var(--ayo) right -6vh bottom 15vh / auto 48vh no-repeat,var(--scene) center bottom/auto 66vh no-repeat;opacity:.22}
+:root[data-decor=vent] #fond26:after{background:url("decors/vent-fleurs.svg") left bottom/contain no-repeat;inset:auto auto 0 0;width:clamp(145px,21vw,384px);aspect-ratio:32/31;mask-image:none;opacity:.64;transform-origin:bottom left}
+@keyframes brise29{from{transform:skewX(2deg)}to{transform:skewX(-4deg)}}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-decor=vent]:not(.pause26,.veille26) #fond26:after{animation:brise29 2.8s ease-in-out infinite alternate}
+}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours){
+ --largeur29:48%;--droite29:0%;--haut29:100%;
+ isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(90deg,var(--base) 2%,var(--voile) 25%,transparent 85%),var(--scene) center/cover
+}
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours){
+ background:linear-gradient(103deg,#241625 6%,#421827 55%,#5a1728 100%)
+}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro)>:is(.art-page,svg){display:none}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours)::before,
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,.hero,.tete-parcours) video.film29{
+ position:absolute;content:'';width:var(--largeur29);height:var(--haut29);inset:0 var(--droite29) auto auto;opacity:1;
+ border-radius:0;pointer-events:none;z-index:-1;background:var(--ayo) center bottom/contain no-repeat;
+ animation:none!important;transform:none;mask-image:none
+}
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours)::before,
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,.hero,.tete-parcours) video.film29{
+ background:var(--scene) center 46%/cover;mask-image:linear-gradient(90deg,transparent,#000 24%);
+ object-position:50% 46%
+}
+:root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours):has(>video.film29:not([hidden]))::before{display:none}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .tete-parcours:has(.mina:not([hidden])){
+ --largeur29:29%;--droite29:32%
+}
+@media(min-width:721px){
+ :root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours){
+  --largeur29:min(37%,242px);--droite29:8%
+ }
+ :root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden])){
+  --largeur29:min(29%,242px);--droite29:max(32%,calc(46.5% - 121px))
+ }
+ :root[data-decor=itachi-vent] :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours)::before,
+ :root[data-decor=itachi-vent] :is(.bandeau,section.intro,.hero,.tete-parcours) video.film29{
+  mask-image:linear-gradient(90deg,transparent,#000 21% 79%,transparent)
+ }
+}
+:root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden])) video.film29,
+:root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden]))::before{
+ mask-image:linear-gradient(90deg,transparent,#000 24% 80%,transparent)
+}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .hero :is(h1,p){max-width:min(35vw,410px)}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .mina{flex-basis:31%;position:relative}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) #monEspace .bandeau.compact{--largeur29:28%;--droite29:17%}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) .bandeau :is(.outils-titre,button,a){position:relative}
+:root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro)>div:first-of-type{max-width:52%}
+:root[data-decor=vent] #prefs .pref-titre{background:var(--ayo) 76% 100% / auto 100% no-repeat,linear-gradient(90deg,var(--base),transparent),var(--scene) center/cover}
+:root[data-decor=itachi-vent] #prefs .pref-titre{background:linear-gradient(90deg,var(--base) 26%,transparent 68%,#28132199),var(--scene) 77% 45%/47% auto no-repeat,var(--base)}
+@media(max-width:940px){
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .tete-parcours .mina img{width:54px}
+}
+@media(max-width:720px){
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro,#accueil:not(.portail) .hero,.portail .tete-parcours),
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .tete-parcours:has(.mina:not([hidden])){
+  --largeur29:46%;--droite29:0%;--haut29:min(100%,146px)
+ }
+ :root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden])) video.film29,
+ :root[data-decor=itachi-vent] #accueil.portail .tete-parcours:has(.mina:not([hidden]))::before{
+  mask-composite:intersect;
+  mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000 75%,transparent)
+ }
+ :root[data-decor=vent] #accueil.portail .tete-parcours::before{background-position:0 0;background-size:auto 100%;mask-image:linear-gradient(#000 77%,transparent)}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .hero :is(h1,p,.kicker){max-width:60%;text-wrap:balance}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .hero h1{font-size:clamp(20px,5.8vw,28px)}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .mina{margin-top:17px}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro)>div:first-of-type{max-width:100%}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) :is(.bandeau,section.intro) :is(h1,p,.kicker){max-width:60%;overflow-wrap:anywhere}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #monEspace .bandeau.compact h1{max-width:44vw}
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #monEspace .bandeau.compact #portrait{width:17vw;height:17vw;max-width:75px;max-height:75px;object-fit:contain}
+ :root[data-decor=itachi-vent] #fond26:before,:root[data-decor=itachi-vent] #fond26 video{width:100%;opacity:.22;mask-image:none}
+ :root[data-decor=vent] #fond26:after{opacity:.26}
+}
+:root[data-decor=itachi-vent] body.concentration #fond26,
+:root[data-decor=vent] body.concentration #fond26{display:none}
+@media(max-width:360px){
+ :root:is([data-decor=vent],[data-decor=itachi-vent]) #accueil.portail .hero .kicker{font-size:10px;letter-spacing:1px}
+}
+@media print{.film29{display:none!important}}

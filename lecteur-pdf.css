@@ -1,0 +1,106 @@
+/* Lecteur en plein espace. Les pages elles-mêmes gardent leurs couleurs d'origine. */
+body:has(#v:not([hidden])) .site-top{display:none!important}
+body:has(#v:not([hidden])){background:var(--bg)}
+#v,#lecture36{--pale36:var(--pale-nuit,#edeeff);--actif36:var(--lien-nuit,#433aba);--fond36:var(--carte-nuit,#fff);--bord36:var(--trait-nuit,#dde2f3)}
+#v{max-width:1100px;padding:0 12px 15px}
+#v #barrePDF{display:flex;align-items:center;gap:18px;flex-wrap:nowrap;
+ margin:0 -12px 14px;padding:11px 16px 14px;background:var(--fond36);
+ box-shadow:0 4px 16px #1c255610;border-radius:0 0 16px 16px}
+#barrePDF .titrePDF36,#actionsPDF36,#v #pages,#v .numero36{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+#barrePDF .titrePDF36{flex:1;min-width:0}
+#v #docname{flex:1;min-width:0;padding:0 6px;order:0;font-size:15px;color:var(--ink)}
+#v #pages{width:auto;justify-content:flex-end;flex:none}
+#v #barrePDF :is(button,.btn),#lecture36 button{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;gap:6px;min-width:42px;min-height:42px;
+ padding:0 10px;font:650 14px/1.3 system-ui;border-radius:12px;margin:0;border:1px solid transparent;
+ background:var(--pale36);color:var(--actif36);box-shadow:none;transform:none}
+#v #barrePDF :is(.titrePDF36 button,.btn,#moins,#plus){background:transparent;color:var(--ink);padding:0 8px}
+#v #barrePDF #x{background:var(--pale36);color:var(--actif36)}
+#v #barrePDF :is(button:not(:disabled),.btn):hover,#lecture36 button:enabled:hover{border-color:currentColor}
+#barrePDF svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#v #barrePDF #signetsPDF.marque36{background:var(--pale36);color:var(--actif36)}
+#barrePDF .marque36 svg{fill:currentColor}
+#v .numero36{border:1px solid var(--bord36);border-radius:10px;font-size:13px;color:var(--mut);padding-right:6px;gap:3px;white-space:nowrap}
+#v #pagePDF{width:52px;font-size:16px;border:0;box-shadow:none;color:var(--ink);background:var(--bg);font-weight:700;padding:3px;appearance:textfield}
+#v #pagePDF::-webkit-inner-spin-button,#v #pagePDF::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#v #pages .numero36 button{min-height:34px;min-width:0;font-size:13px;padding:3px 8px;margin-left:4px;border-radius:8px}
+#v #barrePDF #textePDF{margin-left:6px;font-weight:700}
+#v #barrePDF #traduire{background:var(--fond36);border-color:var(--bord36)}
+#avancePDF36{position:absolute;left:1%;width:98%;bottom:0;display:block;height:4px;appearance:none;overflow:hidden;background:var(--pale36);border:none;border-radius:10px;accent-color:var(--actif36)}
+#avancePDF36::-webkit-progress-bar{background:var(--pale36)}
+#avancePDF36::-webkit-progress-value{background:var(--actif36);border-radius:10px}
+#v #p{max-width:900px;margin:auto}
+#v .pageDoc{box-shadow:0 3px 14px #14164113}
+#p .repere36{position:absolute;pointer-events:none;border-radius:2px;background:#ffcf38a1;mix-blend-mode:multiply;outline:2px solid #ffbd4185}
+#guides .reprendre36,#l .reprendre36{margin:3px 0 1px 5px;display:inline-block;font-size:12px;font-weight:650;line-height:1.4;padding:3px 7px;border-radius:8px;white-space:nowrap;color:var(--menthe-nuit,#065f56);background:var(--eau-nuit,#dbf7ee)}
+#guides .guide-public small:has(.reprendre36){flex-wrap:wrap}
+#lecture36{color:var(--ink);border:1px solid var(--bord36);background:var(--fond36);border-radius:21px;width:min(660px,94vw);max-width:94vw;max-height:91vh;max-height:92dvh;box-shadow:0 26px 80px #11163455;padding:0;overflow:auto;overscroll-behavior:contain;text-align:left}
+#lecture36[open]{display:flex;flex-direction:column}
+#lecture36>*{flex:none}
+#lecture36 .entete36{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(115deg,#1c2659,#4b42bc);color:#fff;padding:15px 18px 15px 22px}
+#lecture36 h2{color:white;font:700 20px/1.24 system-ui;letter-spacing:-.025em;margin:0;padding:0}
+#lecture36 h3{font-size:17px;color:var(--ink);margin:20px 0 7px}
+#lecture36 .fermer36{font:25px/1 system-ui;color:white;background:#ffffff25}
+#lecture36 .corps36{flex:1 1 auto;min-height:90px;overflow:auto;overscroll-behavior:contain;padding:18px 22px;line-height:1.5}
+#lecture36 .rang36{display:flex;align-items:center;gap:8px}
+#lecture36 .rang36+.rang36{margin-top:8px}
+#lecture36 .principal36{background:var(--actif36);color:var(--fond36)}
+#lecture36 .aide36{color:var(--mut);font-size:14px;line-height:1.5;margin:10px 0}
+#lecture36 label{font-size:15px;margin:0 0 7px;font-weight:700}
+#lecture36 :is(input,textarea){display:block;min-height:44px;width:100%;border-radius:11px;border:1px solid var(--bord36);color:var(--ink);background:var(--bg);padding:10px 13px;font:16px/1.45 system-ui}
+#lecture36 textarea{margin:0 0 10px;resize:vertical}
+#lecture36 .retirer36{background:transparent;color:var(--alerte-nuit,#ae2c49)}
+#lecture36 #form36{padding:18px 22px 0}
+#lecture36 #form36 button{height:46px;width:46px}
+#lecture36 #compte36{margin:12px 22px}
+#lecture36 #resultats36{min-height:0;padding-top:0}
+#lecture36 #resultats36:empty{padding-bottom:4px}
+#lecture36 .resultat36{flex:1;display:block;width:100%;white-space:normal;text-align:left;border:1px solid var(--bord36);padding:11px 14px;background:var(--fond36);color:var(--ink);font-weight:450;font-size:15px;overflow-wrap:anywhere;line-height:1.55}
+#lecture36 .resultat36 strong{display:block;color:var(--actif36);font-weight:700;font-size:14px;padding-bottom:3px}
+#lecture36 .resultat36+.resultat36{margin-top:9px}
+#lecture36 mark{color:#231b05;background:#ffe290;border-radius:3px}
+#lecture36 .reglage36,#lecture36 .pied36{padding:12px 22px;border-bottom:1px solid var(--bord36)}
+#lecture36 .pied36{justify-content:space-between;border-top:1px solid var(--bord36);border-bottom:none}
+#lecture36 #suite36{justify-content:center}
+#lecture36 #copie36{margin-left:auto}
+#lecture36 #avis36{margin:0 0 20px}
+#lecture36 #passage36{border:none;border-radius:0;background:transparent;padding:0;color:var(--ink);font:400 20px/1.62 system-ui;letter-spacing:normal;white-space:pre-wrap;overflow-wrap:anywhere;display:block;box-shadow:none}
+#lecture36 #ocr36{margin-top:16px}
+#lecture36 .pied36 button{min-width:50px}
+#lecture36 #numero36{font-size:15px}
+@media(max-width:930px){
+ #v #barrePDF{flex-direction:column;gap:4px;padding:6px 10px 10px}
+ #v .titrePDF36{width:100%}
+ #v #pages{width:100%;justify-content:center;gap:4px}
+ #v #docname{font-size:14px}
+}
+@media(max-width:520px){
+ #v{padding-inline:7px}
+ #v #barrePDF{padding-inline:6px;margin:0 -7px 9px;gap:1px}
+ #v #pages{justify-content:space-between;gap:2px}
+ #v #barrePDF #textePDF span{display:none}
+ #v #barrePDF #textePDF{margin-left:0;font-size:16px}
+ #v #barrePDF :is(#textePDF,#traduire){padding-inline:7px;font-size:13px}
+ #v #pages .numero36 button{padding-inline:6px}
+ #v #pagePDF{width:42px}
+ #v #docname{font-size:13px;padding-inline:2px}
+ #lecture36 :is(.corps36,.reglage36,.pied36,.entete36,#form36){padding-inline:14px}
+ #lecture36 #compte36{margin-inline:14px}
+ #lecture36 h2{font-size:18px}
+ #lecture36 .aide36{font-size:13px}
+}
+@media(max-width:379px){
+ #v #pages .numero36 button{display:none}
+ #v #barrePDF .titrePDF36,#v #actionsPDF36{gap:0}
+ #lecture36 #enregistrer36{flex:1}
+ #lecture36 #export36{font-size:12px;padding-inline:6px}
+}
+@media(max-height:480px) and (min-width:590px){
+ #v #barrePDF{flex-direction:row;gap:2px}
+ #v #pages{width:auto}
+ #v #barrePDF #textePDF span,#v #pages .numero36 button{display:none}
+}
+#lecture36 #passage36 :is(p,h3,h4,pre){font:inherit;letter-spacing:inherit;color:inherit;white-space:pre-wrap;margin:0 0 .64em;line-height:1.55}
+#lecture36 #passage36 h3{font-size:1.18em;line-height:1.3;font-weight:750;letter-spacing:-.025em}
+#lecture36 #passage36 h4{font-weight:680;color:var(--actif36);margin:.8em 0 .3em}
+#lecture36 #passage36 pre{font:500 .92em/1.6 ui-monospace,monospace;background:var(--bg);padding:.75em;border-radius:13px;overflow-wrap:anywhere}

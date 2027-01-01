@@ -40,8 +40,8 @@
  // Les liens vers une fiche interne sont attachés à leur matière et à la liste des guides.
  const interne=livre&&cible&&fomesoutra.cours(cible).support===livre;
  const ouvrage=guides.find(g=>livre&&(g[4]||g[0])===livre);
- let pageInitiale=1;
- if(ouvrage){if(!interne){parcours.effacer();filtre.value=ouvrage[0]}pageInitiale=Math.max(1,Math.min(ouvrage[2],parseInt(requete.get('page'),10)||1))}
+ let pageInitiale;
+ if(ouvrage){if(!interne){parcours.effacer();filtre.value=ouvrage[0]}if(requete.has('page'))pageInitiale=Math.max(1,Math.min(ouvrage[2],parseInt(requete.get('page'),10)||1))}
  else if(matieres.has(cours)){parcours.effacer();filtre.value=cours}
  function liste(){
   const chemin=parcours.selection(),matiere=chemin.find(e=>!e.enfants);
@@ -96,11 +96,12 @@
      if(i){
       if(!db||adding){info.textContent='Enregistrement indisponible. Réessaie dans un instant.';return}
       openAdd();$('m').value=matieres.get(k);await add([f]);
-     }else if(!viewer&&!document.querySelector('dialog[open]')){const page=pageInitiale;pageInitiale=1;await read({f,n:titre},page)}
+     }else if(!viewer&&!document.querySelector('dialog[open]')){const page=pageInitiale;pageInitiale=undefined;await read({f,n:titre,livre:id},page)}
     }catch{info.textContent='Connexion nécessaire pour la première ouverture de ce cours.'}
     finally{b.removeAttribute('aria-busy');texte.textContent=ancien;attente=false;window.dispatchEvent(new Event('guideconsulte'))}
    });
    card.dataset.livre=id;
+   outilsPDF.indication(card.querySelector('small'),{livre:id});
    const hors=document.createElement('button');
    hors.className='copie35';hors.type='button';hors.textContent='Hors ligne';
    hors.setAttribute('aria-label','Gérer hors connexion · '+nom);

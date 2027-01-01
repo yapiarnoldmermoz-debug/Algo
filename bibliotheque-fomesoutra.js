@@ -84,7 +84,7 @@ const catalogueFS=(()=>{
   if(lireAuDepart){
    const id=lireAuDepart;lireAuDepart=0;
    const url=new URL(location.href);url.searchParams.delete('lire');url.searchParams.delete('pageFS');history.replaceState(history.state,'',url);
-   if(locaux.has(id)&&resultats.some(d=>d.id===id)&&!viewer&&!document.querySelector('dialog[open]'))read(locaux.get(id),Math.min(documents[id][3],Math.max(1,parseInt(query.get('pageFS'),10)||1)));
+   if(locaux.has(id)&&resultats.some(d=>d.id===id)&&!viewer&&!document.querySelector('dialog[open]'))read(locaux.get(id),query.has('pageFS')?Math.min(documents[id][3],Math.max(1,parseInt(query.get('pageFS'),10)||1)):undefined);
   }
  }
  // La base peut répondre avant le chargement du catalogue, surtout sur mobile.

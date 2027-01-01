@@ -86,6 +86,7 @@ function dessinPage(nom){
    ['Devoirs et corrigés','Entraînement','devoirs.html','exercices'],
    ['Mes PDF privés','Bibliothèque','bibliotheque.html#prive'],['Cours pour tous','Bibliothèque','bibliotheque.html','livres pdf'],
    ['Communauté','Entraide','communaute.html','aide message binome'],
+   ['Hors connexion','Téléchargements et installation','./?outil=horsligne','offline espace stockage cache internet pdf livre installer application'],
    ['Paramètres','Apparence et préférences','./?apparence=1','reglages langue theme sombre animation'],
    ['Personnages d’animé','Fonds et vidéos','./?apparence=anime','decor manga fond itachi luffy naruto'],
    ['Mon profil','Mon espace','profil.html','avatar guide connexion google gmail compte invité deconnexion'],

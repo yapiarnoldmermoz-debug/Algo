@@ -39,7 +39,7 @@
  const livre=requete.get('livre');
  // Les liens vers une fiche interne sont attachés à leur matière et à la liste des guides.
  const interne=livre&&cible&&fomesoutra.cours(cible).support===livre;
- const ouvrage=guides.find(g=>livre&&(interne?!g[4]&&g[0]===livre:g[4]===livre));
+ const ouvrage=guides.find(g=>livre&&(g[4]||g[0])===livre);
  let pageInitiale=1;
  if(ouvrage){if(!interne){parcours.effacer();filtre.value=ouvrage[0]}pageInitiale=Math.max(1,Math.min(ouvrage[2],parseInt(requete.get('page'),10)||1))}
  else if(matieres.has(cours)){parcours.effacer();filtre.value=cours}
@@ -98,9 +98,14 @@
       openAdd();$('m').value=matieres.get(k);await add([f]);
      }else if(!viewer&&!document.querySelector('dialog[open]')){const page=pageInitiale;pageInitiale=1;await read({f,n:titre},page)}
     }catch{info.textContent='Connexion nécessaire pour la première ouverture de ce cours.'}
-    finally{b.removeAttribute('aria-busy');texte.textContent=ancien;attente=false}
+    finally{b.removeAttribute('aria-busy');texte.textContent=ancien;attente=false;window.dispatchEvent(new Event('guideconsulte'))}
    });
    card.dataset.livre=id;
+   const hors=document.createElement('button');
+   hors.className='copie35';hors.type='button';hors.textContent='Hors ligne';
+   hors.setAttribute('aria-label','Gérer hors connexion · '+nom);
+   hors.onclick=()=>window.dispatchEvent(new CustomEvent('ouvrirhorsligne',{detail:id}));
+   card.querySelector('div').append(hors);
    card.onclick=e=>{if(!e.target.closest('button,a'))couverture.click()};
    grille.append(card);
   }

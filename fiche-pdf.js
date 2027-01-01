@@ -17,9 +17,22 @@ const etudierPDF=(()=>{
   }
   return nettoyer(chaine);
  }
- // Écarter les en-têtes récurrents, les numéros et les lignes de formules isolées.
+ // Les guides ont des rubriques distinctes. Séparer la leçon du code,
+ // de l'exercice et de la correction avant de créer des questions.
+ function sections(brut){
+  if(!/^ALGOENTRA[IÎ]NE\b/i.test(brut))return;
+  const titre=brut.split('\n',2)[1]?.trim();
+  const notion=brut.match(/\n01\s+La notion\n([\s\S]+?)\nExemple\b/i);
+  const l1=!notion&&brut.match(/^[^\n]+\n[^\n]+\n([\s\S]+?)\nEXEMPLE RÉSOLU\n/i);
+  if(!titre||!(notion||l1))return;
+  const vigilance=brut.match(/\nPoint de vigilance\n([\s\S]+?)\n03\s+/i)?.[1]||'';
+  const exercice=brut.match(/À toi de jouer\n([\s\S]+?)\n(?:Corrigé|Correction)\n([\s\S]+?)\n(?:Reprendre ce chapitre|Guide de révision|Fiche \d)/i);
+  return {titre,notion:!!notion,texte:(notion||l1)[1],vigilance,exercice};
+ }
  function candidats(texte,page){
-  const lignes=nettoyer(texte).split('\n').filter(l=>l.length>1&&!/^(?:\d{1,4}|page \d+|https?:\/\/|www\.|sommaire|bibliographie|table des mati[eè]res)\b[ ./\d]*$/i.test(l));
+  const brut=nettoyer(texte),guide=sections(brut);
+  const selection=guide?guide.texte+'\n'+guide.vigilance:brut;
+  const lignes=selection.split('\n').filter(l=>l.length>1&&!/^(?:\d{1,4}|page \d+|https?:\/\/|www\.|sommaire|bibliographie|table des mati[eè]res)\b[ ./\d]*$/i.test(l));
   const paragraphes=[];
   for(const l of lignes){
    const last=paragraphes.length-1;
@@ -30,6 +43,7 @@ const etudierPDF=(()=>{
   for(const phrase of paragraphes.flatMap(s=>s.split(/(?<=[.!?;])\s+(?=[A-ZÀ-Ü0-9•])/u))){
    const txt=phrase.replace(/^[\s\d.)•▪–-]+/,'').trim();
    if(txt.length<20||txt.length>490||txt.includes('http')||/\.{4,}/.test(txt))continue;
+   if(/(?:\b(?:FinSi|FinPour|FinTantQue|FinAlgorithme|FinFonction)\b|(?:<-.*){2}|[{}].*[{}]|^.{0,30}\? *$)/i.test(txt))continue;
    const mots=lexique(txt);
    if(!mots.length||(txt.match(/\p{L}/gu)||[]).length<txt.length*.52)continue;
    const def=/\b(?:est|sont|signifie|désigne|représente|appelle|contient|consiste|permet|correspond|définit|sert|utilise|mesure|is|are|means)\b/i.test(txt);
@@ -66,7 +80,7 @@ const etudierPDF=(()=>{
    faits.add(e.txt);
    const def=e.txt.match(/^(.{3,58}?)\s+(est|sont|désigne|représente|permet|sert|signifie|consiste|correspond|mesure|contient|utilise)\s+(.{9,})/i);
    let q,r;
-   if(def&&def[1].split(' ').length<=7&&!/[,;=]|^(?:il|elle|ce|ces|cela|on|cette|lorsque|ainsi|si|dans|c['’]|ils|elles)\b/i.test(def[1])){
+   if(def&&def[1].split(' ').length<=7&&!/\b(qui|que|suivantes?|précédentes?|corrigé|question|exemple)\b/i.test(def[1])&&!/[,;=]|^(?:il|elle|ce|ces|cela|on|cette|lorsque|ainsi|si|dans|c['’]|ils|elles)\b/i.test(def[1])){
     const sujet=def[1].replace(/^(Le|La|Les|Un|Une|Des|L['’])\b/,s=>s.toLowerCase());
     const verbe=def[2].toLowerCase(),mot=def[3].split(' ')[0];
     const debut={est:'Comment définir',sont:'Comment décrire',désigne:'Que désigne',signifie:'Que signifie',permet:'Que permet',représente:'Que représente',sert:'À quoi sert',consiste:'En quoi consiste',correspond:'À quoi correspond',mesure:'Que mesure',contient:'Que contient',utilise:'Que peut utiliser'};
@@ -85,7 +99,7 @@ const etudierPDF=(()=>{
     if(masque===e.txt)continue;
     q='Quel mot manque ?\n\n'+masque;r=mot+'\n\n'+e.txt;
    }
-   cartes.push({q,r,source:'Page '+e.page});
+   cartes.push({q,r,page:e.page,source:'Page '+e.page});
    if(cartes.length>=18)break;
   }
   const resume=extrait.map(e=>{
@@ -188,7 +202,12 @@ const etudierPDF=(()=>{
    note.textContent='Pages '+fiche.deb+' à '+fiche.fin+' sur '+fiche.total+' · '+(fiche.scan?'Avec reconnaissance de texte':'Texte du PDF');
    form.elements.deb.value=fiche.deb;form.elements.fin.value=fiche.fin;
    const bouton=element('button','Réviser les flashcards ('+fiche.cartes.length+')');bouton.className='fort';
-   bouton.onclick=()=>reviserCartes(item.n,fiche.cartes,key);
+   bouton.onclick=()=>{
+    // Les anciennes fiches indiquaient la page dans le libellé seulement.
+    const cartes=fiche.cartes.map(c=>({...c,page:c.page||Number(/^Page (\d+)$/.exec(c.source)?.[1])}));
+    const possibles=cartes.every(c=>Number.isInteger(c.page)&&c.page>=1&&c.page<=fiche.total);
+    reviserCartes(item.n,cartes,key,possibles?page=>{fen.close();read(item,page)}:undefined);
+   };
    element('h3','Résumé');
    element('small','Idées principales du document, avec leur contexte quand il est disponible. Touche le numéro pour retrouver le passage.');
    const titres=[...new Set(fiche.resume.map(v=>v.titre).filter(Boolean))];
@@ -287,5 +306,5 @@ const etudierPDF=(()=>{
   else analyser(1,null,false);
  };
 
- return Object.assign(etudier,{texte:textePage,ocr,scanner,candidats,fabriquer});
+ return Object.assign(etudier,{texte:textePage,ocr,scanner,candidats,fabriquer,sections});
 })();

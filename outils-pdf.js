@@ -30,7 +30,7 @@ const outilsPDF=(()=>{
  }
  function oublier(item){
   const ref=identifiant(item);
-  if(ref){ecrire('page36/'+ref,null);ecrire('signets36/'+ref,null)}
+  if(ref){ecrire('page36/'+ref,null);ecrire('signets36/'+ref,null);revisionLivre.effacer(ref)}
  }
  function indication(zone,item){
   const ref=identifiant(item);
@@ -372,12 +372,15 @@ const outilsPDF=(()=>{
   }
   document.addEventListener('keydown',touches);
   lecture.onclick=texte;signet.onclick=notes;recherche.onclick=chercher;
+  // Garder la dernière fiche seulement pendant la lecture de ce fichier.
+  const session={};
+  $('reviserPDF').onclick=()=>revisionLivre.ouvrir({session,item,ref,total,numero:position(),aller,extraire,fenetre,signets:signets(ref)});
   function fermer(){
    ferme=true;enregistrer();dialogue?.close();
    document.removeEventListener('keydown',touches);
    window.removeEventListener('pagehide',enregistrer);
    document.removeEventListener('visibilitychange',changement);
-   lecture.onclick=signet.onclick=recherche.onclick=null;
+   $('reviserPDF').onclick=lecture.onclick=signet.onclick=recherche.onclick=null;
   }
   return {derniere:derniere(ref),suivre,surligner,fermer};
  }

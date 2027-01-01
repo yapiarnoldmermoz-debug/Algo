@@ -80,5 +80,10 @@ const memoire=(()=>{
   }
   rendre();d.showModal();
  }
- return {erreur,ouvrir,nombre,qcm,oublierPDF};
+ function oublierCartePDF(id){
+  if(!id.startsWith('pdf/'))return;
+  const liste=lire();
+  if(liste.some(e=>e.id===id))sauver(liste.filter(e=>e.id!==id));
+ }
+ return {erreur,ouvrir,nombre,qcm,oublierPDF,oublierCartePDF};
 })();

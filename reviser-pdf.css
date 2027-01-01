@@ -1,0 +1,56 @@
+/* Une seule entrée de révision dans la barre. Le panneau reprend les couleurs du lecteur. */
+#v #barrePDF #reviserPDF{background:var(--actif36);color:var(--fond36);gap:6px;padding-inline:11px}
+#v #barrePDF #reviserPDF:hover{filter:brightness(1.1)}
+#lecture36:has(#atelier37){width:min(594px,95vw)}
+#lecture36 #atelier37{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;line-height:1.48}
+#atelier37 .defile37{padding:2px 22px 20px;min-height:95px;overflow-y:auto;overscroll-behavior:contain}
+#atelier37 .choix37{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--pale36);border-radius:15px;margin:16px 22px}
+#lecture36 #atelier37 button{white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding:8px 12px;min-height:43px;flex-shrink:1}
+#lecture36 #atelier37 :is([aria-pressed=true],.principal37){color:var(--fond36);background:var(--actif36)}
+#lecture36 #atelier37 #generer37{width:100%;min-height:48px;font-size:16px;margin:5px 0 0}
+#lecture36 #atelier37 button:disabled{opacity:.75}
+#lecture36 #atelier37 :is(.action37,.retirer37){background:transparent;padding:6px}
+#lecture36 #atelier37 .retirer37{color:var(--alerte-nuit,#a12940)}
+#atelier37 label{display:block;margin:0 0 10px;font-size:15px}
+#atelier37 select{width:100%;min-height:46px;color:var(--ink);border-radius:11px;background:var(--bg);border:1px solid var(--bord36);font-size:16px;padding:8px 12px}
+#atelier37 #plage37{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#atelier37 #plage37 label{min-width:0}
+#atelier37 :is(input,textarea){margin-top:5px}
+#lecture36 #atelier37 .scan37{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:500;min-height:45px;margin:7px 0}
+#lecture36 #atelier37 input[type=checkbox]{width:19px;height:19px;min-height:0;margin:0;flex:none;accent-color:var(--actif36)}
+#atelier37 :is(.indice37,#marques37,#statut37){font-size:14px;line-height:1.5;color:var(--mut);margin:10px 0 0}
+#atelier37 #infoScan37{margin:0 0 12px}
+#atelier37 #statut37:not(:empty){margin:0;padding:12px 22px;border-top:1px solid var(--bord36);font-weight:600;color:var(--ink)}
+#atelier37 #travail37{display:flex;align-items:center;gap:15px;padding:18px 0}
+#atelier37 progress{flex:1;min-width:0;accent-color:var(--actif36);height:13px}
+#atelier37 .ligne37{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}
+#atelier37 #resultat37>.ligne37:first-child{margin-top:0;justify-content:space-between}
+#atelier37 #resultat37>.ligne37:nth-child(2) button{flex:1 1 150px}
+#atelier37 .idee37{padding:14px 16px;border-radius:16px;border:1px solid var(--bord36);margin:10px 0 0;overflow-wrap:anywhere}
+#atelier37 .idee37 .ligne37 strong{min-width:100px;flex:1;line-height:1.32}
+#atelier37 .idee37 .ligne37{margin:0 0 10px}
+#atelier37 .idee37 .ligne37:last-child{margin:5px 0 -6px}
+#atelier37 .idee37 :is(.ligne37 span,p){margin:0}
+#atelier37 .idee37 p+p{margin-top:10px}
+#atelier37 :is(.idee37 p,.idee37>strong){font-size:16px;line-height:1.56;white-space:pre-wrap}
+#atelier37 .idee37 aside,#atelier37 .avertir37,#atelier37 .vide37{display:block;margin-top:12px;background:var(--eau-nuit,#def8f2);color:var(--menthe-nuit,#0a5951);font-size:14px;border-radius:11px;padding:11px 13px}
+#atelier37 .avertir37{background:var(--or-nuit,#fff5e0);color:var(--miel-nuit,#744500)}
+#atelier37 a,#atelier37 summary{display:block;color:var(--actif36);min-height:40px;padding-block:9px;margin-top:5px;font-size:14px;font-weight:650}
+#atelier37 summary{display:list-item}
+#atelier37 #edition37 .ligne37{margin-top:12px}
+#atelier37 #origine37{max-width:148px}
+.jeu-cartes button.source37{background:var(--eau-nuit,#d9f6f0);color:var(--menthe-nuit,#065c53);border-color:transparent;min-height:40px;font-size:13px;padding:6px 10px}
+@media(max-width:530px){
+ #v #barrePDF #reviserPDF{padding-inline:8px;font-size:13px}
+ #v #barrePDF #reviserPDF svg{display:none}
+ #v #barrePDF #actionsPDF36{gap:0}
+ #atelier37 .choix37{margin:12px}
+ #atelier37 .defile37{padding-inline:13px}
+ #lecture36 #atelier37 button{padding-inline:9px}
+ #atelier37 .idee37{padding:12px}
+ #atelier37 #statut37:not(:empty){padding:10px 13px}
+ .jeu-cartes .stats-cartes{gap:4px}
+ .jeu-cartes .stats-cartes :is(b,button){font-size:13px}
+ .jeu-cartes .stats-cartes button{padding-inline:7px}
+}
+#lecture36 #atelier37 #reprendre37{margin-bottom:14px;width:100%}

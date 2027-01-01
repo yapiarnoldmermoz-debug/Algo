@@ -1,5 +1,5 @@
 // Les deux faces et la saisie sont construites en texte brut, même pour un PDF.
-function reviserCartes(titre,cartes,cle){
+function reviserCartes(titre,cartes,cle,ouvrirSource){
  if(!cartes.length)return;
  const boite=document.createElement('dialog');
  boite.className='jeu-cartes';boite.setAttribute('aria-labelledby','titre-cartes');
@@ -21,6 +21,11 @@ function reviserCartes(titre,cartes,cle){
  el('h2').textContent=titre;
  el('.fermer-cartes').onclick=()=>boite.close();
  boite.onclose=()=>boite.remove();
+ let pageSource;
+ if(ouvrirSource){
+  pageSource=document.createElement('button');pageSource.className='source37';pageSource.type='button';
+  el('.stats-cartes b').after(pageSource);
+ }
  const ident='flash6/'+cle,tout=cartes.map((_,i)=>i),saisies={};
  let note={},ordre=[...tout],pos=0;
  try{
@@ -32,7 +37,7 @@ function reviserCartes(titre,cartes,cle){
   const carte=cartes[ordre[pos]];
   if(!ok&&typeof memoire!=='undefined'){
    const id=carte.id??ordre[pos];
-   memoire.erreur((cle.startsWith('perso/')?'pdf/'+String(id).split('-')[0]+'/perso':cle)+'/'+id,carte.source||titre,carte.q,carte.r);
+   memoire.erreur((cle.startsWith('perso/')?'pdf/'+String(id).split('-')[0]+'/perso':cle)+'/'+id,ouvrirSource?titre+' · p. '+carte.page:carte.source||titre,carte.q,carte.r);
   }
   note[cartes[ordre[pos]].id??ordre[pos]]=ok;
   try{stockage.setItem(ident,JSON.stringify(note))}catch{}
@@ -56,7 +61,9 @@ function reviserCartes(titre,cartes,cle){
   if(retourne){
    const texte=champ.value.trim();
    if(texte){
-    const eq=net(texte)===net(carte.r);
+    // Une réponse à trou peut se limiter au mot demandé, sans recopier le contexte.
+    const court=carte.q.startsWith('Quel mot manque ?')?carte.r.split('\n\n')[0]:null;
+    const eq=net(texte)===net(carte.r)||(court&&net(texte)===net(court));
     const titre=document.createElement('b');
     titre.textContent=eq?'Réponse identique au corrigé !':'Ta réponse · compare avec le verso';
     bilan.classList.toggle('identique',eq);bilan.append(titre,document.createTextNode(texte));
@@ -73,6 +80,14 @@ function reviserCartes(titre,cartes,cle){
  function rendre(){
   const fin=pos>=ordre.length,connues=tout.filter(i=>etat(i)===true),difficiles=tout.filter(i=>etat(i)===false);
   const carte=cartes[ordre[pos]];
+  if(pageSource){
+   pageSource.hidden=fin;
+   if(!fin){
+    pageSource.textContent='Page '+carte.page;
+    pageSource.setAttribute('aria-label','Lire la page '+carte.page+' dans le PDF');
+    pageSource.onclick=()=>{boite.close();ouvrirSource(carte.page)};
+   }
+  }
   el('progress').max=ordre.length;el('progress').value=pos;
   el('.stats-cartes b').textContent=fin?'Série terminée':'Carte '+(pos+1)+' sur '+ordre.length;
   el('.melanger').hidden=fin||ordre.length<2;

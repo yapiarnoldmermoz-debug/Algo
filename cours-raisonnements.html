@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-k3wTAV0XeCu24ELVjnjN0Gp5XIS7vfRIK0TOIVsW0Ak=' 'sha256-pbFX52MEDy8j/lMRIsF9T/Z4YA7/HAvUb1qW234bIiU=' 'sha256-kjn/EeEF3at4AaUp3JoHWIXNwSob+afaoXPpheIExbw=' 'sha256-TGCLoktTC0Olyz4y9bD5xWO2Ajj1bWXDBdl9SG1zFS4=' 'sha256-IQwhixjTgLK0AORB2zA4rRVl/lp6s5IhX1yFNypOE/Y=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-3ZD1YeqpVNsemM+lnWy2qc91oqkegTia3T64JH4ehFE=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU=' 'sha256-NbMviZRFca+U6oIsu0zqS93z4vTSq+Tv6gWzX+/BCoo='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-JF+4NCExL3ZXOpQbRp1EnQfPugRq+9c8pz0+x6cH/yU=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-k3wTAV0XeCu24ELVjnjN0Gp5XIS7vfRIK0TOIVsW0Ak=' 'sha256-pbFX52MEDy8j/lMRIsF9T/Z4YA7/HAvUb1qW234bIiU=' 'sha256-kjn/EeEF3at4AaUp3JoHWIXNwSob+afaoXPpheIExbw=' 'sha256-TGCLoktTC0Olyz4y9bD5xWO2Ajj1bWXDBdl9SG1zFS4=' 'sha256-IQwhixjTgLK0AORB2zA4rRVl/lp6s5IhX1yFNypOE/Y=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-3ZD1YeqpVNsemM+lnWy2qc91oqkegTia3T64JH4ehFE=' 'sha256-CZohy8p9lkedSMGVda8tTo8oWCiCScv6G4NCvXNCaiU=' 'sha256-NbMviZRFca+U6oIsu0zqS93z4vTSq+Tv6gWzX+/BCoo='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : récurrence et contraposée</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -1366,7 +1366,7 @@ html.cinema31 #fond26:before{
 <button id="concentrer" title="Mode concentration" aria-label="Mode concentration" aria-pressed="false" hidden><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5m5-3h8"/></svg><span>Quitter</span></button>
 </header><script data-source="flashcards.js">
 // Les deux faces et la saisie sont construites en texte brut, même pour un PDF.
-function reviserCartes(titre,cartes,cle){
+function reviserCartes(titre,cartes,cle,ouvrirSource){
  if(!cartes.length)return;
  const boite=document.createElement('dialog');
  boite.className='jeu-cartes';boite.setAttribute('aria-labelledby','titre-cartes');
@@ -1388,6 +1388,11 @@ function reviserCartes(titre,cartes,cle){
  el('h2').textContent=titre;
  el('.fermer-cartes').onclick=()=>boite.close();
  boite.onclose=()=>boite.remove();
+ let pageSource;
+ if(ouvrirSource){
+  pageSource=document.createElement('button');pageSource.className='source37';pageSource.type='button';
+  el('.stats-cartes b').after(pageSource);
+ }
  const ident='flash6/'+cle,tout=cartes.map((_,i)=>i),saisies={};
  let note={},ordre=[...tout],pos=0;
  try{
@@ -1399,7 +1404,7 @@ function reviserCartes(titre,cartes,cle){
   const carte=cartes[ordre[pos]];
   if(!ok&&typeof memoire!=='undefined'){
    const id=carte.id??ordre[pos];
-   memoire.erreur((cle.startsWith('perso/')?'pdf/'+String(id).split('-')[0]+'/perso':cle)+'/'+id,carte.source||titre,carte.q,carte.r);
+   memoire.erreur((cle.startsWith('perso/')?'pdf/'+String(id).split('-')[0]+'/perso':cle)+'/'+id,ouvrirSource?titre+' · p. '+carte.page:carte.source||titre,carte.q,carte.r);
   }
   note[cartes[ordre[pos]].id??ordre[pos]]=ok;
   try{stockage.setItem(ident,JSON.stringify(note))}catch{}
@@ -1423,7 +1428,9 @@ function reviserCartes(titre,cartes,cle){
   if(retourne){
    const texte=champ.value.trim();
    if(texte){
-    const eq=net(texte)===net(carte.r);
+    // Une réponse à trou peut se limiter au mot demandé, sans recopier le contexte.
+    const court=carte.q.startsWith('Quel mot manque ?')?carte.r.split('\n\n')[0]:null;
+    const eq=net(texte)===net(carte.r)||(court&&net(texte)===net(court));
     const titre=document.createElement('b');
     titre.textContent=eq?'Réponse identique au corrigé !':'Ta réponse · compare avec le verso';
     bilan.classList.toggle('identique',eq);bilan.append(titre,document.createTextNode(texte));
@@ -1440,6 +1447,14 @@ function reviserCartes(titre,cartes,cle){
  function rendre(){
   const fin=pos>=ordre.length,connues=tout.filter(i=>etat(i)===true),difficiles=tout.filter(i=>etat(i)===false);
   const carte=cartes[ordre[pos]];
+  if(pageSource){
+   pageSource.hidden=fin;
+   if(!fin){
+    pageSource.textContent='Page '+carte.page;
+    pageSource.setAttribute('aria-label','Lire la page '+carte.page+' dans le PDF');
+    pageSource.onclick=()=>{boite.close();ouvrirSource(carte.page)};
+   }
+  }
   el('progress').max=ordre.length;el('progress').value=pos;
   el('.stats-cartes b').textContent=fin?'Série terminée':'Carte '+(pos+1)+' sur '+ordre.length;
   el('.melanger').hidden=fin||ordre.length<2;

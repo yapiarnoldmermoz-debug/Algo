@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" preserveAspectRatio="none">
+<title>Les portes du couchant</title>
+<defs>
+ <linearGradient id="v" x2="0" y2="1"><stop stop-color="#41192e" stop-opacity=".32"/><stop offset="1" stop-color="#101433"/></linearGradient>
+ <pattern id="fen" width="19" height="27" patternUnits="userSpaceOnUse"><path fill="#ffd685" opacity=".6" d="M2 2h7v3H2zM3 15h3v6H3zM12 12h5v2h-5z"/></pattern>
+ <path id="sapin" d="M0 0V-15L-24 -9L-9 -38L-18 -32L-6 -63L-12 -59L0 -108L12 -59L6 -63L18 -32L9 -38L24 -9L3 -15V0Z"/>
+ <path id="tour" d="M-28 0V-181H-36L-9 -244L0 -321L9 -244L36 -181H28V0ZM-19 -149V-112H-11V-149ZM4 -149V-112H11V-149Z" fill-rule="evenodd"/>
+ <path id="etoile" d="M0 -10L2 -2L9 0L2 2L0 10L-2 2L-9 0L-2 -2Z"/>
+ <path id="toit" d="M-74 -18Q-41 -16 0 -49Q41 -16 74 -18L54 -6H39V19H-39V-6H-54Z"/>
+</defs>
+<circle cx="170" cy="101" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="716" cy="113" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="629" cy="168" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="621" cy="285" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="600" cy="84" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="859" cy="174" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="849" cy="150" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="636" cy="153" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="743" cy="172" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="406" cy="125" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="538" cy="50" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="372" cy="285" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="856" cy="293" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="441" cy="33" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="667" cy="309" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="844" cy="88" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="893" cy="223" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="388" cy="27" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="809" cy="218" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="717" cy="114" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="589" cy="183" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="586" cy="33" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="308" cy="254" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="167" cy="82" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="624" cy="206" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="566" cy="79" r="2" fill="#fff7d9" opacity=".65"/>
+<use href="#etoile" transform="translate(453 10) scale(1.0)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(408 1) scale(0.3)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(845 223) scale(0.7)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(724 99) scale(0.6)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(557 75) scale(0.3)" fill="#fff6c3"/>
+<path fill="#fff4e3" opacity="0.26" d="M559 113l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M587 196l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M43 167l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M198 192l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M14 137l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M766 217l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#41192e" opacity="0.41" d="M-30 620L-20 277L97 190L137 299L251 296L301 351L342 355L386 206L470 272L527 303L608 293L704 233L811 193L878 292L966 222L1005 255V620Z"/>
+<path fill="#41192e" opacity="0.67" d="M-30 620L-20 376L26 396L79 358L167 289L249 414L354 367L449 348L502 397L619 328L687 333L791 410L860 385L921 363L969 417L1052 305V620Z"/>
+<use href="#toit" transform="translate(147 198) scale(1.18)" fill="#41192e"/>
+<use href="#toit" transform="translate(147 254) scale(1.35)" fill="#41192e"/>
+<use href="#toit" transform="translate(147 311) scale(1.51)" fill="#41192e"/>
+<use href="#toit" transform="translate(147 367) scale(1.68)" fill="#41192e"/>
+<path fill="#41192e" opacity="1" d="M144 117h6v320h-6Z"/>
+<use href="#toit" transform="translate(748 300) scale(0.87)" fill="#41192e"/>
+<use href="#toit" transform="translate(748 341) scale(0.99)" fill="#41192e"/>
+<use href="#toit" transform="translate(748 383) scale(1.11)" fill="#41192e"/>
+<use href="#toit" transform="translate(748 425) scale(1.24)" fill="#41192e"/>
+<path fill="#41192e" opacity="1" d="M745 219h6v320h-6Z"/>
+<use href="#toit" transform="translate(843 349) scale(0.55)" fill="#41192e"/>
+<use href="#toit" transform="translate(843 375) scale(0.63)" fill="#41192e"/>
+<use href="#toit" transform="translate(843 401) scale(0.7)" fill="#41192e"/>
+<use href="#toit" transform="translate(843 428) scale(0.78)" fill="#41192e"/>
+<path fill="#41192e" opacity="1" d="M840 268h6v320h-6Z"/>
+<path fill="#41192e" opacity="1" d="M617 195Q731 226 886 195L863 224H636ZM631 246H873V259H631ZM674 215H691L686 463H665ZM816 215H831L839 463H822Z"/>
+<path fill="#41192e" opacity="0.98" d="M-30 620L-20 462L33 433L118 433L173 462L256 477L348 504L421 492L469 407L576 426L692 439L814 412L917 499L1017 491V620Z"/>
+<use href="#sapin" transform="translate(28 529) scale(2.7)" fill="#41192e"/>
+<use href="#sapin" transform="translate(58 529) scale(1.2)" fill="#41192e"/>
+<use href="#sapin" transform="translate(849 529) scale(2.3)" fill="#41192e"/>
+<use href="#sapin" transform="translate(883 529) scale(2.5)" fill="#41192e"/>
+<path fill="url(#v)" opacity="1" d="M0 431Q289 536 498 457T900 431V620H0Z"/>
+<path fill="#101433" opacity="0.68" d="M0 495Q324 589 668 558L900 478V620H0Z"/>
+</svg>

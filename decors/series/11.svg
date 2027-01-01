@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" preserveAspectRatio="none">
+<title>Les collines du voyage</title>
+<defs>
+ <linearGradient id="v" x2="0" y2="1"><stop stop-color="#063444" stop-opacity=".32"/><stop offset="1" stop-color="#101433"/></linearGradient>
+ <pattern id="fen" width="19" height="27" patternUnits="userSpaceOnUse"><path fill="#ffd685" opacity=".6" d="M2 2h7v3H2zM3 15h3v6H3zM12 12h5v2h-5z"/></pattern>
+ <path id="sapin" d="M0 0V-15L-24 -9L-9 -38L-18 -32L-6 -63L-12 -59L0 -108L12 -59L6 -63L18 -32L9 -38L24 -9L3 -15V0Z"/>
+ <path id="tour" d="M-28 0V-181H-36L-9 -244L0 -321L9 -244L36 -181H28V0ZM-19 -149V-112H-11V-149ZM4 -149V-112H11V-149Z" fill-rule="evenodd"/>
+ <path id="etoile" d="M0 -10L2 -2L9 0L2 2L0 10L-2 2L-9 0L-2 -2Z"/>
+ <path id="toit" d="M-74 -18Q-41 -16 0 -49Q41 -16 74 -18L54 -6H39V19H-39V-6H-54Z"/>
+</defs>
+<circle cx="629" cy="251" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="715" cy="220" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="232" cy="223" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="227" cy="141" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="654" cy="172" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="99" cy="25" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="3" cy="232" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="665" cy="77" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="551" cy="94" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="275" cy="94" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="87" cy="222" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="479" cy="201" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="389" cy="199" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="293" cy="161" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="479" cy="103" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="180" cy="71" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="734" cy="149" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="776" cy="10" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="887" cy="243" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="861" cy="114" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="101" cy="146" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="736" cy="315" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="84" cy="282" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="285" cy="163" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="468" cy="161" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="623" cy="236" r="3" fill="#fff7d9" opacity=".65"/>
+<use href="#etoile" transform="translate(220 98) scale(1.0)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(295 167) scale(1.0)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(378 127) scale(0.8)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(219 130) scale(0.5)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(483 11) scale(0.3)" fill="#fff6c3"/>
+<path fill="#fff4e3" opacity="0.26" d="M540 224l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M-146 286l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M669 207l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M677 222l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M507 269l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M776 236l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#063444" opacity="0.41" d="M-30 620L-20 283L61 303L133 321L240 243L338 223L420 341L490 309L588 296L678 242L717 314L768 196L816 258L854 312L954 212L1042 255V620Z"/>
+<path fill="#063444" opacity="0.67" d="M-30 620L-20 316L43 373L137 320L262 388L373 399L477 383L602 318L654 288L719 304L796 324L878 383L934 349L1023 347V620Z"/>
+<use href="#tour" transform="translate(56 425) scale(0.93)" fill="#063444"/>
+<use href="#tour" transform="translate(152 425) scale(0.83)" fill="#063444"/>
+<use href="#tour" transform="translate(222 425) scale(0.87)" fill="#063444"/>
+<use href="#tour" transform="translate(716 425) scale(1.04)" fill="#063444"/>
+<use href="#tour" transform="translate(800 425) scale(0.55)" fill="#063444"/>
+<use href="#tour" transform="translate(890 425) scale(0.72)" fill="#063444"/>
+<path fill="#063444" opacity="1" d="M20 413V312H236V413ZM650 423V302H900V423Z"/>
+<use href="#sapin" transform="translate(0 474) scale(1.5)" fill="#063444"/>
+<use href="#sapin" transform="translate(29 436) scale(1.1)" fill="#063444"/>
+<use href="#sapin" transform="translate(58 436) scale(0.6)" fill="#063444"/>
+<use href="#sapin" transform="translate(87 481) scale(1.3)" fill="#063444"/>
+<use href="#sapin" transform="translate(116 443) scale(0.9)" fill="#063444"/>
+<use href="#sapin" transform="translate(145 468) scale(1.5)" fill="#063444"/>
+<use href="#sapin" transform="translate(174 453) scale(1.2)" fill="#063444"/>
+<use href="#sapin" transform="translate(203 438) scale(1.1)" fill="#063444"/>
+<use href="#sapin" transform="translate(232 452) scale(1.6)" fill="#063444"/>
+<use href="#sapin" transform="translate(261 494) scale(1.8)" fill="#063444"/>
+<use href="#sapin" transform="translate(290 438) scale(0.6)" fill="#063444"/>
+<use href="#sapin" transform="translate(319 438) scale(1.3)" fill="#063444"/>
+<use href="#sapin" transform="translate(348 477) scale(1.3)" fill="#063444"/>
+<use href="#sapin" transform="translate(377 492) scale(1.8)" fill="#063444"/>
+<use href="#sapin" transform="translate(406 469) scale(1.2)" fill="#063444"/>
+<use href="#sapin" transform="translate(435 454) scale(1.3)" fill="#063444"/>
+<use href="#sapin" transform="translate(464 491) scale(0.7)" fill="#063444"/>
+<use href="#sapin" transform="translate(493 440) scale(1.8)" fill="#063444"/>
+<use href="#sapin" transform="translate(522 470) scale(1.4)" fill="#063444"/>
+<use href="#sapin" transform="translate(551 468) scale(1.6)" fill="#063444"/>
+<use href="#sapin" transform="translate(580 464) scale(1.8)" fill="#063444"/>
+<use href="#sapin" transform="translate(609 443) scale(0.8)" fill="#063444"/>
+<use href="#sapin" transform="translate(638 474) scale(0.8)" fill="#063444"/>
+<use href="#sapin" transform="translate(667 443) scale(1.4)" fill="#063444"/>
+<use href="#sapin" transform="translate(696 475) scale(1.4)" fill="#063444"/>
+<use href="#sapin" transform="translate(725 463) scale(1.6)" fill="#063444"/>
+<use href="#sapin" transform="translate(754 480) scale(0.7)" fill="#063444"/>
+<use href="#sapin" transform="translate(783 462) scale(0.6)" fill="#063444"/>
+<use href="#sapin" transform="translate(812 459) scale(1.7)" fill="#063444"/>
+<use href="#sapin" transform="translate(841 430) scale(1.5)" fill="#063444"/>
+<use href="#sapin" transform="translate(870 490) scale(0.6)" fill="#063444"/>
+<use href="#sapin" transform="translate(899 468) scale(0.8)" fill="#063444"/>
+<path fill="#063444" opacity="0.98" d="M-30 620L-20 470L76 440L129 462L191 475L295 434L345 501L441 409L536 504L660 473L698 438L738 409L800 479L896 492L1007 438L1073 430V620Z"/>
+<use href="#sapin" transform="translate(28 529) scale(1.4)" fill="#063444"/>
+<use href="#sapin" transform="translate(58 529) scale(2.3)" fill="#063444"/>
+<use href="#sapin" transform="translate(849 529) scale(1.5)" fill="#063444"/>
+<use href="#sapin" transform="translate(883 529) scale(2.6)" fill="#063444"/>
+<path fill="url(#v)" opacity="1" d="M0 431Q289 536 498 457T900 431V620H0Z"/>
+<path fill="#101433" opacity="0.68" d="M0 495Q324 589 668 558L900 478V620H0Z"/>
+</svg>

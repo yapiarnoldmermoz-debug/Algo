@@ -386,10 +386,47 @@ const portraits27=(()=>{
  ];
  const normaliser=texte=>texte.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[^a-z0-9]+/g,'').replace(/uchiha/g,'uchiwa');
+ // Centres des visages et diamètre, sur les planches ramenées à 129 unités de haut.
+ // Un seul cadrage carré par personnage évite de montrer d'autres poses et légendes.
+ const visages={
+  51:[160,34,59],52:[159,34,58],53:[158,31,56],54:[158,31,55],55:[158,31,56],56:[155,33,54],
+  57:[114,45,23],58:[116,46,32],59:[103,48,33],60:[112,44,30],61:[141,60,23],
+  62:[109,48,30],63:[132,44,32],64:[122,46,31],65:[137,59,35],66:[114,44,32],
+  67:[30,46,27],68:[132,48,38],69:[121,47,32],
+  117:[32,41,60],118:[30,39,57],119:[30,40,57],120:[35,41,59],121:[42,66,66],
+  130:[79,48,44],131:[77,53,48],132:[81,47,42],133:[82,47,56],134:[74,52,42],135:[82,50,50]
+ };
+ function cadrer(numero){
+  const zone=visages[numero];
+  if(!zone)return '';
+  const [cx,cy,d]=zone;
+  const largeur=numero<=56||numero>=117&&numero<=121?185:numero>=130?142:166;
+  return ((cx-d/2)*100/(largeur-d)).toFixed(2)+'% '+((cy-d/2)*100/(129-d)).toFixed(2)+'% / '+(largeur*100/d).toFixed(2)+'% auto';
+ }
+ // L'horizon suit la série. Les couleurs suivent la tenue ou le pouvoir du personnage.
+ const nuances=new Map();
+ for(const [couleurs,numeros] of [
+  [['#2c1021','#a01437','#ed4151','#ffc39c'],[2,6,9,23,26,31,36,38,39,50,73,84,93,102,109,124,126,141,143,148,155,169,203,229]],
+  [['#21163e','#593395','#9961f4','#d6c2ff'],[3,12,16,21,44,48,57,59,66,79,91,98,111,145,147,165,179,182,194,214,231]],
+  [['#10243e','#235b88','#6baadd','#c3f4ff'],[4,15,19,25,28,35,40,42,49,52,56,63,68,71,77,78,83,94,100,110,115,120,125,134,139,149,154,166,168,172,176,186,190,200,216,227]],
+  [['#381731','#9b225f','#ec79aa','#ffd2e6'],[5,33,41,54,58,67,75,82,88,101,108,114,119,128,136,140,164,177,184,205,220,234]],
+  [['#092f36','#00604e','#34bd91','#a9f3ce'],[10,13,18,20,27,30,43,70,74,90,116,121,127,132,133,150,160,195,206,222]],
+  [['#342334','#974212','#fba92e','#ffe79c'],[7,8,24,32,46,53,60,65,76,80,85,99,106,107,113,118,131,142,153,156,161,163,174,188,201,218,226,237]]
+ ])for(const n of numeros)nuances.set(n,couleurs);
  const liste=fiches.map(([fichier,groupe,nom,edition,alias,lien,taille,x,y])=>{
-  const [serie,sigle,base,ton,vif,reflet]=series[groupe];
+  const [serie,sigle,...palette]=series[groupe];
   const code='anime-'+fichier.slice(0,3);
+  const numero=Number(fichier.slice(0,3));
+  const [base,ton,vif,reflet]=nuances.get(numero)||palette;
+  const horizon='url("decors/series/'+groupe+'.svg")';
+  // Garder le point de cadrage de chaque visage, même pour les fiches panoramiques.
+  const medaille=cadrer(numero);
+  const planLarge=fichier.endsWith('.jpg')||numero===181;
+  const hauteur=planLarge?112:Math.max(108,Math.round(taille*.76));
+  const vertical=planLarge?y:Math.min(90,Math.round(y*(taille-100)*hauteur/(taille*(hauteur-100))));
+  const affiche=medaille||({77:76,83:32,196:76}[numero]??x)+'% '+vertical+'% / auto '+hauteur+'%';
   return {code,fichier,groupe,serie,nom,edition,source:pages[lien],
+   horizon,affiche,medaille,planLarge,soleil:(numero*37%53+23)+'%',voile:planLarge?'linear-gradient(90deg,transparent,#000 17% 84%,transparent)':'none',
    titre:nom+(edition?' · '+edition:''),
    mots:normaliser([nom,edition,alias,serie,sigle].join(' ')),
    base,ton,vif,reflet,position:x+'% '+y+'% / '+(taille<0?-taille+'% auto':'auto '+taille+'%')};
@@ -397,7 +434,10 @@ const portraits27=(()=>{
  const index=new Map(liste.map(p=>[p.code,p]));
  const choisir=code=>index.get(code);
  function habiller(el,p){
+  el.classList.toggle('medaille31',!!p?.medaille);
+  el.classList.toggle('cinema31',!!p?.planLarge&&!p.medaille);
   const props={base27:p?.base,ton27:p?.ton,vif27:p?.vif,reflet27:p?.reflet,
+   paysage31:p?.horizon,affiche31:p?.affiche,soleil31:p?.soleil,voile31:p?.voile,
    photo27:p?'url("decors/anime/'+p.fichier+'")':null,cadre27:p?.position};
   for(const [nom,valeur] of Object.entries(props)){
    if(valeur)el.style.setProperty('--'+nom,valeur);

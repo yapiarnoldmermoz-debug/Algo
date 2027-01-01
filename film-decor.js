@@ -1,15 +1,15 @@
-// La vidéo décorative est locale, sans piste audio. Un seul téléchargement par page,
+// La vidéo décorative est lue localement et en sourdine. Un seul téléchargement par page,
 // partagé entre le fond et le bandeau grâce à une URL blob (également hors ligne).
 function filmDecor29(fond){
  const cible='.portail .tete-parcours,#accueil:not(.portail) .hero,.bandeau,section.intro';
  const src='decors/itachi-vent.mp4?v=30';
- let fichier,chargement,actif=false;
+ let fichier,chargement,actif=false,personnel=null;
  const creer=()=>{
   const v=document.createElement('video');
   v.className='film29';
   v.setAttribute('aria-hidden','true');
   v.setAttribute('muted','');
-  v.playsInline=true;v.muted=true;v.loop=true;v.disablePictureInPicture=true;
+  v.playsInline=true;v.muted=true;v.loop=true;v.disablePictureInPicture=true;v.disableRemotePlayback=true;
   v.poster='decors/itachi-vent.webp?v=30';
   v.addEventListener('error',()=>v.hidden=true);
   v.addEventListener('playing',()=>v.hidden=false);
@@ -53,7 +53,7 @@ function filmDecor29(fond){
  function placerPlans(){
   if(!actif)return;
   const plein=document.querySelector('#plein29[open] .ecran29');
-  const reglages=document.querySelector('#prefs[open] .film-carte29');
+  const reglages=document.querySelector(personnel?'#prefs[open] .pref-titre':'#prefs[open] .film-carte29');
   const examen=document.body.classList.contains('concentration')||document.querySelector('#end:not([hidden]),#quit,#v:not([hidden])');
   const bandeau=examen?null:Array.from(document.querySelectorAll(cible)).find(el=>el.getClientRects().length);
   placer(plan,plein||reglages||examen?null:fond);
@@ -79,13 +79,22 @@ function filmDecor29(fond){
   if(fichier)URL.revokeObjectURL(fichier);
   fichier=null;
  }
- function actualiser(jouer){
+ function actualiser(jouer,clip=null){
+  if(personnel!==clip){
+   if(actif)arreter();
+   actif=false;personnel=clip;
+   for(const v of [plan,illustration]){
+    if(clip)v.removeAttribute('poster');else v.poster='decors/itachi-vent.webp?v=30';
+    v.hidden=false;
+   }
+  }
   if(!jouer){
    if(actif)arreter();
    actif=false;return;
   }
   if(!actif){
    actif=true;
+   if(personnel)fichier=URL.createObjectURL(personnel);
    suivi.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden','class']});
   }
   placerPlans();
@@ -101,6 +110,6 @@ function filmDecor29(fond){
  }
  document.addEventListener('visibilitychange',lecture);
  window.addEventListener('pageshow',placerPlans);
- window.addEventListener('online',()=>{if(actif&&!fichier)actualiser(true)});
+ window.addEventListener('online',()=>{if(actif&&!fichier)actualiser(true,personnel)});
  return actualiser;
 }

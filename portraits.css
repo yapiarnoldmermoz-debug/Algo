@@ -16,14 +16,9 @@
  :root.portrait27.paysage26.nuit{--brume:var(--poudre);--nuage:color-mix(in srgb,var(--reflet) 14%,var(--profond))}
 }
 html.portrait27 #fond26 i,.portrait27 .portail .tete-parcours::after{display:none}
-.portrait27 #fond26:before{
- inset:0;opacity:.19;height:auto;
- background:var(--photo27) calc(50% + 44vw) 32vh / auto 78vh no-repeat;
- mask-image:linear-gradient(to left,#000 0%,#0004 18%,transparent 38%)
-}
 .portrait27.nuit #fond26:before{opacity:.23}
 .portrait27 #fond26:after{opacity:.12;mask-image:linear-gradient(104deg,#000,transparent 18%,transparent 84%,#000)}
-/* Trame et diagonales du bandeau, sans déplacer l'illustration. */
+/* Cadrage du bandeau selon la place laissée par le guide. */
 :root.portrait27 :is(.bandeau,section.intro,#accueil:not(.portail) .hero,#accueil.portail .tete-parcours),#portraits27 .bande27,.portrait27 #prefs .pref-titre{
  position:relative;isolation:isolate;overflow:hidden;
  background:
@@ -36,12 +31,6 @@ html.portrait27 #fond26 i,.portrait27 .portail .tete-parcours::after{display:non
 #portraits27.avec27 .bande27:before,.portrait27 #prefs .pref-titre:before{
  content:"";position:absolute;inset:0 7% 0 auto;width:34%;border-radius:0;z-index:-1;pointer-events:none;
  opacity:1;mask-image:none;animation:none!important;transition:none!important;
- clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);
- background:var(--photo27) var(--cadre27) no-repeat,
-  linear-gradient(108deg,transparent 11%,#fffc 11% 13%,transparent 13% 85%,#fff9 85% 87%,transparent 87%),
-  radial-gradient(circle at 50% 52%,#fff6d8 0 33%,#fff5 33.5% 38%,transparent 38.5%),
-  radial-gradient(circle,#fff8 1.3px,transparent 1.7px) center/8px 8px,
-  linear-gradient(125deg,var(--reflet27),var(--vif27));
 }
 :root.portrait27 #accueil.portail .tete-parcours:before{width:29%;right:13%}
 :root.portrait27 #accueil.portail .tete-parcours:has(.mina:not([hidden])):before{width:23%;right:35%}
@@ -97,10 +86,7 @@ html.portrait27 #fond26 i,.portrait27 .portail .tete-parcours::after{display:non
 }
 #prefs #ouvrir27:is(:hover,.actif27){border-color:var(--accent10);background:var(--pale10)}
 #prefs #ouvrir27 i,#liste27 i{
- display:block;background:var(--photo27) var(--cadre27) no-repeat,
- radial-gradient(circle at center,#fff7dd 0 36%,transparent 36.5%),
- radial-gradient(circle,#fffc 1.1px,transparent 1.3px) 0 0/7px 7px,
- linear-gradient(125deg,var(--reflet27),var(--vif27))
+ display:block;background:var(--photo27) var(--cadre27) no-repeat,var(--panorama31)
 }
 #prefs #ouvrir27 i{flex:none;width:66px;height:51px;border-radius:9px}
 #prefs #ouvrir27 b{margin-left:auto;color:var(--accent10);font-size:25px}
@@ -182,3 +168,131 @@ html.portrait27 #fond26 i,.portrait27 .portail .tete-parcours::after{display:non
 }
 @media(forced-colors:active){#portraits27 #liste27 button[aria-pressed=true]{outline:3px solid Highlight}}
 @media print{.portrait27 :is(.bandeau,.intro,.tete-parcours,.hero)::before{display:none!important}}
+
+/* Paysage statique de la série, avec un point de lumière propre à chaque fiche. */
+:root.portrait27,#portraits27.avec27,#apercu31,#liste27 button[data-code],#prefs #ouvrir27 i{
+ --ciel31:radial-gradient(circle at var(--soleil31) 31%,#fffae2 0 10%,#ffe9aa66 10.3% 11%,transparent 11.3%),
+  radial-gradient(ellipse at var(--soleil31) 43%,var(--reflet27),transparent 53%),
+  linear-gradient(160deg,var(--base27),var(--ton27) 28%,var(--vif27) 60%,var(--reflet27));
+ --panorama31:var(--paysage31) center bottom / 100% 100% no-repeat,var(--ciel31);
+ --bande31:linear-gradient(92deg,var(--base27) 6%,var(--base27) 27%,transparent 70%),var(--paysage31) right bottom / 77% 100% no-repeat,var(--ciel31)
+}
+:root.portrait27 :is(.bandeau,section.intro,#accueil:not(.portail) .hero,#accueil.portail .tete-parcours),
+#portraits27.avec27 .bande27,.portrait27 #prefs .pref-titre{
+ background:var(--bande31)
+}
+:root.portrait27 :is(.bandeau,section.intro,#accueil:not(.portail) .hero,#accueil.portail .tete-parcours)::before,
+#portraits27.avec27 .bande27:before,.portrait27 #prefs .pref-titre:before{
+ background:var(--photo27) var(--cadre27) no-repeat;
+ clip-path:none;mask-image:var(--voile31);filter:drop-shadow(0 3px 6px #10142742)
+}
+.portrait27 #fond26:before{
+ inset:0;opacity:.26;height:100%;
+ background:var(--photo27) var(--affiche31) no-repeat,var(--panorama31);
+ mask-image:linear-gradient(90deg,transparent,#000 35%);width:max(53vw,58vh);left:auto
+}
+.portrait27 #fond26:after{
+ background:var(--paysage31) center bottom/100% 100% no-repeat;
+ inset:auto 0 0;height:51vh;opacity:.16;mask-image:linear-gradient(90deg,#000,transparent 60%)
+}
+.portrait27 #fond26 video.film29{
+ inset:0 0 0 auto;opacity:.28;width:max(53vw,58vh);mask-image:linear-gradient(90deg,transparent,#000 35%)
+}
+.portrait27 :is(.tete-parcours,.bandeau,section.intro,.hero,.pref-titre)>video.film29{
+ z-index:-1;width:min(37%,254px);inset:0 5% 0 auto;
+ mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent)
+}
+.portrait27 .tete-parcours:has(.mina:not([hidden]))>video.film29{width:26%;right:34%}
+.portrait27 #monEspace .bandeau.compact>video.film29{width:26%;right:18%}
+.portrait27 #prefs .pref-titre>video.film29{width:35%;right:14%}
+:root.portrait27 :is(.tete-parcours,.bandeau,section.intro,.hero,.pref-titre):has(>video.film29:not([hidden]))::before{display:none}
+#portraits27 .actions31{display:flex;gap:8px;flex-wrap:wrap}
+#portraits27 .actions31 button:is(#fond27,#vent27){
+ color:#202039;background:#fff;font-size:13px;padding:6px 11px;font-weight:700;margin-top:8px;min-height:36px;border:0
+}
+#portraits27 .actions31 #vent27{background:#ffeaa0}
+#portraits27 #liste27 .locale31:before{
+ content:"▶";position:absolute;top:9px;left:9px;background:#13122dcc;color:white;font-size:11px;border-radius:50%;padding:5px 7px
+}
+#apercu31{
+ border:0;border-radius:23px;overflow:auto;padding:0;width:min(780px,94vw);max-width:96vw;
+ max-height:94vh;max-height:94dvh;box-sizing:border-box;color:var(--ink);background:var(--card);
+ box-shadow:0 24px 78px #0d122575;font:500 15px/1.45 system-ui
+}
+#apercu31[open]{display:grid;grid-template-columns:1.14fr 1fr}
+#apercu31::backdrop{background:#0c1024db}
+#apercu31 .affiche31{position:relative;isolation:isolate;min-height:0;height:clamp(400px,72dvh,575px);overflow:hidden;background:var(--panorama31)}
+#apercu31 .affiche31:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 77%,#0e122984)}
+#apercu31 .perso31{
+ position:absolute;inset:8% -4% 0;
+ background:var(--photo27) var(--affiche31) no-repeat;
+ filter:drop-shadow(0 8px 10px #14113052)
+}
+#apercu31.clip31 .affiche31{background:#101222}
+#apercu31.clip31 .perso31,#apercu31.clip31 .affiche31:after{display:none}
+#apercu31 #video31{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:none;border-radius:0;margin:0;background:#101222}
+#apercu31 .menu31{min-width:0;align-self:center;display:flex;flex-direction:column;padding:26px;gap:12px}
+#apercu31 :is(button,h2,p,small){margin:0}
+#apercu31 #serie31{color:var(--accent10);font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:800}
+#apercu31 #titre31{background:none;padding:0;box-shadow:none;border:0;color:var(--ink);font:800 clamp(22px,3vw,30px)/1.14 system-ui;letter-spacing:-.7px;overflow-wrap:anywhere}
+#apercu31 button{
+ padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+ font:650 14px/1.25 system-ui;cursor:pointer;min-height:44px;box-shadow:none;white-space:normal
+}
+#apercu31 button:disabled{opacity:.56;cursor:default}
+#apercu31 button:focus-visible{outline:3px solid var(--reflet27);outline-offset:2px}
+#apercu31 #retour31{position:absolute;right:13px;top:13px;z-index:1;width:44px;height:44px;border-radius:50%;background:#0c1025bd;color:white;font:26px/1 system-ui;padding:0;border:1px solid #fff7}
+#apercu31 .ligne31,#apercu31 .choix31{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#apercu31 #type31{font-weight:700;font-size:14px}
+#apercu31 #pause31{padding:5px 12px;min-height:36px}
+#apercu31 #aide31{font-size:13px;color:var(--mut)}
+#apercu31 #etat31{font-size:13px;font-weight:600;line-height:1.3}
+#apercu31 #etat31:empty{display:none}
+#apercu31 #importer31{flex:1;color:var(--accent10);background:var(--pale10);border-color:transparent}
+#apercu31 #appliquer31{color:white;background:var(--ton27);border-color:transparent;min-height:48px}
+@media(max-width:720px){
+ :root.portrait27 :is(.bandeau,section.intro,#accueil:not(.portail) .hero,#accueil.portail .tete-parcours),
+ #portraits27.avec27 .bande27,.portrait27 #prefs .pref-titre{
+  background:linear-gradient(90deg,var(--base27) 12%,color-mix(in srgb,var(--base27) 89%,transparent) 48%,transparent 82%),var(--panorama31)
+ }
+ .portrait27 #fond26:before,.portrait27 #fond26 video.film29{width:100%;opacity:.21;mask-image:none}
+ .portrait27 #fond26:after{display:none}
+ .portrait27 :is(.tete-parcours,.bandeau,section.intro,.hero)>video.film29,
+ .portrait27 .tete-parcours:has(.mina:not([hidden]))>video.film29{
+  width:43%;height:min(100%,145px);right:0;mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(#000 74%,transparent);mask-composite:intersect
+ }
+}
+@media(max-width:620px){
+ #apercu31[open]{display:block;width:min(94vw,443px)}
+ #apercu31 .affiche31{height:clamp(203px,calc(90dvh - 276px),53dvh)}
+ #apercu31 .menu31{padding:16px;gap:8px}
+ #apercu31 .choix31 button{padding-inline:10px}
+ #apercu31 #aide31{font-size:12px}
+ #portraits27 .actions31{gap:0 5px}
+ #portraits27 .actions31 button:is(#fond27,#vent27){padding:6px 8px;font-size:12px}
+}
+
+/* Cadrage des fiches qui regroupent plusieurs expressions sur une même image. */
+#apercu31.medaille31 .affiche31{container-type:size}
+#apercu31.medaille31 .perso31,html.medaille31 #fond26:after{
+ width:76%;height:auto;aspect-ratio:1;inset:47% auto auto 50%;transform:translate(-50%,-50%);
+ background:var(--photo27) var(--affiche31) no-repeat,linear-gradient(160deg,var(--reflet27),var(--vif27));
+ border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 10px #fff4,0 8px 35px #09071f77;
+ mask-image:none;filter:none
+}
+@supports(width:1cqh){#apercu31.medaille31 .perso31{width:min(76%,72cqh)}}
+html.medaille31 #fond26:before{background:var(--panorama31)}
+html.medaille31 #fond26:after{
+ display:block;width:min(48vw,60vh);left:75%;opacity:.22
+}
+html.medaille31 #fond26:has(video.film29:not([hidden])):after{display:none}
+@media(max-width:720px){
+ html.medaille31 #fond26:after{width:min(86vw,66vh);left:50%;opacity:.18}
+}
+/* Garder les deux côtés des images panoramiques dans un cadre adapté au portrait. */
+#apercu31.cinema31 .perso31{
+ inset:20% 5% 19%;border-radius:9%;box-shadow:0 0 0 2px #fffd,0 0 0 8px #fff3,0 10px 32px #11081488
+}
+html.cinema31 #fond26:before{
+ mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(transparent,#000 28% 73%,transparent);mask-composite:intersect
+}

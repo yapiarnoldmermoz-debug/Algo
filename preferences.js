@@ -14,7 +14,7 @@
  fond.id='fond26';fond.setAttribute('aria-hidden','true');
  for(let i=0;i<12;i++)fond.append(document.createElement('i'));
  document.body.append(fond);
- let film;
+ let film,revisionFilm=0;
  const teinte=document.querySelector('meta[name="theme-color"]');
  function apparence(p){
   doc.classList.toggle('calme',!p.animation);
@@ -26,9 +26,21 @@
   doc.dataset.decor=p.decor;
   doc.classList.toggle('paysage26',p.decor!=='classique');
   doc.classList.toggle('pause26',!!portrait||!p.mouvement||!p.animation||reduire.matches||!!navigator.connection?.saveData);
-  const lecture=p.decor==='itachi-vent'&&!doc.classList.contains('pause26');
+  const revision=++revisionFilm;
+  const anime=p.mouvement&&p.animation&&!reduire.matches&&!navigator.connection?.saveData;
+  const lecture=p.decor==='itachi-vent'&&anime;
   if(lecture&&!film)film=filmDecor29(fond);
   film?.(lecture);
+  // Charger uniquement la vidéo associée au portrait actif de ce profil.
+  if(portrait&&anime&&!document.querySelector('#portraits27[open],#apercu31[open]')){
+   fondsPrives31.charger().then(async()=>{
+    if(revision!==revisionFilm||!fondsPrives31.contient(portrait.code))return;
+    const clip=await fondsPrives31.lire(portrait.code);
+    if(revision!==revisionFilm||!(clip instanceof Blob))return;
+    if(!film)film=filmDecor29(fond);
+    film(true,clip);
+   }).catch(()=>{}); // Le fond illustré reste disponible sans IndexedDB.
+  }
   if(teinte)teinte.content=portrait?.base||({cosmos:'#201a54',ocean:'#06325c',foret:'#053933',horizon:'#431a4d',sakura:'#501b46',vent:'#122748','itachi-vent':'#291522'})[p.decor]||'#312e81';
  }
  let dernierPortrait;
@@ -66,10 +78,11 @@
  'Fonds animés':'Live backgrounds','Itachi · Corbeaux':'Itachi · Crows','Ayo · Vent d’automne':'Ayo · Autumn wind',
  'Voir en grand':'Expand preview','Enregistrer ce décor':'Save background',
  'Fermer l’aperçu':'Close preview','Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.':'This portrait is still. Choose “Itachi · Crows” for motion.',
- 'Les portraits sont fixes.':'Character images are still.',
+ 'Pour animer ce personnage, ouvre « Voir le fond » et ajoute ta vidéo.':'Open “See background” and add your video to animate this character.',
  'Système':'System','Décor du site':'Site scenery','Océan':'Ocean','Forêt':'Forest','Horizon':'Sunset','Classique':'Classic',
  'Animer le fond':'Animate background','Mode':'Mode','Accent':'Accent','Assorti':'Matching',
  'Le décor classique est fixe.':'The classic background is static.',
+ 'Les animations sont en pause pour économiser les données.':'Data saver has paused background animations.',
  'Les mouvements sont réduits sur cet appareil.':'Reduced motion is enabled on this device.',
  'Active les animations du site pour animer le décor.':'Enable site animations to animate the scenery.',
  'Tester la victoire':'Try the celebration','Écouter la voix et voir la danse':'Preview voice and dance',
@@ -213,6 +226,7 @@
  const galerie=galeriePortraits27({
   bouton:boite.querySelector('#ouvrir27'),langue:()=>pref.interface,actuel:valeurDecor,
   previsualiser:code=>apercu(code),annuler:()=>apercu(),
+  animation:()=>champs.mouvement.checked&&champs.animation.checked&&!reduire.matches&&!navigator.connection?.saveData,
   versionAnimee:()=>{champs.decor.value='itachi-vent';apercu();plein.showModal()},
   enregistrer:code=>{apercu(code);sauver(code)}
  });
@@ -220,8 +234,15 @@
   const animation=champs.animation.checked;
   galerie.afficherBouton(decor);
   boite.querySelector('#details29').hidden=decor!=='itachi-vent';
-  const note=['anime-002','anime-006'].includes(decor)?'Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.':portraits27.choisir(decor)?'Les portraits sont fixes.':reduire.matches?'Les mouvements sont réduits sur cet appareil.':decor==='classique'?'Le décor classique est fixe.':
-   !animation?'Active les animations du site pour animer le décor.':'';
+  let note='';
+  if(portraits27.choisir(decor)&&!fondsPrives31.contient(decor)){
+   note=['anime-002','anime-006'].includes(decor)
+    ?'Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.'
+    :'Pour animer ce personnage, ouvre « Voir le fond » et ajoute ta vidéo.';
+  }else if(reduire.matches)note='Les mouvements sont réduits sur cet appareil.';
+  else if(navigator.connection?.saveData)note='Les animations sont en pause pour économiser les données.';
+  else if(decor==='classique')note='Le décor classique est fixe.';
+  else if(!animation)note='Active les animations du site pour animer le décor.';
   champs.mouvement.disabled=!!note;
   document.getElementById('infoFond26').textContent=note;
   for(const radio of champs.decor)radio.closest('label').classList.toggle('choisi26',radio.checked);
@@ -233,6 +254,7 @@
  const actualiser=()=>boite.open?apercu():reinitialiser();
  systeme.addEventListener?.('change',actualiser);
  reduire.addEventListener?.('change',actualiser);
+ navigator.connection?.addEventListener?.('change',actualiser);
  boite.addEventListener('close',reinitialiser);
  for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
  boite.querySelector('.pref-titre button').onclick=()=>boite.close();
@@ -243,6 +265,9 @@
    else if(cle==='decor'){for(const radio of e)radio.checked=radio.value===pref.decor}
    else e.value=pref[cle];
   }
+  if(portraits27.choisir(valeurDecor()))fondsPrives31.charger().then(()=>{
+   if(boite.open&&!document.getElementById('portraits27').open)apercu();
+  });
   resetEssai();apercu();boite.showModal();boite.querySelector('.pref-options').scrollTop=0;
  };
  formulaire.onsubmit=e=>{e.preventDefault();sauver(valeurDecor())};
@@ -261,9 +286,11 @@
   if(pref.interface==='en')langue(document.body);
   const lien=new URL(location.href);
   const vue=lien.searchParams.get('apparence');
-  if(['1','anime','itachi','vent'].includes(vue)&&!document.querySelector('dialog[open]')){
+  const personnage=portraits27.choisir(vue);
+  if((personnage||['1','anime','itachi','vent'].includes(vue))&&!document.querySelector('dialog[open]')){
    btn.click();
-   if(vue==='anime')galerie.ouvrir();
+   if(personnage)galerie.ouvrir(personnage.code);
+   else if(vue==='anime')galerie.ouvrir();
    if(vue==='itachi'||vue==='vent'){
     champs.decor.value=vue==='itachi'?'itachi-vent':'vent';
     apercu();

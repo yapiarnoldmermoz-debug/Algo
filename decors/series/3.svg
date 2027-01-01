@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" preserveAspectRatio="none">
+<title>Le sanctuaire des glycines</title>
+<defs>
+ <linearGradient id="v" x2="0" y2="1"><stop stop-color="#361335" stop-opacity=".32"/><stop offset="1" stop-color="#101433"/></linearGradient>
+ <pattern id="fen" width="19" height="27" patternUnits="userSpaceOnUse"><path fill="#ffd685" opacity=".6" d="M2 2h7v3H2zM3 15h3v6H3zM12 12h5v2h-5z"/></pattern>
+ <path id="sapin" d="M0 0V-15L-24 -9L-9 -38L-18 -32L-6 -63L-12 -59L0 -108L12 -59L6 -63L18 -32L9 -38L24 -9L3 -15V0Z"/>
+ <path id="tour" d="M-28 0V-181H-36L-9 -244L0 -321L9 -244L36 -181H28V0ZM-19 -149V-112H-11V-149ZM4 -149V-112H11V-149Z" fill-rule="evenodd"/>
+ <path id="etoile" d="M0 -10L2 -2L9 0L2 2L0 10L-2 2L-9 0L-2 -2Z"/>
+ <path id="toit" d="M-74 -18Q-41 -16 0 -49Q41 -16 74 -18L54 -6H39V19H-39V-6H-54Z"/>
+</defs>
+<circle cx="51" cy="165" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="489" cy="130" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="79" cy="178" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="14" cy="272" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="236" cy="277" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="414" cy="85" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="792" cy="132" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="581" cy="137" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="176" cy="106" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="90" cy="64" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="638" cy="157" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="56" cy="249" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="239" cy="276" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="882" cy="310" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="384" cy="80" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="402" cy="262" r="3" fill="#fff7d9" opacity=".65"/>
+<circle cx="358" cy="221" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="752" cy="114" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="504" cy="11" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="504" cy="254" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="733" cy="162" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="427" cy="213" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="41" cy="209" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="516" cy="282" r="2" fill="#fff7d9" opacity=".65"/>
+<circle cx="606" cy="229" r="1" fill="#fff7d9" opacity=".65"/>
+<circle cx="388" cy="159" r="3" fill="#fff7d9" opacity=".65"/>
+<use href="#etoile" transform="translate(706 253) scale(0.5)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(806 229) scale(0.5)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(780 241) scale(0.3)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(414 176) scale(0.7)" fill="#fff6c3"/>
+<use href="#etoile" transform="translate(427 101) scale(0.3)" fill="#fff6c3"/>
+<path fill="#fff4e3" opacity="0.26" d="M726 238l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M742 236l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M250 106l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M397 141l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M353 274l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#fff4e3" opacity="0.26" d="M450 111l218 -22l-71 16l142 -5l-230 26l78 -17Z"/>
+<path fill="#361335" opacity="0.41" d="M-30 620L-20 201L16 227L77 200L156 288L258 293L311 235L350 275L421 328L522 304L646 232L743 225L848 289L972 230V620Z"/>
+<path fill="#361335" opacity="0.67" d="M-30 620L-20 336L72 342L187 365L308 321L349 313L390 366L489 309L574 288L661 302L771 417L885 392L1005 340L1063 376V620Z"/>
+<use href="#toit" transform="translate(147 198) scale(1.18)" fill="#361335"/>
+<use href="#toit" transform="translate(147 254) scale(1.35)" fill="#361335"/>
+<use href="#toit" transform="translate(147 311) scale(1.51)" fill="#361335"/>
+<use href="#toit" transform="translate(147 367) scale(1.68)" fill="#361335"/>
+<path fill="#361335" opacity="1" d="M144 117h6v320h-6Z"/>
+<use href="#toit" transform="translate(748 300) scale(0.87)" fill="#361335"/>
+<use href="#toit" transform="translate(748 341) scale(0.99)" fill="#361335"/>
+<use href="#toit" transform="translate(748 383) scale(1.11)" fill="#361335"/>
+<use href="#toit" transform="translate(748 425) scale(1.24)" fill="#361335"/>
+<path fill="#361335" opacity="1" d="M745 219h6v320h-6Z"/>
+<use href="#toit" transform="translate(843 349) scale(0.55)" fill="#361335"/>
+<use href="#toit" transform="translate(843 375) scale(0.63)" fill="#361335"/>
+<use href="#toit" transform="translate(843 401) scale(0.7)" fill="#361335"/>
+<use href="#toit" transform="translate(843 428) scale(0.78)" fill="#361335"/>
+<path fill="#361335" opacity="1" d="M840 268h6v320h-6Z"/>
+<path fill="#361335" opacity="1" d="M617 195Q731 226 886 195L863 224H636ZM631 246H873V259H631ZM674 215H691L686 463H665ZM816 215H831L839 463H822Z"/>
+<ellipse cx="730" cy="22" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="791" cy="19" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="871" cy="42" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="883" cy="54" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="766" cy="45" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="729" cy="31" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="869" cy="-14" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="865" cy="46" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="725" cy="40" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="737" cy="3" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="774" cy="-4" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="796" cy="63" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="720" cy="24" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="898" cy="16" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="764" cy="9" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="815" cy="76" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="811" cy="27" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="788" cy="-4" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="888" cy="45" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="890" cy="20" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="883" cy="29" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="875" cy="-1" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="779" cy="2" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="854" cy="12" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="870" cy="31" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<ellipse cx="736" cy="79" rx="17" ry="53" fill="#e797ed" opacity=".68"/>
+<path fill="#361335" opacity="0.98" d="M-30 620L-20 489L48 477L87 409L200 455L258 451L327 439L377 442L479 431L564 490L647 485L722 458L816 478L941 470L1055 415V620Z"/>
+<use href="#sapin" transform="translate(28 529) scale(2.5)" fill="#361335"/>
+<use href="#sapin" transform="translate(58 529) scale(1.7)" fill="#361335"/>
+<use href="#sapin" transform="translate(849 529) scale(2.2)" fill="#361335"/>
+<use href="#sapin" transform="translate(883 529) scale(2.6)" fill="#361335"/>
+<path fill="url(#v)" opacity="1" d="M0 431Q289 536 498 457T900 431V620H0Z"/>
+<path fill="#101433" opacity="0.68" d="M0 495Q324 589 668 558L900 478V620H0Z"/>
+</svg>

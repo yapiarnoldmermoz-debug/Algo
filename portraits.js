@@ -1,5 +1,5 @@
 // Le sélecteur garde le choix provisoire séparé des préférences enregistrées.
-function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionAnimee,enregistrer}){
+function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionAnimee,enregistrer,animation}){
  const catalogue=portraits27,parPage=12;
  const zone=document.createElement('dialog');
  zone.id='portraits27';
@@ -10,7 +10,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionA
    <div class="detail27">
     <h2 id="titre27"></h2><strong id="nom27"></strong>
     <div><span id="serie27"></span><a id="source27" target="_blank" rel="noopener noreferrer"></a></div>
-   <button id="vent27" type="button" hidden></button>
+    <div class="actions31"><button id="fond27" type="button" hidden></button><button id="vent27" type="button" hidden></button></div>
    </div>
    <button type="button" id="fermer27">×</button>
   </div>
@@ -39,7 +39,8 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionA
   id('fermer').ariaLabel=texte('Fermer sans enregistrer','Close without saving');
   id('avant').ariaLabel=texte('Page précédente','Previous page');
   id('apres').ariaLabel=texte('Page suivante','Next page');
-  id('vent').textContent=texte('Voir la version animée','View animated version');
+  id('fond').textContent=texte('Voir le fond','See background');
+  id('vent').textContent=texte('Version animée','Animated version');
   id('source').textContent=texte('Site officiel','Official site');
   champ.placeholder=texte('Chercher un personnage…','Find a character…');
   champ.ariaLabel=texte('Rechercher un personnage ou une série','Find a character or series');
@@ -51,7 +52,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionA
   const p=catalogue.choisir(code);
   bouton.classList.toggle('actif27',!!p);
   bouton.querySelector('strong').textContent=texte('Personnages d’animé','Anime characters');
-  bouton.querySelector('small').textContent=p?.titre||catalogue.series.length+texte(' séries · ',' series · ')+catalogue.nombre+texte(' images',' images');
+  bouton.querySelector('small').textContent=p?p.titre+(fondsPrives31.contient(code)?texte(' · Vidéo',' · Video'):''):catalogue.series.length+texte(' séries · ',' series · ')+catalogue.nombre+texte(' images',' images');
   const apercu=bouton.querySelector('i');
   catalogue.habiller(apercu,p||catalogue.choisir('anime-001'));
  }
@@ -63,6 +64,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionA
   ok.disabled=!p;
   id('nom').textContent=p?.titre||texte('Choisis ton personnage','Choose a character');
   id('serie').textContent=p?.serie||texte('Aperçu avant enregistrement','Preview before saving');
+  id('fond').hidden=!p;
   id('vent').hidden=!['anime-002','anime-006'].includes(p?.code);
   id('source').hidden=!p;
   if(p)id('source').href=p.source;
@@ -85,6 +87,7 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionA
   for(const p of resultats.slice(page*parPage,(page+1)*parPage)){
    const b=document.createElement('button'),art=document.createElement('i'),nom=document.createElement('strong'),info=document.createElement('small');
    b.type='button';b.dataset.code=p.code;
+   b.classList.toggle('locale31',fondsPrives31.contient(p.code));
    art.setAttribute('aria-hidden','true');
    nom.textContent=p.nom;info.textContent=p.edition||p.serie;
    catalogue.habiller(b,p);
@@ -112,14 +115,17 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionA
   if(!resultats.slice(0,parPage).includes(selection))choisir(null);
   afficher();
  }
- function ouvrir(){
+ function ouvrir(code){
   traduire();champ.value=filtre.value='';
+  fondsPrives31.charger().then(actualiserVideos);
   resultats=catalogue.chercher('','');
-  const p=catalogue.choisir(actuel())||null;
+  const p=catalogue.choisir(code||actuel())||null;
   page=p?Math.floor(resultats.indexOf(p)/parPage):0;
   choisir(p);afficher();
   zone.showModal();liste.scrollTop=0;
   if(p)liste.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+  // Un lien direct montre le fond sans modifier le choix enregistré.
+  if(code&&p)voir(p);
  }
  champ.oninput=filtre.onchange=chercher;
  id('avant').onclick=()=>{if(page>0){page--;choisir(null);afficher()}};
@@ -127,6 +133,16 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionA
  function fermer(){
   zone.close();liste.replaceChildren();selection=null;
  }
+ function actualiserVideos(){
+  for(const b of liste.querySelectorAll('button[data-code]')){
+   b.classList.toggle('locale31',fondsPrives31.contient(b.dataset.code));
+  }
+  if(zone.open&&selection)previsualiser(selection.code);
+ }
+ const voir=apercuPortrait31({texte,animation,actualiser:actualiserVideos,
+  enregistrer:code=>{fermer();enregistrer(code)}
+ });
+ id('fond').onclick=()=>{if(selection)voir(selection)};
  id('vent').onclick=()=>{fermer();versionAnimee()};
  id('fermer').onclick=()=>{fermer();annuler()};
  zone.oncancel=e=>{e.preventDefault();id('fermer').click()};
@@ -135,6 +151,6 @@ function galeriePortraits27({bouton,langue,actuel,previsualiser,annuler,versionA
   const code=selection.code;
   fermer();enregistrer(code);
  };
- bouton.onclick=ouvrir;
+ bouton.onclick=()=>ouvrir();
  return {ouvrir,afficherBouton};
 }

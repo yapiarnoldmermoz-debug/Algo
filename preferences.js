@@ -25,7 +25,9 @@
   portraits27.habiller(doc,portrait);
   doc.dataset.decor=p.decor;
   doc.classList.toggle('paysage26',p.decor!=='classique');
-  doc.classList.toggle('pause26',!!portrait||!p.mouvement||!p.animation||reduire.matches||!!navigator.connection?.saveData);
+  meteo34.poser(doc,portrait);
+  if(portrait)meteo34.installer();
+  doc.classList.toggle('pause26',!p.mouvement||!p.animation||reduire.matches||!!navigator.connection?.saveData);
   const revision=++revisionFilm;
   const anime=p.mouvement&&p.animation&&!reduire.matches&&!navigator.connection?.saveData;
   const lecture=p.decor==='itachi-vent'&&anime;
@@ -235,11 +237,7 @@
   galerie.afficherBouton(decor);
   boite.querySelector('#details29').hidden=decor!=='itachi-vent';
   let note='';
-  if(portraits27.choisir(decor)&&!fondsPrives31.contient(decor)){
-   note=['anime-002','anime-006'].includes(decor)
-    ?'Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.'
-    :'Pour animer ce personnage, ouvre « Voir le fond » et ajoute ta vidéo.';
-  }else if(reduire.matches)note='Les mouvements sont réduits sur cet appareil.';
+  if(reduire.matches)note='Les mouvements sont réduits sur cet appareil.';
   else if(navigator.connection?.saveData)note='Les animations sont en pause pour économiser les données.';
   else if(decor==='classique')note='Le décor classique est fixe.';
   else if(!animation)note='Active les animations du site pour animer le décor.';
@@ -254,7 +252,10 @@
  const actualiser=()=>boite.open?apercu():reinitialiser();
  systeme.addEventListener?.('change',actualiser);
  reduire.addEventListener?.('change',actualiser);
- navigator.connection?.addEventListener?.('change',actualiser);
+ let economie=!!navigator.connection?.saveData;
+ navigator.connection?.addEventListener?.('change',()=>{
+  if(economie!==!!navigator.connection.saveData){economie=!!navigator.connection.saveData;actualiser()}
+ });
  boite.addEventListener('close',reinitialiser);
  for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
  boite.querySelector('.pref-titre button').onclick=()=>boite.close();

@@ -5,6 +5,21 @@ function traceProgramme(x){
  const tri=()=>[...v].sort((p,q)=>p-q).join(' < ');
  const t=x.t.startsWith('Remise')?'Remise':x.t;
  switch(t){
+ case 'Fonction Puissance':return ['Pars de p = 1 puis multiplie par x, n fois.','Si n = 0, la boucle ne s’exécute pas et le résultat vaut 1.'];
+ case 'Fonction Cube':return ['La fonction retourne x * x * x.','Le programme principal lit n et affiche Cube(n).'];
+ case 'Procédure Convertir':return ['Les heures valent total div 3600, les minutes (total mod 3600) div 60 et les secondes total mod 60.','h, m et s sont en E/S : la procédure les renvoie au programme principal.'];
+ case 'Fonction EstPremier':return ['Un nombre premier est au moins égal à 2. Aucun entier entre 2 et sa racine carrée incluse ne le divise exactement.','Teste chaque nombre de 2 à N avec la fonction.'];
+ case 'Fonctions PGCD et PPCM':return ['Euclide : remplace (a, b) par (b, a mod b) jusqu’à b = 0.','PPCM = (a × b) div PGCD(a, b).'];
+ case 'Procédures Echanger et Trier':return ['Echanger utilise une variable temporaire, avec a et b en E/S.','Trier compare chaque case aux suivantes et échange si la suivante est plus petite.'];
+ case "Somme et moyenne":return ["Cumule les éléments dans s.", "La moyenne vaut s / n."];
+ case "Nombre d’occurrences":return ["Lis x après le tableau.", "Ajoute 1 au compteur à chaque case égale à x."];
+ case "Maximum et sa position":return ["Commence avec la première case comme maximum.", "Utiliser > (et non ≥) garde la première position."];
+ case "Remplir, somme et maximum":return ["Chaque sous-programme parcourt les n cases.", "Le maximum part de T[1], même si les valeurs sont négatives."];
+ case "Procédure Echanger":return ["Garde a dans une variable temporaire.", "E/S renvoie les nouvelles valeurs à x et y."];
+ case "Fonction EstPair":return ["Un nombre est pair si son reste par 2 vaut 0.", "Compte les réponses Vrai."];
+ case "Plus grand de trois avec Max2":return ["Max2 renvoie le plus grand de deux nombres.", "Emboîte les appels : Max2(Max2(x, y), z)."];
+ case "Factorielle récursive":return ["Le cas de base est 0! = 1.", "Sinon, renvoie n × Factorielle(n − 1)."];
+ case "Gestion des notes":return ["La moyenne est la somme des notes divisée par n.", "Passe la moyenne comme seuil à NbSuperieures."];
  case 'Rectangle':return [`Multiplie les côtés pour obtenir l’aire : ${a} × ${b} = ${a*b}.`,`Le contour comprend deux longueurs et deux largeurs. Son périmètre vaut 2 × (${a} + ${b}) = ${2*(a+b)}.`];
  case 'Conversion en durée':return [`La division entière de ${a} par 3 600 donne ${a/3600|0} h. Il reste ${a%3600} s.`,`Divise le reste par 60. Le quotient donne ${a%3600/60|0} min et le dernier reste donne ${a%60} s.`];
  case 'Remise':return [`La part à payer vaut 100 − ${u} = ${100-u} %.`,`Multiplie d’abord par ${100-u}, puis divise par 100. Le prix passe de ${a} à ${sortie}.`];
@@ -84,6 +99,8 @@ function traceProgramme(x){
  case 'Envers':return [`Le dernier caractère est « ${entree.at(-1)} ». Commence par celui-ci.`,`Le pas −1 dans [::-1] parcourt les caractères en sens inverse et donne « ${sortie} ».`];
  case 'Fréquence':return ['Un ensemble conserve un seul exemplaire de chaque caractère.',`L’ensemble contient ${[...new Set(entree)].join(', ')}. Sa taille vaut ${sortie}.`];
  }
+ return [`Teste le programme avec les données suivantes dans l’ordre de lecture · ${entree}.`,
+  `Suis les variables après chaque instruction. À la fin, l’affichage attendu est « ${sortie} ».`];
 }
 function calcul(x){
  const nums=(s)=>Array.from(s.matchAll(/-?\d+(?:\.\d+)?/g),m=>+m[0]);
@@ -168,21 +185,6 @@ function explication(x){
  if(x.sol)return x.sol.split('\n');
  const a=x.ans.split(' '),n=(x.d.match(/\d+/g)||[]).map(Number);
  switch(x.t){
- case 'Fonction Puissance':return ['Pars de p = 1 puis multiplie par x, n fois.','Si n = 0, la boucle ne s’exécute pas et le résultat vaut 1.'];
- case 'Fonction Cube':return ['La fonction retourne x * x * x.','Le programme principal lit n et affiche Cube(n).'];
- case 'Procédure Convertir':return ['Les heures valent total div 3600, les minutes (total mod 3600) div 60 et les secondes total mod 60.','h, m et s sont en E/S : la procédure les renvoie au programme principal.'];
- case 'Fonction EstPremier':return ['Un nombre premier est au moins égal à 2 et n’a aucun diviseur entre 2 et lui-même.','Teste chaque nombre de 2 à N avec la fonction.'];
- case 'Fonctions PGCD et PPCM':return ['Euclide : remplace (a, b) par (b, a mod b) jusqu’à b = 0.','PPCM = (a × b) div PGCD(a, b).'];
- case 'Procédures Echanger et Trier':return ['Echanger utilise une variable temporaire, avec a et b en E/S.','Trier compare chaque case aux suivantes et échange si la suivante est plus petite.'];
- case "Somme et moyenne":return ["Cumule les éléments dans s.", "La moyenne vaut s / n."];
- case "Nombre d’occurrences":return ["Lis x après le tableau.", "Ajoute 1 au compteur à chaque case égale à x."];
- case "Maximum et sa position":return ["Commence avec la première case comme maximum.", "Utiliser > (et non ≥) garde la première position."];
- case "Remplir, somme et maximum":return ["Chaque sous-programme parcourt les n cases.", "Le maximum part de T[1], même si les valeurs sont négatives."];
- case "Procédure Echanger":return ["Garde a dans une variable temporaire.", "E/S renvoie les nouvelles valeurs à x et y."];
- case "Fonction EstPair":return ["Un nombre est pair si son reste par 2 vaut 0.", "Compte les réponses Vrai."];
- case "Plus grand de trois avec Max2":return ["Max2 renvoie le plus grand de deux nombres.", "Emboîte les appels : Max2(Max2(x, y), z)."];
- case "Factorielle récursive":return ["Le cas de base est n = 0, qui vaut 1.", "Sinon, renvoie n × Factorielle(n − 1)."];
- case "Gestion des notes":return ["La moyenne est la somme des notes divisée par n.", "Passe la moyenne comme seuil à NbSuperieures."];
  case 'Labyrinthe':return [true,false].map(l=>{const p=chemin("11","44",l,maze);return (l?'BFS, avec une file':'DFS, par exploration d’une branche')+' : '+p.map(s=>'('+[...s].join(', ')+')').join(' → ')+'. Le départ ne compte pas, soit '+(p.length-1)+' déplacements.'});
  case 'Chemin BFS':case 'Chemin DFS':return [raisons[x.t],'En remontant les prédécesseurs depuis le but, on obtient '+[...a].reverse().join(' ← ')+'. Inverse cet ordre pour donner le chemin demandé.'];
  case 'Table de vérité':return ['Trois variables donnent 2³ = 8 affectations possibles.',x.d.includes('⇒')?'Pour rendre l’implication fausse, impose le membre de gauche vrai et celui de droite faux. Une seule des huit lignes convient, donc sept sont vraies.':x.d.includes('NON C')?'C doit être faux. Pour A et B, les possibilités sont VV, VF et FV. Il reste trois cas.':'A doit être vrai. Pour B et C, on peut choisir VV, VF ou FV, soit trois cas.'];
@@ -255,58 +257,109 @@ function reponseModele(x,c){
  const rep=x.c?(c==='py'?python(x):pseudo(x)):x.ans;
  return `<h4>Comment résoudre l’exercice</h4><ol class="calcul">${explication(x).map(l=>`<li>${esc(l)}</li>`).join('')}</ol><h4>${x.kind==='ia'?'Réponse attendue':'Une solution possible'}</h4><pre>${esc(rep)}</pre>${exemple}`;
 }
-function aRevoir(){try{const l=JSON.parse(localStorage.getItem('algo-arevoir'));return Array.isArray(l)?l:[]}catch{return[]}}
-function noter(c,i,x,ok){
-  if(!x.c)return;
-  const l=aRevoir().filter(e=>!(e.c===c&&e.i===i&&e.x.t===x.t));
-  if(!ok)l.unshift({c,i,x});
-  try{localStorage.setItem('algo-arevoir',JSON.stringify(l.slice(0,30)))}catch{}
-}
-function listerARevoir(c,i,refaire){
-  const boite=$('#arevoir'),l=aRevoir();
-  boite.innerHTML=l.length?`<h4>À revoir (${l.length})</h4>`+l.map((e,k)=>e.c===c&&e.i===i?`<button type="button" data-k="${k}">${esc(e.x.t)}</button>`:`<a href="index.html?cours=${encodeURIComponent(e.c)}&chapitre=${Number(e.i)+1}">${esc(e.x.t)}</a>`).join(' '):'';
-  boite.querySelectorAll('button').forEach(b=>b.onclick=()=>refaire(l[b.dataset.k].x));
-}
-function atelier(c,i){
+function atelier(c,i,neuf=false){
  const zone=$('#atelier');
- const proposer=repris=>{
-  const x=repris||draw(i)[0],code=!!x.c||x.kind==='web'||x.kind==='sh';
-  zone.innerHTML=`<h3>Exercice d’application · ${esc(x.t)}</h3><p class="enonce">${esc(x.d)}</p>
+ if(!zone)return;
+ const proposer=({x,fiche,reprise,obsolete,autreProfil})=>{
+  const code=!!x.c||x.kind==='web'||x.kind==='sh';
+  zone.dataset.essai=fiche.id;
+  zone.innerHTML=`<div class="entete34"><span>EXERCICE D’APPLICATION</span><button id="mesEssais34">Mes exercices</button></div>
+  <h3>${esc(x.t)}</h3><p class="enonce">${esc(x.d)}</p>
   ${x.c?`<p>Exemple d’entrée · <code>${esc(x.c[0][0])}</code></p>`:''}
   ${aideExercice(x,c,i)}
   <label for="essai">${code?'Écris ton programme':'Ta réponse'} · Entraînement sans note</label>
   <textarea id="essai" rows="${code?7:3}" spellcheck="false" autocapitalize="off" aria-label="Réponse à l’exercice"></textarea>
-  <button id="verifier" class="p">Vérifier ma réponse</button> <button id="aider">${icone('tuteur')} Un indice</button><pre role="status" hidden id="verdict"></pre>
+  <div class="suivi34"><span id="sauve34" role="status"></span><button type="button" id="vider34">Effacer</button></div>
+  <div class="controle34"><button id="verifier" class="p">Vérifier ma réponse</button><button id="aider">${icone('tuteur')} Un indice</button></div>
+  <pre role="status" hidden id="verdict"></pre>
   <details><summary>Voir le corrigé pas à pas</summary>${reponseModele(x,c)}</details>
-  <button id="autre">Autre exercice du chapitre</button><div id="arevoir"></div>`;
-   listerARevoir(c,i,proposer);
-  const champ=$('#essai'),out=$('#verdict'),bouton=$('#verifier');
+  <button id="autre">Autre exercice du chapitre →</button>`;
+  const champ=$('#essai'),out=$('#verdict'),bouton=$('#verifier'),effacer=$('#vider34'),info=$('#sauve34'),autre=$('#autre');
+  let souci='',reussi=false;
+  champ.value=fiche.texte;
   symboles(champ,x.kind==='ia'?'math':c);
   zone.sujet=x;
   $('#aider').onclick=()=>ouvrirTuteur(c,i,true);
+  $('#mesEssais34').onclick=exercices.ouvrir;
+  function etat(texte){
+   info.textContent=souci||texte;
+   info.classList.toggle('probleme34',!!souci);
+   effacer.disabled=!champ.value&&!fiche.erreur;
+   exercices.actualiser();
+  }
+  if(obsolete)etat('Le sujet a changé. Ton ancien essai reste dans Mes exercices.');
+  else if(autreProfil)etat('Essai introuvable. Voici le dernier essai de ce profil pour ce chapitre.');
+  else if(reprise)etat(fiche.erreur?'À corriger · Essai retrouvé':'Brouillon retrouvé');
+  else etat('Sauvegarde automatique sur cet appareil');
+  function sauver(){
+   fiche.texte=champ.value;
+   souci=exercices.enregistrer(fiche);
+   etat(fiche.erreur?'À corriger · Essai enregistré':fiche.texte.trim()?'Brouillon enregistré':'Sauvegarde automatique sur cet appareil');
+  }
+  champ.addEventListener('input',()=>{
+   reussi=false;out.hidden=true;sauver();
+  });
+  effacer.onclick=()=>{
+   if(!confirm('Effacer cette réponse et la retirer de Mes exercices ?'))return;
+   fiche.erreur=false;champ.value='';champ.dispatchEvent(new Event('input'));champ.focus();
+  };
+  function verdict(ok,texte){
+   if(!champ.isConnected)return;
+   out.hidden=false;out.dataset.issue=ok?'ok':'erreur';out.textContent=texte;
+   if(ok){
+    fiche.erreur=false;
+    souci=exercices.retirer(fiche.id)?'':'Impossible de retirer cet essai du stockage local.';
+    exercices.adresse(null);
+    etat('Exercice réussi · Retiré de la liste');
+    if(!reussi)window.mina?.('bravo');
+    reussi=true;
+   }else{
+    fiche.erreur=true;sauver();
+   }
+   if(out.getBoundingClientRect().bottom>innerHeight-84)out.scrollIntoView({block:'center',behavior:'instant'});
+  }
   bouton.onclick=async()=>{
-   bouton.disabled=true;out.hidden=false;out.textContent='Vérification en cours…';
    const val=champ.value;
+   out.hidden=false;out.removeAttribute('data-issue');
+   if(!val.trim()){out.textContent='Écris d’abord ta réponse.';champ.focus();return}
+   bouton.disabled=autre.disabled=effacer.disabled=true;
+   champ.readOnly=true;out.textContent='Vérification en cours…';
+   const actuel=()=>champ.isConnected&&champ.value===val;
    try{
-    if(!val.trim()){out.textContent='Écris d’abord ta réponse.';return}
     if(x.c){
      let n=0;
-     for(const [input,expected] of x.c){
-      const result=await (c==='py'?python_run(val,input.split(' ')):run(val,input));
-      if(!same(result,expected)){noter(c,i,x,false);listerARevoir(c,i,proposer);out.textContent=`Entrées : ${input}\nTa sortie : ${result||'(vide)'}\nSortie attendue : ${expected}`;return}
+     for(const [entree,attendu] of x.c){
+      const resultat=await (c==='py'?python_run(val,entree.split(' ')):run(val,entree));
+      if(!actuel())return;
+      if(!same(resultat,attendu)){
+       verdict(false,`Test ${n+1} sur ${x.c.length} à corriger\nEntrée · ${entree}\nTa sortie · ${resultat||'(vide)'}\nRésultat attendu · ${attendu}\n\n${resultat.trim()?'Refais les calculs avec cette entrée et vérifie l’ordre des valeurs affichées.':'Vérifie que ton programme affiche le résultat avec '+(c==='py'?'print().':'Écrire().')}`);
+       return;
+      }
       n++;
      }
-     out.textContent=`Bravo, les ${n} jeux de données passent les tests.`;noter(c,i,x,true);listerARevoir(c,i,proposer);
+     verdict(true,`Bravo, les ${n} tests sont réussis !`);
     }else if(x.need){
-     const tests=await grade(x,val);out.textContent=tests.map(([label,ok])=>(ok?'✓ ':'À revoir · ')+label).join('\n')
+     const tests=await grade(x,val);
+     if(!actuel())return;
+     const n=tests.filter(([,ok])=>ok).length;
+     verdict(n===tests.length,`${n} / ${tests.length} critères respectés\n`+tests.map(([label,ok])=>(ok?'✓ ':'À revoir · ')+label).join('\n')+(x.kind==='sh'?'\nVérification de la structure du script uniquement.':''));
     }else{
      const ok=x.rx?new RegExp('^(?:'+x.rx+')$').test(val.trim().replace(/\s+/g,' ')):juste(x,val);
-     out.textContent=ok?'Bonne réponse !':'La réponse ne correspond pas au corrigé. Vérifie l’ordre et le format des valeurs.';
+     verdict(ok,ok?'Bonne réponse !':'Vérifie l’ordre et le format des valeurs. Tu peux demander un indice ou ouvrir le corrigé.');
     }
-   }catch(e){out.textContent=e.message;noter(c,i,x,false);listerARevoir(c,i,proposer)}finally{bouton.disabled=false}
+   }catch(e){if(actuel())verdict(false,e.message||'Vérification impossible. Réessaie.')}
+   finally{bouton.disabled=autre.disabled=false;champ.readOnly=false;effacer.disabled=!champ.value&&!fiche.erreur}
   };
-  $('#autre').onclick=()=>{proposer();zone.scrollIntoView({block:'start'})};
- };proposer();
+  champ.addEventListener('keydown',e=>{
+   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();bouton.click()}
+  });
+  autre.onclick=()=>{
+   if(souci&&!confirm('Ta réponse n’a pas été enregistrée. Changer quand même d’exercice ?'))return;
+   exercices.adresse(null);
+   proposer(exercices.nouveau(c,i,x.t));exercices.rejoindre();
+  };
+ };
+ proposer(neuf?exercices.nouveau(c,i):exercices.retrouver(c,i));
 }
 function correction(){
  const lignes=L[S.i][2].map((x,k)=>`<details ${k?'':'open'}><summary><b>${k+1}. ${esc(x.t)}</b><small>${S.sc[k]} %</small></summary>

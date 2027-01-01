@@ -27,10 +27,14 @@ function tableauDuJour(zone,liste){
  const fin=liste.at(-1),matieresDuNiveau=fin?.liens?[fin]:(fin?.enfants||[]).filter(e=>e.liens||e.chapitre);
  const liens=matieresDuNiveau.flatMap(e=>e.chapitre?[e.chapitre]:e.liens.map(l=>l[1]));
  const conseil=texte('À réviser aujourd’hui','Today’s review');
+ const essais=exercices.lire();
  if(du){
   carte('conseil10','cartes',conseil,du+(du===1?texte(' question à revoir',' question due'):texte(' questions à revoir',' questions due')),texte('Lancer la révision espacée','Start spaced review'),()=>memoire.ouvrir());
  }else if(seance){
   carte('conseil10','cible',texte('Au planning aujourd’hui','On today’s schedule'),seance.m,[seance.h,seance.d].filter(Boolean).join(' · '),'profil.html#planning');
+ }else if(essais.length){
+  const f=essais.find(e=>e.erreur)||essais[0];
+  carte('conseil10','crayon',f.erreur?texte('Exercice à corriger','Try again'):texte('Reprendre un exercice','Resume an exercise'),f.t,matieres[f.c]+' · '+chapitres[f.c][f.i],exercices.lien(f));
  }else{
   const candidats=[];
   for(const [c,noms] of Object.entries(chapitres))noms.forEach((nom,i)=>{

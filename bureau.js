@@ -25,6 +25,7 @@ function raccourcis(accueil=false){
  return '<nav class="outils9" aria-label="Outils">'+pratiques+(accueil?etude:'')+'</nav>';
 }
 function home(){
+ adresseEtude('catalogue',C);
  S=null;$("#info").textContent=db.name||"";$("#time").textContent="";$("#end").hidden=$("#mini").hidden=$("#wm").hidden=true;
  const list=chapitres[C],gagnes=BADGES[C].filter((_,i)=>won(C,i)).length;
  const libres=BOOK[C].length;
@@ -86,10 +87,11 @@ function home(){
  panneau();progres();installerCalendrier($("#agenda7"));
 }
 function retourEspace(){
- if(new URLSearchParams(location.search).get('catalogue')==='1'){home();scrollTo(0,0)}
+ if(history.state?.depuisCatalogue){home();scrollTo(0,0)}
  else parcoursScolaire.retour();
 }
 function reviser(c,i=0){
+ adresseEtude('cours',c,i);
  C=c;
  const f=BOOK[c][i],d=DETAIL[c][i],n=BOOK[c].length;
  $("#app").innerHTML=`<div id="lecon">
@@ -126,8 +128,13 @@ function reviser(c,i=0){
  window.mina?.('courage');
  afficherCas(c,i);
  if(c==='web')projetWeb(i);
- atelier(c,i);$("#exercice").onclick=()=>$("#atelier").scrollIntoView({block:"start"});scrollTo(0,0);
+ atelier(c,i);$('#exercice').onclick=exercices.rejoindre;scrollTo(0,0);
  lectureLocale.suivre($("#lecon"),c,i);
+ const demande=new URLSearchParams(location.search);
+ if(demande.has('essai')||demande.get('exercice')==='1'){
+  const zone=$('#atelier');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(zone.isConnected)exercices.rejoindre()}));
+ }
 }
 
 $("#maison").onclick=e=>{e.preventDefault();parcoursScolaire.retour()};
@@ -147,3 +154,26 @@ function placerChoix(){
 }
 addEventListener('scroll',placerChoix,{passive:true});
 addEventListener('resize',placerChoix);
+
+// Garder une URL utilisable après rechargement, y compris depuis le sommaire mobile.
+function adresseEtude(vue,c,i){
+ const u=new URL(location.href),q=u.searchParams;
+ const meme=vue==='cours'?q.get('cours')===c&&Number(q.get('chapitre')||1)===i+1:
+  vue==='editeur'?q.get('editeur')===c:q.get('catalogue')==='1'&&(q.get('matiere')||'algo')===c;
+ const etat={vue,c,i,depuisCatalogue:vue!=='catalogue'&&(q.get('catalogue')==='1'||!!history.state?.depuisCatalogue)};
+ const remplacer=meme||vue==='editeur'&&q.has('editeur')||vue==='catalogue'&&q.has('catalogue');
+ if(!meme){
+  u.search='';u.hash='';
+  if(vue==='cours'){q.set('cours',c);q.set('chapitre',i+1)}
+  else if(vue==='editeur')q.set('editeur',c);
+  else{q.set('catalogue','1');q.set('matiere',c)}
+ }
+ try{history[remplacer?'replaceState':'pushState'](etat,'',u)}catch{}
+}
+addEventListener('popstate',e=>{
+ const s=e.state;
+ if(!s||!Object.hasOwn(BOOK,s.c)||S||$('#quit'))return;
+ if(s.vue==='cours'&&Number.isInteger(s.i)&&BOOK[s.c][s.i])reviser(s.c,s.i);
+ else if(s.vue==='editeur'&&['py','lx','algo','web'].includes(s.c))libre(s.c);
+ else if(s.vue==='catalogue'){C=s.c;home()}
+});

@@ -231,5 +231,5 @@ const parcoursScolaire=(()=>{
  addEventListener("pageshow",e=>{if(e.persisted)actualiser()});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualiser()});
  document.addEventListener("close",e=>{if(e.target.id==="espacement")actualiser()},true);
- return {demarrer,retour:()=>aller(actuel)};
+ return {demarrer,retour:()=>aller(actuel),rafraichir:actualiser};
 })();

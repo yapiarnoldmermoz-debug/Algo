@@ -54,7 +54,7 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
  </div>
  <div class="menu31">
   <small id="serie31"></small><h2 id="titre31"></h2>
-  <div class="ligne31"><span id="type31"></span><button type="button" id="pause31" hidden></button></div>
+  <div class="ligne31"><span id="type31"></span><select id="meteo31"></select><button type="button" id="pause31" hidden></button></div>
   <p id="aide31"></p>
   <input type="file" accept="video/mp4,video/webm,.mp4,.webm" hidden id="fichier31">
   <div class="choix31"><button type="button" id="importer31"></button><button type="button" id="retirer31" hidden></button></div>
@@ -66,6 +66,16 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
  const video=el('video'),champ=el('fichier'),ok=el('appliquer'),retour=el('retour');
  let selection,url,session=0,fichier=null,ecriture=false;
  const local=fondsPrives31;
+ const effets=el('meteo');
+ effets.onchange=()=>meteo34.changer(vue,effets.value);
+ function paysage(){
+  const actif=animation();
+  el('type').hidden=true;effets.hidden=false;
+  el('pause').hidden=!actif;
+  vue.classList.remove('immobile34');
+  el('pause').textContent=texte('Pause','Pause');
+  if(!actif)el('etat').textContent=texte('Mouvements en pause. Vérifie « Animer le fond », les animations et les réglages de ton appareil.','Motion paused. Check background motion, animations and device settings.');
+ }
  const limite=25*1024*1024;
  function occuper(oui){
   ok.disabled=el('importer').disabled=el('retirer').disabled=oui;
@@ -86,22 +96,28 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
   el('retirer').hidden=!perso&&!fichier;
   el('retirer').textContent=fichier?texte('Annuler','Cancel'):texte('Retirer','Remove');
   el('importer').textContent=(perso||fichier)?texte('Changer la vidéo','Change video'):texte('Ajouter ma vidéo','Add my video');
-  el('type').textContent=video.hidden?texte('Fond fixe','Still background'):texte('Ma vidéo · sans son','My video · muted');
+  el('type').hidden=video.hidden;effets.hidden=!video.hidden;
+  el('type').textContent=texte('Ma vidéo · sans son','My video · muted');
   el('aide').textContent=texte('MP4 ou WebM · 25 Mo et 60 s maximum. La vidéo reste dans ce navigateur et ne figure pas dans la sauvegarde.','MP4 or WebM · Up to 25 MB and 60 s. The video stays in this browser and is excluded from backups.');
   ok.textContent=texte('Enregistrer ce décor','Save background');
  }
  function pause(){
+  if(video.hidden)return;
   el('pause').textContent=video.paused?texte('Lire','Play'):texte('Pause','Pause');
  }
  video.onplay=video.onpause=pause;
- el('pause').onclick=()=>video.paused?video.play().catch(pause):video.pause();
+ el('pause').onclick=()=>{
+  if(!video.hidden)return video.paused?video.play().catch(pause):video.pause();
+  const fixe=vue.classList.toggle('immobile34');
+  el('pause').textContent=fixe?texte('Lire','Play'):texte('Pause','Pause');
+ };
  function afficher(blob,nouveau){
   nettoyer();
-  if(!blob){occuper(false);boutons();return}
+  if(!blob){occuper(false);boutons();paysage();return}
   const adresse=url=URL.createObjectURL(blob);
   const erreur=()=>{
    if(url!==adresse||!selection)return;
-   nettoyer();occuper(false);boutons();
+   nettoyer();occuper(false);boutons();paysage();
    el('etat').textContent=texte('Vidéo illisible ou trop longue. Essaie un autre fichier.','Unsupported or too long. Try another file.');
   };
   video.onerror=erreur;
@@ -171,7 +187,7 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
    if(local.contient(selection.code)&&!confirm(texte('Remplacer la vidéo enregistrée pour ce personnage ?','Replace the saved video for this character?')))return;
    if(!await modifier(fichier))return;
   }
-  const p=selection;fermer();enregistrer(p.code);
+  const p=selection;meteo34.sauver(p,effets.value);fermer();enregistrer(p.code);
  };
  retour.onclick=fermer;
  vue.oncancel=e=>{e.preventDefault();fermer()};
@@ -180,6 +196,10 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
   el('titre').textContent=p.titre;el('serie').textContent=p.serie;
   retour.setAttribute('aria-label',texte('Retour à la galerie','Back to gallery'));
   portraits27.habiller(vue,p);
+  effets.setAttribute('aria-label',texte('Mouvement du paysage','Scenery effect'));
+  effets.replaceChildren();
+  for(const [id,mots] of Object.entries(meteo34.choix))effets.add(new Option(texte(...mots),id));
+  effets.value=meteo34.effet(p);meteo34.poser(vue,p);meteo34.installer();
   vue.showModal();vue.scrollTop=0;relire();
  };
 }

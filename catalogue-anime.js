@@ -454,3 +454,59 @@ const portraits27=(()=>{
  }
  return {choisir,habiller,chercher,series:series.map(s=>s[0]),nombre:liste.length};
 })();
+
+// Décor atmosphérique indépendant des portraits et des vidéos.
+const meteo34=(()=>{
+ const choix={
+  feuilles:['Feuilles au vent','Windblown leaves'],
+  etoiles:['Étoiles filantes','Shooting stars'],
+  petales:['Pluie de pétales','Falling petals'],
+  pluie:['Pluie de nuit','Night rain'],
+  lueurs:['Lucioles','Fireflies'],
+  mer:['Brise marine','Sea breeze']
+ };
+ const saison=['feuilles','etoiles','lueurs','petales','pluie','etoiles','etoiles','lueurs',
+  'feuilles','etoiles','petales','lueurs','etoiles','mer','pluie','feuilles','pluie'];
+ function effet(p){
+  try{
+   const nom=stockage.getItem('paysage.'+p.code);
+   if(Object.hasOwn(choix,nom))return nom;
+  }catch{}
+  return saison[p.groupe];
+ }
+ function poser(el,p){
+  if(!el)return;
+  if(!p){delete el.dataset.meteo;return}
+  changer(el,effet(p));
+ }
+ function changer(el,nom){
+  el.dataset.meteo=nom;
+  for(const couche of el.querySelectorAll('.air34'))couche.dataset.meteo=nom;
+ }
+ function sauver(p,nom){
+  if(!Object.hasOwn(choix,nom))return;
+  try{stockage.setItem('paysage.'+p.code,nom)}catch{}
+ }
+ const cibles='#fond26,.portail .tete-parcours,#accueil:not(.portail) .hero,.bandeau,section.intro,#prefs .pref-titre,#portraits27 .bande27,#apercu31 .affiche31';
+ function installer(){
+  if(!document.documentElement.classList.contains('portrait27'))return;
+  for(const support of document.querySelectorAll(cibles)){
+   if(support.querySelector(':scope > .air34'))continue;
+   const air=document.createElement('span');
+   air.dataset.meteo=support.closest('[data-meteo]')?.dataset.meteo||'lueurs';
+   air.className='air34';air.setAttribute('aria-hidden','true');
+   for(let i=0;i<18;i++){
+    const goutte=document.createElement('span');
+    goutte.style.cssText='--x:'+((i*37+4)%100)+'%;--y:'+((i*23+8)%95)+'%;--attente:-'+(i*1.67+.4).toFixed(2)+'s;--v:'+(.72+(i*29%53)/100).toFixed(2)+';--e:'+(.68+i%5*.17).toFixed(2);
+    air.append(goutte);
+   }
+   support.append(air);
+  }
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  installer();
+  const app=document.getElementById('app');
+  if(app)new MutationObserver(installer).observe(app,{childList:true});
+ });
+ return {choix,poser,effet,sauver,installer,changer};
+})();

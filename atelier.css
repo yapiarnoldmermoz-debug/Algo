@@ -1,0 +1,68 @@
+/* Exercices des chapitres et file de reprise, avec les couleurs du thème choisi. */
+#mesEx34{
+ width:min(570px,94vw);max-width:96vw;max-height:88vh;max-height:88dvh;
+ border:0;border-radius:22px;padding:0;box-sizing:border-box;overflow:auto;
+ background:var(--card);color:var(--ink);box-shadow:0 22px 90px #10163752;
+ font:500 15px/1.45 system-ui
+}
+#mesEx34[open]{display:flex;flex-direction:column}
+#mesEx34::backdrop{background:#070d28b3;backdrop-filter:blur(4px)}
+#mesEx34 header{position:static;display:flex;align-items:center;justify-content:space-between;padding:20px 22px 12px;gap:8px;border:none;background:none;box-shadow:none;flex:none}
+#mesEx34 header small,#atelier .entete34 span{font:750 11px/1.3 system-ui;letter-spacing:1.2px;color:var(--accent10)}
+#mesEx34 h2{animation:none!important;opacity:1;padding:0;margin:3px 0 0;background:none;color:var(--ink);font:800 26px/1.15 system-ui;letter-spacing:-.6px}
+#mesEx34 button,#atelier :is(#mesEssais34,#vider34){
+ min-height:41px;padding:8px 12px;border-radius:11px;box-shadow:none;background:transparent;
+ border:0;color:var(--accent10);font:650 14px/1.3 system-ui;margin:0;cursor:pointer
+}
+#mesEx34 button:hover,#mesEx34 #sortir34,#atelier #mesEssais34{background:var(--pale10)}
+#mesEx34 #sortir34{font-size:23px;width:42px;height:42px;padding:0}
+#mesEx34 .filtres34{display:flex;flex-wrap:wrap;padding:0 20px 13px;gap:4px;border-bottom:1px solid var(--line);flex:none}
+#mesEx34 .filtres34 button{font-size:13px;color:var(--mut);padding:8px 11px}
+#mesEx34 .filtres34 button[aria-pressed=true]{color:white;background:var(--accent10,#4841c7)}
+#mesEx34 .liste34{overflow:auto;overscroll-behavior:contain;min-height:100px;padding:0 19px}
+#mesEx34 .ligne34{display:flex;gap:5px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#mesEx34 .ligne34:last-child{border-bottom:0}
+#mesEx34 .ligne34 a{display:flex;flex:1;align-items:center;padding:6px 3px;gap:13px;min-width:0;color:var(--ink);text-decoration:none}
+#mesEx34 .ligne34 i{width:44px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--pale10);color:var(--accent10);font:700 21px system-ui;flex:none}
+#mesEx34 .erreur34 i{background:#fff2d8;color:#9b480b}
+#mesEx34 .ligne34 strong,#mesEx34 .ligne34 span{display:block;overflow-wrap:anywhere}
+#mesEx34 .ligne34 strong{font:750 17px/1.3 system-ui;margin:2px 0}
+#mesEx34 .ligne34 a:hover strong{text-decoration:underline}
+#mesEx34 .ligne34 span span,#mesEx34 footer{font-size:13px;color:var(--mut)}
+#mesEx34 .ligne34 small{font-size:12px;font-weight:650;color:var(--accent10)}
+#mesEx34 .ligne34 button{color:var(--mut);padding:5px 7px;font-size:13px}
+#mesEx34 footer{padding:15px 23px;line-height:1.45;border-top:1px solid var(--line);margin:0;background:none;flex:none}
+#mesEx34 .vide34{padding:24px 4%}
+#mesEx34 .vide34 p{margin:8px 0 14px;color:var(--mut)}
+#mesEx34 .vide34 a{font-weight:700;color:var(--accent10)}
+#mesEx34 :is(a,button):focus-visible,#atelier button:focus-visible{outline:3px solid var(--accent10);outline-offset:1px}
+#atelier .entete34,#atelier .suivi34{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#atelier .entete34{margin:24px 0 6px;flex-wrap:wrap}
+#atelier .entete34+h3{margin-top:6px;line-height:1.28}
+#atelier .suivi34{font-size:13px;line-height:1.35;color:var(--mut);min-height:42px}
+#atelier #vider34:disabled{visibility:hidden}
+#atelier .controle34{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:5px 0 16px}
+#atelier .controle34 :is(#verifier,#aider){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:45px;margin:0;padding:10px 14px}
+#atelier #verdict{white-space:pre-wrap;overflow-wrap:anywhere;font:600 14px/1.65 system-ui;padding:16px;border-radius:12px}
+#atelier #verdict[data-issue=ok]{background:#e0f8ef;color:#07533c;border-left:4px solid #16916f}
+#atelier #verdict[data-issue=erreur]{background:#fff4e4;color:#743b10;border-left:4px solid #db7c19}
+#atelier #sauve34.probleme34{font-weight:700;color:#962132;background:#ffebed;border-radius:7px;padding:7px}
+#atelier #autre{margin-top:14px;white-space:normal}
+@media(max-width:720px){
+ #app #lecon .bandeau .outils-titre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+ #app #lecon .bandeau .outils-titre .matiere{grid-column:1/-1}
+ #app #lecon .bandeau .outils-titre button{display:inline-flex;justify-content:center;align-items:center;padding:9px 4px;min-height:43px;font-size:13px;margin:0;gap:5px;line-height:1.25;overflow-wrap:normal}
+ #atelier .controle34 button{flex:auto;font-size:14px}
+ #atelier .entete34 span{letter-spacing:.6px;font-size:10px}
+ #atelier #mesEssais34{font-size:12px;min-height:40px}
+}
+@media(max-width:480px){
+ #mesEx34 .filtres34{padding:0 11px 12px;gap:2px}
+ #mesEx34 .filtres34 button{padding:7px 6px;font-size:12px;flex:auto}
+ #mesEx34 .liste34{padding:0 12px}
+ #mesEx34 .ligne34 a{gap:9px}
+ #mesEx34 .ligne34 i{width:34px;height:39px}
+ #mesEx34 .ligne34 strong{font-size:15px}
+ #mesEx34 header{padding:16px}
+ #mesEx34 footer{padding:14px 16px;font-size:12px}
+}

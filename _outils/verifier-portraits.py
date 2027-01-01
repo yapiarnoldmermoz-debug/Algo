@@ -109,7 +109,7 @@ def tester(chrome, largeur, android):
     assert t.evaluate('getComputedStyle(document.querySelector("#fond26"),"::before").backgroundImage.includes("037.webp")')
     assert t.evaluate('getComputedStyle(document.querySelector(".tete-parcours"),"::before").animationName') == 'none'
     choix('#reglages')
-    assert t.is_disabled('#prefs [name=mouvement]')
+    assert t.is_enabled('#prefs [name=mouvement]')
     t.select_option('#prefs [name=theme]', 'sombre')
     choix('#prefs .pref-ok')
     aller('profil.html#sauvegarde')

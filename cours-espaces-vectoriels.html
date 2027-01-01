@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-KFzPFs5hsvZj6t+IrLhnC6XKlURuvJly+DaVKervarw=' 'sha256-o1fT5C9YuAULLl6cqRQlE1J/RI57HwM2wEBeIcG+5+w=' 'sha256-kjn/EeEF3at4AaUp3JoHWIXNwSob+afaoXPpheIExbw=' 'sha256-TGCLoktTC0Olyz4y9bD5xWO2Ajj1bWXDBdl9SG1zFS4=' 'sha256-CUV2Z9Yc6STlXvka/etLNPXg+enQBIOC9ndqyFUG1Y0=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-sMTbl6Yy2+9MWlViTvL9e6OYL8e9wL5UC9Zk8eMTcf8=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-odmlIwFcUf2TqFR7GTiZcNXJFtmkKKPnNdDBFHqNzIs=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-k3wTAV0XeCu24ELVjnjN0Gp5XIS7vfRIK0TOIVsW0Ak=' 'sha256-pbFX52MEDy8j/lMRIsF9T/Z4YA7/HAvUb1qW234bIiU=' 'sha256-kjn/EeEF3at4AaUp3JoHWIXNwSob+afaoXPpheIExbw=' 'sha256-TGCLoktTC0Olyz4y9bD5xWO2Ajj1bWXDBdl9SG1zFS4=' 'sha256-IQwhixjTgLK0AORB2zA4rRVl/lp6s5IhX1yFNypOE/Y=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-zvDfHqFkspv0t5ERCYquwibiqOc8F5HuKvOi6MGryds=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -397,6 +397,23 @@ div > small,
 div > span.kicker,
 span > small{font-size:14px!important}
 button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),summary{min-height:44px}
+}
+/* Recherche commune, y compris sur écran étroit avec clavier tactile. */
+#rechercheSite[open]{display:flex;flex-direction:column;max-height:88dvh;overflow:auto}
+#rechercheSite .commande9 input{min-width:0}
+#rechercheSite .filtresRecherche{display:flex;gap:5px;flex-wrap:wrap;padding:12px 15px 0}
+#rechercheSite .filtresRecherche button{
+ display:block;width:auto;font:650 14px/1.25 system-ui;padding:8px 12px;
+ min-height:40px;box-shadow:none;margin:0;border-radius:10px;background:transparent;color:var(--mut)
+}
+#rechercheSite .filtresRecherche button[aria-pressed=true]{background:var(--pale10);color:var(--accent10);box-shadow:inset 0 0 0 1px var(--accent10)}
+#rechercheSite .resultats9{overscroll-behavior:contain;min-height:60px}
+#rechercheSite .resultats9:empty{min-height:12px}
+#rechercheSite .resultats9 a:focus-visible{outline:2px solid var(--accent10);outline-offset:-2px}
+@media(max-width:520px){
+ #rechercheSite .filtresRecherche{gap:2px;padding:8px 8px 0}
+ #rechercheSite .filtresRecherche button{font-size:12px;padding:7px 5px;flex:auto}
+ #rechercheSite .commande9{gap:6px;padding:12px}
 }
 </style><style data-source="interface10.css">
 /* Navigation et personnalisation */
@@ -1162,6 +1179,111 @@ html.medaille31 #fond26:has(video.film29:not([hidden])):after{display:none}
 html.cinema31 #fond26:before{
  mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(transparent,#000 28% 73%,transparent);mask-composite:intersect
 }
+
+/* Une couche de météo transparente, indépendante des images et hors des contrôles. */
+.air34{display:none!important}
+#apercu31 #meteo31{
+ border-radius:11px;color:var(--ink);background-color:var(--card);
+ border:1px solid var(--line);padding:9px 24px 9px 10px;min-height:43px;
+ min-width:0;max-width:100%;margin:0;width:auto;flex:1;font:650 15px/1.3 system-ui;cursor:pointer
+}
+#apercu31 #pause31{min-height:43px;background:var(--pale10);color:var(--accent10)}
+#apercu31 :is(#type31,#meteo31,#pause31)[hidden]{display:none!important}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ html.portrait27:not(.pause26,.calme) .air34{
+  display:block!important;position:absolute;inset:0;overflow:hidden;container-type:size;isolation:isolate;
+  pointer-events:none;user-select:none;z-index:-2;contain:strict;mask-image:linear-gradient(90deg,transparent 33%,#000 55%);
+  --dimension:clamp(11px,1.1vw,20px);--encre34:#ffcc6a;--trace34:#fff7ce
+ }
+ html.portrait27 #fond26 .air34{
+  z-index:1;opacity:.48;mask-image:linear-gradient(90deg,#000,#0005 24% 77%,#000);
+  --dimension:clamp(18px,1.85vw,34px);--encre34:var(--vif27);--trace34:var(--ton27)
+ }
+ html.portrait27.nuit #fond26 .air34{--trace34:var(--reflet27)}
+ html.portrait27 #apercu31 .air34{mask-image:none;--dimension:17px;z-index:-1}
+ html.portrait27 #portraits27 .air34{mask-image:linear-gradient(90deg,transparent 12%,#000 49%)}
+ html.portrait27 .air34>span{
+  display:block;position:absolute;left:var(--x);top:var(--y);width:var(--dimension);height:var(--dimension);
+  color:var(--encre34);background:currentColor;border-radius:50%;opacity:0;
+  animation:var(--trajet34,essor34) calc(var(--v)*var(--periode34,6s)) linear var(--attente) infinite
+ }
+
+ .air34[data-meteo=feuilles],.air34[data-meteo=petales]{--trajet34:brise34;--periode34:6.3s}
+ .air34:is([data-meteo=feuilles],[data-meteo=petales])>span:nth-child(n){
+  border-radius:95% 0 88% 0;height:calc(.53 * var(--dimension));box-shadow:inset 1px -3px 3px #80311955;
+  background:linear-gradient(154deg,currentColor 45%,#fff6 47%,currentColor 55%),currentColor
+ }
+ html.portrait27 .air34[data-meteo=petales]>span:nth-child(n){
+  color:#ffb6d8;border-radius:98% 20% 80% 30%;box-shadow:inset 2px 3px 3px #fff9
+ }
+ .air34[data-meteo=etoiles]{--trajet34:comete34;--periode34:5.2s}
+ html.portrait27 .air34>span:nth-child(2n){color:var(--trace34)}
+ .air34[data-meteo=etoiles]>span:nth-child(odd){
+  background:linear-gradient(90deg,currentColor,transparent);width:calc(6 * var(--dimension));height:2px;border-radius:50%
+ }
+ .air34[data-meteo=etoiles]>span:nth-child(odd):before{
+  content:"";position:absolute;left:0;top:-2px;width:6px;height:6px;background:currentColor;box-shadow:0 0 10px currentColor;border-radius:50%
+ }
+ .air34[data-meteo=etoiles]>span:nth-child(even){
+  --trajet34:scintiller34;--periode34:2.4s;clip-path:polygon(45% 40%,50% 0,58% 40%,100% 50%,58% 58%,50% 100%,43% 58%,0 50%);
+ }
+ .air34[data-meteo=mer]{--trajet34:ecume34;--periode34:5s}
+ .air34[data-meteo=mer]>span:nth-child(n){
+  background:radial-gradient(circle at 31% 26%,#fff 8%,#ffffff30 15%,transparent 61%,#ffffff75);
+  border:1.5px solid currentColor;color:var(--trace34)
+ }
+ .air34[data-meteo=mer]>span:nth-child(3n){
+  --trajet34:rafale34;--periode34:4.5s;
+  width:calc(var(--dimension)*7);height:calc(var(--dimension)*1.4);border-width:2px 0 0;background:none
+ }
+ .air34[data-meteo=pluie]{--trajet34:averse34;--periode34:1.18s}
+ .air34[data-meteo=pluie]>span:nth-child(n){
+  width:2px;height:calc(2.4 * var(--dimension));background:linear-gradient(transparent,currentColor);
+  box-shadow:26px -52px 0 -0.4px currentColor,-34px 77px 0 -0.55px currentColor
+ }
+ .air34[data-meteo=lueurs]>span:nth-child(n){
+  width:calc(.45 * var(--dimension));height:calc(.45 * var(--dimension));box-shadow:0 0 7px 2px currentColor,0 0 13px currentColor
+ }
+ html.portrait27 :is(#apercu31.clip31,:has(>video.film29:not([hidden])))>.air34,
+ body:is(.concentration,:has(#end:not([hidden]),#quit,#v:not([hidden]))) .air34{display:none!important}
+ html.veille26 .air34>span,#apercu31.immobile34 .air34>span,
+ body:has(#apercu31[open]) :is(#fond26,.bande27,.pref-titre,.tete-parcours,.hero,.bandeau,section.intro) .air34>span{animation-play-state:paused!important}
+}
+@keyframes brise34{
+ 0%{transform:translate(32cqw,-52cqh) rotate(-55deg) scale(var(--e));opacity:0}
+ 18%,79%{opacity:.94}
+ 33%{transform:translate(6cqw,-16cqh) rotate(110deg) scale(var(--e))}
+ 65%{transform:translate(-4cqw,14cqh) rotate(216deg) scaleX(.55)}
+ 100%{transform:translate(-37cqw,60cqh) rotate(390deg) scale(var(--e));opacity:0}
+}
+@keyframes comete34{
+ 0%{transform:translate(39cqw,-17cqw) rotate(-24deg) scaleX(.35);opacity:0}
+ 8%,28%{opacity:1}
+ 48%,100%{transform:translate(-41cqw,19cqw) rotate(-24deg) scaleX(var(--e));opacity:0}
+}
+@keyframes scintiller34{0%,100%{transform:scale(.28);opacity:.2}50%{transform:scale(var(--e));opacity:1}}
+@keyframes essor34{
+ 0%{transform:translate(-5cqw,34cqh) scale(.3);opacity:0}
+ 32%{transform:translate(5cqw,8cqh) scale(.95);opacity:.94}
+ 65%{transform:translate(-2cqw,-13cqh) scale(var(--e));opacity:.78}
+ 100%{transform:translate(7cqw,-44cqh);opacity:0}
+}
+@keyframes ecume34{
+ 0%{transform:translate(0,50cqh) scale(.25);opacity:0}
+ 23%,72%{opacity:.88}
+ 48%{transform:translate(-7cqw,2cqh) scale(var(--e))}
+ 100%{transform:translate(5cqw,-56cqh) scale(1.2);opacity:0}
+}
+@keyframes rafale34{
+ 0%{transform:translate(-55cqw,8cqh) rotate(-10deg);opacity:0}
+ 30%,60%{opacity:.86}
+ 100%{transform:translate(53cqw,-12cqh) rotate(-15deg);opacity:0}
+}
+@keyframes averse34{
+ 0%{transform:translate(28px,-64cqh) rotate(14deg) scaleY(var(--e));opacity:0}
+ 14%,66%{opacity:.76}
+ 100%{transform:translate(-32px,63cqh) rotate(14deg);opacity:0}
+}
 </style></head><body data-page="cours"><header class="site-top">
  <b>AlgoEntraîne</b>
  <button id="chercherSite" title="Rechercher" aria-label="Rechercher un cours ou un outil" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button>
@@ -1169,7 +1291,7 @@ html.cinema31 #fond26:before{
  <nav id="navigation" aria-label="Navigation principale">
 <a class="racine10" id="maison" href="./"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-6H9v6H3z"/></svg><span>Accueil</span></a>
 <div class="groupe10"><button type="button" class="racine10" aria-controls="liens-apprendre" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C10 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-8-1-10 1zm0 0v14"/></svg><span>Apprendre</span></button><div class="sous10" id="liens-apprendre" hidden><a id="cours" href="./?catalogue=1">Tous les cours</a><a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a><a id="navMatieres" href="bibliotheque.html#matieres">Mes matières</a><a id="navCarnet" href="./?outil=carnet">Mon carnet</a><a id="navTutor" href="./?outil=mentor">Mon tuteur</a></div></div>
-<div class="groupe10"><button type="button" class="racine10" aria-controls="liens-pratiquer" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5M3 21l5-1L21 7l-4-4L4 16Z"/></svg><span>Pratiquer</span></button><div class="sous10" id="liens-pratiquer" hidden><a id="mesDevoirs" href="devoirs.html">Devoirs et corrigés</a><a id="editeur" href="./?editeur=algo">Éditeur de code</a><a id="navVisu" href="./?outil=voirVisu">Visualiseur</a><a id="navRappel" href="./?outil=reviser8">Révision espacée</a></div></div>
+<div class="groupe10"><button type="button" class="racine10" aria-controls="liens-pratiquer" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5M3 21l5-1L21 7l-4-4L4 16Z"/></svg><span>Pratiquer</span></button><div class="sous10" id="liens-pratiquer" hidden><a id="navExercices" href="./?outil=exercices">Mes exercices</a><a id="mesDevoirs" href="devoirs.html">Devoirs et corrigés</a><a id="editeur" href="./?editeur=algo">Éditeur de code</a><a id="navVisu" href="./?outil=voirVisu">Visualiseur</a><a id="navRappel" href="./?outil=reviser8">Révision espacée</a></div></div>
 <div class="groupe10"><button type="button" class="racine10" aria-controls="liens-explorer" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-5-4-2.3 5.7L8 16l2.3-5.7Z"/></svg><span>Explorer</span></button><div class="sous10" id="liens-explorer" hidden><a id="navJeu" href="parcours.html">Parcours du chercheur</a><a id="navVent" href="iles-du-vent/index.html">Îles du Vent</a><a id="entraide" href="communaute.html">Communauté</a><a id="navPhoto" href="./?outil=aidePhoto">Aide par photo</a></div></div>
 <a class="racine10" id="espace" href="profil.html"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z"/></svg><span>Mon espace</span></a>
  </nav>
@@ -1774,6 +1896,62 @@ const portraits27=(()=>{
  }
  return {choisir,habiller,chercher,series:series.map(s=>s[0]),nombre:liste.length};
 })();
+
+// Décor atmosphérique indépendant des portraits et des vidéos.
+const meteo34=(()=>{
+ const choix={
+  feuilles:['Feuilles au vent','Windblown leaves'],
+  etoiles:['Étoiles filantes','Shooting stars'],
+  petales:['Pluie de pétales','Falling petals'],
+  pluie:['Pluie de nuit','Night rain'],
+  lueurs:['Lucioles','Fireflies'],
+  mer:['Brise marine','Sea breeze']
+ };
+ const saison=['feuilles','etoiles','lueurs','petales','pluie','etoiles','etoiles','lueurs',
+  'feuilles','etoiles','petales','lueurs','etoiles','mer','pluie','feuilles','pluie'];
+ function effet(p){
+  try{
+   const nom=stockage.getItem('paysage.'+p.code);
+   if(Object.hasOwn(choix,nom))return nom;
+  }catch{}
+  return saison[p.groupe];
+ }
+ function poser(el,p){
+  if(!el)return;
+  if(!p){delete el.dataset.meteo;return}
+  changer(el,effet(p));
+ }
+ function changer(el,nom){
+  el.dataset.meteo=nom;
+  for(const couche of el.querySelectorAll('.air34'))couche.dataset.meteo=nom;
+ }
+ function sauver(p,nom){
+  if(!Object.hasOwn(choix,nom))return;
+  try{stockage.setItem('paysage.'+p.code,nom)}catch{}
+ }
+ const cibles='#fond26,.portail .tete-parcours,#accueil:not(.portail) .hero,.bandeau,section.intro,#prefs .pref-titre,#portraits27 .bande27,#apercu31 .affiche31';
+ function installer(){
+  if(!document.documentElement.classList.contains('portrait27'))return;
+  for(const support of document.querySelectorAll(cibles)){
+   if(support.querySelector(':scope > .air34'))continue;
+   const air=document.createElement('span');
+   air.dataset.meteo=support.closest('[data-meteo]')?.dataset.meteo||'lueurs';
+   air.className='air34';air.setAttribute('aria-hidden','true');
+   for(let i=0;i<18;i++){
+    const goutte=document.createElement('span');
+    goutte.style.cssText='--x:'+((i*37+4)%100)+'%;--y:'+((i*23+8)%95)+'%;--attente:-'+(i*1.67+.4).toFixed(2)+'s;--v:'+(.72+(i*29%53)/100).toFixed(2)+';--e:'+(.68+i%5*.17).toFixed(2);
+    air.append(goutte);
+   }
+   support.append(air);
+  }
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  installer();
+  const app=document.getElementById('app');
+  if(app)new MutationObserver(installer).observe(app,{childList:true});
+ });
+ return {choix,poser,effet,sauver,installer,changer};
+})();
 </script><script data-source="fonds-prives.js">
 // Une entrée par portrait et par profil du navigateur. Aucun envoi au serveur.
 const fondsPrives31=(()=>{
@@ -1831,7 +2009,7 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
  </div>
  <div class="menu31">
   <small id="serie31"></small><h2 id="titre31"></h2>
-  <div class="ligne31"><span id="type31"></span><button type="button" id="pause31" hidden></button></div>
+  <div class="ligne31"><span id="type31"></span><select id="meteo31"></select><button type="button" id="pause31" hidden></button></div>
   <p id="aide31"></p>
   <input type="file" accept="video/mp4,video/webm,.mp4,.webm" hidden id="fichier31">
   <div class="choix31"><button type="button" id="importer31"></button><button type="button" id="retirer31" hidden></button></div>
@@ -1843,6 +2021,16 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
  const video=el('video'),champ=el('fichier'),ok=el('appliquer'),retour=el('retour');
  let selection,url,session=0,fichier=null,ecriture=false;
  const local=fondsPrives31;
+ const effets=el('meteo');
+ effets.onchange=()=>meteo34.changer(vue,effets.value);
+ function paysage(){
+  const actif=animation();
+  el('type').hidden=true;effets.hidden=false;
+  el('pause').hidden=!actif;
+  vue.classList.remove('immobile34');
+  el('pause').textContent=texte('Pause','Pause');
+  if(!actif)el('etat').textContent=texte('Mouvements en pause. Vérifie « Animer le fond », les animations et les réglages de ton appareil.','Motion paused. Check background motion, animations and device settings.');
+ }
  const limite=25*1024*1024;
  function occuper(oui){
   ok.disabled=el('importer').disabled=el('retirer').disabled=oui;
@@ -1863,22 +2051,28 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
   el('retirer').hidden=!perso&&!fichier;
   el('retirer').textContent=fichier?texte('Annuler','Cancel'):texte('Retirer','Remove');
   el('importer').textContent=(perso||fichier)?texte('Changer la vidéo','Change video'):texte('Ajouter ma vidéo','Add my video');
-  el('type').textContent=video.hidden?texte('Fond fixe','Still background'):texte('Ma vidéo · sans son','My video · muted');
+  el('type').hidden=video.hidden;effets.hidden=!video.hidden;
+  el('type').textContent=texte('Ma vidéo · sans son','My video · muted');
   el('aide').textContent=texte('MP4 ou WebM · 25 Mo et 60 s maximum. La vidéo reste dans ce navigateur et ne figure pas dans la sauvegarde.','MP4 or WebM · Up to 25 MB and 60 s. The video stays in this browser and is excluded from backups.');
   ok.textContent=texte('Enregistrer ce décor','Save background');
  }
  function pause(){
+  if(video.hidden)return;
   el('pause').textContent=video.paused?texte('Lire','Play'):texte('Pause','Pause');
  }
  video.onplay=video.onpause=pause;
- el('pause').onclick=()=>video.paused?video.play().catch(pause):video.pause();
+ el('pause').onclick=()=>{
+  if(!video.hidden)return video.paused?video.play().catch(pause):video.pause();
+  const fixe=vue.classList.toggle('immobile34');
+  el('pause').textContent=fixe?texte('Lire','Play'):texte('Pause','Pause');
+ };
  function afficher(blob,nouveau){
   nettoyer();
-  if(!blob){occuper(false);boutons();return}
+  if(!blob){occuper(false);boutons();paysage();return}
   const adresse=url=URL.createObjectURL(blob);
   const erreur=()=>{
    if(url!==adresse||!selection)return;
-   nettoyer();occuper(false);boutons();
+   nettoyer();occuper(false);boutons();paysage();
    el('etat').textContent=texte('Vidéo illisible ou trop longue. Essaie un autre fichier.','Unsupported or too long. Try another file.');
   };
   video.onerror=erreur;
@@ -1948,7 +2142,7 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
    if(local.contient(selection.code)&&!confirm(texte('Remplacer la vidéo enregistrée pour ce personnage ?','Replace the saved video for this character?')))return;
    if(!await modifier(fichier))return;
   }
-  const p=selection;fermer();enregistrer(p.code);
+  const p=selection;meteo34.sauver(p,effets.value);fermer();enregistrer(p.code);
  };
  retour.onclick=fermer;
  vue.oncancel=e=>{e.preventDefault();fermer()};
@@ -1957,6 +2151,10 @@ function apercuPortrait31({texte,enregistrer,actualiser,animation}){
   el('titre').textContent=p.titre;el('serie').textContent=p.serie;
   retour.setAttribute('aria-label',texte('Retour à la galerie','Back to gallery'));
   portraits27.habiller(vue,p);
+  effets.setAttribute('aria-label',texte('Mouvement du paysage','Scenery effect'));
+  effets.replaceChildren();
+  for(const [id,mots] of Object.entries(meteo34.choix))effets.add(new Option(texte(...mots),id));
+  effets.value=meteo34.effet(p);meteo34.poser(vue,p);meteo34.installer();
   vue.showModal();vue.scrollTop=0;relire();
  };
 }
@@ -2261,7 +2459,9 @@ function filmDecor29(fond){
   portraits27.habiller(doc,portrait);
   doc.dataset.decor=p.decor;
   doc.classList.toggle('paysage26',p.decor!=='classique');
-  doc.classList.toggle('pause26',!!portrait||!p.mouvement||!p.animation||reduire.matches||!!navigator.connection?.saveData);
+  meteo34.poser(doc,portrait);
+  if(portrait)meteo34.installer();
+  doc.classList.toggle('pause26',!p.mouvement||!p.animation||reduire.matches||!!navigator.connection?.saveData);
   const revision=++revisionFilm;
   const anime=p.mouvement&&p.animation&&!reduire.matches&&!navigator.connection?.saveData;
   const lecture=p.decor==='itachi-vent'&&anime;
@@ -2471,11 +2671,7 @@ function filmDecor29(fond){
   galerie.afficherBouton(decor);
   boite.querySelector('#details29').hidden=decor!=='itachi-vent';
   let note='';
-  if(portraits27.choisir(decor)&&!fondsPrives31.contient(decor)){
-   note=['anime-002','anime-006'].includes(decor)
-    ?'Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.'
-    :'Pour animer ce personnage, ouvre « Voir le fond » et ajoute ta vidéo.';
-  }else if(reduire.matches)note='Les mouvements sont réduits sur cet appareil.';
+  if(reduire.matches)note='Les mouvements sont réduits sur cet appareil.';
   else if(navigator.connection?.saveData)note='Les animations sont en pause pour économiser les données.';
   else if(decor==='classique')note='Le décor classique est fixe.';
   else if(!animation)note='Active les animations du site pour animer le décor.';
@@ -2490,7 +2686,10 @@ function filmDecor29(fond){
  const actualiser=()=>boite.open?apercu():reinitialiser();
  systeme.addEventListener?.('change',actualiser);
  reduire.addEventListener?.('change',actualiser);
- navigator.connection?.addEventListener?.('change',actualiser);
+ let economie=!!navigator.connection?.saveData;
+ navigator.connection?.addEventListener?.('change',()=>{
+  if(economie!==!!navigator.connection.saveData){economie=!!navigator.connection.saveData;actualiser()}
+ });
  boite.addEventListener('close',reinitialiser);
  for(const [code,nom] of Object.entries(languesPDF))champs.pdf.add(new Option(nom,code));
  boite.querySelector('.pref-titre button').onclick=()=>boite.close();
@@ -3103,14 +3302,27 @@ function dessinPage(nom){
 // Les chapitres et les liens de recherche utilisent les mêmes titres que les cours.
 (()=>{
  const ouvrir=document.getElementById('chercherSite');
+ ouvrir.setAttribute('aria-keyshortcuts','Control+K Meta+K /');
+ document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.isComposing||e.altKey||e.repeat||document.querySelector('dialog[open],#quit,#end:not([hidden])'))return;
+  if(e.target.closest('input,textarea,select,[contenteditable]'))return;
+  if((e.ctrlKey||e.metaKey)?e.key.toLowerCase()!=='k':e.key!=='/')return;
+  if(!ouvrir.getClientRects().length)return;
+  e.preventDefault();ouvrir.click();
+ });
  ouvrir.onclick=()=>{
   const d=document.createElement('dialog');
   d.id='rechercheSite';d.setAttribute('aria-label','Rechercher dans AlgoEntraîne');
-  d.innerHTML=`<div class="commande9"><input type="search" aria-label="Cours ou outil" placeholder="Un cours, un outil…" autocomplete="off" maxlength="100"><button aria-label="Fermer">×</button></div><p role="status"></p><div class="resultats9"></div>`;
+  d.innerHTML=`<div class="commande9"><input type="search" aria-label="Cours, exercice ou outil" placeholder="Cours, exercice, outil…" autocomplete="off" maxlength="100"><button aria-label="Fermer">×</button></div>
+  <div class="filtresRecherche" role="group" aria-label="Filtrer les résultats">
+   <button>Tout</button><button>Cours</button><button>Exercices</button><button>Outils</button><button>Flashcards</button>
+  </div><p role="status"></p><div class="resultats9"></div>`;
   document.body.append(d);
   const champ=d.querySelector('input'),resultat=d.querySelector('.resultats9'),statut=d.querySelector('p');
   const pages=[
-   ['Tous les cours','Catalogue','./?catalogue=1'],['Mes matières','Bibliothèque','bibliotheque.html#matieres','pdf resume flashcards quiz'],
+   ['Tous les cours','Catalogue','./?catalogue=1'],
+   ['Mes exercices','Brouillons et réponses à corriger','./?outil=exercices','exercices reprendre erreurs a revoir entrainement'],
+   ['Mes matières','Bibliothèque','bibliotheque.html#matieres','pdf resume flashcards quiz'],
    ['Parcours du chercheur','Jeu 3D','parcours.html','laboratoire salle serveur'],
    ['Îles du Vent','Jeu 3D','iles-du-vent/index.html','course obstacles cristaux'],
    ['Mon carnet','Révisions','./?outil=carnet','favoris notes minuteur concentration'],
@@ -3119,27 +3331,63 @@ function dessinPage(nom){
    ['Devoirs et corrigés','Entraînement','devoirs.html','exercices'],
    ['Mes PDF privés','Bibliothèque','bibliotheque.html#prive'],['Cours pour tous','Bibliothèque','bibliotheque.html','livres pdf'],
    ['Communauté','Entraide','communaute.html','aide message binome'],
+   ['Paramètres','Apparence et préférences','./?apparence=1','reglages langue theme sombre animation'],
+   ['Personnages d’animé','Fonds et vidéos','./?apparence=anime','decor manga fond itachi luffy naruto'],
    ['Mon profil','Mon espace','profil.html','avatar guide connexion google gmail compte invité deconnexion'],
    ['Voix de Mina et Téo','Mon espace','profil.html#choixVoix','guide voix enfant personnage répliques audio importer son'],
    ['Thermodynamique','Physique-Chimie · L1','cours-thermodynamique.html','gaz parfaits'],
    ['Récurrence et contraposée','Logique','cours-raisonnements.html'],['Espaces vectoriels','Algèbre · Cours détaillé','cours-espaces-vectoriels.html']
   ];
   for(const c of ['py','algo','lx','web'])pages.push([matieres[c],'Éditeur de code','./?editeur='+c,'programmation']);
-  for(const [c,noms] of Object.entries(chapitres))noms.forEach((nom,i)=>{
-   if(nom!=='Synthèse')pages.push([nom,matieres[c]+' · Chapitre '+(i+1),'./?cours='+c+'&chapitre='+(i+1)]);
-  });
   for(const [nom,outil] of [['Visualiseur','voirVisu'],['Mon tuteur','mentor'],['Révision espacée','reviser8'],['Aide par photo','aidePhoto']])
    pages.push([nom,'Outils','./?outil='+outil]);
-  const normaliser=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  // Mêmes intitulés et liens que dans les chapitres. Les recherches restent locales.
+  const motsCles={
+   algo:['affectation variable lire ecrire entree sortie','si alors sinon comparaison','pour tant que repeter compteur somme','indice case liste vecteur','procedure parametre appel fonction','tri recherche binaire dichotomique'],
+   py:['print input int float calcul variable','if elif else booleen','for while range compteur','list dict cles dictionnaire index','def return fonction recursion','tri recherche dichotomique'],
+   lx:['ls cd mkdir grep shell terminal commande dossier','shell boucle bash script'],
+   web:['balise formulaire lien image page','flexbox grid style couleur responsive','dom evenement clic bouton js script'],
+   alg:['matrice produit transposition','determinant inverse systeme cramer','base dimension vecteur','noyau image rang'],
+   proba:['combinatoire factorielle','union intersection evenement','conditionnelle bayes independance','esperance variance loi']
+  };
+  const normaliser=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const filtres=[...d.querySelectorAll('.filtresRecherche button')];
+  let filtre=0;
+  const index=pages.map(([nom,theme,url,plus=''])=>{
+   const cours=url.startsWith('cours-')||url.includes('catalogue=');
+   const type=url.includes('outil=exercices')||url==='devoirs.html'?2:cours?1:3;
+   return {nom,theme,url,plus,type};
+  });
+  for(const [c,noms] of Object.entries(chapitres))noms.forEach((nom,i)=>{
+   if(nom==='Synthèse')return;
+   const theme=matieres[c]+' · Chapitre '+(i+1),url='./?cours='+c+'&chapitre='+(i+1);
+   const plus=motsCles[c]?.[i]||'';
+   index.push({nom,theme,url,plus:plus+' cours lecon',type:1});
+   index.push({nom,theme:'Exercice · '+theme,url:url+'&exercice=1',plus:plus+' exercices entrainement corriges',type:2});
+   index.push({nom,theme:'Flashcards · '+theme,url:url+'&cartes=1',plus:plus+' cartes memoire revision',type:4});
+  });
+  for(const p of index){
+   p.cle=normaliser(p.nom);
+   p.champ=normaliser(p.nom+' '+p.theme+' '+p.plus);
+  }
   function afficher(){
-   const recherche=normaliser(champ.value),mots=recherche.split(/\s+/);
+   const recherche=normaliser(champ.value);
+   const mots=recherche.split(' ').filter(m=>!['de','du','les','des','la','le','sur','en','un','une','et','d','l'].includes(m));
+   const cartes=mots.some(m=>m.startsWith('flash')||m==='cartes');
+   const pratique=mots.some(m=>m.startsWith('exer')||m.startsWith('corrig')||m.startsWith('entrain'));
+   const mode=filtre||(cartes?4:pratique?2:0);
+   const liste=index.filter(p=>{
+    if(mode&&p.type!==mode)return false;
+    if(!mode&&(p.type===4||p.url.endsWith('&exercice=1')))return false;
+    return mots.every(m=>p.champ.includes(m)||p.champ.includes(m.replace(/s$/,''))&&m.length>3);
+   });
+   const score=p=>p.cle===recherche?100:p.cle.startsWith(recherche)?50:mots.reduce((n,m)=>n+(p.cle.includes(m)?4:0),0);
+   if(recherche)liste.sort((a,b)=>score(b)-score(a));
+   else if(!mode)liste.splice(7);
+   for(const [i,b] of filtres.entries())b.setAttribute('aria-pressed',String(i===filtre));
    resultat.replaceChildren();
-   const liste=recherche?pages.filter(([nom,theme,,plus=''])=>{
-    const texte=normaliser(nom+' '+theme+' '+plus);
-    return mots.every(m=>texte.includes(m));
-   }):pages.slice(0,6);
-   statut.textContent=!recherche?'Accès rapide':!liste.length?'Aucun résultat. Essaie un mot plus court.':liste.length+' résultat'+(liste.length>1?'s':'');
-   for(const [nom,theme,url] of liste){
+   statut.textContent=!recherche&&!filtre?'Accès rapide':!liste.length?'Aucun résultat. Change de filtre ou essaie un mot plus court.':liste.length+' résultat'+(liste.length>1?'s':'');
+   for(const {nom,theme,url} of liste){
     const a=document.createElement('a'),txt=document.createElement('strong'),detail=document.createElement('small');
     txt.textContent=nom;detail.textContent=theme;a.href=url;
     a.append(txt,detail);resultat.append(a);
@@ -3147,8 +3395,17 @@ function dessinPage(nom){
    }
    resultat.scrollTop=0;
   }
+  filtres.forEach((b,i)=>b.onclick=()=>{filtre=i;afficher()});
   champ.oninput=afficher;
-  champ.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();resultat.firstElementChild?.click()}};
+  d.onkeydown=e=>{
+   if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key==='Enter'&&e.target===champ){e.preventDefault();resultat.firstElementChild?.click();return}
+   if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+   e.preventDefault();
+   const liens=[...resultat.children],n=liens.indexOf(document.activeElement);
+   if(e.key==='ArrowDown')(liens[n+1]||liens[0])?.focus();
+   else (n===0?champ:liens[n-1]||liens.at(-1))?.focus();
+  };
   d.querySelector('button').onclick=()=>d.close();
   d.onclose=()=>d.remove();afficher();d.showModal();champ.focus();
  };

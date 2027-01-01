@@ -108,3 +108,20 @@ div > span.kicker,
 span > small{font-size:14px!important}
 button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),summary{min-height:44px}
 }
+/* Recherche commune, y compris sur écran étroit avec clavier tactile. */
+#rechercheSite[open]{display:flex;flex-direction:column;max-height:88dvh;overflow:auto}
+#rechercheSite .commande9 input{min-width:0}
+#rechercheSite .filtresRecherche{display:flex;gap:5px;flex-wrap:wrap;padding:12px 15px 0}
+#rechercheSite .filtresRecherche button{
+ display:block;width:auto;font:650 14px/1.25 system-ui;padding:8px 12px;
+ min-height:40px;box-shadow:none;margin:0;border-radius:10px;background:transparent;color:var(--mut)
+}
+#rechercheSite .filtresRecherche button[aria-pressed=true]{background:var(--pale10);color:var(--accent10);box-shadow:inset 0 0 0 1px var(--accent10)}
+#rechercheSite .resultats9{overscroll-behavior:contain;min-height:60px}
+#rechercheSite .resultats9:empty{min-height:12px}
+#rechercheSite .resultats9 a:focus-visible{outline:2px solid var(--accent10);outline-offset:-2px}
+@media(max-width:520px){
+ #rechercheSite .filtresRecherche{gap:2px;padding:8px 8px 0}
+ #rechercheSite .filtresRecherche button{font-size:12px;padding:7px 5px;flex:auto}
+ #rechercheSite .commande9{gap:6px;padding:12px}
+}

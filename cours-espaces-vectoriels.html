@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-JF+4NCExL3ZXOpQbRp1EnQfPugRq+9c8pz0+x6cH/yU=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-k3wTAV0XeCu24ELVjnjN0Gp5XIS7vfRIK0TOIVsW0Ak=' 'sha256-pbFX52MEDy8j/lMRIsF9T/Z4YA7/HAvUb1qW234bIiU=' 'sha256-kjn/EeEF3at4AaUp3JoHWIXNwSob+afaoXPpheIExbw=' 'sha256-TGCLoktTC0Olyz4y9bD5xWO2Ajj1bWXDBdl9SG1zFS4=' 'sha256-KMlvPr8Y0DKf1CsDLN/27WkTsSme0xjgMKTemW4Gxok=' 'sha256-4R79rbP7V1kCds6hrUHFD+0IznjxWdmmLwUHQWrsTJ4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-gunLIoqfRS+SbVLsviKrKFm8Af2FUCC5CIZR/GVmwtA=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y=' 'sha256-QN7qaJYr80I21CDi7TeTrpzrDFdvaIosRDjPK/xSw7E='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-JF+4NCExL3ZXOpQbRp1EnQfPugRq+9c8pz0+x6cH/yU=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-k3wTAV0XeCu24ELVjnjN0Gp5XIS7vfRIK0TOIVsW0Ak=' 'sha256-pbFX52MEDy8j/lMRIsF9T/Z4YA7/HAvUb1qW234bIiU=' 'sha256-kjn/EeEF3at4AaUp3JoHWIXNwSob+afaoXPpheIExbw=' 'sha256-TGCLoktTC0Olyz4y9bD5xWO2Ajj1bWXDBdl9SG1zFS4=' 'sha256-KMlvPr8Y0DKf1CsDLN/27WkTsSme0xjgMKTemW4Gxok=' 'sha256-4R79rbP7V1kCds6hrUHFD+0IznjxWdmmLwUHQWrsTJ4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-dM73EKZOAKdjvbz7BzZZTR7oofshIJGn9r5wHgUtsdU=' 'sha256-T5oG5sGMagx+Oe+SUnQF9qxe60sRwlmOjPa4xX2D1kc=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-gunLIoqfRS+SbVLsviKrKFm8Af2FUCC5CIZR/GVmwtA=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y=' 'sha256-QN7qaJYr80I21CDi7TeTrpzrDFdvaIosRDjPK/xSw7E='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -1481,6 +1481,60 @@ html.cinema31 #fond26:before{
  #guide38 .corps38{padding:12px}
  #accueil #seance .carnet38,#lecon #seance .carnet38{display:none}
 }
+</style><style data-source="confort.css">
+/* La réglette suit le cours, sans recouvrir le menu ou les ancres. */
+#boussole39{position:sticky;top:var(--haut39,0);z-index:12;display:flex;align-items:center;gap:10px;isolation:isolate;overflow:hidden;min-width:0;margin:14px 0;padding:6px 10px 8px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:0 5px 15px #1625480b;color:var(--ink)}
+#boussole39::after{content:"";position:absolute;inset:auto 0 0;height:3px;pointer-events:none;background:linear-gradient(to right,var(--accent10) var(--lu39,0%),var(--pale10) 0)}
+#boussole39 output{padding:4px 10px;color:var(--second10);font-size:14px;line-height:1.5;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:66px;text-align:center}
+#boussole39 #sections39{background-color:var(--card);color:var(--ink);border:0;border-left:1px solid var(--line);border-radius:0;cursor:pointer;flex:1;min-width:0;max-width:100%;width:0;text-overflow:ellipsis;padding:6px 10px;font:650 15px/1.4 system-ui;min-height:40px}
+#boussole39 #confort39{border:0;display:flex;gap:8px;align-items:center;min-height:41px;font:700 17px/1.35 system-ui;background:var(--pale10);color:var(--accent10);padding:8px 14px;border-radius:10px;transform:none}
+#confort39 span{font-size:14px}
+#boussole39 :focus-visible{outline:2px solid var(--accent10);outline-offset:-2px}
+:is(#lecon,.lecture-longue)[data-taille39] :is(.fiche,.corps-cours,.corps-thermo) :is(h3,section,.introFiche,[id]){scroll-margin-top:var(--marge39)}
+:is(#lecon,.lecture-longue)[data-taille39] :is(.lecture>nav,.sommaire,.plan-thermo){top:var(--marge39);max-height:calc(100dvh - var(--marge39) - 14px);overflow-y:auto}
+[data-taille39="0"]{--corps39:16px}
+[data-taille39="1"]{--corps39:19px}
+[data-taille39="2"]{--corps39:22px}
+:is(#lecon,.lecture-longue)[data-taille39]:not([data-taille39="0"]) :is(.fiche,.texte-thermo,.corps-cours section) :is(p,li,.memo,pre,summary,blockquote){font-size:var(--corps39);line-height:1.78;overflow-wrap:anywhere}
+:is(#lecon,.lecture-longue)[data-taille39="2"] :is(.fiche,.texte-thermo,.corps-cours section) h3{font-size:24px}
+.papier39{--papier39:#fff8e8;--encre39:#362b23}
+.nuit .papier39{--papier39:#2c2624;--encre39:#fff1cf}
+:is(#lecon,.lecture-longue).papier39 :is(.fiche,.texte-thermo>section,.corps-cours section),#lecture39.papier39 #extrait39{background:var(--papier39);color:var(--encre39)}
+.papier39 :is(.fiche,.texte-thermo>section,.corps-cours section)>p:not([class]){color:var(--encre39)}
+:is(#lecon,.lecture-longue).guide39 :is(.fiche,.texte-thermo,.corps-cours section) :is(p,li,.memo){cursor:pointer}
+:is(#lecon,.lecture-longue).guide39 .ligne39,#lecture39.guide39 #extrait39{background:var(--or-nuit,#ffecac);color:var(--texte-nuit,#28233d);border-radius:6px;box-shadow:0 0 0 3px var(--or-nuit,#ffecac),-6px 0 0 3px var(--miel-nuit,#e69b1d)}
+#lecture39{width:min(94vw,454px);max-height:92dvh;border:1px solid var(--line);border-radius:22px;padding:0;box-shadow:0 14px 70px #080f3655;background:var(--card);color:var(--ink);line-height:1.5}
+#lecture39::backdrop{background:#0d143d70;backdrop-filter:blur(3px)}
+#lecture39 form{display:block;margin:0;padding:20px;background:none}
+#lecture39 :is(.titreLecture39,.fin39,.option39,.tailles39){display:flex;align-items:center;gap:10px}
+#lecture39 :is(.titreLecture39,.fin39){justify-content:space-between}
+#lecture39 .titreLecture39{font-size:20px;letter-spacing:-.04em}
+#lecture39 button{font-size:14px;font-weight:650;color:var(--accent10);background:var(--pale10);padding:10px 15px;border:0;border-radius:11px;min-height:44px}
+#lecture39 .titreLecture39 button{width:44px;font-size:24px;line-height:1;padding:0}
+#lecture39 fieldset{border:0;padding:0;margin:17px 0;min-width:0}
+#lecture39 legend{margin-bottom:7px;font-size:14px;font-weight:650}
+#lecture39 .tailles39 label{position:relative;flex:1;padding:8px 2px;line-height:1.6;cursor:pointer;background:var(--card);border-radius:12px;border:1px solid var(--line);text-align:center;font-size:13px;font-weight:600;margin:0}
+#lecture39 .tailles39 label:has(:checked){border-color:var(--accent10);background:var(--pale10);color:var(--accent10)}
+#lecture39 .tailles39 label:focus-within{outline:2px solid var(--accent10);outline-offset:2px}
+#lecture39 .tailles39 input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+#lecture39 .tailles39 b{display:block;font-size:16px;line-height:36px}
+#lecture39 .tailles39 label:nth-child(2) b{font-size:21px}
+#lecture39 .tailles39 label:nth-child(3) b{font-size:26px}
+#lecture39 .option39{font-size:15px;cursor:pointer;min-height:42px}
+#lecture39 .option39 input{width:20px;height:20px;accent-color:var(--a);flex:none}
+#lecture39 #extrait39{font-size:var(--corps39);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;line-height:1.7;margin:14px 0 21px;overflow-wrap:anywhere}
+#lecture39 .fin39 button:last-child{background:var(--a);color:white}
+@media(max-width:720px){
+ #boussole39{padding:3px 6px 6px;gap:6px;margin:10px 0;border-radius:12px}
+ #boussole39 output{min-width:48px;padding:3px 0;font-size:12px}
+ #boussole39 #sections39{font-size:14px;padding:4px 5px}
+ #boussole39 #confort39{padding:7px 12px}
+ #confort39 span{display:none}
+ #lecture39 form{padding:15px}
+ #lecture39 .tailles39{gap:5px}
+}
+@media(max-height:460px){#boussole39{position:relative;top:auto}}
+@media print{#boussole39{display:none}}
 </style></head><body data-page="cours"><header class="site-top">
  <b>AlgoEntraîne</b>
  <button id="chercherSite" title="Rechercher" aria-label="Rechercher un cours ou un outil" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button>
@@ -3279,6 +3333,135 @@ const chapitres={
  alg:['Matrices','Déterminants et systèmes','Espaces vectoriels','Applications linéaires'],
  en:['Vocabulaire du matériel','Logiciels et programmation','Réseaux et bases de données','Sécurité et IA','Documentation et écriture','Grammaire et oral','Communication et méthode']
 };
+</script><script data-source="confort.js">
+// Outils de lecture communs aux fiches et aux cours longs. Un seul écouteur de
+// défilement, même après plusieurs changements de chapitre sans recharger la page.
+window.confort39=(()=>{
+ const doc=document,id=k=>doc.getElementById(k);
+ const txt=(fr,en)=>optionsAlgo.interface==='en'?en:fr;
+ let cours,barre,parties=[],cadre,observe,indice=0;
+ const cle='preferences7',initial={taille:0,papier:false,guide:false};
+ function lire(){
+  const v=optionsAlgo.lecture;
+  return {taille:[0,1,2].includes(v?.taille)?v.taille:0,papier:v?.papier===true,guide:v?.guide===true};
+ }
+ function appliquer(v){
+  cours.dataset.taille39=v.taille;
+  cours.classList.toggle('papier39',v.papier);
+  cours.classList.toggle('guide39',v.guide);
+  if(!v.guide)cours.querySelector('.ligne39')?.classList.remove('ligne39');
+ }
+ function reglages(){
+  const d=doc.createElement('dialog');
+  d.id='lecture39';d.setAttribute('aria-labelledby','titreLecture39');
+  d.innerHTML=`<form>
+   <div class="titreLecture39"><strong id="titreLecture39">${txt('Confort de lecture','Reading preferences')}</strong><button type="button" aria-label="${txt('Fermer','Close')}">×</button></div>
+   <fieldset><legend>${txt('Taille du texte','Text size')}</legend><div class="tailles39">
+    ${[txt('Standard','Regular'),txt('Grand','Large'),txt('Très grand','Extra large')].map((s,i)=>`<label><input type="radio" name="taille" value="${i}"><b aria-hidden="true">Aa</b>${s}</label>`).join('')}
+   </div></fieldset>
+   <label class="option39"><input type="checkbox" name="papier">${txt('Fond papier doux','Warm paper')}</label>
+   <label class="option39"><input type="checkbox" name="guide">${txt('Surligner le paragraphe touché','Highlight the paragraph I tap')}</label>
+   <p id="extrait39"></p>
+   <div class="fin39"><button type="reset">${txt('Réinitialiser','Reset')}</button><button>${txt('Enregistrer','Save')}</button></div></form>`;
+  doc.body.append(d);
+  const form=d.querySelector('form'),champs=form.elements;
+  const valeur=()=>({taille:Number(champs.taille.value),papier:champs.papier.checked,guide:champs.guide.checked});
+  const apercu=()=>{
+   const v=valeur();
+   d.dataset.taille39=v.taille;
+   d.classList.toggle('papier39',v.papier);d.classList.toggle('guide39',v.guide);
+  };
+  function remplir(v){
+   champs.taille.value=v.taille;champs.papier.checked=v.papier;champs.guide.checked=v.guide;apercu();
+  }
+  const sujet=parties[indice];
+  const phrase=sujet.querySelector('p')||sujet.nextElementSibling?.closest('p')||cours.querySelector('.fiche p,.corps-cours section p,.texte-thermo p');
+  const texte=phrase?.textContent.trim()||txt('Voici un aperçu du texte de ta leçon.','Preview your reading settings.');
+  id('extrait39').textContent=texte.slice(0,135)+(texte.length>135?'…':'');
+  d.querySelector('button').onclick=()=>d.close();
+  d.onclose=()=>d.remove();
+  form.onchange=apercu;
+  form.onreset=e=>{e.preventDefault();remplir(initial)};
+  form.onsubmit=e=>{
+   e.preventDefault();
+   const v=valeur(),haut=sujet.getBoundingClientRect().top;
+   optionsAlgo.lecture=v;appliquer(v);
+   try{
+    const pref=JSON.parse(stockage.getItem(cle))||optionsAlgo;
+    stockage.setItem(cle,JSON.stringify({...pref,lecture:v}));
+   }catch{barre.querySelector('output').textContent=txt('Non mémorisé','Not saved')}
+   d.close();
+   if(haut<innerHeight*.4)scrollBy({top:sujet.getBoundingClientRect().top-haut,behavior:'instant'});
+   mettreAJour();
+  };
+  remplir(lire());d.showModal();
+ }
+ function dimensions(){
+  if(!cours?.isConnected)return;
+  const h=doc.querySelector('.site-top');
+  const tete=getComputedStyle(h).position==='sticky'?h.offsetHeight:0;
+  cours.style.setProperty('--haut39',tete+'px');
+  cours.style.setProperty('--marge39',(tete+barre.offsetHeight+14)+'px');
+  mettreAJour();
+ }
+ function mettreAJour(){
+  if(!cours?.isConnected||!parties.length)return;
+  const bas=doc.documentElement.scrollHeight-innerHeight;
+  const pct=Math.round(100*Math.max(0,Math.min(1,scrollY/Math.max(1,bas))));
+  const ligne=barre.getBoundingClientRect().bottom+32;
+  let n=0;
+  for(let i=1;i<parties.length;i++)if(parties[i].getBoundingClientRect().top<=ligne)n=i;
+  indice=n;
+  if(doc.activeElement!==id('sections39'))id('sections39').selectedIndex=n;
+  barre.querySelector('output').textContent=pct+' %';
+  barre.style.setProperty('--lu39',pct+'%');
+ }
+ function defilement(){
+  if(cadre||!cours?.isConnected)return;
+  cadre=requestAnimationFrame(()=>{cadre=0;mettreAJour()});
+ }
+ addEventListener('scroll',defilement,{passive:true});
+ addEventListener('resize',dimensions);
+ function installer(zone){
+  observe?.disconnect();cours=zone;
+  if(!cours||cours.querySelector('#boussole39'))return;
+  const lecon=cours.id==='lecon';
+  parties=[...cours.querySelectorAll(lecon?'.fiche>.introFiche,.fiche>h3,.fiche>#cas,.fiche>#atelier,.fiche>#references':'.corps-cours section[id],.texte-thermo>section[id]')];
+  if(!parties.length)return;
+  barre=doc.createElement('div');barre.id='boussole39';barre.setAttribute('role','group');
+  barre.setAttribute('aria-label',txt('Navigation dans la leçon','Lesson navigation'));
+  barre.innerHTML=`<output aria-live="off" aria-label="${txt('Position de lecture','Reading position')}"></output>
+   <select id="sections39" aria-label="${txt('Aller à une partie du cours','Jump to a section')}"></select>
+   <button type="button" id="confort39" aria-haspopup="dialog" aria-label="${txt('Confort de lecture','Reading preferences')}" title="${txt('Confort de lecture','Reading preferences')}">Aa<span> ${txt('Lecture','Reading')}</span></button>`;
+  cours.querySelector('.bandeau').after(barre);
+  const noms={cas:'Cas pratique',atelier:'Exercice',references:'Ressources'};
+  parties.forEach((p,i)=>{
+   const titre=noms[p.id]||p.querySelector('h2')?.textContent.replace(/^\s*\d+\s*/,'')||p.textContent;
+   id('sections39').add(new Option((i+1)+' · '+titre.trim(),i));
+  });
+  id('sections39').onchange=e=>{
+   const cible=parties[e.target.selectedIndex];
+   e.target.blur();
+   cible.scrollIntoView({block:'start',behavior:'instant'});
+   mettreAJour();
+  };
+  id('sections39').onblur=defilement;
+  id('confort39').onclick=reglages;
+  cours.addEventListener('click',e=>{
+   if(!cours.classList.contains('guide39')||e.target.closest('a,button,input,label,textarea,select,summary')||window.getSelection()?.toString())return;
+   const p=e.target.closest('.fiche :is(p,li,.memo),.corps-cours section :is(p,li),.texte-thermo :is(p,li)');
+   if(!p)return;
+   const precedent=cours.querySelector('.ligne39');
+   precedent?.classList.remove('ligne39');
+   if(p!==precedent)p.classList.add('ligne39');
+  });
+  appliquer(lire());dimensions();
+  if('ResizeObserver' in window){
+   observe=new ResizeObserver(dimensions);observe.observe(doc.querySelector('.site-top'));observe.observe(barre);
+  }
+ }
+ return {installer};
+})();
 </script><script data-source="lecture10.js">
 // La reprise ne contient que des identifiants du catalogue et une position de lecture.
 const lectureLocale=(()=>{
@@ -3300,7 +3483,7 @@ const lectureLocale=(()=>{
  }
  function lire(){try{return valider(JSON.parse(stockage.getItem(cle)))}catch{return null}}
  let lecture=null,temps;
- const marge=()=>getComputedStyle(document.querySelector('.site-top')).position==='sticky'?document.querySelector('.site-top').offsetHeight+12:12;
+ const marge=()=>(document.getElementById("boussole39")?.offsetHeight||0)+(getComputedStyle(document.querySelector('.site-top')).position==='sticky'?document.querySelector('.site-top').offsetHeight+12:12);
  function blocs(zone){
   return [...zone.querySelectorAll('.fiche > *, .corps-cours section, .corps-thermo section, #entrainement article')].filter(e=>e.getBoundingClientRect().height>0);
  }
@@ -3316,6 +3499,7 @@ const lectureLocale=(()=>{
  }
  function suivre(zone,code,i){
   if(!zone||!reference(code,i))return;
+  window.confort39?.installer(zone);
   window.carnetAlgo?.attacher(zone,code,i);
   clearTimeout(temps);
   const reprise=lire(),url=new URL(location.href),actif=lecture={zone,code,i,attente:true};

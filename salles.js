@@ -2,12 +2,12 @@
 const sallesJeu=(()=>{
  const id=k=>document.getElementById(k),plan=id('planSalles'),liste=id('destinations');
  const noms=['Salle informatique','Laboratoire','Salle serveur','Coffre'];
- const etapes=[4.5,-5.8,-14.65,-20.74],limites=[-4,-13.5,-20],p=progressionJeu;
+ const etapes=[4.5,-5.8,-14.65,-20.51],limites=[-4,-13.5,-20],p=progressionJeu;
  const permis=n=>n===0||n===1||(n===2&&p.ouvert())||(n===3&&p.active()&&p.ouvert());
  const numero=z=>limites.filter(l=>z<l).length;
  let actuelle=0,deplacer=null,simple=false;
  function indication(n){
-  return ['Lance une mission sur un ordinateur',p.ouvert()?'Rejoins la salle serveur':'Résous une mission pour ouvrir la suite',
+  return [p.ouvert()?'Rejoins le laboratoire':'Lance une mission sur un ordinateur',p.ouvert()?'Rejoins la salle serveur':'Résous une mission pour ouvrir la suite',
    p.active()?'Rejoins le coffre':'Active un serveur pour ouvrir le coffre','Découvre tes réussites'][n];
  }
  function situer(n){
@@ -16,6 +16,7 @@ const sallesJeu=(()=>{
   id('objectif').textContent=indication(n);
   if(simple){
    id('nomSans3D').textContent=noms[n];
+   id('laboSans39').hidden=n!==1;
    id('agir').querySelector('span').textContent=n===2?'Serveur':n===3?'Coffre':'Mission';
   }
  }
@@ -27,6 +28,13 @@ const sallesJeu=(()=>{
  }
  function afficher(){
   liste.replaceChildren();
+  const trajet=id('itineraire39');
+  trajet.replaceChildren();
+  noms.forEach((_,n)=>{
+   const point=document.createElement('span');point.textContent='0'+(n+1);
+   point.className=n===actuelle?'ici39':permis(n)?'libre39':'';
+   trajet.append(point);
+  });
   noms.forEach((nom,n)=>{
    const b=document.createElement('button'),num=document.createElement('span'),texte=document.createElement('strong'),info=document.createElement('small');
    num.textContent='0'+(n+1);texte.textContent=nom;
@@ -49,6 +57,9 @@ const sallesJeu=(()=>{
  }
  function sans3D(){
   if(simple)return;
+  const labo=document.createElement('a');
+  labo.id='laboSans39';labo.href='cours-thermodynamique.html#piston';labo.textContent='Expérience sur les gaz parfaits →';
+  id('modeSimple').append(labo);
   simple=true;id('aventure').classList.add('sans3d');
   id('chargement').hidden=true;id('modeSimple').hidden=false;
   id('qualite').hidden=true;id('joystick').hidden=true;
@@ -58,5 +69,5 @@ const sallesJeu=(()=>{
   id('agir').onclick=()=>actuelle<2?missionsChercheur():missionsChercheur.bilan(actuelle===2?'serveur':'prix');
   id('choisirSans3D').onclick=afficher;
  }
- return {numero,connecter,sans3D,situer,aller,limites};
+ return {actuelle:()=>actuelle,numero,connecter,sans3D,situer,aller,limites};
 })();

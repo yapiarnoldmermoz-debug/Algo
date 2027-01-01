@@ -29,6 +29,10 @@
   if(Object.hasOwn(v,'mouvement'))resultat.mouvement=bool(v.mouvement);
   if(Object.hasOwn(v,'tableau'))resultat.tableau=bool(v.tableau);
   if(Object.hasOwn(v,'simple'))resultat.simple=bool(v.simple);
+  if(Object.hasOwn(v,'lecture')){
+   const r=objet(v.lecture);
+   resultat.lecture={taille:entier(r.taille,2),papier:bool(r.papier),guide:bool(r.guide)};
+  }
   return resultat;
  };
  function resultats(a){

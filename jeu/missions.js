@@ -63,7 +63,10 @@ const missionsChercheur=(()=>{
   etiquette();zone.replaceChildren();dialog.scrollTop=0;
   const ticket=++demande,s=actif();
   if(!s&&semestre.length>=2&&semestre.at(-1).enfants?.length===0){ajout('h2','Bientôt');ajout('p','Aucune matière disponible dans ce parcours pour le moment.');return}
-  if(!s){ajout('h2','Choisis d’abord ta classe');ajout('p','Sur l’accueil, choisis ton niveau puis une matière pour retrouver ses exercices ici.');return}
+  if(!s){ajout('h2','Choisis d’abord ta classe');ajout('p','Sur l’accueil, choisis ton niveau puis une matière pour retrouver ses exercices ici.');
+   ajout('a','Choisir ma classe →').href='./';
+   ajout('button','Explorer le laboratoire').onclick=()=>{dialog.close();sallesJeu.aller(1)};
+   return}
   const cle='jeu3d.'+orientation.code([...semestre,s]);
   try{stockage.setItem('matiereLiee',orientation.code([...semestre,s]))}catch{}
   let banque;
@@ -117,6 +120,10 @@ const missionsChercheur=(()=>{
    explication();
    try{stockage.setItem(cle,(index+1)%banque.length)}catch{}
    el('objectif').textContent='Mission réussie !';
+   const ici=sallesJeu.actuelle();
+   if(ici<2)ajout('button',ici===0?'Explorer le laboratoire':'Accéder aux serveurs',info,'suite').onclick=()=>{
+    dialog.close();sallesJeu.aller(ici+1);
+   };
    if(banque.length>1)ajout('button','Mission suivante',info,'suite').onclick=lancer;
    ajout('button','Revenir dans la salle',info).onclick=()=>dialog.close();
   }
@@ -165,6 +172,9 @@ const missionsChercheur=(()=>{
      ajout('button','Activer les serveurs · +5 points',haut,'boutonServeur').onclick=()=>{p.calibrer();contenu();window.mina?.('objectif',haut);el('objectif').textContent='Rejoins le coffre'};
     }else ajout('p','Entre dans la salle serveur et touche une baie pour déverrouiller le coffre.',haut);
    }else ajout('p',type==='prix'?'Bravo ! Tu as déverrouillé les deux portes. Poursuis les missions pour compléter ta collection.':'Coffre ouvert · Choisis une autre mission pour progresser.',haut);
+   if(type==='serveur'&&p.active())ajout('button','Voir mon trophée',haut,'boutonServeur').onclick=()=>{
+    d.close();sallesJeu.aller(3);
+   };
    for(const s of sujets){
     const n=p.compter(s),b=ajout('button','',grille);
     ajout('b',s.nom,b);ajout('span',!disponible(s)?'Bientôt':n?'✓ '+n*10+' pts':'Jouer →',b);

@@ -18,7 +18,7 @@ const lectureLocale=(()=>{
  }
  function lire(){try{return valider(JSON.parse(stockage.getItem(cle)))}catch{return null}}
  let lecture=null,temps;
- const marge=()=>getComputedStyle(document.querySelector('.site-top')).position==='sticky'?document.querySelector('.site-top').offsetHeight+12:12;
+ const marge=()=>(document.getElementById("boussole39")?.offsetHeight||0)+(getComputedStyle(document.querySelector('.site-top')).position==='sticky'?document.querySelector('.site-top').offsetHeight+12:12);
  function blocs(zone){
   return [...zone.querySelectorAll('.fiche > *, .corps-cours section, .corps-thermo section, #entrainement article')].filter(e=>e.getBoundingClientRect().height>0);
  }
@@ -34,6 +34,7 @@ const lectureLocale=(()=>{
  }
  function suivre(zone,code,i){
   if(!zone||!reference(code,i))return;
+  window.confort39?.installer(zone);
   window.carnetAlgo?.attacher(zone,code,i);
   clearTimeout(temps);
   const reprise=lire(),url=new URL(location.href),actif=lecture={zone,code,i,attente:true};

@@ -6,6 +6,7 @@ window.renduChercheur=function(T,renderer,scene,cam,sols){
  const ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
  const taille=new T.Vector2(),res=new T.Vector2();
  let principal,reflet;
+ const hdr=renderer.extensions.has("EXT_color_buffer_float");
  const u={
   couleur:{value:null},distanceVue:{value:null},imageSol:{value:null},pas:{value:new T.Vector2()},
   inverseProjection:{value:cam.projectionMatrixInverse},monde:{value:cam.matrixWorld},
@@ -50,7 +51,7 @@ window.renduChercheur=function(T,renderer,scene,cam,sols){
       vec2 p=vec2(uv.x,1.-uv.y+variation);
       float f=smoothstep(1.6,8.,-P.z);
       vec3 R=textureLod(imageSol,p,1.8+f*1.15).rgb;
-      float k=salle>1.5?.26:.14;
+      float k=salle>1.5?.28:.195;
       L=mix(L,R*vec3(.97,1.,1.05),(.48+.65*f)*k*intensite);
     }
     // Diffusion locale des luminaires et des diodes, sans passe RGB globale.
@@ -58,12 +59,23 @@ window.renduChercheur=function(T,renderer,scene,cam,sols){
     vec2 s=pas*clamp(1./(pas.y*720.),.75,2.);
     for(int j=0;j<8;j++){
       vec3 C=texture2D(couleur,uv+dir*s*(3.+float(j)*1.67)).rgb;
-      halo+=C*smoothstep(.73,1.,max(C.r,max(C.g,C.b)));
+      halo+=min(C,vec3(1.45))*smoothstep(.68,1.,max(C.r,max(C.g,C.b)));
       dir=mat2(-.737,.676,-.676,-.737)*dir;
     }
-    L+=halo*.026;
+    L+=halo*.024;
+    // Rebond de la lumière des fenêtres et éclairage rasant des bords.
+    if(W.z>-13.5&&W.x>-5.1){
+     float jour=1.-smoothstep(-5.,3.9,W.x);
+     L*=mix(vec3(1.),vec3(1.22,1.12,1.04),jour*.85);
+     float s=clamp(min(5.-abs(W.x),min(3.6-W.y,W.y)),0.,1.);
+     L*=1.-.125*(1.-smoothstep(.0,.28,s))*(1.-step(W.y,.03));
+    }
+    // Compression douce des hautes lumières en espace linéaire.
+    vec3 clair=max(L-.68,vec3(0.));
+    L=min(L,vec3(.68))+.36*(1.-exp(-clair/.36));
+    L=mix(vec3(dot(L,vec3(.2126,.7152,.0722))),L,1.08);
     vec2 v=uv-.5;
-    L*=1.055-.51*dot(v,v);
+    L*=1.085-.48*dot(v,v);
     L=pow(max(vec3(0.),L),vec3(1.06));
     gl_FragColor=vec4(L,1.);
     #include <colorspace_fragment>
@@ -81,7 +93,8 @@ window.renduChercheur=function(T,renderer,scene,cam,sols){
   liberer();res.copy(taille);
   const w=res.x,h=res.y;
   const d=new T.DepthTexture(w,h,T.UnsignedIntType);
-  principal=new T.WebGLRenderTarget(w,h,{depthTexture:d,depthBuffer:true,samples:Math.min(renderer.capabilities.maxSamples,2)});
+  principal=new T.WebGLRenderTarget(w,h,{depthTexture:d,depthBuffer:true,
+   ...(hdr?{type:T.HalfFloatType}:{}),samples:Math.min(renderer.capabilities.maxSamples,2)});
   reflet=new T.WebGLRenderTarget(Math.max(2,w>>1),Math.max(2,h>>1),
    {minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true});
   u.couleur.value=principal.texture;u.imageSol.value=reflet.texture;

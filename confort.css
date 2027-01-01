@@ -1,0 +1,53 @@
+/* La réglette suit le cours, sans recouvrir le menu ou les ancres. */
+#boussole39{position:sticky;top:var(--haut39,0);z-index:12;display:flex;align-items:center;gap:10px;isolation:isolate;overflow:hidden;min-width:0;margin:14px 0;padding:6px 10px 8px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:0 5px 15px #1625480b;color:var(--ink)}
+#boussole39::after{content:"";position:absolute;inset:auto 0 0;height:3px;pointer-events:none;background:linear-gradient(to right,var(--accent10) var(--lu39,0%),var(--pale10) 0)}
+#boussole39 output{padding:4px 10px;color:var(--second10);font-size:14px;line-height:1.5;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:66px;text-align:center}
+#boussole39 #sections39{background-color:var(--card);color:var(--ink);border:0;border-left:1px solid var(--line);border-radius:0;cursor:pointer;flex:1;min-width:0;max-width:100%;width:0;text-overflow:ellipsis;padding:6px 10px;font:650 15px/1.4 system-ui;min-height:40px}
+#boussole39 #confort39{border:0;display:flex;gap:8px;align-items:center;min-height:41px;font:700 17px/1.35 system-ui;background:var(--pale10);color:var(--accent10);padding:8px 14px;border-radius:10px;transform:none}
+#confort39 span{font-size:14px}
+#boussole39 :focus-visible{outline:2px solid var(--accent10);outline-offset:-2px}
+:is(#lecon,.lecture-longue)[data-taille39] :is(.fiche,.corps-cours,.corps-thermo) :is(h3,section,.introFiche,[id]){scroll-margin-top:var(--marge39)}
+:is(#lecon,.lecture-longue)[data-taille39] :is(.lecture>nav,.sommaire,.plan-thermo){top:var(--marge39);max-height:calc(100dvh - var(--marge39) - 14px);overflow-y:auto}
+[data-taille39="0"]{--corps39:16px}
+[data-taille39="1"]{--corps39:19px}
+[data-taille39="2"]{--corps39:22px}
+:is(#lecon,.lecture-longue)[data-taille39]:not([data-taille39="0"]) :is(.fiche,.texte-thermo,.corps-cours section) :is(p,li,.memo,pre,summary,blockquote){font-size:var(--corps39);line-height:1.78;overflow-wrap:anywhere}
+:is(#lecon,.lecture-longue)[data-taille39="2"] :is(.fiche,.texte-thermo,.corps-cours section) h3{font-size:24px}
+.papier39{--papier39:#fff8e8;--encre39:#362b23}
+.nuit .papier39{--papier39:#2c2624;--encre39:#fff1cf}
+:is(#lecon,.lecture-longue).papier39 :is(.fiche,.texte-thermo>section,.corps-cours section),#lecture39.papier39 #extrait39{background:var(--papier39);color:var(--encre39)}
+.papier39 :is(.fiche,.texte-thermo>section,.corps-cours section)>p:not([class]){color:var(--encre39)}
+:is(#lecon,.lecture-longue).guide39 :is(.fiche,.texte-thermo,.corps-cours section) :is(p,li,.memo){cursor:pointer}
+:is(#lecon,.lecture-longue).guide39 .ligne39,#lecture39.guide39 #extrait39{background:var(--or-nuit,#ffecac);color:var(--texte-nuit,#28233d);border-radius:6px;box-shadow:0 0 0 3px var(--or-nuit,#ffecac),-6px 0 0 3px var(--miel-nuit,#e69b1d)}
+#lecture39{width:min(94vw,454px);max-height:92dvh;border:1px solid var(--line);border-radius:22px;padding:0;box-shadow:0 14px 70px #080f3655;background:var(--card);color:var(--ink);line-height:1.5}
+#lecture39::backdrop{background:#0d143d70;backdrop-filter:blur(3px)}
+#lecture39 form{display:block;margin:0;padding:20px;background:none}
+#lecture39 :is(.titreLecture39,.fin39,.option39,.tailles39){display:flex;align-items:center;gap:10px}
+#lecture39 :is(.titreLecture39,.fin39){justify-content:space-between}
+#lecture39 .titreLecture39{font-size:20px;letter-spacing:-.04em}
+#lecture39 button{font-size:14px;font-weight:650;color:var(--accent10);background:var(--pale10);padding:10px 15px;border:0;border-radius:11px;min-height:44px}
+#lecture39 .titreLecture39 button{width:44px;font-size:24px;line-height:1;padding:0}
+#lecture39 fieldset{border:0;padding:0;margin:17px 0;min-width:0}
+#lecture39 legend{margin-bottom:7px;font-size:14px;font-weight:650}
+#lecture39 .tailles39 label{position:relative;flex:1;padding:8px 2px;line-height:1.6;cursor:pointer;background:var(--card);border-radius:12px;border:1px solid var(--line);text-align:center;font-size:13px;font-weight:600;margin:0}
+#lecture39 .tailles39 label:has(:checked){border-color:var(--accent10);background:var(--pale10);color:var(--accent10)}
+#lecture39 .tailles39 label:focus-within{outline:2px solid var(--accent10);outline-offset:2px}
+#lecture39 .tailles39 input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+#lecture39 .tailles39 b{display:block;font-size:16px;line-height:36px}
+#lecture39 .tailles39 label:nth-child(2) b{font-size:21px}
+#lecture39 .tailles39 label:nth-child(3) b{font-size:26px}
+#lecture39 .option39{font-size:15px;cursor:pointer;min-height:42px}
+#lecture39 .option39 input{width:20px;height:20px;accent-color:var(--a);flex:none}
+#lecture39 #extrait39{font-size:var(--corps39);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;line-height:1.7;margin:14px 0 21px;overflow-wrap:anywhere}
+#lecture39 .fin39 button:last-child{background:var(--a);color:white}
+@media(max-width:720px){
+ #boussole39{padding:3px 6px 6px;gap:6px;margin:10px 0;border-radius:12px}
+ #boussole39 output{min-width:48px;padding:3px 0;font-size:12px}
+ #boussole39 #sections39{font-size:14px;padding:4px 5px}
+ #boussole39 #confort39{padding:7px 12px}
+ #confort39 span{display:none}
+ #lecture39 form{padding:15px}
+ #lecture39 .tailles39{gap:5px}
+}
+@media(max-height:460px){#boussole39{position:relative;top:auto}}
+@media print{#boussole39{display:none}}

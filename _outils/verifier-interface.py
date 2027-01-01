@@ -29,7 +29,7 @@ def verifier(browser, width, pixel):
         clic("#guide38 .haut38 button")
         page.wait_for_selector("#guide38", state="detached")
 
-    ouvrir("?actualiser=39")
+    ouvrir("?actualiser=40")
     page.wait_for_selector(".modes38")
     assert page.is_visible("#ouvrirParcours3d") and page.is_hidden("#plus38")
     largeur()
@@ -46,7 +46,7 @@ def verifier(browser, width, pixel):
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector("html.simple38 #plus38")
     assert "Maths" in page.inner_text("h1")
-    ouvrir("bibliotheque.html?actualiser=39")
+    ouvrir("bibliotheque.html?actualiser=40")
     page.wait_for_selector("html.simple38 #reglages")
     clic("#reglages")
     assert page.is_checked("#prefs input[name=simple]")

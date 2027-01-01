@@ -107,6 +107,7 @@
   if(indice.test(k))return entier(v,200);
   if(jeu.test(k)){
    const succes=tableau(v.succes,180).map(t=>{
+    if(/^info-(lx|hyg|web|algo|py|ia)\/[a-z-]{1,28}$/.test(texte(t,140)))return t;
     const defi=/^([a-z0-9-]+)\/\.\/\?parcours=([a-zA-Z0-9.-]+)$/.exec(texte(t,140));
     if(defi){
      valider(parcours(defi[2])===k.slice('chercheur.v1.'.length)+'.'+defi[1]);

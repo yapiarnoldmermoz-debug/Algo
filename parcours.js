@@ -141,7 +141,7 @@ const parcoursScolaire=(()=>{
    };
    reponses.append(b);
   }
-  fiche.querySelector('a').textContent=texte('Jouer la mission en 3D →','Play the 3D mission →');
+  fiche.querySelector('a').textContent=texte('Missions informatiques en 3D →','3D computing missions →');
   return fiche;
  }
  function rendre(focus=false){
@@ -172,7 +172,7 @@ const parcoursScolaire=(()=>{
    <div id="outils38">
    ${raccourcis(true)}
    <a id="ouvrirParcours3d" href="parcours.html"><span class="sceau-3d"><svg viewBox="0 0 32 32" stroke="currentColor" width="30" height="30" fill="none" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m16 2 13 7v14l-13 7-13-7V9zM3 9l13 7 13-7M16 16v14M10 6l13 7v7"/></svg></span>
-    <span><strong>Parcours du chercheur</strong><small>${texte('Explore les salles et résous une mission en 3D.','Explore the rooms and complete a 3D mission.')}</small></span>${icone('fleche')}</a>
+    <span><strong>Parcours du chercheur</strong><small>${texte('Missions en 3D · Linux, cybersécurité, programmation et IA.','3D missions · Linux, cybersecurity, programming and AI.')}</small></span>${icone('fleche')}</a>
    <div class="suivi9">${collectionBadges()}
    <details id="calendrier"><summary>Mon calendrier et mes examens</summary><div id="agenda7"></div></details></div>
    </div></div>`;

@@ -50,9 +50,9 @@ def verifier(navigateur, largeur, mobile):
           r.onerror=non;
         })""")
 
-    aller(('bibliotheque.html' if tactile else '')+'?outil=horsligne&actualiser=39')
+    aller(('bibliotheque.html' if tactile else '')+'?outil=horsligne&actualiser=40')
     pret()
-    assert page.locator('.version35').inner_text()=='v39'
+    assert page.locator('.version35').inner_text()=='v40'
     assert page.locator('[data-lot=lecteur] a').is_visible()!=tactile
     print(largeur, 'première visite', page.inner_text('.bilan35').replace('\n', ' · '),flush=True)
     catalogue()
@@ -111,7 +111,7 @@ def verifier(navigateur, largeur, mobile):
 
 
 with sync_playwright() as pl:
-    chrome=pl.chromium.launch(executable_path=which('chromium'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    chrome=pl.chromium.launch(executable_path=which('chromium'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-compositing'])
     for w in [390,1366]:
         verifier(chrome,w,pl.devices['Pixel 5'])
     chrome.close()

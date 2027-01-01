@@ -78,7 +78,7 @@ window.campus39=function({T,pc,aspect,boite,cyl,texture,panneau}){
    c.strokeStyle='#ffffff1a';c.lineWidth=1;
    for(let x=20;x<w;x+=34)for(let y=20;y<h;y+=34)c.strokeRect(x,y,1.6,1.6);
    c.fillStyle=couleur;c.fillRect(36,42,48,6);
-   c.font='600 24px monospace';c.fillText(labo?'LAB  /  SCIENCES':'LAB  /  NUMÉRIQUE',102,55);
+   c.font='600 24px monospace';c.fillText(labo?'LAB  /  SÉCURITÉ':'LAB  /  NUMÉRIQUE',102,55);
    c.save();c.translate(w/2,h*.48);
    for(let i=0;i<24;i++){
     const t=i/23;c.strokeStyle=couleur;c.globalAlpha=.28+.72*t;c.lineWidth=3;
@@ -90,9 +90,9 @@ window.campus39=function({T,pc,aspect,boite,cyl,texture,panneau}){
    }
    c.restore();
    c.fillStyle='#ffffff';c.font='bold 53px system-ui';
-   c.fillText(labo?(droite?'Mesurer':'Observer'):(droite?'Construire':'Comprendre'),33,656,445);
+   c.fillText(labo?(droite?'Protéger':'Vérifier'):(droite?'Construire':'Comprendre'),33,656,445);
    c.font='26px monospace';c.fillStyle=couleur;
-   c.fillText(labo?'pV = nRT':'< AlgoEntraîne />',36,713);
+   c.fillText(labo?'Accès sécurisé':'< AlgoEntraîne />',36,713);
   });
  }
  function murs(){

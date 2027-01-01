@@ -57,8 +57,11 @@ const sallesJeu=(()=>{
  }
  function sans3D(){
   if(simple)return;
-  const labo=document.createElement('a');
-  labo.id='laboSans39';labo.href='cours-thermodynamique.html#piston';labo.textContent='Expérience sur les gaz parfaits →';
+  document.addEventListener('keydown',e=>{
+   if(actuelle===1&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key.toLowerCase()==='f')missionsChercheur('info-hyg');
+  });
+  const labo=document.createElement('button');
+  labo.id='laboSans39';labo.onclick=()=>missionsChercheur('info-hyg');labo.textContent='Défi cybersécurité →';
   id('modeSimple').append(labo);
   simple=true;id('aventure').classList.add('sans3d');
   id('chargement').hidden=true;id('modeSimple').hidden=false;

@@ -148,12 +148,12 @@ window.atelierChercheur=function({T,scene,fixe,aspect,boite,cyl,texture,panneau,
     texte(77,433,39,'Démarrer    →','#111e34','system-ui');
    }else if(type===1){
     texte(40,125,24,'exploration.py      ×     |     Console','#7fc2ea');
-    const code=['def calculer(notes):','    total = 0','    for n in notes:','        total += n','    return total / len(notes)','','print(calculer([8, 12, 16]))'];
+    const code=['def lister(fichiers):','    for nom in fichiers:','        if nom.endswith(".py"):','            print(nom)','','lister(["jeu.py", "aide.txt"])'];
     code.forEach((l,i)=>{
      texte(41,188+42*i,22,String(i+1),'#6385a1');texte(108,188+42*i,31,l,['#eaa0fe','#dceefb','#85eae1','#ffc169'][i%4]);
     });
    }else{
-    texte(35,134,28,'CAPTEURS   /   MESURES','#82ffe6');
+    texte(35,134,28,'RÉSEAU   /   TRAFIC','#82ffe6');
     c.strokeStyle='#265675';c.lineWidth=2;
     for(let x=30;x<980;x+=50)for(let y=170;y<438;y+=50)c.strokeRect(x,y,50,50);
     for(let i=0;i<2;i++){
@@ -163,7 +163,7 @@ window.atelierChercheur=function({T,scene,fixe,aspect,boite,cyl,texture,panneau,
     }
    }
    c.fillStyle='#184158';c.fillRect(0,527,w,73);
-   texte(39,572,26,'ALGOENTRAÎNE   /   '+['TERMINAL','PYTHON','PHYSIQUE'][type],'#b0dae8');
+   texte(39,572,26,'ALGOENTRAÎNE   /   '+['TERMINAL','PYTHON','RÉSEAU'][type],'#b0dae8');
    texte(691,572,30,'MISSION   →','#fff0a3');
   });
  }
@@ -268,27 +268,7 @@ window.atelierChercheur=function({T,scene,fixe,aspect,boite,cyl,texture,panneau,
   boite(X2,.48,z+.241,.123,.008,.008,turquoise);
   for(let i=0;i<3;i++)boite(X2-.052+i*.034,.447,z+.241,.021,.014,.008,noir);
  }
- function microscope(x,z){
-  arrondi(x,1.006,z,.365,.075,.434,.024,blanc);
-  fil([[x,1.031,z-.10],[x,1.172,z-.125],[x,1.404,z-.136],[x,1.525,z]],.041,blanc);
-  boite(x,1.211,z+.04,.264,.038,.224,noir);
-  cyl(x,1.104,z+.053,.055,.152,acier);
-  cyl(x,1.417,z+.06,.048,.126,graphite);
-  cyl(x,1.339,z+.06,.033,.082,alu);
-  cyl(x,1.549,z+.031,.085,.14,blanc);
-  for(const d of [-1,1]){
-   cyl(x+d*.036,1.665,z+.082,.027,.178,noir).rotation.x=.61;
-   cyl(x+d*.036,1.744,z+.14,.033,.028,graphite).rotation.x=.61;
-   cyl(x+d*.074,1.247,z-.121,.045,.05,noir).rotation.z=pi/2;
-  }
- }
  function labo(x,z){
-  microscope(x,z+.238);
-  for(let i=0;i<3;i++){
-   const X=x+.45+i*.316,Z=z+.088*i;
-   for(let j=0;j<5;j++)boite(X,1.085+.019*j,Z+.118-j*.007,.035,.003,.005,blanc);
-   cyl(X,1.371,Z,.041,.025,noir);
-  }
   for(const d of [-1,1]){
    const X=x+d*1.08;
    for(let j=0;j<3;j++)boite(X-.31,.24+.28*j,z+.59,.07,.025,.008,graphite);

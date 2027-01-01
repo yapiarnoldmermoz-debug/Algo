@@ -1,73 +1,48 @@
-// Loi des gaz parfaits avec les valeurs du cours local. Le point de vue
-// d'observation n'est jamais enregistré à la place de celui du joueur.
-function bancDeMesure({T,scene,boite,aspect,texture,panneau,cible,cam,rafraichir}){
- const id=k=>document.getElementById(k),d=id('mesure39'),v=id('volume39');
- const affichage=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
- const inox=new T.MeshStandardMaterial({color:0xc3d0da,metalness:.42,roughness:.32});
- const vitre=new T.MeshStandardMaterial({color:0x95e4fc,transparent:true,opacity:.19,depthWrite:false,side:T.DoubleSide});
- const graduations=texture(128,512,(c,w,h)=>{
-  c.fillStyle='#10283c';c.fillRect(0,0,w,h);
-  c.fillStyle='#f1faff';c.font='bold 27px monospace';
-  for(let j=0;j<21;j++){
-   const y=502-j*24;
-   c.fillRect(0,y,j%5?25:52,3);
-   if(j%5===0)c.fillText((j/4).toFixed(2).replace('.',','),55,y+9);
-  }
+// Les postes partagent leurs textures. Le défi s'ouvre dans le même dialogue
+// que sur les autres ordinateurs, avec le thème Cybersécurité présélectionné.
+function postesCyber({boite,panneau,texture,cible,pc}){
+ const ecran=texture(768,448,(c,w,h)=>{
+  const fond=c.createLinearGradient(0,0,w,h);
+  fond.addColorStop(0,'#083447');fond.addColorStop(1,'#05202d');
+  c.fillStyle=fond;c.fillRect(0,0,w,h);
+  c.fillStyle='#77ffdc';c.font='bold 27px monospace';c.fillText('02   /   SÉCURITÉ',48,65);
+  c.font='bold 74px system-ui';c.fillStyle='white';c.fillText('Défi cyber',43,193);
+  c.font='29px monospace';c.fillStyle='#accee5';c.fillText('Protection des comptes',48,256);
+  c.fillStyle='#80ffdf';c.fillRect(48,311,300,79);
+  c.fillStyle='#073345';c.font='bold 35px system-ui';c.fillText('Démarrer  →',79,362);
+  c.translate(593,195);c.lineWidth=11;c.strokeStyle='#76e7da';
+  c.beginPath();c.moveTo(0,-105);c.lineTo(90,-72);c.bezierCurveTo(91,36,67,75,0,115);
+  c.bezierCurveTo(-67,75,-91,36,-90,-72);c.closePath();c.stroke();
+  c.strokeStyle='#ffce65';c.beginPath();c.moveTo(-44,-4);c.lineTo(-9,30);c.lineTo(48,-35);c.stroke();
  });
- const air=new T.MeshStandardMaterial({color:0x27c4b6,roughness:.26,metalness:.07});
- const appareils=[];
- let actif=null;
- function installer(x,z){
-  const limite=1.106;
-  const base=boite(x,1.035,z,.881,.135,.648,'#1e374b');
-  base.castShadow=false;
-  const cyl=(r,h,y,mat,g)=>aspect(new T.CylinderGeometry(r,r,h,36),mat,x,y,z,g);
-  cyl(.243,.045,limite-.018,inox);
-  cyl(.211,.64,limite+.32,vitre);
-  for(const s of [-1,1])boite(x+s*.277,limite+.364,z,.027,.78,.046,inox);
-  boite(x,limite+.767,z,.59,.048,.103,'#203b52');
-  for(const s of [-1,1])boite(x+s*.277,limite+.789,z,.044,.025,.062,inox);
-  panneau(x-.206,limite+.32,z+.222,.16,.668,graduations);
-  const gaz=cyl(.207,1,0,air,scene),tete=new T.Group();scene.add(tete);
-  cyl(.212,.048,.023,inox,tete);cyl(.214,.012,.006,'#122337',tete);
-  cyl(.036,.756,.41,inox,tete);
-  boite(x,.807,z,.346,.041,.095,'#f6af45',tete);
-  gaz.castShadow=false;
-  tete.children.forEach(m=>m.castShadow=false);
-  const objet=cible(x,1.62,z,.786,1.4,.72,'piston');
-  const banc={x,z,objet,regler(litres){
-   const h=litres*.12;
-   gaz.position.y=limite+h/2;gaz.scale.y=h;tete.position.y=limite+h;
-  }};
-  banc.regler(2.5);appareils.push(banc);
- }
- function actualiser(){
-  if(!actif)return;
-  const litres=Number(v.value),pression=.1*8.31*300/litres;
-  actif.regler(litres);
-  for(const b of d.querySelectorAll("[data-volume]"))b.setAttribute("aria-pressed",Number(b.dataset.volume)===litres);
-  id('litres39').value=affichage.format(litres)+' L';
-  id('pression39').value=affichage.format(pression)+' kPa';
-  id('constat39').textContent=litres===1.25?'Volume divisé par deux, pression doublée.':litres===5?'Volume doublé, pression divisée par deux.':litres===2.5?'Divise le volume par deux. Que prévois-tu ?':'À température constante, le produit p × V reste égal à 249,3 kPa·L.';
-  rafraichir();
- }
- v.oninput=actualiser;
- for(const b of d.querySelectorAll('[data-volume]'))b.onclick=()=>{v.value=b.dataset.volume;actualiser()};
- function ouvrir(obj){
-  if(d.open)return;
-  actif=appareils.find(b=>b.objet===obj)||appareils[2];
-  v.value=2.5;actualiser();d.showModal();
- }
- function observer(){
-  if(!actif||!d.open)return;
-  const portrait=cam.aspect<=1.13;
-  const decalage=portrait?0:Math.min(1.08,cam.aspect*.39);
-  // Garder la poignée levée au-dessus de la fiche, même en mode portrait.
-  const champ=Math.tan(cam.fov*Math.PI/360);
-  const recul=portrait?Math.min(2.65,1.08+1/champ):1.62;
-  cam.position.set(actif.x+decalage,1.74,actif.z+recul);
-  cam.rotation.set(portrait?-Math.atan(.385*champ):-.045,0,0,'YXZ');
- }
- d.addEventListener('close',()=>{actif?.regler(2.5);actif=null;rafraichir()});
- return {installer,ouvrir,observer,actif:()=>d.open};
+ const ports=texture(768,108,(c,w,h)=>{
+  c.fillStyle='#16253a';c.fillRect(0,0,w,h);
+  for(let j=0;j<8;j++){
+   const x=22+72*j;
+   c.fillStyle='#748392';c.fillRect(x,34,57,50);
+   c.fillStyle='#020915';c.fillRect(x+5,39,47,39);
+   c.fillStyle=j%3===0?'#ffbc55':'#67ffdb';c.fillRect(x,13,18,8);
+   for(let i=0;i<6;i++)c.fillRect(x+8+i*7,41,2,9);
+  }
+  c.fillStyle='#88ffe4';c.font='bold 41px monospace';c.fillText('LAN',642,67);
+ });
+ return (x,z)=>{
+  const alu=pc?.alu||'#657386',fonce=pc?.noir||'#142234';
+  const X=x-.63;
+  boite(X,1,z,.46,.044,.32,alu);boite(X,1.26,z,.106,.52,.075,alu);
+  boite(X,1.55,z,1.18,.722,.058,fonce);
+  panneau(X,1.56,z+.031,1.134,.662,ecran);
+  boite(X,1.214,z+.032,.086,.006,.004,'!#7dffcf');
+  boite(X,1.001,z+.389,.72,.045,.199,fonce);
+  if(pc)for(let i=0;i<4;i++)boite(X,1.026,z+.32+i*.045,.68,.005,.028,alu);
+  const Y=x+.776;
+  for(let i=0;i<3;i++){
+   const y=1.066+i*.17;
+   boite(Y,y,z,.988,.155,.56,fonce);
+   panneau(Y,y,z+.281,.95,.132,ports);
+  }
+  for(const s of [-1,1])boite(Y+s*.398,1.69,z-.228,.029,.45,.029,fonce);
+  cible(X,1.50,z,1.25,.94,.39,'cyber');
+  cible(Y,1.27,z,.99,.6,.59,'cyber');
+ };
 }

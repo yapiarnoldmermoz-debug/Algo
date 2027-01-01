@@ -158,45 +158,19 @@ dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
 #but39{width:32px;height:15px;transform:translate(-50%,-50%);border:2px solid #d3fff7;border-radius:50%;background:#23eed859;box-shadow:0 0 0 5px #13ffe434}
 .tactile #repere39:before{position:absolute;inset:-9px -3px;content:""}
 #aventure #aideJeu{pointer-events:none}
-#aventure:is(.sans-interface,.sans3d,:has(#mesure39[open])) :is(#repere39,#but39),#aventure:has(#mesure39[open]) :is(header,footer,#joystick,#viseur,.objectif,#scoreJeu,#aideJeu){display:none}
+#aventure:is(.sans-interface,.sans3d) :is(#repere39,#but39){display:none}
 #itineraire39{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(var(--ligne39),var(--ligne39)) center / calc(100% - 40px) 3px no-repeat;--ligne39:#d4daf0;margin:0 0 19px}
 #itineraire39 span{display:grid;place-items:center;border-radius:50%;background:#edf1fb;color:#667291;font-weight:700;font-size:13px;width:35px;height:35px;border:2px solid #c4cde4}
 #itineraire39 .libre39{color:#135c52;background:#e6fcf6;border-color:#79d5c1}
 #itineraire39 .ici39{background:#4842bd;color:white;border-color:white;box-shadow:0 0 0 3px #5148ce}
-#mesure39{margin:auto max(20px,4vw) auto auto;max-height:92dvh;width:min(385px,39vw);color:#ecfaff;background:#0b1d2ff2;border:1px solid #8bffdc50;border-radius:18px;box-shadow:0 12px 53px #06112366;backdrop-filter:blur(8px)}
-#mesure39::backdrop{background:linear-gradient(90deg,#081b2e05 35%,#02172a60);backdrop-filter:none}
-#mesure39 .entete{background:#0e3442;color:#d4fff3;box-shadow:none}
-#mesure39 .contenu{padding:17px 21px 21px;font-size:14px}
-#mesure39 .contenu p{margin:8px 0;color:#d5e3ee}
-#mesure39 .contenu label{font-size:16px;color:white;margin:15px 0 0}
-#mesure39 output{font-variant-numeric:tabular-nums;float:right;font-weight:750;color:#8effde}
-#mesure39 .resultat39{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-#pression39{font-size:clamp(19px,2vw,24px);white-space:nowrap}
-#mesure39 input{accent-color:#80f9d3;padding:0;margin:0;height:38px;background:transparent}
-#mesure39 .valeurs39{display:flex;gap:8px;margin:0 0 14px}
-.valeurs39 button{flex:1;padding:9px 0;min-height:41px;background:#294259;color:#ebfffa}
-.valeurs39 button:hover,.valeurs39 button[aria-pressed=true]{background:#97fbe1;color:#0b2639}
-#mesure39 .contenu a{color:#aafce6;text-underline-offset:4px;display:inline-block;padding-top:4px}
-@media(max-aspect-ratio:113/100){
- #mesure39{margin:auto auto max(10px,env(safe-area-inset-bottom));width:min(94vw,468px);max-height:50dvh}
- #mesure39 .contenu{padding:10px 16px 14px}
- #mesure39 .entete{padding:6px 10px 6px 16px}
- #mesure39 .contenu label{margin-top:5px}
- #mesure39 .contenu p{margin:4px 0}
- #mesure39 .valeurs39{margin-bottom:7px}
- #mesure39::backdrop{background:linear-gradient(0deg,#0c213944,transparent)}
-}
+#probleme .codeMission{border-radius:13px;border-left:4px solid #19b89f;background:#112340;color:#a0ffe3;padding:14px;font:500 15px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#probleme .erreurJeu{background:#fff0e5;color:#792d15}
+#probleme button,#probleme strong,#bilanJeu b{overflow-wrap:anywhere;min-width:0;white-space:normal}
+#probleme [role=status]{scroll-margin-top:68px}
+#laboSans39{margin:8px auto 0;background:#83f6d7;color:#073742}
 @media(max-width:570px),(max-height:500px){
  #aventure #repere39{font-size:11px;padding:6px 10px;min-height:29px;gap:6px}
  #aventure #agir,#aventure #planJeu{min-height:48px}
  #aventure #aideJeu{font-size:12px}
  #aventure footer{max-width:100%}
-}
-@media(max-height:490px) and (min-aspect-ratio:114/100){
- #mesure39{margin-right:10px;width:min(44vw,385px)}
- #mesure39 .contenu{padding:8px 14px}
- #mesure39 .entete{padding:5px 10px}
- #mesure39 .contenu p{margin:4px 0}
- #mesure39 .contenu label{margin-top:4px}
- #mesure39 .valeurs39{margin-bottom:4px}
 }

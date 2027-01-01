@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-qZkh/Dmh2g0PhhhQ2DOK4zzorFX8o8b9SL0KM6BQ97A=' 'sha256-4R79rbP7V1kCds6hrUHFD+0IznjxWdmmLwUHQWrsTJ4=' 'sha256-ks9be6F6zRuetY8VZFJgly9Z4PioZgrC+bSNGn7gLWs=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-6aB9aVlcek5doyqvBw7lALBpTbOvSOR4ya4sR95zRjM='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-sJeP3BU8a6TvBscmH8lgeXjoHC9DpOwNyLgU6zrnTwE=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-qZkh/Dmh2g0PhhhQ2DOK4zzorFX8o8b9SL0KM6BQ97A=' 'sha256-4R79rbP7V1kCds6hrUHFD+0IznjxWdmmLwUHQWrsTJ4=' 'sha256-ks9be6F6zRuetY8VZFJgly9Z4PioZgrC+bSNGn7gLWs=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-1Qg82ndTFq5sPvDH6pZiF+TIVLm3ctCWMgvGmRcXAmU=' 'sha256-A5OoaGAuo3cJrWv73BWQNCp9zr35GTfT/krr650bOeA='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Parcours du chercheur · AlgoEntraîne</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français.">
 <link rel="icon" href="icon-192.png"><style data-source="jeu.css">
 *{box-sizing:border-box}
@@ -177,6 +177,25 @@ dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
  #aventure #aideJeu{font-size:12px}
  #aventure footer{max-width:100%}
 }
+/* Accès direct à l'aile de l'entreprise et préférences de mouvement. */
+#bureau41{position:absolute;right:max(19px,env(safe-area-inset-right));top:max(148px,calc(env(safe-area-inset-top) + 127px));gap:8px;color:#ffe3ac;border-color:#e8c38f80}
+#bureau41[hidden],.sans-interface #bureau41,#decor41[hidden],#surPC,.sur-telephone #aventure{display:none}
+#reglagesJeu13 #decor41{display:flex;align-items:center;gap:10px}
+#reglagesJeu13 #animer41{margin:0;width:19px;height:19px}
+#destinations [data-salle="4"]{background:linear-gradient(105deg,#fff5e5,#ffffff);border-color:#eed1ac}
+#destinations [data-salle="4"] span{background:#f7dfb9;color:#74410e}
+.sur-telephone #surPC{display:grid;gap:18px;align-content:center;margin:auto;min-height:92dvh;max-width:420px;padding:24px}
+.sur-telephone body{overflow:auto}
+#surPC h1{display:block;font-size:clamp(25px,6vw,34px);line-height:1.16}
+#surPC strong{color:var(--vert)}
+#surPC p{font-size:17px;margin:0 0 4px}
+#surPC a{display:block;text-align:center;font-size:16px;font-weight:700;text-decoration:none;background:white;color:#152446;padding:14px;border-radius:13px}
+#surPC a:last-child{background:var(--vert)}
+@media(max-height:490px){.sur-telephone #surPC{padding:14px 24px;gap:10px;min-height:100dvh}#surPC h1{font-size:24px}#surPC a{padding:11px}}
+@media(max-width:715px),(max-height:490px){
+ #bureau41{top:max(111px,calc(env(safe-area-inset-top) + 100px));right:10px}
+}
+@media(max-width:525px),(max-height:420px){#bureau41{display:none}}
 </style><style data-source="compagnons.css">
 .mina{position:relative;display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:6px 12px 6px 6px;min-height:83px;background:linear-gradient(100deg,var(--pale-nuit,#efedff),var(--carte-nuit,#fff) 80%);border:1px solid var(--trait-nuit,#d7d6fa);border-radius:19px;color:var(--texte-nuit,#252553);margin:13px 0 17px;font:500 15px/1.46 system-ui,sans-serif;text-align:left;z-index:1}
 .mina img{object-fit:contain;flex:none;margin:-12px 0;filter:drop-shadow(0 4px 3px #39316924)}
@@ -231,10 +250,25 @@ dialog .mina.bravo{scroll-margin-block:16px}
 @keyframes guide-eclat{0%,100%{opacity:.35;transform:translateY(4px)}50%{opacity:1;transform:translateY(-4px)}}
 @keyframes guide-appui{0%,75%,100%{transform:scaleX(1);opacity:.9}88%{transform:scaleX(.65);opacity:.45}}
 @keyframes guide-entree{from{opacity:0;transform:translateY(11px) scale(.96)}to{opacity:1;transform:none}}
-</style></head>
+</style><script data-source="appareil.js">
+// Indépendant de la largeur de la fenêtre du PC et de la rotation du téléphone.
+// Le même test d'agent est inclus dans le service worker par l'assembleur.
+const telephoneAlgo=(()=>{
+ if(typeof window==='undefined'&&new URL(self.location.href).searchParams.get('telephone')==='1')return true;
+ const ua=navigator.userAgent||'';
+ if(/iPad|Tablet|PlayBook|Silk\//i.test(ua))return false;
+ if(navigator.userAgentData?.mobile||/iPhone|iPod|Windows Phone|Android.+Mobile|Opera Mini|IEMobile|Mobi\b/i.test(ua))return true;
+ return typeof window!=='undefined'&&matchMedia('(pointer: coarse)').matches&&
+   Math.min(screen.width,screen.height)>0&&Math.min(screen.width,screen.height)<600;
+})();
+if(telephoneAlgo&&typeof document!=='undefined')document.documentElement.classList.add('sur-telephone');
+</script></head>
 <body>
+<section id="surPC"><strong>AlgoEntraîne</strong><h1>Le jeu est disponible sur ordinateur.</h1>
+<p>Sur ton téléphone, tu peux continuer tes cours et tes exercices.</p>
+<a href="./">Retour à l’accueil</a> <a href="./?catalogue=1">Voir les cours</a></section>
 <main id="aventure">
- <canvas id="monde" tabindex="0" aria-label="Salle informatique, laboratoire et salle serveur en 3D. ZQSD ou flèches pour se déplacer. Glisse pour regarder, clique sur un ordinateur ou utilise le bouton Mission."></canvas>
+ <canvas id="monde" tabindex="0" aria-label="Salle informatique, entreprise, laboratoire et salle serveur en 3D. ZQSD ou flèches pour se déplacer. Glisse pour regarder, clique sur un ordinateur ou utilise le bouton Mission."></canvas>
  <div id="chargement" role="status"><span>AlgoEntraîne</span><strong>Parcours du chercheur</strong><p>Ouverture des salles…</p><progress aria-label="Chargement"></progress></div>
  <header>
  <a class="commande" href="./" aria-label="Retour à l’accueil" title="Retour à l’accueil"><svg viewBox="0 0 24 24"><path d="M5 12h15m-8-7-7 7 7 7"/></svg></a>
@@ -246,6 +280,7 @@ dialog .mina.bravo{scroll-margin-block:16px}
  </div>
  </header>
  <div class="objectif"><i></i><div><strong id="objectif">Active un ordinateur</strong><span id="cursusJeu"></span></div></div>
+ <button class="commande" id="bureau41" title="Changer d’aile (B)" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M4 21V4l11-2v19m0-13h5v13M8 7h3M8 11h3M8 15h3"/></svg><span>Entreprise</span></button>
  <button id="scoreJeu" class="commande" aria-label="Progression">★ 0 pts</button><div id="viseur"></div>
  <div id="aideJeu" role="status"></div>
  <button id="repere39" hidden><i aria-hidden="true"></i><span></span></button><div id="but39" aria-hidden="true" hidden></div>
@@ -276,9 +311,11 @@ dialog .mina.bravo{scroll-margin-block:16px}
  <p>Réussis un exercice pour gagner 10 points et ouvrir la porte du fond du laboratoire. Touche une baie dans la salle serveur pour activer le système et débloquer la dernière porte. Touche un tableau ou ton score pour voir ta progression. Un même exercice ne rapporte des points qu’une fois.</p>
  <p>Les repères au-dessus des objets sont cliquables. Dans le laboratoire, touche le repère Cyber ou appuie sur F pour ouvrir une mission de cybersécurité.</p>
  <p>La position et les points sont conservés dans ce navigateur pour chaque parcours.</p>
- <p><b>Sur téléphone</b> · Touche le sol pour avancer ou pousse le joystick dans la direction voulue. Fais glisser le doigt hors du joystick pour regarder. Touche un écran ou le bouton Mission.</p>
+ <p><b>Sur tablette</b> · Touche le sol pour avancer ou pousse le joystick dans la direction voulue. Fais glisser le doigt hors du joystick pour regarder. Touche un écran ou le bouton Mission.</p>
  <p><b>Sur ordinateur</b> · Utilise ZQSD, WASD ou les flèches. Fais glisser la souris pour orienter la vue. Clique sur un ordinateur ou appuie sur E pour interagir. La touche P ouvre le plan et R te replace à l’entrée.</p>
+ <p>La salle Entreprise se trouve derrière le point de départ. Touche son bouton ou appuie sur B depuis la salle informatique. Sur place, sélectionne le grand écran ou un portable pour une mission web.</p>
  <div id="reglagesJeu13">
+ <label id="decor41"><input type="checkbox" id="animer41" checked> Animer les objets du décor</label>
  <label for="sens13">Sensibilité du regard</label><input id="sens13" type="range" min="40" max="180" step="10" value="100">
  <button id="photo13" hidden>Enregistrer une photo de la salle</button>
  </div>
@@ -1068,27 +1105,33 @@ function sourcesCours(c,i){
  '<small>Liens externes à ouvrir avec une connexion. '+(videos.length?'Fais une pause avant chaque résultat et essaie de le prévoir.':'Lis un exemple, ferme la page puis refais-le de mémoire.')+'</small>';
 }
 </script>
-<script src="jeu/defis.js?v=40"></script><script src="jeu/progression.js?v=40"></script><script src="jeu/missions.js?v=40"></script><script src="jeu/moteur.js?v=39"></script><script data-source="salles.js">
+<script type="application/x-algo" data-jeu="jeu/defis.js?v=40"></script><script type="application/x-algo" data-jeu="jeu/progression.js?v=40"></script><script type="application/x-algo" data-jeu="jeu/missions.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/moteur.js?v=39"></script><script data-source="salles.js">
 // Les déplacements directs et la 3D partagent les mêmes verrous et la même sauvegarde.
 const sallesJeu=(()=>{
+ if(telephoneAlgo)return null;
  const id=k=>document.getElementById(k),plan=id('planSalles'),liste=id('destinations');
- const noms=['Salle informatique','Laboratoire','Salle serveur','Coffre'];
- const etapes=[4.5,-5.8,-14.65,-20.51],limites=[-4,-13.5,-20],p=progressionJeu;
- const permis=n=>n===0||n===1||(n===2&&p.ouvert())||(n===3&&p.active()&&p.ouvert());
- const numero=z=>limites.filter(l=>z<l).length;
+ const noms=['Salle informatique','Laboratoire','Salle serveur','Coffre','Entreprise'];
+ const etapes=[4.5,-5.8,-14.65,-20.51,6.48],limites=[-4,-13.5,-20];
+ const permis=n=>n===4||n===0||n===1||(n===2&&progressionJeu.ouvert())||(n===3&&progressionJeu.active()&&progressionJeu.ouvert());
+ const numero=z=>z>5.5?4:limites.filter(l=>z<l).length;
  let actuelle=0,deplacer=null,simple=false;
  function indication(n){
-  return [p.ouvert()?'Rejoins le laboratoire':'Lance une mission sur un ordinateur',p.ouvert()?'Rejoins la salle serveur':'Résous une mission pour ouvrir la suite',
-   p.active()?'Rejoins le coffre':'Active un serveur pour ouvrir le coffre','Découvre tes réussites'][n];
+  return [progressionJeu.ouvert()?'Rejoins le laboratoire':'Lance une mission sur un ordinateur',progressionJeu.ouvert()?'Rejoins la salle serveur':'Résous une mission pour ouvrir la suite',
+   progressionJeu.active()?'Rejoins le coffre':'Active un serveur pour ouvrir le coffre','Découvre tes réussites','Rejoins l’équipe web'][n];
  }
  function situer(n){
   actuelle=n;
+  const b=id('bureau41');
+  b.hidden=n!==0&&n!==4;
+  b.querySelector('span').textContent=n===4?'Informatique':'Entreprise';
+  b.title=n===4?'Salle informatique (B)':'Salle d’entreprise (B)';
   id('lieu').textContent='0'+(n+1)+' · '+noms[n];
   id('objectif').textContent=indication(n);
+  missionsChercheur.etiquette(n===4?'info-web':null);
   if(simple){
    id('nomSans3D').textContent=noms[n];
    id('laboSans39').hidden=n!==1;
-   id('agir').querySelector('span').textContent=n===2?'Serveur':n===3?'Coffre':'Mission';
+   id('agir').querySelector('span').textContent=n===2?'Serveur':n===3?'Coffre':n===4?'Projet web':'Mission';
   }
  }
  function aller(n){
@@ -1101,7 +1144,7 @@ const sallesJeu=(()=>{
   liste.replaceChildren();
   const trajet=id('itineraire39');
   trajet.replaceChildren();
-  noms.forEach((_,n)=>{
+  [4,0,1,2,3].forEach(n=>{
    const point=document.createElement('span');point.textContent='0'+(n+1);
    point.className=n===actuelle?'ici39':permis(n)?'libre39':'';
    trajet.append(point);
@@ -1117,6 +1160,11 @@ const sallesJeu=(()=>{
   if(!plan.open)plan.showModal();
  }
  id('planJeu').onclick=afficher;
+ id('bureau41').onclick=()=>aller(actuelle===4?0:4);
+ document.addEventListener('keydown',e=>{
+  if(!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key.toLowerCase()==='b'&&
+   !id('bureau41').hidden&&!document.querySelector('dialog[open]'))id('bureau41').click();
+ });
  id('recentrer').onclick=()=>aller(0);
  document.addEventListener('keydown',e=>{
   if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.key.toLowerCase()!=='p'||document.querySelector('dialog[open]')||!deplacer)return;
@@ -1136,14 +1184,34 @@ const sallesJeu=(()=>{
   id('modeSimple').append(labo);
   simple=true;id('aventure').classList.add('sans3d');
   id('chargement').hidden=true;id('modeSimple').hidden=false;
-  id('qualite').hidden=true;id('joystick').hidden=true;
-  const n=numero(p.position()?.z??4);
+  id('decor41').hidden=true;id('qualite').hidden=true;id('joystick').hidden=true;
+  const n=numero(progressionJeu.position()?.z??4);
   situer(permis(n)?n:0);
-  connecter((n,z)=>p.placer({x:0,z,angle:0,vertical:-.095}));
-  id('agir').onclick=()=>actuelle<2?missionsChercheur():missionsChercheur.bilan(actuelle===2?'serveur':'prix');
+  connecter((n,z)=>progressionJeu.placer({x:0,z,angle:n===4?Math.PI:0,vertical:-.095}));
+  id('agir').onclick=()=>actuelle===4?missionsChercheur('info-web'):actuelle<2?missionsChercheur():missionsChercheur.bilan(actuelle===2?'serveur':'prix');
   id('choisirSans3D').onclick=afficher;
  }
  return {actuelle:()=>actuelle,numero,connecter,sans3D,situer,aller,limites};
 })();
-</script><script src="jeu/atelier-pc.js?v=40"></script><script src="jeu/rendu-pc.js?v=39"></script><script src="jeu/campus.js?v=40"></script><script src="jeu/trajets.js?v=39"></script><script src="jeu/laboratoire.js?v=40"></script><script src="jeu/experience.js?v=40"></script>
+</script><script type="application/x-algo" data-jeu="jeu/atelier-pc.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/rendu-pc.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/campus.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/trajets.js?v=39"></script><script type="application/x-algo" data-jeu="jeu/laboratoire.js?v=40"></script><script type="application/x-algo" data-jeu="jeu/entreprise.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/mouvements.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/experience.js?v=41"></script><script data-source="jeu-lancement.js">
+// Les URL ne deviennent des sources de scripts qu'après le contrôle de l'appareil.
+// Les téléchargements sont simultanés mais les scripts s'exécutent dans l'ordre.
+(()=>{
+ if(telephoneAlgo){
+  document.getElementById('aventure').remove();
+  return;
+ }
+ document.getElementById('surPC').remove();
+ for(const ref of document.querySelectorAll('script[data-jeu]')){
+  const script=document.createElement('script');
+  script.async=false;
+  script.src=ref.dataset.jeu;
+  script.onerror=()=>{
+   const message=document.querySelector('#chargement p');
+   if(message)message.textContent='Jeu incomplet. Reconnecte-toi puis recharge la page.';
+  };
+  document.body.append(script);
+ }
+})();
+</script>
 </body></html>

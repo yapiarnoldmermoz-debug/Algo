@@ -117,7 +117,7 @@
    });
    valider(new Set(succes).size===succes.length);
    const r={succes,serveur:bool(v.serveur)};
-   if(v.position){const p=v.position;r.position={x:reel(p.x,-5,5),z:reel(p.z,-23,6),angle:reel(p.angle,-1e6,1e6),vertical:reel(p.vertical,-1.24,1.24)}}
+   if(v.position){const p=v.position;r.position={x:reel(p.x,-5,5),z:reel(p.z,-23,17),angle:reel(p.angle,-1e6,1e6),vertical:reel(p.vertical,-1.24,1.24)}}
    return r;
   }
   throw Error('clé inconnue');

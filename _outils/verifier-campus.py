@@ -27,7 +27,7 @@ def verifier(navigateur, largeur, mobile):
     def largeur_ok():
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
-    aller('?cours=algo&chapitre=3&actualiser=40')
+    aller('?cours=algo&chapitre=3&actualiser=41')
     clic('#confort39')
     clic('#lecture39 [name=taille][value="2"]')
     clic('#lecture39 [name=papier]')
@@ -39,16 +39,40 @@ def verifier(navigateur, largeur, mobile):
     clic('.fiche>p')
     page.wait_for_selector('.fiche>.ligne39')
     largeur_ok()
-    aller('cours-thermodynamique.html?actualiser=40#piston')
+    aller('cours-thermodynamique.html?actualiser=41#piston')
     page.wait_for_selector('.papier39.guide39[data-taille39="2"]')
     page.wait_for_function("""()=>{const y=document.querySelector('#piston').getBoundingClientRect().top;
       return y>document.querySelector('#boussole39').getBoundingClientRect().bottom&&y<innerHeight}""")
     largeur_ok()
     print(largeur, 'taille, papier, repère de lecture et ancre du cours', flush=True)
     page.evaluate("stockage.setItem('parcoursScolaire1','college.6e.maths')")
-    aller('parcours.html?actualiser=40')
+    jeux = []
+    page.on('request',lambda r: jeux.append(r.url) if '/jeu/' in r.url else None)
+    aller('parcours.html?actualiser=41')
+    if tactile:
+        for w,h in [(390,820),(820,390)]:
+            page.set_viewport_size({'width':w,'height':h})
+            page.wait_for_selector('#surPC')
+            assert page.is_visible('#surPC h1')
+            assert not page.locator('canvas,#aventure').count()
+            assert page.evaluate("typeof window.Atelier==='undefined'")
+            assert not jeux,jeux
+            largeur_ok()
+        if getenv('IMAGES'):
+            page.screenshot(path=Path(getenv('IMAGES'))/'mobile-paysage.png')
+        clic('#surPC a:last-child')
+        page.wait_for_selector('#navigation')
+        assert not page.locator('a[href="parcours.html"]').count()
+        assert not erreurs,erreurs
+        print(largeur, 'ancien lien Android en portrait et paysage, aucun chargement 3D, retour aux cours OK',flush=True)
+        contexte.close()
+        return
     page.wait_for_function("()=>document.getElementById('chargement').hidden")
     assert not page.is_visible('#modeSimple'), erreurs
+    clic('#aide')
+    page.uncheck('#animer41')
+    assert page.evaluate("stockage.getItem('jeu.animer41')==='0'")
+    clic('#instructions [data-fermer]')
     assert page.evaluate("""()=>{
       const but={x:0,z:-3}, depart={x:0,z:3};
       const libre=(x,z)=>Math.abs(x)>2.258||Math.abs(z)>.758;
@@ -96,6 +120,24 @@ def verifier(navigateur, largeur, mobile):
     clic('.boutonServeur')
     assert 'Coffre' in page.inner_text('#lieu')
     assert page.evaluate('progressionJeu.position().z < -20')
+    clic('#planJeu')
+    assert page.locator('#destinations button').count()==5
+    clic('[data-salle="4"]')
+    page.wait_for_selector('#repere39[data-nom="Projet web"]')
+    assert 'Entreprise' in page.inner_text('#lieu')
+    assert page.evaluate('progressionJeu.position().z>5.5')
+    if getenv('IMAGES'):
+        page.screenshot(path=Path(getenv('IMAGES')) / f'entreprise-{largeur}.png')
+    clic('#repere39')
+    page.wait_for_selector('#missions[open]')
+    assert page.input_value('#sujetJeu')=='info-web'
+    clic('#missions [data-fermer]')
+    page.keyboard.press('b')
+    page.wait_for_selector('#lieu:has-text("informatique")')
+    clic('#bureau41')
+    page.wait_for_selector('#lieu:has-text("Entreprise")')
+    assert page.evaluate('progressionJeu.points()')==15
+    print(largeur, 'plan, entreprise, projet web, B, retour et arrêt du décor OK',flush=True)
     assert not erreurs, erreurs
     print(largeur, 'serveurs, coffre, sauvegarde et WebGL2 OK', flush=True)
     contexte.close()

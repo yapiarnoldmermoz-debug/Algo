@@ -51,7 +51,7 @@ window.renduChercheur=function(T,renderer,scene,cam,sols){
       vec2 p=vec2(uv.x,1.-uv.y+variation);
       float f=smoothstep(1.6,8.,-P.z);
       vec3 R=textureLod(imageSol,p,1.8+f*1.15).rgb;
-      float k=salle>1.5?.28:.195;
+      float k=salle>3.5?.118:salle>1.5?.28:.195;
       L=mix(L,R*vec3(.97,1.,1.05),(.48+.65*f)*k*intensite);
     }
     // Diffusion locale des luminaires et des diodes, sans passe RGB globale.
@@ -65,7 +65,7 @@ window.renduChercheur=function(T,renderer,scene,cam,sols){
     L+=halo*.024;
     // Rebond de la lumière des fenêtres et éclairage rasant des bords.
     if(W.z>-13.5&&W.x>-5.1){
-     float jour=1.-smoothstep(-5.,3.9,W.x);
+     float jour=1.-smoothstep(-5.,3.9,W.z>5.5?-W.x:W.x);
      L*=mix(vec3(1.),vec3(1.22,1.12,1.04),jour*.85);
      float s=clamp(min(5.-abs(W.x),min(3.6-W.y,W.y)),0.,1.);
      L*=1.-.125*(1.-smoothstep(.0,.28,s))*(1.-step(W.y,.03));

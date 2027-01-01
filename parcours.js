@@ -141,7 +141,8 @@ const parcoursScolaire=(()=>{
    };
    reponses.append(b);
   }
-  fiche.querySelector('a').textContent=texte('Missions informatiques en 3D →','3D computing missions →');
+  if(telephoneAlgo)fiche.querySelector('a').remove();
+  else fiche.querySelector('a').textContent=texte('Missions informatiques en 3D →','3D computing missions →');
   return fiche;
  }
  function rendre(focus=false){
@@ -176,6 +177,7 @@ const parcoursScolaire=(()=>{
    <div class="suivi9">${collectionBadges()}
    <details id="calendrier"><summary>Mon calendrier et mes examens</summary><div id="agenda7"></div></details></div>
    </div></div>`;
+  if(telephoneAlgo)zone.querySelector('#ouvrirParcours3d')?.remove();
   for(const b of zone.querySelectorAll('[data-interface38]'))b.onclick=()=>choisirInterface(b.dataset.interface38==='simple');
   $('#plus38').onclick=e=>{
    const b=e.currentTarget;

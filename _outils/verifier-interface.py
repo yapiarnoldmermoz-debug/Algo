@@ -29,16 +29,19 @@ def verifier(browser, width, pixel):
         clic("#guide38 .haut38 button")
         page.wait_for_selector("#guide38", state="detached")
 
-    ouvrir("?actualiser=40")
+    ouvrir("profil.html?actualiser=41")
+    assert page.locator('.mon-cursus a[href="parcours.html"]').count()==(0 if mobile else 1)
+    ouvrir("?actualiser=41")
     page.wait_for_selector(".modes38")
-    assert page.is_visible("#ouvrirParcours3d") and page.is_hidden("#plus38")
+    assert page.is_visible("#ouvrirParcours3d") != mobile and page.is_hidden("#plus38")
     largeur()
+    assert page.locator('#navJeu').count() == (0 if mobile else 1)
     clic("[data-interface38=simple]")
     assert page.is_hidden("#outils38") and page.is_hidden("#fond26")
     assert page.evaluate("optionsAlgo.decor==='cosmos' && optionsAlgo.simple")
     largeur()
     clic("#plus38")
-    assert page.is_visible("#ouvrirParcours3d")
+    assert page.is_visible("#ouvrirParcours3d") != mobile
     clic("#plus38")
     clic("[data-choix=college]")
     clic("[data-choix='6e']")
@@ -46,7 +49,9 @@ def verifier(browser, width, pixel):
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector("html.simple38 #plus38")
     assert "Maths" in page.inner_text("h1")
-    ouvrir("bibliotheque.html?actualiser=40")
+    if mobile:
+        assert page.locator('a[href="parcours.html"]').count()==0
+    ouvrir("bibliotheque.html?actualiser=41")
     page.wait_for_selector("html.simple38 #reglages")
     clic("#reglages")
     assert page.is_checked("#prefs input[name=simple]")
@@ -54,6 +59,11 @@ def verifier(browser, width, pixel):
     clic("#prefs .pref-ok")
     page.wait_for_selector("html[data-decor=cosmos]:not(.simple38)")
     clic("#chercherSite")
+    page.fill("#rechercheSite input", "chercheur")
+    if mobile:
+        assert not page.locator('.resultats9 a[href="parcours.html"]').count()
+    else:
+        page.wait_for_selector('.resultats9 a[href="parcours.html"]')
     page.fill("#rechercheSite input", "seance guidee")
     clic(".resultats9 a[href*=seance]")
     page.wait_for_selector("#guide38[open]")

@@ -2,7 +2,8 @@
  const id=k=>document.getElementById(k);
  const lire=(cle,def)=>{try{return JSON.parse(stockage.getItem(cle))||def}catch{return def}};
  const compte=stockage.utilisateur;
- const afficherCursus=()=>{id('cursus').textContent=orientation.lire().map(e=>e.nom).join(' · ')||'Choisis ton niveau sur l’accueil pour adapter les missions.'};
+ if(telephoneAlgo)id("jeuProfil")?.remove();
+ const afficherCursus=()=>{id('cursus').textContent=orientation.lire().map(e=>e.nom).join(' · ')||'Choisis ton niveau sur l’accueil pour retrouver tes matières.'};
  afficherCursus();addEventListener('pageshow',afficherCursus);
  const profil=lire('profil7',{}),form=id('identite');
  const photoValide=v=>/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(v);

@@ -174,3 +174,22 @@ dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
  #aventure #aideJeu{font-size:12px}
  #aventure footer{max-width:100%}
 }
+/* Accès direct à l'aile de l'entreprise et préférences de mouvement. */
+#bureau41{position:absolute;right:max(19px,env(safe-area-inset-right));top:max(148px,calc(env(safe-area-inset-top) + 127px));gap:8px;color:#ffe3ac;border-color:#e8c38f80}
+#bureau41[hidden],.sans-interface #bureau41,#decor41[hidden],#surPC,.sur-telephone #aventure{display:none}
+#reglagesJeu13 #decor41{display:flex;align-items:center;gap:10px}
+#reglagesJeu13 #animer41{margin:0;width:19px;height:19px}
+#destinations [data-salle="4"]{background:linear-gradient(105deg,#fff5e5,#ffffff);border-color:#eed1ac}
+#destinations [data-salle="4"] span{background:#f7dfb9;color:#74410e}
+.sur-telephone #surPC{display:grid;gap:18px;align-content:center;margin:auto;min-height:92dvh;max-width:420px;padding:24px}
+.sur-telephone body{overflow:auto}
+#surPC h1{display:block;font-size:clamp(25px,6vw,34px);line-height:1.16}
+#surPC strong{color:var(--vert)}
+#surPC p{font-size:17px;margin:0 0 4px}
+#surPC a{display:block;text-align:center;font-size:16px;font-weight:700;text-decoration:none;background:white;color:#152446;padding:14px;border-radius:13px}
+#surPC a:last-child{background:var(--vert)}
+@media(max-height:490px){.sur-telephone #surPC{padding:14px 24px;gap:10px;min-height:100dvh}#surPC h1{font-size:24px}#surPC a{padding:11px}}
+@media(max-width:715px),(max-height:490px){
+ #bureau41{top:max(111px,calc(env(safe-area-inset-top) + 100px));right:10px}
+}
+@media(max-width:525px),(max-height:420px){#bureau41{display:none}}

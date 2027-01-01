@@ -19,7 +19,7 @@ const missionsChercheur=(()=>{
  const actif=()=>sujets[choix.selectedIndex];
  const profil=classe?.nom||cursus[0]?.nom||'Découverte';
  el('parcoursActif').textContent='Informatique · '+profil+' · '+sujets.length+' thèmes';
- function etiquette(){el('cursusJeu').textContent=profil+' · '+actif().nom}
+ function etiquette(theme){el('cursusJeu').textContent=profil+' · '+(sujets.find(s=>s.id===theme)||actif()).nom}
  etiquette();
  function ajout(type,texte,parent=zone,classe=''){
   const t=document.createElement(type);t.textContent=texte;t.className=classe;parent.append(t);return t;
@@ -124,6 +124,6 @@ const missionsChercheur=(()=>{
   contenu();d.showModal();d.scrollTop=0;
  }
  el('scoreJeu').onclick=()=>bilan();
- ouvrir.bilan=bilan;
+ ouvrir.bilan=bilan;ouvrir.etiquette=etiquette;
  return ouvrir;
 })();

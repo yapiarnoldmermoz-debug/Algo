@@ -6,8 +6,10 @@
  const possible=location.protocol!=='file:'&&'serviceWorker' in navigator&&'MessageChannel' in window;
  let inscription,etat,invite,dialogue,travail=false,onglet='outils',demande=0;
  const leger=navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType);
+ // Le worker ne connaît pas les dimensions de l’écran. Lui transmettre aussi le résultat tactile.
+ const mode=[leger?'leger=1':'',telephoneAlgo?'telephone=1':''].filter(Boolean).join('&');
  const obtenir=()=>{
-  if(!inscription)inscription=navigator.serviceWorker.register(leger?'sw.js?leger=1':'sw.js',{updateViaCache:'none'})
+  if(!inscription)inscription=navigator.serviceWorker.register(mode?'sw.js?'+mode:'sw.js',{updateViaCache:'none'})
     .then(()=>navigator.serviceWorker.ready).catch(async()=>{
      // Un navigateur sans réseau peut refuser une nouvelle inscription alors que le cache est prêt.
      inscription=null;
@@ -60,6 +62,7 @@
   ocr:['Lecture des scans en français','French scan recognition','bibliotheque.html#matieres','ocr'],
   chercheur:['Parcours du chercheur','Researcher’s journey','parcours.html','jeu'],
  };
+ if(telephoneAlgo)delete outils.chercheur;
  const unit=n=>n<1000000?Math.ceil(n/1000)+texte(' ko',' kB'):(n/1000000).toLocaleString(texte('fr-FR','en'),{maximumFractionDigits:1})+texte(' Mo',' MB');
  const el=nom=>dialogue.querySelector('.'+nom+'35');
  function statut(msg,erreur=false){
@@ -206,7 +209,7 @@
    <div class="bilan35" hidden><strong class="etat35"></strong><span class="volume35"></span>
     <span class="compte35"></span><span class="version35"></span></div>
    <div class="onglets35">
-    <button type="button" data-onglet="outils" aria-pressed="true">${texte('Outils et jeu','Tools & game')}</button>
+    <button type="button" data-onglet="outils" aria-pressed="true">${telephoneAlgo?texte('Outils','Tools'):texte('Outils et jeu','Tools & game')}</button>
     <button type="button" data-onglet="pdf" aria-pressed="false">${texte('PDF publics','Public PDFs')}</button>
    </div>
    <input class="filtre35" type="search" placeholder="${texte('Rechercher un titre…','Search titles…')}" aria-label="${texte('Rechercher un PDF','Search PDFs')}" hidden>

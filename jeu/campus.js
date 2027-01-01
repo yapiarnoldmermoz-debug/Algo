@@ -178,5 +178,5 @@ window.campus39=function({T,pc,aspect,boite,cyl,texture,panneau}){
   });
   panneau(0,1.403,Z+.408,.17,.17,etoile,0,true);
  }
- return {murs,poste,trophee};
+ return {murs,poste,trophee,arbuste};
 };

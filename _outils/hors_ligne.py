@@ -22,7 +22,7 @@ def compiler(root):
                 'mina/repos.webp','mina/bonjour.webp','mina/bravo.webp','mina/courage.webp',
                 'manifest.json','icon-192.png','icon-512.png']
     jeu = (root/'parcours.html').read_text(encoding='utf-8')
-    scripts = re.findall(r'<script [^>]*src="(jeu/[^"]+)"', jeu)
+    scripts = re.findall(r'<script [^>]*data-jeu="(jeu/[^"]+)"', jeu)
     if not scripts:
         raise ValueError("Moteur de jeu local introuvable")
     groupes = {
@@ -51,6 +51,10 @@ def compiler(root):
             proprietes[chemin] = [len(contenu),sha256(contenu).hexdigest()]
     chemin = root/'sw.js'
     texte = chemin.read_text(encoding='utf-8')
+    appareil = (root/'appareil.js').read_text(encoding='utf-8')
+    texte, n = re.subn(r'// APPAREIL\n.*?// FIN APPAREIL', lambda _: '// APPAREIL\n'+appareil+'// FIN APPAREIL', texte, flags=re.S)
+    if n != 1:
+        raise ValueError("Détection d’appareil manquante")
     for nom, valeur in [('groupes',groupes),('livres',livres),('proprietes',proprietes)]:
         texte, nb = re.subn('^const '+nom+'=.*$',lambda _: 'const '+nom+'='+javascript(valeur)+';',texte,flags=re.M)
         if nb!=1:

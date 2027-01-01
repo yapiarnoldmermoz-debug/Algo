@@ -50,9 +50,9 @@ def verifier(navigateur, largeur, mobile):
           r.onerror=non;
         })""")
 
-    aller(('bibliotheque.html' if tactile else '')+'?outil=horsligne&actualiser=40')
+    aller(('bibliotheque.html' if tactile else '')+'?outil=horsligne&actualiser=41')
     pret()
-    assert page.locator('.version35').inner_text()=='v40'
+    assert page.locator('.version35').inner_text()=='v41'
     assert page.locator('[data-lot=lecteur] a').is_visible()!=tactile
     print(largeur, 'première visite', page.inner_text('.bilan35').replace('\n', ' · '),flush=True)
     catalogue()
@@ -86,27 +86,38 @@ def verifier(navigateur, largeur, mobile):
     assert page.is_disabled(algo+garder)
     assert fichiers==copies() and page.evaluate("stockage.getItem('testHorsLigne')==='intact'")
     print(largeur, 'lecture PDF sans réseau, annulation, suppression et copie privée intacte',flush=True)
-    assert aller('parcours.html').status==503
-    clic('a')
-    pret()
-    contexte.set_offline(False)
-    page.wait_for_selector('[data-lot=chercheur] button:enabled')
-    clic('[data-lot=chercheur]'+garder)
-    page.wait_for_selector('[data-lot=chercheur] a')
-    clic('.fermer35')
-    ouvrir()
-    contexte.set_offline(True)
-    clic('[data-lot=chercheur] a')
-    page.wait_for_selector('#objectif',state='attached')
-    page.wait_for_load_state('load')
-    assert page.evaluate("()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/jeu/')&&r.name.includes('.js')&&r.responseStatus===200).length>=6")
-    page.wait_for_function("()=>document.getElementById('chargement').hidden")
-    assert page.evaluate("()=>document.getElementById('modeSimple').hidden && !!document.getElementById('monde').getContext('webgl2')")
+    if tactile:
+        clic('[data-onglet="outils"]')
+        assert not page.locator('[data-lot=chercheur]').count()
+        assert not page.locator('a[href="parcours.html"]').count()
+        assert page.evaluate("""async()=>!(await caches.keys()).length ||
+           (await Promise.all((await caches.keys()).map(async k=>(await (await caches.open(k)).keys())
+              .every(r=>!r.url.includes('/jeu/'))))).every(Boolean)""")
+        assert aller('parcours.html').ok
+        page.wait_for_selector('#navigation')
+        assert not page.locator('canvas#monde,a[href="parcours.html"]').count()
+    else:
+        assert aller('parcours.html').status==503
+        clic('a')
+        pret()
+        contexte.set_offline(False)
+        page.wait_for_selector('[data-lot=chercheur] button:enabled')
+        clic('[data-lot=chercheur]'+garder)
+        page.wait_for_selector('[data-lot=chercheur] a')
+        clic('.fermer35')
+        ouvrir()
+        contexte.set_offline(True)
+        clic('[data-lot=chercheur] a')
+        page.wait_for_selector('#objectif',state='attached')
+        page.wait_for_load_state('load')
+        assert page.evaluate("()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/jeu/')&&r.name.includes('.js')&&r.responseStatus===200).length>=6")
+        page.wait_for_function("()=>document.getElementById('chargement').hidden")
+        assert page.evaluate("()=>document.getElementById('modeSimple').hidden && !!document.getElementById('monde').getContext('webgl2')")
     aller('bibliotheque.html#prive')
     page.wait_for_function('()=>docs.length===1')
     assert fichiers==copies()
     assert not erreurs, erreurs
-    print(largeur,'rendu WebGL2 et scripts locaux hors connexion, PDF privé après rechargement, aucune erreur JS')
+    print(largeur,'jeu absent sur téléphone' if tactile else 'rendu WebGL2 hors connexion', 'et PDF privé conservé')
     contexte.close()
 
 

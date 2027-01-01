@@ -1,5 +1,6 @@
 (()=>{
  const nav=document.getElementById('navigation'),focus=document.getElementById('concentrer');
+ if(telephoneAlgo)document.getElementById('navJeu')?.remove();
  if(stockage.utilisateur){
   const espace=document.getElementById('espace');
   espace.classList.add('compte-actif');
@@ -79,7 +80,7 @@ function dessinPage(nom){
    ['Tous les cours','Catalogue','./?catalogue=1'],
    ['Mes exercices','Brouillons et réponses à corriger','./?outil=exercices','exercices reprendre erreurs a revoir entrainement'],
    ['Mes matières','Bibliothèque','bibliotheque.html#matieres','pdf resume flashcards quiz'],
-   ['Parcours du chercheur','Jeu 3D','parcours.html','laboratoire salle serveur'],
+   ...(telephoneAlgo?[]:[['Parcours du chercheur','Jeu 3D','parcours.html','laboratoire salle serveur entreprise réunion']]),
    ['Mon carnet','Révisions','./?outil=carnet','favoris notes minuteur concentration'],
    ['Mon planning','Mon espace','profil.html#planning'],['Calendrier','Mon espace','profil.html#calendrier','examens'],
    ['Ma sauvegarde','Mon espace','profil.html#sauvegarde','exporter importer progression'],

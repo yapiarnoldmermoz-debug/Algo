@@ -317,11 +317,12 @@ window.atelierChercheur=function({T,scene,fixe,aspect,boite,cyl,texture,panneau,
   [[-3.97,2.57,2.7,0xffdfad,13],[2.16,3.22,1.73,0xffefd8,9.5],[0,2.35,-2.95,0x88ddff,2.1]],
   [[-3.8,2.6,-6.7,0xddefff,10],[2.45,3.09,-7.14,0xfafffc,9],[0,2.1,-12.4,0x78ffdf,5]],
   [[0,2.67,-14.3,0x429aff,10],[0,2.77,-17.5,0x47bdff,13],[0,1.2,-19.12,0x0bbefa,3]],
-  [[-.4,2.58,-21,0xffc37a,6],[.93,1.63,-21.5,0xffaf48,3],[0,3,-19,0x51d7fe,4]]
+  [[-.4,2.58,-21,0xffc37a,6],[.93,1.63,-21.5,0xffaf48,3],[0,3,-19,0x51d7fe,4]],
+  [[3.79,2.78,10.2,0xffddae,11],[0,2.589,12.73,0xffe1bc,7.2],[-3.64,2.84,10,0xffcc98,8.7]]
  ];
  let ancien=-1;
  function eclairer(salle,q){
-  const mode=salle+q*4;
+  const mode=salle+q*ambiances.length;
   if(ancien===mode)return;ancien=mode;
   lampes.forEach((l,i)=>{
    const [x,y,z,c,v]=ambiances[salle][i];

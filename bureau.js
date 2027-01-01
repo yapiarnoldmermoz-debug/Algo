@@ -104,6 +104,7 @@ function reviser(c,i=0){
  </nav><article class="fiche"><div class="introFiche"><h2>La leçon</h2>
  <div class="liensFiche">${c==='web'?'<button id="tester">Projet web ↓</button>':''}${['algo','py'].includes(c)?'<button id="pasCours">Pas à pas</button>':''}<button id="liensCours">Documents</button>${videoCours[c+i]?.length?'<button id="ouvrirVideos">Vidéos</button>':''}<button id="discuter">${icone('tuteur')} Mon tuteur</button></div></div><p>${esc(d[0])}</p>
  ${c==='web'?leconWeb(i):''}
+ ${seanceGuidee.entree(c,i)}
  <h3>Les points clés</h3><div class="memo">${esc(f)}</div>
  <h3>Exemple commenté</h3><pre>${esc(d[1])}</pre>
  <h4>Le raisonnement étape par étape</h4><ol>${d[2].split('\n').map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
@@ -116,6 +117,7 @@ function reviser(c,i=0){
  ${c==='algo'?`<details><summary>Les 12 structures du cours</summary>${structures()}</details>`:''}
  <div class="ligne"><button id="go">Voir les épreuves</button>${i+1<n?'<button class="p" id="suivant">Chapitre suivant →</button>':''}</div></article></div></div>`;
  sommaireMobile();
+ seanceGuidee.brancher(c,i);
  $("#retour").onclick=retourEspace;$("#go").onclick=()=>{home();$('.etapes').scrollIntoView()};
  $('#matiere').onchange=e=>reviser(e.target.value);
  document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>reviser(c,+b.dataset.ch));

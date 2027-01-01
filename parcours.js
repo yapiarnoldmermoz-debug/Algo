@@ -155,21 +155,33 @@ const parcoursScolaire=(()=>{
    <div class="tete-parcours"><div class="hero">
     <div><span class="kicker">${texte('Espace de révision','Study space')}</span>
      <h1 tabindex="-1">${titre(liste)}</h1>
-     ${niveau?'<p>'+texte('Choisis ton parcours pour retrouver tes matières.','Choose a study path to find your subjects.')+'</p>':''}
-    </div></div></div>
+     </div>
+     <div class="modes38" role="group" aria-label="${texte('Interface','Interface')}">
+      <button type="button" data-interface38="complete" aria-pressed="${!optionsAlgo.simple}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>${texte('Complète','Full')}</button>
+      <button type="button" data-interface38="simple" aria-pressed="${!!optionsAlgo.simple}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h10"/></svg>Simple</button>
+     </div>
+    </div></div>
    <section class="zone-etudes" aria-label="${texte('Parcours','Study path')}">
     ${avis?'<p class="programme-info">'+avis+'</p>':''}
     ${contenu(liste)}
    </section>
-   <div class="entete-outils"><h2>${texte('Mes outils','My tools')}</h2>
+   ${seanceGuidee.entree()}
+   <div class="entete-outils"><button id="plus38" type="button" aria-controls="outils38" aria-expanded="false">${texte('Mes outils','My tools')} <span aria-hidden="true"></span></button><h2>${texte('Mes outils','My tools')}</h2>
     <a href="?catalogue=1" id="catalogue">${icone('livre')} ${texte('Tous les cours','All courses')} →</a>
    </div>
+   <div id="outils38">
    ${raccourcis(true)}
    <a id="ouvrirParcours3d" href="parcours.html"><span class="sceau-3d"><svg viewBox="0 0 32 32" stroke="currentColor" width="30" height="30" fill="none" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m16 2 13 7v14l-13 7-13-7V9zM3 9l13 7 13-7M16 16v14M10 6l13 7v7"/></svg></span>
     <span><strong>Parcours du chercheur</strong><small>${texte('Explore les salles et résous une mission en 3D.','Explore the rooms and complete a 3D mission.')}</small></span>${icone('fleche')}</a>
    <div class="suivi9">${collectionBadges()}
    <details id="calendrier"><summary>Mon calendrier et mes examens</summary><div id="agenda7"></div></details></div>
-   </div>`;
+   </div></div>`;
+  for(const b of zone.querySelectorAll('[data-interface38]'))b.onclick=()=>choisirInterface(b.dataset.interface38==='simple');
+  $('#plus38').onclick=e=>{
+   const b=e.currentTarget;
+   b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');
+  };
+  seanceGuidee.brancher();
   const choixPDF=fomesoutra.selection(code(liste));
   if(choixPDF)zone.querySelector('.zone-etudes').prepend(choixPDF);
   const fiche=entrainementLocal(liste);
@@ -216,7 +228,7 @@ const parcoursScolaire=(()=>{
   }catch{}
   rendre();
   const outil=param.get('outil');
-  if(['voirVisu','mentor','reviser8','aidePhoto'].includes(outil)){
+  if(['seance','voirVisu','mentor','reviser8','aidePhoto'].includes(outil)){
    const lien=new URL(location.href);lien.searchParams.delete('outil');
    history.replaceState(history.state,'',lien);
    document.getElementById(outil).click();

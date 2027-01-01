@@ -79,7 +79,7 @@ for page in root.glob("*.html"):
         # Chaque point d'entrée principal doit fonctionner même lors de la première visite.
         if '<link rel="manifest"' not in markup:
             markup=markup.replace('</head>', '<link rel="manifest" href="manifest.json"></head>', 1)
-        for tag,source in [('style','hors-ligne.css'), ('script','hors-ligne.js')]:
+        for tag,source in [('style','hors-ligne.css'), ('style','interface38.css'), ('script','hors-ligne.js')]:
             if f'data-source="{source}"' not in markup:
                 fin='</head>' if tag=='style' else '</body>'
                 morceau=f'<{tag} data-source="{source}"></{tag}>'
@@ -88,21 +88,6 @@ for page in root.glob("*.html"):
                 ancre=markup.index(fin) if tag=='style' else markup.rindex(fin)
                 markup=markup[:ancre]+morceau+markup[ancre:]
     page.write_text(politique(markup,page), encoding="utf-8")
-
-# Conserver les restrictions de l'export autonome, en ajoutant uniquement
-# l'empreinte du petit script local qui applique la couleur des menus.
-iles = root / "iles-du-vent/index.html"
-if iles.is_file():
-    texte = iles.read_text(encoding="utf-8")
-    if 'data-source="decors-jeux.js"' not in texte:
-        texte = texte.replace('</head>', '<style data-source="decors-iles.css"></style>\n'
-                              '<script data-source="decors-jeux.js"></script>\n</head>', 1)
-    texte = re.sub(r'<(script|style) data-source="([\w.-]+)">.*?</\1>', include, texte, flags=re.S)
-    scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", texte, flags=re.S)
-    empreintes = ["'sha256-"+base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()+"'" for js in scripts]
-    texte = re.sub(r"script-src(?: 'sha256-[a-zA-Z0-9+/=]+')+(?=\")",
-                   "script-src "+" ".join(empreintes), texte, count=1)
-    iles.write_text(texte, encoding="utf-8")
 
 # Les tailles et empreintes doivent être calculées après la dernière écriture HTML.
 compiler(root)

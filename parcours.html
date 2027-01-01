@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-Dk0V0CEf+K0C9izvmIObaYHOajqDgTqSsRa/CF08eYY=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-ulUhjYwq59nFbCdmgcitWKZS2avn+ZZb4IDuzsjuGeU=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-qaSEnktbXJ1CO6x7rVgmnS5XWA+hsZhzNaNOD6n2hVI=' 'sha256-7avimRKxwgP0F3SvS2zgUPmUgwNcq2kvXtwbbmBTE04='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-qZkh/Dmh2g0PhhhQ2DOK4zzorFX8o8b9SL0KM6BQ97A=' 'sha256-4R79rbP7V1kCds6hrUHFD+0IznjxWdmmLwUHQWrsTJ4=' 'sha256-ks9be6F6zRuetY8VZFJgly9Z4PioZgrC+bSNGn7gLWs=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-DBImOijKzepyeRfBir957eOqyJpyb22LGvXuNq6RBRs=' 'sha256-wkpWSo+OwEpmX9lkg4y8qm/b4wzW8QMmEqBwxT7sZeQ=' 'sha256-qaSEnktbXJ1CO6x7rVgmnS5XWA+hsZhzNaNOD6n2hVI=' 'sha256-7avimRKxwgP0F3SvS2zgUPmUgwNcq2kvXtwbbmBTE04='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Parcours du chercheur · AlgoEntraîne</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français.">
 <link rel="icon" href="icon-192.png"><style data-source="jeu.css">
 *{box-sizing:border-box}
@@ -285,7 +285,7 @@ const stockage=(()=>{
  return Object.freeze({prefix,utilisateur,getItem:k=>localStorage.getItem(cle(k)),setItem:(k,v)=>localStorage.setItem(cle(k),v),removeItem:k=>localStorage.removeItem(cle(k))});
 })();
 </script><script data-source="decors-jeux.js">
-// Les jeux gardent leur scène 3D. Seuls les menus reprennent le décor du profil.
+// Le Parcours du chercheur garde sa scène 3D. Seuls les menus reprennent le décor du profil.
 (()=>{
  const racine=document.documentElement;
  const teintes={
@@ -296,11 +296,7 @@ const stockage=(()=>{
  };
  function choisir(){
   try{
-   if(typeof stockage!=='undefined')return JSON.parse(stockage.getItem('preferences7'))?.decor;
-   // L’export autonome d’Îles du Vent ne charge pas le gestionnaire de profil.
-   const compte=JSON.parse(sessionStorage.getItem('algo.session'));
-   const prefixe=compte?.fin>Date.now()&&/^\d{8,40}$/.test(compte.id)?'algo.'+compte.id+'.':'';
-   return JSON.parse(localStorage.getItem(prefixe+'preferences7'))?.decor;
+   return JSON.parse(stockage.getItem('preferences7'))?.decor;
   }catch{return 'classique'}
  }
  function appliquer(){
@@ -517,7 +513,7 @@ const stockage=(()=>{
  }
  function montrer(type,zone,p=pref,essai=false,local=false){
   fermer();
-  if(!essai&&(!p.guide||document.body.classList.contains('concentration')||document.querySelector('#end:not([hidden])')))return;
+  if(!essai&&(p.simple||!p.guide||document.body.classList.contains('concentration')||document.querySelector('#end:not([hidden])')))return;
   const id=identite(p),lang=p.interface==='en'?'en':'fr',liste=repliques[lang][type];
   if(!liste)return;
   if(type==='bonjour')compterVisite();
@@ -621,7 +617,7 @@ const memoire=(()=>{
   if(!q||!r)return;
   const liste=lire(),precedent=liste.find(e=>e.id===id);
   const x={id,titre:String(titre).slice(0,180),q:String(q).slice(0,2000),r:String(r).slice(0,2000),fautes:(precedent?.fautes||0)+1,etape:0,depart:jour(),echeance:jour()+1};
-  sauver([...liste.filter(e=>e.id!==id),x]);
+  return sauver([...liste.filter(e=>e.id!==id),x]);
  }
  function qcm(c,question){
   for(const [k,banque] of [['b',BANK],['h',HARD]]){

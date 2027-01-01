@@ -1,5 +1,5 @@
 (()=>{
- const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:true,personnage:'mina',theme:'auto',couleur:'accord',decor:'cosmos',mouvement:true,tableau:true};
+ const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:true,personnage:'mina',theme:'auto',couleur:'accord',decor:'cosmos',mouvement:true,tableau:true,simple:false};
  const pref=window.optionsAlgo={...defaut};
  try{Object.assign(pref,JSON.parse(stockage.getItem('preferences7')))}catch{}
  const doc=document.documentElement;
@@ -17,6 +17,13 @@
  let film,revisionFilm=0;
  const teinte=document.querySelector('meta[name="theme-color"]');
  function apparence(p){
+  // L’affichage allégé suspend le décor sans remplacer celui du profil.
+  const simple=(p.simple??pref.simple)===true;
+  doc.classList.toggle('simple38',simple);
+  for(const bouton of document.querySelectorAll('[data-interface38]')){
+   bouton.setAttribute('aria-pressed',String((bouton.dataset.interface38==='simple')===simple));
+  }
+  if(simple)p={...p,decor:'classique',mouvement:false};
   doc.classList.toggle('calme',!p.animation);
   doc.classList.toggle('nuit',p.theme==='sombre'||p.theme==='auto'&&systeme.matches);
   doc.dataset.couleur=['bleu','lagon','violet'].includes(p.couleur)?p.couleur:'accord';
@@ -65,7 +72,7 @@
  const relireAspect=()=>{
   try{
    const autre=JSON.parse(stockage.getItem('preferences7'))||{};
-   for(const k of ['theme','couleur','decor','animation','mouvement']){
+   for(const k of ['theme','couleur','decor','animation','mouvement','simple']){
     const valeur=autre[k]??defaut[k];
     if(typeof valeur===typeof defaut[k]&&(k!=='decor'||decorValide(valeur)))pref[k]=valeur;
    }
@@ -76,7 +83,28 @@
  addEventListener('storage',e=>{if(!boite.open&&e.key===stockage.prefix+'preferences7')relireAspect()});
  document.addEventListener('visibilitychange',()=>doc.classList.toggle('veille26',document.hidden));
  reinitialiser();
+ window.choisirInterface=simple=>{
+  if(pref.simple===simple)return;
+  pref.simple=simple;
+  try{
+   const actuels=JSON.parse(stockage.getItem('preferences7'))||pref;
+   stockage.setItem('preferences7',JSON.stringify({...actuels,simple}));
+  }catch{
+   const zone=document.querySelector('.modes38');
+   if(zone&&!document.getElementById('temporaire38')){
+    const note=document.createElement('p');note.id='temporaire38';note.setAttribute('role','status');
+    note.textContent=pref.interface==='en'?'Setting available for this visit only.':'Ce réglage ne peut pas être mémorisé sur cet appareil.';
+    zone.after(note);
+   }
+  }
+  reinitialiser();
+  if(simple)window.mina?.fermer();
+  else if(pref.guide)window.mina?.('bonjour');
+ };
  const vocabulaire={
+ 'Interface simple':'Simple interface',
+ 'Les outils secondaires sont regroupés et le décor est en pause.':'Extra tools are grouped and the background is paused.',
+ 'Décoche « Interface simple » pour retrouver ton décor.':'Turn off the simple interface to restore your background.',
  'Fonds animés':'Live backgrounds','Itachi · Corbeaux':'Itachi · Crows','Ayo · Vent d’automne':'Ayo · Autumn wind',
  'Voir en grand':'Expand preview','Enregistrer ce décor':'Save background',
  'Fermer l’aperçu':'Close preview','Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.':'This portrait is still. Choose “Itachi · Crows” for motion.',
@@ -178,6 +206,8 @@
  const boite=document.createElement('dialog');boite.id='prefs';
  boite.innerHTML=`<form><div class="pref-titre"><h2>Paramètres</h2><button type="button" aria-label="Fermer">×</button></div>
  <div class="pref-options">
+ <label class="pref-ligne mode38">Interface simple<input type="checkbox" name="simple" role="switch" aria-describedby="noteMode38"></label>
+ <small id="noteMode38">Les outils secondaires sont regroupés et le décor est en pause.</small>
  <fieldset class="galerie26">
   <legend>Décor du site</legend><div class="liste26">${Object.entries(decors).map(([cle,nom])=>`<label data-decor="${cle}"><input type="radio" name="decor" value="${cle}"><i aria-hidden="true"></i><span>${nom}</span></label>`).join('')}</div>
   <div class="titre29">Fonds animés</div>
@@ -237,17 +267,18 @@
   galerie.afficherBouton(decor);
   boite.querySelector('#details29').hidden=decor!=='itachi-vent';
   let note='';
-  if(reduire.matches)note='Les mouvements sont réduits sur cet appareil.';
+  if(champs.simple.checked)note='Décoche « Interface simple » pour retrouver ton décor.';
+  else if(reduire.matches)note='Les mouvements sont réduits sur cet appareil.';
   else if(navigator.connection?.saveData)note='Les animations sont en pause pour économiser les données.';
   else if(decor==='classique')note='Le décor classique est fixe.';
   else if(!animation)note='Active les animations du site pour animer le décor.';
   champs.mouvement.disabled=!!note;
   document.getElementById('infoFond26').textContent=note;
   for(const radio of champs.decor)radio.closest('label').classList.toggle('choisi26',radio.checked);
-  apparence({theme:champs.theme.value,couleur:champs.couleur.value,decor,animation,mouvement:champs.mouvement.checked});
+  apparence({simple:champs.simple.checked,theme:champs.theme.value,couleur:champs.couleur.value,decor,animation,mouvement:champs.mouvement.checked});
  }
  formulaire.addEventListener('change',e=>{
-  if(['theme','couleur','decor','animation','mouvement'].includes(e.target.name))apercu();
+  if(['theme','couleur','decor','animation','mouvement','simple'].includes(e.target.name))apercu();
  });
  const actualiser=()=>boite.open?apercu():reinitialiser();
  systeme.addEventListener?.('change',actualiser);

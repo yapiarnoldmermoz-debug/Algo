@@ -59,7 +59,6 @@
   lecteur:['Lecteur de PDF','PDF reader','bibliotheque.html#prive','lecteur'],
   ocr:['Lecture des scans en français','French scan recognition','bibliotheque.html#matieres','ocr'],
   chercheur:['Parcours du chercheur','Researcher’s journey','parcours.html','jeu'],
-  iles:['Îles du Vent','Wind Islands','iles-du-vent/index.html','jeu']
  };
  const unit=n=>n<1000000?Math.ceil(n/1000)+texte(' ko',' kB'):(n/1000000).toLocaleString(texte('fr-FR','en'),{maximumFractionDigits:1})+texte(' Mo',' MB');
  const el=nom=>dialogue.querySelector('.'+nom+'35');
@@ -207,7 +206,7 @@
    <div class="bilan35" hidden><strong class="etat35"></strong><span class="volume35"></span>
     <span class="compte35"></span><span class="version35"></span></div>
    <div class="onglets35">
-    <button type="button" data-onglet="outils" aria-pressed="true">${texte('Outils et jeux','Tools & games')}</button>
+    <button type="button" data-onglet="outils" aria-pressed="true">${texte('Outils et jeu','Tools & game')}</button>
     <button type="button" data-onglet="pdf" aria-pressed="false">${texte('PDF publics','Public PDFs')}</button>
    </div>
    <input class="filtre35" type="search" placeholder="${texte('Rechercher un titre…','Search titles…')}" aria-label="${texte('Rechercher un PDF','Search PDFs')}" hidden>

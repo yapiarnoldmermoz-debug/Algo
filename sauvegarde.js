@@ -28,6 +28,7 @@
   if(Object.hasOwn(v,'decor'))resultat.decor=portraits27.choisir(v.decor)?v.decor:selection(v.decor,['cosmos','ocean','foret','horizon','sakura','classique','itachi-vent','vent']);
   if(Object.hasOwn(v,'mouvement'))resultat.mouvement=bool(v.mouvement);
   if(Object.hasOwn(v,'tableau'))resultat.tableau=bool(v.tableau);
+  if(Object.hasOwn(v,'simple'))resultat.simple=bool(v.simple);
   return resultat;
  };
  function resultats(a){

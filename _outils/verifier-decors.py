@@ -84,7 +84,7 @@ def verifier(navigateur, largeur, pixel):
     assert page.is_visible('#fond26')
     for chemin in ['?editeur=py', 'devoirs.html', 'communaute.html', 'bibliotheque.html',
                    'cours-espaces-vectoriels.html', 'cours-raisonnements.html',
-                   'parcours.html', 'iles-du-vent/index.html']:
+                   'parcours.html']:
         ouvrir(chemin, 'horizon')
     print(largeur, 'Mouvement, réduction des animations, concentration et navigation OK', flush=True)
 

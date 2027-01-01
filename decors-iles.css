@@ -1,4 +1,0 @@
-:root[data-decor]{--bleu:var(--jeu-fond);--ombre:var(--jeu-fond)}
-[data-decor] #menu h1{--b:var(--jeu-fond)}
-[data-decor] :is(.rond,.pastille,#record,#clavier,#annonce,#fps){background:linear-gradient(120deg,var(--jeu-fond),var(--jeu-accent))}
-[data-decor] .primaire{background:linear-gradient(#fffce4,var(--jeu-clair) 83%)}

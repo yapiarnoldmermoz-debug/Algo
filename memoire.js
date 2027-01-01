@@ -16,7 +16,7 @@ const memoire=(()=>{
   if(!q||!r)return;
   const liste=lire(),precedent=liste.find(e=>e.id===id);
   const x={id,titre:String(titre).slice(0,180),q:String(q).slice(0,2000),r:String(r).slice(0,2000),fautes:(precedent?.fautes||0)+1,etape:0,depart:jour(),echeance:jour()+1};
-  sauver([...liste.filter(e=>e.id!==id),x]);
+  return sauver([...liste.filter(e=>e.id!==id),x]);
  }
  function qcm(c,question){
   for(const [k,banque] of [['b',BANK],['h',HARD]]){

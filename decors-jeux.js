@@ -1,4 +1,4 @@
-// Les jeux gardent leur scène 3D. Seuls les menus reprennent le décor du profil.
+// Le Parcours du chercheur garde sa scène 3D. Seuls les menus reprennent le décor du profil.
 (()=>{
  const racine=document.documentElement;
  const teintes={
@@ -9,11 +9,7 @@
  };
  function choisir(){
   try{
-   if(typeof stockage!=='undefined')return JSON.parse(stockage.getItem('preferences7'))?.decor;
-   // L’export autonome d’Îles du Vent ne charge pas le gestionnaire de profil.
-   const compte=JSON.parse(sessionStorage.getItem('algo.session'));
-   const prefixe=compte?.fin>Date.now()&&/^\d{8,40}$/.test(compte.id)?'algo.'+compte.id+'.':'';
-   return JSON.parse(localStorage.getItem(prefixe+'preferences7'))?.decor;
+   return JSON.parse(stockage.getItem('preferences7'))?.decor;
   }catch{return 'classique'}
  }
  function appliquer(){

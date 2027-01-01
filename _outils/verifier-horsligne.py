@@ -50,9 +50,9 @@ def verifier(navigateur, largeur, mobile):
           r.onerror=non;
         })""")
 
-    aller(('bibliotheque.html' if tactile else '')+'?outil=horsligne&actualiser=37')
+    aller(('bibliotheque.html' if tactile else '')+'?outil=horsligne&actualiser=38')
     pret()
-    assert page.locator('.version35').inner_text()=='v37'
+    assert page.locator('.version35').inner_text()=='v38'
     assert page.locator('[data-lot=lecteur] a').is_visible()!=tactile
     print(largeur, 'première visite', page.inner_text('.bilan35').replace('\n', ' · '),flush=True)
     catalogue()

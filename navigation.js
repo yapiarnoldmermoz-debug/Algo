@@ -75,11 +75,11 @@ function dessinPage(nom){
   document.body.append(d);
   const champ=d.querySelector('input'),resultat=d.querySelector('.resultats9'),statut=d.querySelector('p');
   const pages=[
+   ['Séance guidée','Cours, exemples et quiz','./?outil=seance','revision guidee comprendre memoriser exemple rappel defi quiz'],
    ['Tous les cours','Catalogue','./?catalogue=1'],
    ['Mes exercices','Brouillons et réponses à corriger','./?outil=exercices','exercices reprendre erreurs a revoir entrainement'],
    ['Mes matières','Bibliothèque','bibliotheque.html#matieres','pdf resume flashcards quiz'],
    ['Parcours du chercheur','Jeu 3D','parcours.html','laboratoire salle serveur'],
-   ['Îles du Vent','Jeu 3D','iles-du-vent/index.html','course obstacles cristaux'],
    ['Mon carnet','Révisions','./?outil=carnet','favoris notes minuteur concentration'],
    ['Mon planning','Mon espace','profil.html#planning'],['Calendrier','Mon espace','profil.html#calendrier','examens'],
    ['Ma sauvegarde','Mon espace','profil.html#sauvegarde','exporter importer progression'],
@@ -87,7 +87,7 @@ function dessinPage(nom){
    ['Mes PDF privés','Bibliothèque','bibliotheque.html#prive'],['Cours pour tous','Bibliothèque','bibliotheque.html','livres pdf'],
    ['Communauté','Entraide','communaute.html','aide message binome'],
    ['Hors connexion','Téléchargements et installation','./?outil=horsligne','offline espace stockage cache internet pdf livre installer application'],
-   ['Paramètres','Apparence et préférences','./?apparence=1','reglages langue theme sombre animation'],
+   ['Paramètres','Apparence et préférences','./?apparence=1','reglages langue theme sombre animation interface simple complete'],
    ['Personnages d’animé','Fonds et vidéos','./?apparence=anime','decor manga fond itachi luffy naruto'],
    ['Mon profil','Mon espace','profil.html','avatar guide connexion google gmail compte invité deconnexion'],
    ['Voix de Mina et Téo','Mon espace','profil.html#choixVoix','guide voix enfant personnage répliques audio importer son'],

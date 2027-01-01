@@ -198,7 +198,7 @@
  }
  function montrer(type,zone,p=pref,essai=false,local=false){
   fermer();
-  if(!essai&&(!p.guide||document.body.classList.contains('concentration')||document.querySelector('#end:not([hidden])')))return;
+  if(!essai&&(p.simple||!p.guide||document.body.classList.contains('concentration')||document.querySelector('#end:not([hidden])')))return;
   const id=identite(p),lang=p.interface==='en'?'en':'fr',liste=repliques[lang][type];
   if(!liste)return;
   if(type==='bonjour')compterVisite();

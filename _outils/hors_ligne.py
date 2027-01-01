@@ -9,7 +9,7 @@ def compiler(root):
     def javascript(obj):
         return json.dumps(obj, separators=(',', ':'), ensure_ascii=False)
 
-    # Les deux pages de jeu utilisent un moteur local et des ressources versionnées.
+    # Le Parcours du chercheur utilise un moteur local et des ressources versionnées.
     base = ['fonds-fomesoutra.js?v=19', 'index.html', 'bac.html', 'profil.html',
             'commun.css', 'devoirs.html', 'bibliotheque.html', 'cours-thermodynamique.html',
             'cours-espaces-vectoriels.html', 'cours-raisonnements.html', 'qcm.js', 'symboles.js']
@@ -31,7 +31,6 @@ def compiler(root):
         'lecteur': ['pdf.min.mjs','pdf.worker.min.mjs'],
         'ocr': ['ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-lstm.wasm.js','ocr/fra.traineddata.gz'],
         'chercheur': ['parcours.html', *scripts, 'jeu/informatique.glb','jeu/labo.glb'],
-        'iles': ['iles-du-vent/index.html']
     }
     source = (root/'guides.js').read_text(encoding='utf-8')
     # La liste est un tableau littéral de chaînes et de nombres, jamais de code exécuté.

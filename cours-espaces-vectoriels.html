@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-JF+4NCExL3ZXOpQbRp1EnQfPugRq+9c8pz0+x6cH/yU=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-k3wTAV0XeCu24ELVjnjN0Gp5XIS7vfRIK0TOIVsW0Ak=' 'sha256-pbFX52MEDy8j/lMRIsF9T/Z4YA7/HAvUb1qW234bIiU=' 'sha256-kjn/EeEF3at4AaUp3JoHWIXNwSob+afaoXPpheIExbw=' 'sha256-TGCLoktTC0Olyz4y9bD5xWO2Ajj1bWXDBdl9SG1zFS4=' 'sha256-IQwhixjTgLK0AORB2zA4rRVl/lp6s5IhX1yFNypOE/Y=' 'sha256-KrBOC9QgOxX7ARVctJ72N594ptrDJ+dk1SQrmVlcW70=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-3ZD1YeqpVNsemM+lnWy2qc91oqkegTia3T64JH4ehFE=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y=' 'sha256-NbMviZRFca+U6oIsu0zqS93z4vTSq+Tv6gWzX+/BCoo='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; media-src 'self' blob:; script-src-attr 'none'; script-src 'self' 'sha256-JF+4NCExL3ZXOpQbRp1EnQfPugRq+9c8pz0+x6cH/yU=' 'sha256-YvwuuGcOnwaC6AaaIdaQvBW8WRanDtSFKnSgUmfpliw=' 'sha256-k3wTAV0XeCu24ELVjnjN0Gp5XIS7vfRIK0TOIVsW0Ak=' 'sha256-pbFX52MEDy8j/lMRIsF9T/Z4YA7/HAvUb1qW234bIiU=' 'sha256-kjn/EeEF3at4AaUp3JoHWIXNwSob+afaoXPpheIExbw=' 'sha256-TGCLoktTC0Olyz4y9bD5xWO2Ajj1bWXDBdl9SG1zFS4=' 'sha256-KMlvPr8Y0DKf1CsDLN/27WkTsSme0xjgMKTemW4Gxok=' 'sha256-4R79rbP7V1kCds6hrUHFD+0IznjxWdmmLwUHQWrsTJ4=' 'sha256-FfzgtZsLnIzPBIrC8DEtWpSKuhXlM00cVolQuSgMCRY=' 'sha256-XVFKJJeYjBUmovoj2YGTUuioGBUxpYZGjDm9j9hlvmE=' 'sha256-OB5PGlr3jEBjA7DzK2u+hErsBtfsdyGF+Ij0XkXRpQg=' 'sha256-gunLIoqfRS+SbVLsviKrKFm8Af2FUCC5CIZR/GVmwtA=' 'sha256-XmHfKQ0BxZX8h78+0UdbAFGARidkgMp8+CIF/lkav5Y=' 'sha256-QN7qaJYr80I21CDi7TeTrpzrDFdvaIosRDjPK/xSw7E='; style-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cours : espaces vectoriels</title><meta name="description" content="AlgoEntraîne : cours, exercices corrigés et éditeur de pseudocode pour réviser en français."><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="commun.css"><style data-source="theme.css">
 /* En-tête et bannières des cinq pages, y compris le mode hors ligne. */
 :root{--banniere:linear-gradient(112deg,#1b204f,#333487 68%,#5045c8);--menthe:#85efd8;--miel:#ffcf72}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -1352,6 +1352,135 @@ html.cinema31 #fond26:before{
 @media(max-height:580px){#horsLigne35 .liste35{min-height:160px}#horsLigne35 .bilan35,#horsLigne35 .bande35{padding-block:7px}}
 .nuit #horsLigne35 .bande35{background:linear-gradient(120deg,#182142,var(--pale10,#333269))}
 .nuit #horsLigne35 [aria-pressed=true],.nuit #horsLigne35 .installer35{color:#111933}
+</style><style data-source="interface38.css">
+/* Affichage choisi pour le profil, indépendant du thème et de la langue. */
+#prefs .mode38{margin-top:0;padding:12px 14px;border-radius:13px;background:var(--pale10);color:var(--accent10);font-weight:700}
+#prefs #noteMode38{display:block;margin:6px 0 16px;color:var(--mut)}
+#accueil.portail .hero>.modes38{width:fit-content;max-width:100%;display:inline-flex;align-items:center;margin:16px 0 0;gap:3px;border-radius:14px;border:1px solid #ffffff52;padding:3px;background:#10193685;vertical-align:top}
+#accueil .modes38 button,#accueil .modes38 button:hover{box-shadow:none;border:none;display:flex;align-items:center;gap:7px;padding:7px 14px;min-height:36px;border-radius:10px;line-height:1.25;font-size:14px;font-weight:650;color:white;background:transparent;transform:none}
+#accueil .modes38 button:hover{background:#fff2}
+#accueil .modes38 button[aria-pressed=true]{background:white;color:#2a245a;box-shadow:0 1px 4px #1112}
+#accueil .modes38 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#accueil .modes38 button:focus-visible{outline:3px solid #ffd368;outline-offset:1px}
+#accueil.portail .zone-etudes{margin-bottom:18px}
+#accueil .entete-outils{margin-top:21px}
+#accueil #plus38{display:none}
+#accueil .cycles .choix-etude{box-shadow:0 3px 10px #2722540a,0 9px 25px #312b6209}
+#accueil .cycles .choix-etude:hover{box-shadow:0 8px 23px #18174019}
+#accueil .cycles .direction{transition:transform .2s}
+#accueil .cycles .choix-etude:hover .direction{transform:translateX(3px)}
+/* Les outils restent accessibles via les menus, la recherche et le bouton Mes outils. */
+.simple38 #fond26,.simple38 .mina:not(#essaiGuide *),.simple38 .art-page,.simple38 #accueil .entete-outils h2,.simple38 #accueil .entete-outils:has(#plus38[aria-expanded=false])+#outils38{display:none!important}
+.simple38 :is(.bandeau,section.intro,#accueil:not(.portail) .hero){background:var(--banniere)}
+.simple38 #accueil.portail .tete-parcours{background:none;color:var(--ink);padding:10px 0 4px;border-radius:0;overflow:visible}
+.simple38 #accueil.portail .tete-parcours::before{display:none}
+.simple38 #accueil.portail .hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.simple38 #accueil.portail .hero>div:first-child{flex:1 1 280px}
+.simple38 #accueil.portail .hero h1{font-size:clamp(26px,3.4vw,36px);color:var(--ink);margin:2px 0}
+.simple38 #accueil.portail .hero .kicker{color:var(--accent10)}
+.simple38 #accueil.portail .hero>.modes38{background:var(--card);border-color:var(--line);margin:0}
+.simple38 #accueil .modes38 button{color:var(--mut)}
+.simple38 #accueil .modes38 button:hover{background:var(--pale10);color:var(--accent10)}
+.simple38 #accueil .modes38 button[aria-pressed=true]{background:var(--a);color:white}
+.simple38 #accueil .modes38 button:focus-visible{outline-color:var(--accent10)}
+.simple38 #accueil.portail .cycles .choix-etude{gap:12px;flex-wrap:nowrap;min-height:104px;border-radius:17px;padding:12px;box-shadow:none}
+.simple38 #accueil .cycles .intitule{margin-left:0}
+.simple38 #accueil .cycles .intitule strong{font-size:21px}
+.simple38 #accueil .cycles .direction{margin-right:3px;width:30px;height:30px}
+.simple38 #accueil .cycles .fond-cycle{flex:none;width:30%;max-width:102px;border-radius:12px}
+.simple38 #accueil .cycles .fond-cycle svg{max-width:100%;height:74px}
+.simple38 #accueil .choix-etude{box-shadow:none;transform:none}
+.simple38 #accueil #plus38{display:flex;align-items:center;gap:14px;min-height:46px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:9px 15px;border-radius:12px}
+.simple38 #plus38 span:after{content:"+";font-size:18px;color:var(--accent10)}
+.simple38 #plus38[aria-expanded=true] span:after{content:"−"}
+.simple38 #lecon .fiche>p,.simple38 .lecture-longue article p{max-width:68ch;line-height:1.8}
+#accueil #seance,#lecon #seance{display:flex;align-items:center;text-align:left;gap:17px;width:100%;padding:14px 21px;border-radius:19px;border:1px solid var(--line);background:linear-gradient(110deg,var(--card) 40%,var(--pale10));color:var(--ink);box-shadow:0 3px 12px #28285b08;line-height:1.38}
+#accueil #seance:hover,#lecon #seance:hover{border-color:var(--accent10);transform:none}
+#seance .carnet38{flex:none}
+#seance>span{flex:1;min-width:0}
+#seance strong{display:block;font-size:19px;letter-spacing:-.03em;color:var(--ink)}
+#accueil #seance small,#lecon #seance small{display:block;color:var(--mut);font-size:14px;line-height:1.5;font-weight:450;margin:3px 0 0}
+#seance>b{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 19px;border-radius:12px;background:var(--a);color:#fff}
+#lecon #seance{padding:12px 15px;margin:20px 0;gap:11px}
+#lecon #seance strong{font-size:17px}
+#lecon #seance .carnet38{width:45px;height:48px}
+#lecon #seance>b{padding:11px}
+#guide38{padding:0;width:min(620px,94vw);max-width:none;max-height:90vh;max-height:92dvh;background:var(--card);color:var(--ink);border:0;border-radius:23px;box-shadow:0 22px 90px #0d143351;line-height:1.6;overflow:hidden}
+#guide38[open]{display:flex;flex-direction:column}
+#guide38::backdrop{background:#0b123778;backdrop-filter:blur(4px)}
+#guide38 .haut38,#guide38 .haut38 strong,#guide38 .actions38,#guide38 .meta38,#guide38 .auto38{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#guide38 .haut38{padding:13px 23px;background:var(--pale10);color:var(--accent10);font-size:16px}
+#guide38 button,#guide38 .suite38{display:inline-flex;justify-content:center;align-items:center;font:inherit;font-size:14px;line-height:1.4;font-weight:650;padding:11px 15px;min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--accent10);text-decoration:none;box-shadow:none;transform:none}
+#guide38 button:hover:not(:disabled){border-color:var(--accent10)}
+#guide38 .haut38 button{background:transparent;border:none;color:inherit;padding:0;width:40px;min-height:40px;font-size:25px}
+#guide38 .haut38 button:hover{background:var(--card)}
+#guide38 .corps38{padding:22px 26px 26px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#guide38 #titre38{padding:0;background:none;animation:none;font-size:24px;line-height:1.25;margin:0 0 14px;color:var(--ink);outline:0;letter-spacing:-.035em}
+#guide38 h3{font-size:18px;line-height:1.4;margin:18px 0 8px;color:var(--ink)}
+#guide38 p{margin:7px 0 14px;white-space:pre-line}
+#guide38 label{display:block;font-size:15px;font-weight:650;margin:16px 0 7px;white-space:pre-wrap}
+#guide38 select,#guide38 textarea{display:block;color:var(--ink);background:var(--card);border:1px solid var(--trait-nuit,#b7bed6);font-size:16px;font-weight:450;line-height:1.5;width:100%;padding:12px;border-radius:10px;margin-top:6px}
+#guide38 small,#guide38 .meta38{font-size:14px;color:var(--mut)}
+#guide38 .meta38{margin:-8px 0 6px}
+#guide38 #autre38{min-height:36px;padding:6px;background:none;border:0}
+#guide38 ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 22px;list-style:none;padding:0}
+#guide38 ol li{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);border-radius:10px;background:var(--bg);font-size:13px;font-weight:650;line-height:1.3;padding:8px 0}
+#guide38 ol span{width:21px;height:21px;display:grid;place-items:center;background:var(--card);border-radius:50%}
+#guide38 ol .fait38{background:var(--vert10);color:var(--second10)}
+#guide38 ol [aria-current]{background:var(--a);color:white}
+#guide38 ol [aria-current] span{color:var(--accent10)}
+#guide38 .actions38,#guide38 .auto38{margin-top:20px;flex-wrap:wrap}
+#guide38 .actions38{border-top:1px solid var(--line);padding-top:16px}
+#guide38 .actions38 .suite38,#guide38 .auto38 [aria-pressed=true]{margin-left:auto;color:#fff;background:var(--a);border-color:transparent}
+#guide38 .auto38 [aria-pressed=true]{margin-left:0;background:var(--a)!important;color:#fff!important}
+#guide38 button[hidden]{display:none}
+#guide38 button:disabled{cursor:default;opacity:1}
+#guide38 details,#guide38 pre,#guide38 .piege38,#guide38 .retour38{border:0;border-radius:13px;padding:14px 16px;margin:14px 0;color:var(--ink);background:var(--pale10);overflow-wrap:anywhere}
+#guide38 details{background:var(--bg)}
+#guide38 summary{font-size:15px;font-weight:650;color:var(--accent10)}
+#guide38 pre{font:15px/1.7 ui-monospace,monospace;white-space:pre-wrap}
+#guide38 .piege38{background:var(--or-nuit,#fff3db)}
+#guide38 .retour38{background:var(--vert10)}
+#guide38 .lignes38 p{display:flex;gap:12px;align-items:flex-start;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+#guide38 .lignes38 b{font-size:14px;color:var(--accent10);background:var(--pale10);flex:none;border-radius:9px;text-align:center;width:26px;line-height:26px}
+#guide38 .options38{display:grid;gap:9px;margin:12px 0}
+#guide38 .options38 button{font-size:16px;font-weight:500;color:var(--ink);justify-content:flex-start;text-align:left;white-space:pre-wrap}
+#guide38 :is(.options38,.auto38) button:disabled{opacity:1}
+#guide38 .options38 :is(.juste38,.rate38)::before{content:"✓";display:block;font-weight:800;margin-right:10px}
+#guide38 .options38 .rate38::before{content:"×"}
+#guide38 .options38 .juste38{background:var(--vert10)!important;color:var(--second10)!important;border-color:currentColor}
+#guide38 .options38 .rate38{background:var(--rose-nuit,#ffebf1)!important;color:var(--alerte-nuit,#972044)!important;border-color:currentColor}
+#guide38 :is(details,.piege38,.retour38) p:last-child{margin-bottom:0}
+#guide38 .alerte38{margin:0;padding:10px 18px;color:var(--alerte-nuit,#952043)}
+#guide38 .alerte38:empty{display:none}
+@media(max-width:920px){
+ .simple38 #accueil .cycles{grid-template-columns:1fr}
+ .simple38 #accueil .cycles .fond-cycle{max-width:86px}
+ .simple38 #accueil .cycles .fond-cycle svg{height:58px}
+ .simple38 #accueil.portail .cycles .choix-etude{min-height:76px;padding:9px}
+}
+@media(max-width:720px){
+ #accueil.portail .hero>.modes38{margin-top:12px}
+ .simple38 #accueil.portail .hero{gap:13px}
+ .simple38 #accueil.portail .hero>.modes38{margin:0}
+ #accueil .modes38 button{min-height:38px;font-size:13px;padding:7px 12px}
+ #accueil .entete-outils{margin-top:13px}
+ #accueil #seance,#lecon #seance{padding:13px;gap:11px;border-radius:16px}
+ #accueil #seance .carnet38,#lecon #seance .carnet38{width:44px;height:48px}
+ #accueil #seance small,#lecon #seance small{font-size:13px;line-height:1.38}
+ #seance strong{font-size:17px}
+ #accueil #seance>b,#lecon #seance>b{padding:0;width:32px;height:32px;border-radius:50%;font-size:0;gap:0;flex:none}
+ #guide38 .haut38{padding:8px 13px 8px 17px}
+ #guide38 .corps38{padding:16px}
+ #guide38 #titre38{font-size:21px}
+ #guide38 ol li{flex-direction:column;font-size:12px}
+ #guide38 .actions38 button,#guide38 .actions38 .suite38,#guide38 .auto38 button{padding:10px;flex:auto}
+}
+@media(max-width:375px){
+ #guide38 ol li{font-size:11px}
+ #guide38 .corps38{padding:12px}
+ #accueil #seance .carnet38,#lecon #seance .carnet38{display:none}
+}
 </style></head><body data-page="cours"><header class="site-top">
  <b>AlgoEntraîne</b>
  <button id="chercherSite" title="Rechercher" aria-label="Rechercher un cours ou un outil" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button>
@@ -1360,7 +1489,7 @@ html.cinema31 #fond26:before{
 <a class="racine10" id="maison" href="./"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-6H9v6H3z"/></svg><span>Accueil</span></a>
 <div class="groupe10"><button type="button" class="racine10" aria-controls="liens-apprendre" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C10 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-8-1-10 1zm0 0v14"/></svg><span>Apprendre</span></button><div class="sous10" id="liens-apprendre" hidden><a id="cours" href="./?catalogue=1">Tous les cours</a><a id="mesFichiers" href="bibliotheque.html">Bibliothèque</a><a id="navMatieres" href="bibliotheque.html#matieres">Mes matières</a><a id="navCarnet" href="./?outil=carnet">Mon carnet</a><a id="navTutor" href="./?outil=mentor">Mon tuteur</a></div></div>
 <div class="groupe10"><button type="button" class="racine10" aria-controls="liens-pratiquer" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5M3 21l5-1L21 7l-4-4L4 16Z"/></svg><span>Pratiquer</span></button><div class="sous10" id="liens-pratiquer" hidden><a id="navExercices" href="./?outil=exercices">Mes exercices</a><a id="mesDevoirs" href="devoirs.html">Devoirs et corrigés</a><a id="editeur" href="./?editeur=algo">Éditeur de code</a><a id="navVisu" href="./?outil=voirVisu">Visualiseur</a><a id="navRappel" href="./?outil=reviser8">Révision espacée</a></div></div>
-<div class="groupe10"><button type="button" class="racine10" aria-controls="liens-explorer" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-5-4-2.3 5.7L8 16l2.3-5.7Z"/></svg><span>Explorer</span></button><div class="sous10" id="liens-explorer" hidden><a id="navHorsLigne" href="./?outil=horsligne" aria-haspopup="dialog">Hors connexion</a><a id="navJeu" href="parcours.html">Parcours du chercheur</a><a id="navVent" href="iles-du-vent/index.html">Îles du Vent</a><a id="entraide" href="communaute.html">Communauté</a><a id="navPhoto" href="./?outil=aidePhoto">Aide par photo</a></div></div>
+<div class="groupe10"><button type="button" class="racine10" aria-controls="liens-explorer" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-5-4-2.3 5.7L8 16l2.3-5.7Z"/></svg><span>Explorer</span></button><div class="sous10" id="liens-explorer" hidden><a id="navHorsLigne" href="./?outil=horsligne" aria-haspopup="dialog">Hors connexion</a><a id="navJeu" href="parcours.html">Parcours du chercheur</a><a id="entraide" href="communaute.html">Communauté</a><a id="navPhoto" href="./?outil=aidePhoto">Aide par photo</a></div></div>
 <a class="racine10" id="espace" href="profil.html"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z"/></svg><span>Mon espace</span></a>
  </nav>
 <button id="concentrer" title="Mode concentration" aria-label="Mode concentration" aria-pressed="false" hidden><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5m5-3h8"/></svg><span>Quitter</span></button>
@@ -2516,7 +2645,7 @@ function filmDecor29(fond){
 }
 </script><script data-source="preferences.js">
 (()=>{
- const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:true,personnage:'mina',theme:'auto',couleur:'accord',decor:'cosmos',mouvement:true,tableau:true};
+ const defaut={interface:'fr',pdf:'',taille:'16',animation:true,guide:true,voix:true,personnage:'mina',theme:'auto',couleur:'accord',decor:'cosmos',mouvement:true,tableau:true,simple:false};
  const pref=window.optionsAlgo={...defaut};
  try{Object.assign(pref,JSON.parse(stockage.getItem('preferences7')))}catch{}
  const doc=document.documentElement;
@@ -2534,6 +2663,13 @@ function filmDecor29(fond){
  let film,revisionFilm=0;
  const teinte=document.querySelector('meta[name="theme-color"]');
  function apparence(p){
+  // L’affichage allégé suspend le décor sans remplacer celui du profil.
+  const simple=(p.simple??pref.simple)===true;
+  doc.classList.toggle('simple38',simple);
+  for(const bouton of document.querySelectorAll('[data-interface38]')){
+   bouton.setAttribute('aria-pressed',String((bouton.dataset.interface38==='simple')===simple));
+  }
+  if(simple)p={...p,decor:'classique',mouvement:false};
   doc.classList.toggle('calme',!p.animation);
   doc.classList.toggle('nuit',p.theme==='sombre'||p.theme==='auto'&&systeme.matches);
   doc.dataset.couleur=['bleu','lagon','violet'].includes(p.couleur)?p.couleur:'accord';
@@ -2582,7 +2718,7 @@ function filmDecor29(fond){
  const relireAspect=()=>{
   try{
    const autre=JSON.parse(stockage.getItem('preferences7'))||{};
-   for(const k of ['theme','couleur','decor','animation','mouvement']){
+   for(const k of ['theme','couleur','decor','animation','mouvement','simple']){
     const valeur=autre[k]??defaut[k];
     if(typeof valeur===typeof defaut[k]&&(k!=='decor'||decorValide(valeur)))pref[k]=valeur;
    }
@@ -2593,7 +2729,28 @@ function filmDecor29(fond){
  addEventListener('storage',e=>{if(!boite.open&&e.key===stockage.prefix+'preferences7')relireAspect()});
  document.addEventListener('visibilitychange',()=>doc.classList.toggle('veille26',document.hidden));
  reinitialiser();
+ window.choisirInterface=simple=>{
+  if(pref.simple===simple)return;
+  pref.simple=simple;
+  try{
+   const actuels=JSON.parse(stockage.getItem('preferences7'))||pref;
+   stockage.setItem('preferences7',JSON.stringify({...actuels,simple}));
+  }catch{
+   const zone=document.querySelector('.modes38');
+   if(zone&&!document.getElementById('temporaire38')){
+    const note=document.createElement('p');note.id='temporaire38';note.setAttribute('role','status');
+    note.textContent=pref.interface==='en'?'Setting available for this visit only.':'Ce réglage ne peut pas être mémorisé sur cet appareil.';
+    zone.after(note);
+   }
+  }
+  reinitialiser();
+  if(simple)window.mina?.fermer();
+  else if(pref.guide)window.mina?.('bonjour');
+ };
  const vocabulaire={
+ 'Interface simple':'Simple interface',
+ 'Les outils secondaires sont regroupés et le décor est en pause.':'Extra tools are grouped and the background is paused.',
+ 'Décoche « Interface simple » pour retrouver ton décor.':'Turn off the simple interface to restore your background.',
  'Fonds animés':'Live backgrounds','Itachi · Corbeaux':'Itachi · Crows','Ayo · Vent d’automne':'Ayo · Autumn wind',
  'Voir en grand':'Expand preview','Enregistrer ce décor':'Save background',
  'Fermer l’aperçu':'Close preview','Le portrait est fixe. Choisis « Itachi · Corbeaux » pour le voir en mouvement.':'This portrait is still. Choose “Itachi · Crows” for motion.',
@@ -2695,6 +2852,8 @@ function filmDecor29(fond){
  const boite=document.createElement('dialog');boite.id='prefs';
  boite.innerHTML=`<form><div class="pref-titre"><h2>Paramètres</h2><button type="button" aria-label="Fermer">×</button></div>
  <div class="pref-options">
+ <label class="pref-ligne mode38">Interface simple<input type="checkbox" name="simple" role="switch" aria-describedby="noteMode38"></label>
+ <small id="noteMode38">Les outils secondaires sont regroupés et le décor est en pause.</small>
  <fieldset class="galerie26">
   <legend>Décor du site</legend><div class="liste26">${Object.entries(decors).map(([cle,nom])=>`<label data-decor="${cle}"><input type="radio" name="decor" value="${cle}"><i aria-hidden="true"></i><span>${nom}</span></label>`).join('')}</div>
   <div class="titre29">Fonds animés</div>
@@ -2754,17 +2913,18 @@ function filmDecor29(fond){
   galerie.afficherBouton(decor);
   boite.querySelector('#details29').hidden=decor!=='itachi-vent';
   let note='';
-  if(reduire.matches)note='Les mouvements sont réduits sur cet appareil.';
+  if(champs.simple.checked)note='Décoche « Interface simple » pour retrouver ton décor.';
+  else if(reduire.matches)note='Les mouvements sont réduits sur cet appareil.';
   else if(navigator.connection?.saveData)note='Les animations sont en pause pour économiser les données.';
   else if(decor==='classique')note='Le décor classique est fixe.';
   else if(!animation)note='Active les animations du site pour animer le décor.';
   champs.mouvement.disabled=!!note;
   document.getElementById('infoFond26').textContent=note;
   for(const radio of champs.decor)radio.closest('label').classList.toggle('choisi26',radio.checked);
-  apparence({theme:champs.theme.value,couleur:champs.couleur.value,decor,animation,mouvement:champs.mouvement.checked});
+  apparence({simple:champs.simple.checked,theme:champs.theme.value,couleur:champs.couleur.value,decor,animation,mouvement:champs.mouvement.checked});
  }
  formulaire.addEventListener('change',e=>{
-  if(['theme','couleur','decor','animation','mouvement'].includes(e.target.name))apercu();
+  if(['theme','couleur','decor','animation','mouvement','simple'].includes(e.target.name))apercu();
  });
  const actualiser=()=>boite.open?apercu():reinitialiser();
  systeme.addEventListener?.('change',actualiser);
@@ -3022,7 +3182,7 @@ function filmDecor29(fond){
  }
  function montrer(type,zone,p=pref,essai=false,local=false){
   fermer();
-  if(!essai&&(!p.guide||document.body.classList.contains('concentration')||document.querySelector('#end:not([hidden])')))return;
+  if(!essai&&(p.simple||!p.guide||document.body.classList.contains('concentration')||document.querySelector('#end:not([hidden])')))return;
   const id=identite(p),lang=p.interface==='en'?'en':'fr',liste=repliques[lang][type];
   if(!liste)return;
   if(type==='bonjour')compterVisite();
@@ -3403,11 +3563,11 @@ function dessinPage(nom){
   document.body.append(d);
   const champ=d.querySelector('input'),resultat=d.querySelector('.resultats9'),statut=d.querySelector('p');
   const pages=[
+   ['Séance guidée','Cours, exemples et quiz','./?outil=seance','revision guidee comprendre memoriser exemple rappel defi quiz'],
    ['Tous les cours','Catalogue','./?catalogue=1'],
    ['Mes exercices','Brouillons et réponses à corriger','./?outil=exercices','exercices reprendre erreurs a revoir entrainement'],
    ['Mes matières','Bibliothèque','bibliotheque.html#matieres','pdf resume flashcards quiz'],
    ['Parcours du chercheur','Jeu 3D','parcours.html','laboratoire salle serveur'],
-   ['Îles du Vent','Jeu 3D','iles-du-vent/index.html','course obstacles cristaux'],
    ['Mon carnet','Révisions','./?outil=carnet','favoris notes minuteur concentration'],
    ['Mon planning','Mon espace','profil.html#planning'],['Calendrier','Mon espace','profil.html#calendrier','examens'],
    ['Ma sauvegarde','Mon espace','profil.html#sauvegarde','exporter importer progression'],
@@ -3415,7 +3575,7 @@ function dessinPage(nom){
    ['Mes PDF privés','Bibliothèque','bibliotheque.html#prive'],['Cours pour tous','Bibliothèque','bibliotheque.html','livres pdf'],
    ['Communauté','Entraide','communaute.html','aide message binome'],
    ['Hors connexion','Téléchargements et installation','./?outil=horsligne','offline espace stockage cache internet pdf livre installer application'],
-   ['Paramètres','Apparence et préférences','./?apparence=1','reglages langue theme sombre animation'],
+   ['Paramètres','Apparence et préférences','./?apparence=1','reglages langue theme sombre animation interface simple complete'],
    ['Personnages d’animé','Fonds et vidéos','./?apparence=anime','decor manga fond itachi luffy naruto'],
    ['Mon profil','Mon espace','profil.html','avatar guide connexion google gmail compte invité deconnexion'],
    ['Voix de Mina et Téo','Mon espace','profil.html#choixVoix','guide voix enfant personnage répliques audio importer son'],
@@ -3585,7 +3745,6 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
   lecteur:['Lecteur de PDF','PDF reader','bibliotheque.html#prive','lecteur'],
   ocr:['Lecture des scans en français','French scan recognition','bibliotheque.html#matieres','ocr'],
   chercheur:['Parcours du chercheur','Researcher’s journey','parcours.html','jeu'],
-  iles:['Îles du Vent','Wind Islands','iles-du-vent/index.html','jeu']
  };
  const unit=n=>n<1000000?Math.ceil(n/1000)+texte(' ko',' kB'):(n/1000000).toLocaleString(texte('fr-FR','en'),{maximumFractionDigits:1})+texte(' Mo',' MB');
  const el=nom=>dialogue.querySelector('.'+nom+'35');
@@ -3733,7 +3892,7 @@ document.addEventListener('DOMContentLoaded',sommaireMobile);
    <div class="bilan35" hidden><strong class="etat35"></strong><span class="volume35"></span>
     <span class="compte35"></span><span class="version35"></span></div>
    <div class="onglets35">
-    <button type="button" data-onglet="outils" aria-pressed="true">${texte('Outils et jeux','Tools & games')}</button>
+    <button type="button" data-onglet="outils" aria-pressed="true">${texte('Outils et jeu','Tools & game')}</button>
     <button type="button" data-onglet="pdf" aria-pressed="false">${texte('PDF publics','Public PDFs')}</button>
    </div>
    <input class="filtre35" type="search" placeholder="${texte('Rechercher un titre…','Search titles…')}" aria-label="${texte('Rechercher un PDF','Search PDFs')}" hidden>

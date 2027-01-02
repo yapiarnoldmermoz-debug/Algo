@@ -50,9 +50,9 @@ def verifier(navigateur, largeur, mobile):
           r.onerror=non;
         })""")
 
-    aller(('bibliotheque.html' if tactile else '')+'?outil=horsligne&actualiser=41')
+    aller(('bibliotheque.html' if tactile else '')+'?outil=horsligne&actualiser=42')
     pret()
-    assert page.locator('.version35').inner_text()=='v41'
+    assert page.locator('.version35').inner_text()=='v42'
     assert page.locator('[data-lot=lecteur] a').is_visible()!=tactile
     print(largeur, 'première visite', page.inner_text('.bilan35').replace('\n', ' · '),flush=True)
     catalogue()
@@ -113,6 +113,11 @@ def verifier(navigateur, largeur, mobile):
         assert page.evaluate("()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/jeu/')&&r.name.includes('.js')&&r.responseStatus===200).length>=6")
         page.wait_for_function("()=>document.getElementById('chargement').hidden")
         assert page.evaluate("()=>document.getElementById('modeSimple').hidden && !!document.getElementById('monde').getContext('webgl2')")
+        assert page.evaluate("caches.match('jeu/reunion.mp3').then(r=>!!r?.ok)")
+        clic('#bureau41')
+        page.wait_for_selector('#reunion42')
+        page.wait_for_function("()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('/jeu/reunion.mp3')&&r.responseStatus===200)")
+        assert page.inner_text('#ligne42')
     aller('bibliotheque.html#prive')
     page.wait_for_function('()=>docs.length===1')
     assert fichiers==copies()

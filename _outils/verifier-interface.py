@@ -29,9 +29,9 @@ def verifier(browser, width, pixel):
         clic("#guide38 .haut38 button")
         page.wait_for_selector("#guide38", state="detached")
 
-    ouvrir("profil.html?actualiser=41")
+    ouvrir("profil.html?actualiser=42")
     assert page.locator('.mon-cursus a[href="parcours.html"]').count()==(0 if mobile else 1)
-    ouvrir("?actualiser=41")
+    ouvrir("?actualiser=42")
     page.wait_for_selector(".modes38")
     assert page.is_visible("#ouvrirParcours3d") != mobile and page.is_hidden("#plus38")
     largeur()
@@ -51,7 +51,7 @@ def verifier(browser, width, pixel):
     assert "Maths" in page.inner_text("h1")
     if mobile:
         assert page.locator('a[href="parcours.html"]').count()==0
-    ouvrir("bibliotheque.html?actualiser=41")
+    ouvrir("bibliotheque.html?actualiser=42")
     page.wait_for_selector("html.simple38 #reglages")
     clic("#reglages")
     assert page.is_checked("#prefs input[name=simple]")

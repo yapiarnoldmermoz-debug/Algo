@@ -183,6 +183,7 @@ function entreprise41({T,scene,fixe,pc,campus,boite,aspect,cyl,texture,panneau,p
   cell(x,15.92,.84,.84);
  }
  // Huit fauteuils et une table de réunion. La surface du plateau est à 76 cm.
+ const places={};
  const cuir=new T.MeshStandardMaterial({color:0xb4663d,roughness:.56});
  const noyer=new T.MeshStandardMaterial({map:planche.map,roughness:.36,color:0xdebe9a});
  arrondi(0,.725,11.58,1.97,.086,4.94,.046,noyer);
@@ -194,6 +195,8 @@ function entreprise41({T,scene,fixe,pc,campus,boite,aspect,cyl,texture,panneau,p
  cell(0,11.58,1.98,4.96);
  for(const s of [-1,1])for(const [i,z] of [9.78,10.98,12.18,13.38].entries()){
   const x=s*(1.33+hasard()*.152);
+  if(i===0)places[s===1?"ines":"lea"]={x,z};
+  if(i===2&&s===-1)places.marc={x,z};
   const g=new T.Group();fixe.add(g);g.position.set(x,0,z);g.rotation.y=s*pi/2+hasard()*.27-.135;
   const b=(y,d,w,h,l,r,m)=>arrondi(0,y,d,w,h,l,r,m,g);
   aspect(new T.CylinderGeometry(.036,.042,.33,12),alu,0,.267,0,g);
@@ -233,6 +236,8 @@ function entreprise41({T,scene,fixe,pc,campus,boite,aspect,cyl,texture,panneau,p
   cyl(s*.781,.906,z+.313,.045,.004,'#4d2b1b');
   aspect(new T.TorusGeometry(.035,.009,8,16),ivoire,s*.835,.837,z+.313);
  }
+ // La tablette en bout de table évite de placer le repère devant la présentatrice.
+ cible(0,.81,10.04,.29,.095,.47,'web').userData.tablette=true;
  for(const z of [10.04,11.58,13.11]){
   arrondi(0,.791,z,.24,.042,.435,.02,ardoise);
   boite(0,.813,z,.165,.006,.03,turquoise);
@@ -290,5 +295,5 @@ function entreprise41({T,scene,fixe,pc,campus,boite,aspect,cyl,texture,panneau,p
   feuille.position.x=-4.263+.319*(.5-.5*Math.cos(t*1.85));
  }
  animer(0);
- return {partie,porte,passage,entree,coulisser,animer,visible:()=>ouverture>0};
+ return {places,partie,porte,passage,entree,coulisser,animer,visible:()=>ouverture>0};
 }

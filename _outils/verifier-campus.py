@@ -27,7 +27,7 @@ def verifier(navigateur, largeur, mobile):
     def largeur_ok():
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
-    aller('?cours=algo&chapitre=3&actualiser=41')
+    aller('?cours=algo&chapitre=3&actualiser=42')
     clic('#confort39')
     clic('#lecture39 [name=taille][value="2"]')
     clic('#lecture39 [name=papier]')
@@ -39,7 +39,7 @@ def verifier(navigateur, largeur, mobile):
     clic('.fiche>p')
     page.wait_for_selector('.fiche>.ligne39')
     largeur_ok()
-    aller('cours-thermodynamique.html?actualiser=41#piston')
+    aller('cours-thermodynamique.html?actualiser=42#piston')
     page.wait_for_selector('.papier39.guide39[data-taille39="2"]')
     page.wait_for_function("""()=>{const y=document.querySelector('#piston').getBoundingClientRect().top;
       return y>document.querySelector('#boussole39').getBoundingClientRect().bottom&&y<innerHeight}""")
@@ -48,7 +48,7 @@ def verifier(navigateur, largeur, mobile):
     page.evaluate("stockage.setItem('parcoursScolaire1','college.6e.maths')")
     jeux = []
     page.on('request',lambda r: jeux.append(r.url) if '/jeu/' in r.url else None)
-    aller('parcours.html?actualiser=41')
+    aller('parcours.html?actualiser=42')
     if tactile:
         for w,h in [(390,820),(820,390)]:
             page.set_viewport_size({'width':w,'height':h})
@@ -80,6 +80,12 @@ def verifier(navigateur, largeur, mobile):
       const etapes=chemin(but);
       return etapes.length>=3&&etapes.at(-1)===but&&!chemin({x:0,z:-5}).length&&!chemin({x:1,z:0}).length;
     }""")
+    page.wait_for_selector('#vue42')
+    # Vérifier les deux axes sur place puis conserver les raccourcis historiques.
+    page.keyboard.press('j')
+    page.keyboard.press('i')
+    page.wait_for_function("()=>progressionJeu.position()?.angle>0 && progressionJeu.position()?.vertical>-.095")
+    assert page.evaluate("progressionJeu.position().x===0")
     clic('#planJeu')
     assert page.is_disabled('[data-salle="2"]') and page.is_disabled('[data-salle="3"]')
     clic('[data-salle="0"]')
@@ -125,12 +131,22 @@ def verifier(navigateur, largeur, mobile):
     clic('[data-salle="4"]')
     page.wait_for_selector('#repere39[data-nom="Projet web"]')
     assert 'Entreprise' in page.inner_text('#lieu')
+    page.wait_for_selector('#reunion42')
+    assert page.inner_text('#nom42') and page.inner_text('#ligne42')
+    assert any('jeu/reunion.mp3' in r for r in jeux)
+    clic('#pause42')
+    assert page.get_attribute('#pause42','data-etat')=='pause'
+    clic('#voix42')
+    assert page.get_attribute('#voix42','data-muet')=='true'
+    clic('#voix42')
+    clic('#pause42')
     assert page.evaluate('progressionJeu.position().z>5.5')
     if getenv('IMAGES'):
         page.screenshot(path=Path(getenv('IMAGES')) / f'entreprise-{largeur}.png')
     clic('#repere39')
     page.wait_for_selector('#missions[open]')
     assert page.input_value('#sujetJeu')=='info-web'
+    assert page.is_hidden('#reunion42')
     clic('#missions [data-fermer]')
     page.keyboard.press('b')
     page.wait_for_selector('#lieu:has-text("informatique")')

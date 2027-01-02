@@ -106,5 +106,5 @@ function mouvements41({T,scene,aspect,boite,mat,pc,studio,prix}){
   else for(const r of rotors)if(r.salle===salle)r.axe.rotation.z=t*(salle===2?2.41:1.66);
   return marche;
  }
- return {jouer,interrompre:()=>{dernier=null;mesure=0;prochain=0}};
+ return {jouer,temps:()=>t,interrompre:()=>{dernier=null;mesure=0;prochain=0}};
 }

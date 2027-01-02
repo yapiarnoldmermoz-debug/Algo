@@ -196,6 +196,44 @@ dialog::backdrop{background:#0b103e9e;backdrop-filter:blur(4px)}
  #bureau41{top:max(111px,calc(env(safe-area-inset-top) + 100px));right:10px}
 }
 @media(max-width:525px),(max-height:420px){#bureau41{display:none}}
+/* Vue libre et dialogue de la réunion. */
+#aventure #vue42{gap:7px;font-size:13px}
+#vue42 svg{color:#8af4db}
+#aventure #vue42[aria-pressed=true]{background:#155651;border-color:#7ffff2}
+.sans3d #vue42,.tactile #vue42,.sans-interface #reunion42,.sans-interface #locutrice42{display:none}
+#reunion42{position:absolute;display:flex;align-items:center;gap:14px;bottom:87px;left:50%;transform:translateX(-50%);width:min(590px,94vw);padding:14px 14px 14px 19px;background:linear-gradient(105deg,#0b2033f7,#13263bf2);border:1px solid #def3ff40;border-radius:18px;box-shadow:0 8px 36px #07152040;backdrop-filter:blur(14px);pointer-events:none}
+#texte42{flex:1}
+#texte42>div{display:flex;align-items:center;gap:10px}
+#nom42{font-size:15px;color:var(--teinte)}
+#poste42{font-size:12px;color:#c4d5e5}
+#ligne42{font-size:15px;line-height:1.4;margin:3px 0 0}
+.outils42{display:flex;gap:6px}
+.outils42 button{padding:0;width:38px;height:38px;border-radius:50%;background:#d5f4ff10;pointer-events:auto}
+.outils42 button:hover{background:#435a70}
+.outils42 svg{width:18px;height:18px}
+#pause42 .pause42{stroke-width:4}
+#voix42[data-muet=true] .onde42,#voix42[data-muet=false] .muet42,#pause42:not([data-etat=pause]) .jouer42,#pause42:not([data-etat=lecture]) .pause42,#pause42:not([data-etat=fin]) .relire42{display:none}
+#reunion42.fin42{width:auto;padding:8px 10px 8px 16px}
+.fin42 :is(#nom42,#voix42){display:none}
+#reunion42.fin42 p{margin:0;white-space:nowrap;font-size:14px}
+#locutrice42{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:32px;height:27px;background:#0d2639e8;color:var(--teinte);border:1px solid;border-radius:14px;display:flex;gap:2px;align-items:center;justify-content:center;box-shadow:0 2px 12px #09172145}
+#locutrice42 i{width:3px;height:8px;background:currentColor;border-radius:3px}
+#locutrice42 i:nth-child(2){height:15px}
+#locutrice42 i:last-child{height:10px}
+#aventure:has(#reunion42:not([hidden])) #aideJeu{bottom:auto;top:85px;max-width:40vw}
+@media(max-width:850px){#vue42 span{display:none}}
+@media(max-width:580px){#aventure #vue42{display:none}}
+@media(max-height:600px),(max-width:715px){
+ #reunion42{bottom:69px;padding:8px 12px;gap:7px;border-radius:12px}
+ #nom42,#ligne42{font-size:13px}
+ .outils42{gap:3px}
+}
+@media(max-width:820px){
+ .tactile #reunion42{left:auto;right:10px;transform:none;max-width:calc(100vw - 145px)}
+}
+#voix42.activer42{width:auto;padding:0 10px;border-radius:16px;color:#a1ffe4}
+#voix42.activer42:after{content:"Écouter";font-size:13px}
+#voix42.activer42 svg{display:none}
 </style><style data-source="compagnons.css">
 .mina{position:relative;display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:6px 12px 6px 6px;min-height:83px;background:linear-gradient(100deg,var(--pale-nuit,#efedff),var(--carte-nuit,#fff) 80%);border:1px solid var(--trait-nuit,#d7d6fa);border-radius:19px;color:var(--texte-nuit,#252553);margin:13px 0 17px;font:500 15px/1.46 system-ui,sans-serif;text-align:left;z-index:1}
 .mina img{object-fit:contain;flex:none;margin:-12px 0;filter:drop-shadow(0 4px 3px #39316924)}
@@ -274,6 +312,7 @@ if(telephoneAlgo&&typeof document!=='undefined')document.documentElement.classLi
  <a class="commande" href="./" aria-label="Retour à l’accueil" title="Retour à l’accueil"><svg viewBox="0 0 24 24"><path d="M5 12h15m-8-7-7 7 7 7"/></svg></a>
  <div class="titre"><h1>Parcours du chercheur</h1><span id="lieu">01 · Salle informatique</span></div>
  <div class="options">
+ <button id="vue42" class="commande" hidden title="Tourner avec la souris (V)" aria-label="Vue à 360 degrés avec la souris" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c-1.4-.8-2-1.8-2-3 0-2.8 4.5-5 10-5s10 2.2 10 5-4.5 5-10 5H8m3-3-3 3 3 3"/><circle cx="12" cy="11.9" r="1.3"/></svg><span>Vue 360°</span></button>
  <button id="qualite" class="commande" aria-label="Qualité graphique"><svg viewBox="0 0 24 24"><path d="M3 18h4V9H3zm7 0h4V5h-4zm7 0h4V2h-4z"/></svg><span>Qualité : haute</span></button>
  <button id="aide" class="commande" aria-label="Commandes et crédits">?</button>
  <button id="plein" class="commande" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></button>
@@ -284,9 +323,17 @@ if(telephoneAlgo&&typeof document!=='undefined')document.documentElement.classLi
  <button id="scoreJeu" class="commande" aria-label="Progression">★ 0 pts</button><div id="viseur"></div>
  <div id="aideJeu" role="status"></div>
  <button id="repere39" hidden><i aria-hidden="true"></i><span></span></button><div id="but39" aria-hidden="true" hidden></div>
+ <div id="locutrice42" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+ <section id="reunion42" aria-label="Réunion de l’équipe web" hidden>
+  <div id="texte42" aria-live="polite" aria-atomic="true"><div><b id="nom42"></b><span id="poste42"></span></div><p id="ligne42"></p></div>
+  <div class="outils42">
+   <button type="button" id="voix42" aria-label="Couper les voix" title="Couper les voix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="onde42" d="M16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/><path class="muet42" d="m16 10 5 5m-5 0 5-5"/></svg></button>
+   <button type="button" id="pause42" aria-label="Suspendre la discussion" title="Suspendre la discussion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause42" d="M8 5v14m8-14v14"/><path class="jouer42" d="M7 5v14l11-7z"/><path class="relire42" d="M3 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+  </div>
+ </section>
  <div id="joystick" aria-label="Joystick de déplacement"><div id="manche"></div></div>
  <footer>
- <div class="rappel"><b>ZQSD</b> ou <b>↑ ↓ ← →</b> · Marcher &nbsp; <b>Souris</b> · Regarder &nbsp; <b>P</b> · Plan</div>
+ <div class="rappel"><b>ZQSD</b> · Marcher &nbsp; <b>J L</b> · Tourner &nbsp; <b>V</b> · Vue 360° &nbsp; <b>P</b> · Plan</div>
  <button id="planJeu" class="commande" disabled aria-haspopup="dialog" aria-controls="planSalles" title="Changer de salle (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>Salles</button>
  <button id="agir"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zm9 13v4m-4 0h8M8 8l3 3-3 3m5 0h3"/></svg><span>Mission</span></button>
  </footer>
@@ -312,10 +359,10 @@ if(telephoneAlgo&&typeof document!=='undefined')document.documentElement.classLi
  <p>Les repères au-dessus des objets sont cliquables. Dans le laboratoire, touche le repère Cyber ou appuie sur F pour ouvrir une mission de cybersécurité.</p>
  <p>La position et les points sont conservés dans ce navigateur pour chaque parcours.</p>
  <p><b>Sur tablette</b> · Touche le sol pour avancer ou pousse le joystick dans la direction voulue. Fais glisser le doigt hors du joystick pour regarder. Touche un écran ou le bouton Mission.</p>
- <p><b>Sur ordinateur</b> · Utilise ZQSD, WASD ou les flèches. Fais glisser la souris pour orienter la vue. Clique sur un ordinateur ou appuie sur E pour interagir. La touche P ouvre le plan et R te replace à l’entrée.</p>
- <p>La salle Entreprise se trouve derrière le point de départ. Touche son bouton ou appuie sur B depuis la salle informatique. Sur place, sélectionne le grand écran ou un portable pour une mission web.</p>
+ <p><b>Sur ordinateur</b> · Utilise ZQSD, WASD ou les flèches. Fais glisser la souris ou utilise J et L pour tourner, I et K pour lever ou baisser les yeux. Pour regarder sans maintenir le clic, choisis <b>Vue 360°</b> ou appuie sur V. Vise un objet au centre de l’écran et clique dessus. Échap libère le curseur. Clique sur un ordinateur ou appuie sur E pour interagir. La touche P ouvre le plan et R te replace à l’entrée.</p>
+ <p>La salle Entreprise se trouve derrière le point de départ. Touche son bouton ou appuie sur B depuis la salle informatique. Sur place, écoute la réunion, puis sélectionne le grand écran ou un portable pour une mission web. Les boutons à droite des sous-titres permettent de couper le son, de faire une pause et de réécouter la discussion.</p>
  <div id="reglagesJeu13">
- <label id="decor41"><input type="checkbox" id="animer41" checked> Animer les objets du décor</label>
+ <label id="decor41"><input type="checkbox" id="animer41" checked> Animer les personnages et les objets</label>
  <label for="sens13">Sensibilité du regard</label><input id="sens13" type="range" min="40" max="180" step="10" value="100">
  <button id="photo13" hidden>Enregistrer une photo de la salle</button>
  </div>
@@ -1193,7 +1240,7 @@ const sallesJeu=(()=>{
  }
  return {actuelle:()=>actuelle,numero,connecter,sans3D,situer,aller,limites};
 })();
-</script><script type="application/x-algo" data-jeu="jeu/atelier-pc.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/rendu-pc.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/campus.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/trajets.js?v=39"></script><script type="application/x-algo" data-jeu="jeu/laboratoire.js?v=40"></script><script type="application/x-algo" data-jeu="jeu/entreprise.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/mouvements.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/experience.js?v=41"></script><script data-source="jeu-lancement.js">
+</script><script type="application/x-algo" data-jeu="jeu/atelier-pc.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/rendu-pc.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/campus.js?v=41"></script><script type="application/x-algo" data-jeu="jeu/trajets.js?v=39"></script><script type="application/x-algo" data-jeu="jeu/laboratoire.js?v=40"></script><script type="application/x-algo" data-jeu="jeu/entreprise.js?v=42"></script><script type="application/x-algo" data-jeu="jeu/mouvements.js?v=42"></script><script type="application/x-algo" data-jeu="jeu/regard.js?v=42"></script><script type="application/x-algo" data-jeu="jeu/equipe.js?v=42"></script><script type="application/x-algo" data-jeu="jeu/reunion.js?v=42"></script><script type="application/x-algo" data-jeu="jeu/experience.js?v=42"></script><script data-source="jeu-lancement.js">
 // Les URL ne deviennent des sources de scripts qu'après le contrôle de l'appareil.
 // Les téléchargements sont simultanés mais les scripts s'exécutent dans l'ordre.
 (()=>{

@@ -30,7 +30,7 @@ def compiler(root):
         'code': ['moteurs/python.js','moteurs/bash.js'],
         'lecteur': ['pdf.min.mjs','pdf.worker.min.mjs'],
         'ocr': ['ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-lstm.wasm.js','ocr/fra.traineddata.gz'],
-        'chercheur': ['parcours.html', *scripts, 'jeu/informatique.glb','jeu/labo.glb'],
+        'chercheur': ['parcours.html', *scripts, 'jeu/informatique.glb','jeu/labo.glb','jeu/reunion.mp3'],
     }
     source = (root/'guides.js').read_text(encoding='utf-8')
     # La liste est un tableau littéral de chaînes et de nombres, jamais de code exécuté.
